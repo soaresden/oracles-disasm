@@ -27,3 +27,7 @@ Seasons finished first, then Ages (reported on romhacking.net, v1.5) - FR: fixed
 * mystery seeds from Seasons: after Ambi's guard took them at the palace gate, the mystery seed tree still had the soldier take Link to the palace, where nothing plays anymore (menu and items disabled)
 Seasons linked game, Sunken City underwater cave (reported on romhacking.net, v1.6) - FR: fixed
 * Vire put down a scent seedling instead of the pyramid jewel (raw $4d = pyramid jewel in the original Seasons numbering, scent seedling in the crossworld one); if Link already had the seedling from Ages, nothing appeared and room flag bit 7 was set. The jewel now comes back as long as Link neither has it nor put it in the Tarm Ruins gate, so stuck saves are repaired (fr/test_pyramid_jewel.py)
+Secrets between the games and maxed items (reported on romhacking.net, v1.6) - FR: fixed, see fr/test_secrets_max.py
+* Farore froze on every return secret given automatically: frAutoFaroreSecret lost d (her object), which the script engine needs
+* the satchel is shared but both games upgrade it (up to 5 times): from level 4, Tingle's script jumped out of its table (lockup) and the Deku scrub compared the seeds with garbage. Capped at 3 in giveTreasure_body; _loadFile repairs older saves
+* low health beep at full health with more than 16 hearts: health*4 overflowed (_playHeartBeepAtInterval)

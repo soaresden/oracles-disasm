@@ -186,6 +186,14 @@ giveTreasure_body:
 	push hl
 	call @applyParameter
 
+	; FR: both games upgrade the same satchel (up to 5 times), but everything that
+	; reads its level only knows 3 (Tingle's script jumped out of its table).
+	ld hl,wSeedSatchelLevel
+	ld a,(hl)
+	cp $04
+	jr c,+
+	ld (hl),$03
++
 	; Check whether to play a sound effect
 	pop hl
 	bit 7,(hl)

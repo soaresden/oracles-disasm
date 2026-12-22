@@ -128,6 +128,14 @@ _loadFile:
 	ld h,b
 	ld de,wFileStart
 	call _copyFileFromHlToDe
+
+	; FR: repair saves whose satchel went over level 3 (see giveTreasure_body)
+	ld hl,wSeedSatchelLevel
+	ld a,(hl)
+	cp $04
+	jr c,+
+	ld (hl),$03
++
 	pop af
 	ret
 

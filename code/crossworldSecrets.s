@@ -60,6 +60,7 @@ frAutoAskSecret:
 ; return secret.
 ; @param[out]	wSecretInputType	0 if a secret was given automatically
 frAutoFaroreSecret:
+	push de			; d = Farore's object, needed by the script engine
 	ld a,(OPT_AUTO_SECRETS)
 	or a
 	jr z,@none
@@ -101,6 +102,7 @@ frAutoFaroreSecret:
 	add $10
 .endif
 	ld (wTextInputResult),a
+	pop de
 	ld a,SND_SOLVEPUZZLE
 	jp playSound
 @skip:
@@ -109,6 +111,7 @@ frAutoFaroreSecret:
 	cp $0a
 	jr c,@next
 @none:
+	pop de
 	ret
 
 ;;

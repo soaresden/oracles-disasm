@@ -2765,8 +2765,8 @@ _playHeartBeepAtInterval:
 	ldi a,(hl)
 	dec a
 	add a
-	ret c
 	add a
+	ret c ; FR: was one line above: with more than 16 hearts, health*4 overflowed
 	cp (hl)
 	ret nc
 
