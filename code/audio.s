@@ -71,12 +71,20 @@ _initSound:
 ; This function is copied to wMusicReadFunction and executed there.
 @readFunction:
 	ldh (<hSoundDataBaseBank2),a
-	ld ($2000),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2000),a
+	.ENDIF
 	ldi a,(hl)
 	ld c,a
 	ldh a,(<hSoundDataBaseBank)
 	ldh (<hSoundDataBaseBank2),a
-	ld ($2000),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2000),a
+	.ENDIF
 	ld a,c
 	ret
 	ret

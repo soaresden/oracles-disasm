@@ -41,6 +41,10 @@ else # ROM_AGES
 	TEXT_INSERT_ADDRESS = 0x10c000
 endif
 
+ifdef CART_MBC3
+	DEFINES += -D CART_MBC3
+endif
+
 CFLAGS += $(DEFINES)
 
 ifeq ($(BUILD_VANILLA), true)
@@ -136,6 +140,10 @@ build/$(GAME).o: $(MAIN_ASM_FILES)
 build/$(GAME).o: $(GFXFILES) $(ROOMLAYOUTFILES) $(COLLISIONFILES) $(MAPPINGINDICESFILES) $(GAMEDATAFILES)
 build/$(GAME).o: build/tileset_layouts/tileMappingTable.bin build/tileset_layouts/tileMappingIndexData.bin build/tileset_layouts/tileMappingAttributeData.bin
 build/$(GAME).o: rooms/$(GAME)/*.bin
+
+# CART_MBC3: what tools/build/makeCartGfx.py reads
+.PHONY: cartgfxfiles
+cartgfxfiles: $(GFXFILES) $(ROOMLAYOUTFILES) $(GAMEDATAFILES)
 
 build/audio.o: $(AUDIO_FILES)
 build/*.o: $(COMMON_INCLUDE_FILES) Makefile

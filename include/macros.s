@@ -58,7 +58,11 @@
 
 .MACRO setrombank
 	ldh (<hRomBank),a
-	ld ($2222),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2222),a
+	.ENDIF
 .ENDM
 
 ; Call from bank 0
@@ -66,12 +70,20 @@
 	.IF NARGS == 1
 		ld a,:\1
 		ldh (<hRomBank),a
-		ld ($2222),a
+		.IFDEF CART_MBC3
+			call hCartSetBank
+		.ELSE
+			ld ($2222),a
+		.ENDIF
 		call \1
 	.ELSE
 		ld a,\1
 		ldh (<hRomBank),a
-		ld ($2222),a
+		.IFDEF CART_MBC3
+			call hCartSetBank
+		.ELSE
+			ld ($2222),a
+		.ENDIF
 		call \2
 	.ENDIF
 .ENDM
@@ -81,12 +93,20 @@
 	.IF NARGS == 1
 		ld a,:\1
 		ldh (<hRomBank),a
-		ld ($2222),a
+		.IFDEF CART_MBC3
+			call hCartSetBank
+		.ELSE
+			ld ($2222),a
+		.ENDIF
 		jp \1
 	.ELSE
 		ld a,\1
 		ldh (<hRomBank),a
-		ld ($2222),a
+		.IFDEF CART_MBC3
+			call hCartSetBank
+		.ELSE
+			ld ($2222),a
+		.ENDIF
 		jp \2
 	.ENDIF
 .ENDM

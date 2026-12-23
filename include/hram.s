@@ -124,7 +124,13 @@
 	; Music stuff
 	; =====================================================================
 
-	hFiller2				dsb $18
+	hFiller2				dsb $08
+
+	; CART_MBC3: routine copied here at startup (cartSetBankHram). hCartGame is
+	; the operand of its "or": $80 when Seasons is the current game, else $00.
+	hCartSetBank			dsb $03	; $ffc8
+	hCartGame				dsb $0b	; $ffcb
+	hFiller2b				dsb $02
 
 	; Can't tell the distinction between these 2
 	hSoundDataBaseBank2			db	; $ffd8

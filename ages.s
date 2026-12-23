@@ -1193,8 +1193,21 @@ loadD6ChangingFloorPatternToBigBuffer:
 .DEFINE DATA_ADDR $4000
 .DEFINE DATA_BANK $1d
 
+.ifdef CART_MBC3
+	; Same graphics as in Seasons first (same banks in both games, stored once)
+	.include "build/data/cartGfxShared.s"
+	.include "build/data/cartGfxMain.s"
+	.include "build/data/roomLayoutData.s"
+
+.BANK $01 SLOT 1
+.ORG 0
+.SECTION "Cart gfx rest" FREE
+	.include "build/data/cartGfxRest.s"
+.ENDS
+.else
 	.include "build/data/roomLayoutData.s"
 	.include "build/data/gfxDataMain.s"
+.endif
 
 
 
