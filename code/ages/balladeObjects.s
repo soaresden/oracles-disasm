@@ -287,10 +287,13 @@ arrivalTalk:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	call @talkFlag
 	call getThisRoomFlags
-	bit 6,(hl)
+	and b
 	jp nz,interactionDelete
-	set 6,(hl)
+	ld a,(hl)
+	or b
+	ld (hl),a
 	call interactionIncState
 	ld a,$91
 	ld (wDisabledObjects),a
@@ -334,6 +337,39 @@ arrivalTalk:
 	xor a
 	ld (wDisabledObjects),a
 	jp interactionDelete
+
+; Le drapeau de la salle qui dit « Marine a déjà parlé » : $40, sauf là où un autre objet s'en sert
+; déjà ($80 alors) : sinon, en revenant, le grelot sonnait tout seul, la clé de la cathédrale
+; n'était plus sous la tombe, le garde endormi de la Tour avait disparu.
+; (tools/check_flags.py vérifie que deux objets d'une salle ne partagent pas leur drapeau)
+; @param[out]	b	Le masque du drapeau
+@talkFlag:
+	ld a,(wActiveGroup)
+	ld b,a
+	ld a,(wActiveRoom)
+	ld c,a
+	ld hl,@otherFlagRooms
+-
+	ldi a,(hl)
+	cp $ff
+	jr z,+
+	cp b
+	ldi a,(hl)
+	jr nz,-
+	cp c
+	jr nz,-
+	ld b,$80
+	ret
++
+	ld b,$40
+	ret
+
+@otherFlagRooms:
+	.db $05, $b0 ; le grelot de la grotte de la Boîte
+	.db $04, $34 ; le grelot du Coffre à Jouets
+	.db $01, $64 ; la clé enterrée du cimetière
+	.db $05, $c9 ; le garde endormi du 4F
+	.db $ff
 
 ; groupe, salle, texte (groupe $5a), drapeau global mis à 1 ($ff = aucun)
 ; Pas de texte pour cette salle : on rend la main (sinon tout reste gelé)
@@ -2731,9 +2767,8 @@ buriedKey:
 	ld a,(de)
 	or a
 	jr nz,@watch
-	call getThisRoomFlags
-	bit 6,a
-	jp nz,interactionDelete
+	; (seulement la clé, pas le drapeau de la salle : les parties d'avant ont ce drapeau mis par la
+	; phrase de Marine, sans avoir la clé)
 	ld a,TREASURE_GRAVEYARD_KEY
 	call checkTreasureObtained
 	jp c,interactionDelete
