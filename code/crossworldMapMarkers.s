@@ -203,15 +203,21 @@ frRestoreHudIconOnRoomLoad:
 
 	call frRestoreHudExtras
 
-	; Vasu's shop: icons above the doors
+	; Vasu's shop / Farore's library (OPT_DOORS_PLACE): icons of the doors
 	ld a,(OPT_DOOR_ICONS)
 	or a
 	jr z,++
+	ld a,(OPT_DOORS_PLACE)
+	or a
+	ldbc VASU_GROUP, VASU_ROOM
+	jr z,+
+	ldbc FARORE_GROUP, FARORE_ROOM
++
 	ld a,(wActiveGroup)
-	cp VASU_GROUP
+	cp b
 	jr nz,++
 	ld a,(wActiveRoom)
-	cp VASU_ROOM
+	cp c
 	jr nz,++
 	ld hl,gfx_fr_door_icons
 	ld de,$93a0

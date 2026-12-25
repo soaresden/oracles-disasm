@@ -31,3 +31,9 @@ Secrets between the games and maxed items (reported on romhacking.net, v1.6) - F
 * Farore froze on every return secret given automatically: frAutoFaroreSecret lost d (her object), which the script engine needs
 * the satchel is shared but both games upgrade it (up to 5 times): from level 4, Tingle's script jumped out of its table (lockup) and the Deku scrub compared the seeds with garbage. Capped at 3 in giveTreasure_body; _loadFile repairs older saves
 * low health beep at full health with more than 16 hearts: health*4 overflowed (_playHeartBeepAtInterval)
+Reported on GitHub (v1.6 to v1.8) - FR: fixed in v1.9
+* Facade froze in Seasons dungeon 2, and characters in the Seasons ending: jump tables with fixed addresses that had moved (fr/test_facade.py)
+* long note in the file menus: the sound engine read its data in the other game's banks while SRAM code was copied (fr/test_menu_sound.py)
+* more than 20 hearts: the status bar wrote past its row, over w4PaletteData. 16 hearts displayed at most
+* secret entry screen: B on an empty field closes it (fr/test_farore_menu.py)
+Doors between the games: OPT_DOORS_PLACE ($3ffc), Vasu's shop (0) or Farore's library in the Maku Tree (1), see fr/test_doors.py

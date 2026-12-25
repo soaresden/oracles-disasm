@@ -25,6 +25,7 @@
 	.db $01	; OPT_GBA_SHOP
 	.db $00	; OPT_MAP_HEARTS
 	.db $01	; OPT_COMPLETION
-	.dsb 4 $00
+	.db $00	; OPT_DOORS_PLACE (Vasu's shop)
+	.dsb 3 $00
 
 .ENDS

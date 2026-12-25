@@ -1134,6 +1134,7 @@ group5WarpSources: ; $13c46
 	m_StandardWarp $08 $cd $45 $1 $3
 	m_PointerWarp  $40 $cd warpSource7df6
 	m_StandardWarp $08 $cf $25 $0 $3
+	m_StandardWarp $04 $cf $ff $0 $3 ; FR: door to the other game (OPT_DOORS_PLACE)
 	m_StandardWarp $00 $cf $4c $0 $4
 	m_StandardWarp $04 $d0 $42 $0 $3
 	m_StandardWarp $04 $d1 $0a $1 $3

@@ -27,6 +27,7 @@
 .define OPT_GBA_SHOP			$3ff9
 .define OPT_MAP_HEARTS			$3ffa
 .define OPT_COMPLETION			$3ffb
+.define OPT_DOORS_PLACE			$3ffc	; 0 = Vasu's shop, 1 = Farore's library (Maku Tree)
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)
@@ -52,6 +53,12 @@
 
 ; FR: BG palette of the icons above Vasu's doors
 .define FR_DOOR_ICON_PALETTE		$03
+.define FR_FARORE_ICON_PALETTE		$04	; Farore's library
+.ifdef ROM_AGES
+.define FR_OTHER_GAME_ICON		$3c	; sun
+.else
+.define FR_OTHER_GAME_ICON		$3a	; hourglass
+.endif
 
 ; FR: Vasu's shop, where the door to the other game is
 .ifdef ROM_AGES
@@ -59,13 +66,18 @@
 .define VASU_GROUP			$02
 .define VASU_ROOM			$ee
 .define VASU_OTHER_GAME_DOOR_POS	$57	; a bit in front of the right door
+.define FARORE_GROUP			$05
+.define FARORE_ROOM			$cf
 .else
 .define VASU_MAP_ROOM			$e8
 .define VASU_GROUP			$03
 .define VASU_ROOM			$91
 .define VASU_OTHER_GAME_DOOR_POS	$53	; a bit in front of the left door
+.define FARORE_GROUP			$04
+.define FARORE_ROOM			$e8
 .endif
 .define VASU_POS			$55	; map shortcut destination
+.define FARORE_DOOR_POS			$95	; above the door to the other game (OPT_DOORS_PLACE)
 
 ; FR: set once the player agreed to enter the linked game before finishing the
 ; first one (OPT_LINKED_WARNING)

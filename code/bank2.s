@@ -1206,7 +1206,20 @@ _runTextInput:
 
 @bButton:
 	call _textInput_getOutputAddress
+	ld a,(hl)
 	ld (hl),$20
+
+	; FR: secret entry: B with nothing (left) to erase closes the screen. It only
+	; closed with "Back" at the bottom, which players took for a softlock (Farore).
+	cp $20
+	jr nz,@selectionLeft
+	ld a,(wFileSelect.textInputCursorPos)
+	or a
+	jr nz,@selectionLeft
+	ld a,(wFileSelect.textInputMode)
+	rlca
+	jr c,@closeSecretEntry
+
 @selectionLeft:
 	ld hl,wFileSelect.textInputCursorPos
 	dec (hl)
@@ -1234,6 +1247,7 @@ _runTextInput:
 	ldd (hl),a
 	ret nz
 
+@closeSecretEntry:
 	ld a,$03
 	ld (wFileSelect.mode2),a
 	ret

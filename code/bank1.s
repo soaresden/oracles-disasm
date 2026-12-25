@@ -2609,11 +2609,13 @@ frCheckLinkedWarning:
 	call checkGlobalFlag
 	jr nz,@noWarning
 
-	ld a,VASU_GROUP | $80
+	call frGetDoorsRoom
+	ld a,b
+	or $80
 	ld (wWarpDestGroup),a
-	ld a,VASU_ROOM
+	ld a,c
 	ld (wWarpDestRoom),a
-	ld a,VASU_OTHER_GAME_DOOR_POS
+	ld a,e
 	ld (wWarpDestPos),a
 	; Appear in place (the door's transition would make Link walk into it again)
 	ld a,TRANSITION_DEST_0
@@ -2628,8 +2630,23 @@ frCheckLinkedWarning:
 	ret
 
 ;;
-; Go to the other game (Vasu's door): the swap happens in the main loop. When coming
-; back, Link appears in front of Vasu's shop.
+; Where the door to the other game is (OPT_DOORS_PLACE)
+; @param[out]	b	Group
+; @param[out]	c	Room
+; @param[out]	e	Position in front of the door
+frGetDoorsRoom:
+	ld a,(OPT_DOORS_PLACE)
+	or a
+	ldbc VASU_GROUP, VASU_ROOM
+	ld e,VASU_OTHER_GAME_DOOR_POS
+	ret z
+	ldbc FARORE_GROUP, FARORE_ROOM
+	ld e,FARORE_DOOR_POS
+	ret
+
+;;
+; Go to the other game (Vasu's or Farore's door): the swap happens in the main loop.
+; When coming back, Link appears in front of Vasu's shop, or of Farore's door.
 frSwapToOtherGame:
 .ifdef ROM_AGES
 	ld a,SRAMBANK_SEASONS
@@ -2640,6 +2657,10 @@ frSwapToOtherGame:
 
 	call setDeathRespawnPoint
 	ld hl,wDeathRespawnBuffer
+	ld a,(OPT_DOORS_PLACE)
+	or a
+	jr nz,@farore
+
 	lda, $00
 	ldi (hl),a
 .ifdef ROM_AGES
@@ -2652,6 +2673,20 @@ frSwapToOtherGame:
 	ld a,DIR_DOWN
 	ldi (hl),a
 	ld a,$48
+	ldi (hl),a
+	ld a,$58
+	ld (hl),a
+	ret
+
+@farore:
+	ld a,FARORE_GROUP
+	ldi (hl),a
+	ld a,FARORE_ROOM
+	ldi (hl),a
+	inc hl
+	ld a,DIR_UP
+	ldi (hl),a
+	ld a,$98
 	ldi (hl),a
 	ld a,$58
 	ld (hl),a
@@ -2680,12 +2715,13 @@ frUpdateLinkedWarning:
 @gotAnswer:
 	xor a
 	ld (wFrLinkedWarningState),a
-	; Only if still in the shop (the text could have been interrupted)
+	; Only if still in the room (the text could have been interrupted)
+	call frGetDoorsRoom
 	ld a,(wActiveGroup)
-	cp VASU_GROUP
+	cp b
 	ret nz
 	ld a,(wActiveRoom)
-	cp VASU_ROOM
+	cp c
 	ret nz
 	ld a,(wSelectedTextOption)
 	or a

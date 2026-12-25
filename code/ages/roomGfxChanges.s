@@ -157,8 +157,11 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 @group3:
 	.db $ed $04
 	.db $fe $04
-@group4:
+	.db $00
 @group5:
+	.db FARORE_ROOM $0b
+	.db $00
+@group4:
 @group6:
 @group7:
 	.db $00
@@ -710,11 +713,15 @@ frRoomTileChangesVasuDoors:
 	ld a,(OPT_DOOR_ICONS)
 	or a
 	ret z
-.ifdef ROM_SEASONS
 	ld a,(wActiveGroup)
-	cp $03
+	cp FARORE_GROUP
+	jr z,@farore
+	cp VASU_GROUP
 	ret nz
-.endif
+	ld a,(OPT_DOORS_PLACE)
+	or a
+	ret nz
+
 	ld a,($ff00+R_SVBK)
 	push af
 	ld a,:w3VramTiles
@@ -734,6 +741,27 @@ frRoomTileChangesVasuDoors:
 	ldi (hl),a
 	ld (hl),a
 	ld l,<(w3VramAttributes+14*$20+13)
+	ldi (hl),a
+	ld (hl),a
+	pop af
+	ld ($ff00+R_SVBK),a
+	ret
+
+; Farore's library (OPT_DOORS_PLACE): only the door to the other game
+@farore:
+	ld a,(OPT_DOORS_PLACE)
+	or a
+	ret z
+	ld a,($ff00+R_SVBK)
+	push af
+	ld a,:w3VramTiles
+	ld ($ff00+R_SVBK),a
+	ld hl,w3VramTiles+20*$20+10
+	ld (hl),FR_OTHER_GAME_ICON
+	inc l
+	ld (hl),FR_OTHER_GAME_ICON+1
+	ld hl,w3VramAttributes+20*$20+10
+	ld a,FR_FARORE_ICON_PALETTE
 	ldi (hl),a
 	ld (hl),a
 	pop af

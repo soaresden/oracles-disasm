@@ -1035,6 +1035,7 @@ group4WarpSources: ; $13907
 	m_StandardWarp $00 $e6 $3d $4 $2
 	m_StandardWarp $00 $e7 $23 $0 $2
 	m_StandardWarp $08 $e8 $0a $2 $3
+	m_StandardWarp $04 $e8 $ff $0 $3 ; FR: door to the other game (OPT_DOORS_PLACE)
 	m_StandardWarp $00 $e8 $44 $4 $2
 	m_StandardWarp $08 $e9 $14 $2 $3
 	m_StandardWarp $00 $e9 $42 $4 $2
