@@ -3588,6 +3588,16 @@ _inGameDrawHeartDisplay:
 ; @param hl Tile buffer to write to
 ; @param hFF8B
 _drawHeartDisplay:
+	; FR: both games' heart containers add up to more than the 16 hearts which fit
+	; on the two rows: the second row went on over w4PaletteData (wrong colors).
+	; The status bar shows 16 hearts at most, full while there is more health.
+	cp 16*4+1
+	jr c,++
+	ld a,16*4
+	cp c
+	jr nc,++
+	ld c,a
+++
 	; e = hearts per row (7 normally, 8 if you have 15+ hearts)
 	ld e,$07
 	cp 14*4+1

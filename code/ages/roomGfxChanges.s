@@ -703,9 +703,9 @@ rectangleData_02_7de1:
 	.dw w3VramTiles+8 w2TmpGfxBuffer
 
 ;;
-; FR: Vasu's shop: icons above the two doors, hourglass on the left (Ages) and sun
+; FR: Vasu's shop: tiles in front of the two doors (drawn by pixelarchivist), hourglass on the left (Ages) and sun
 ; on the right (Seasons), same in both games. Tiles $3a-$3d are loaded with the
-; status bar graphics (gfxHeader20); the floor's attributes are kept.
+; status bar graphics (gfxHeader20).
 frRoomTileChangesVasuDoors:
 	ld a,(OPT_DOOR_ICONS)
 	or a
@@ -719,21 +719,21 @@ frRoomTileChangesVasuDoors:
 	push af
 	ld a,:w3VramTiles
 	ld ($ff00+R_SVBK),a
-	ld hl,w3VramTiles+13*$20+5
+	ld hl,w3VramTiles+14*$20+5
 	ld (hl),$3a
 	inc l
 	ld (hl),$3b
-	ld l,<(w3VramTiles+13*$20+13)
+	ld l,<(w3VramTiles+14*$20+13)
 	ld (hl),$3c
 	inc l
 	ld (hl),$3d
 
 	; Attributes: vram bank 0 (where the icons are), palette FR_DOOR_ICON_PALETTE
-	ld hl,w3VramAttributes+13*$20+5
+	ld hl,w3VramAttributes+14*$20+5
 	ld a,FR_DOOR_ICON_PALETTE
 	ldi (hl),a
 	ld (hl),a
-	ld l,<(w3VramAttributes+13*$20+13)
+	ld l,<(w3VramAttributes+14*$20+13)
 	ldi (hl),a
 	ld (hl),a
 	pop af

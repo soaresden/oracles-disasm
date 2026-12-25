@@ -198,11 +198,11 @@ gfxHeader01:
 	m_GfxHeader map_capcom_nintendo $9880 $13|$80
 	m_GfxHeader gfx_capcom_nintendo $8800 $4f
 gfxHeader02:
-	; FR: combined Ages + Seasons titlescreen (fr/import_title.py)
-	m_GfxHeader spr_titlescreen_sprites $8380 $3d|$80
+	; FR: combined Ages + Seasons titlescreen (fr/title_src/make_title.py, fr/import_title.py)
+	m_GfxHeader spr_titlecombo $8000 FR_TITLECOMBO_SPR_TILES-1|$80
 	m_GfxHeader gfx_titlecombo_1 $8800 $7f|$80
 	m_GfxHeader gfx_titlecombo_2 $9000 $7f|$80
-	m_GfxHeader gfx_titlecombo_3 $9001 $7f|$80 ; FR: VRAM bank 1, tiles beyond 256
+	m_GfxHeader gfx_titlecombo_3 $9001 $1f|$80 ; FR: VRAM bank 1, tiles beyond 256
 	m_GfxHeader map_titlecombo $9800 $23|$80
 	m_GfxHeader flg_titlecombo $9801 $23
 gfxHeader03:

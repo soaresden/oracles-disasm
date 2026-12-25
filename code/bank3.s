@@ -1333,6 +1333,22 @@ _intro_titlescreen:
 	call clearOam
 
 .ifdef ROM_AGES
+	; FR: the combined titlescreen has its own sprites
+	ld a,(OPT_TITLE_COMBINED)
+	or a
+	jr z,@original
+
+	ld hl,titleComboSprites
+	ld e,:titleComboSprites
+	call addSpritesFromBankToOam
+	ld a,(wTmpcbb3)
+	and $20
+	ret nz
+	ld hl,titleComboPressStartSprites
+	ld e,:titleComboPressStartSprites
+	jp addSpritesFromBankToOam
+
+@original:
 	ld hl,bank3f.titlescreenMakuSeedSprite
 	ld e,:bank3f.titlescreenMakuSeedSprite
 	call addSpritesFromBankToOam
@@ -1340,13 +1356,7 @@ _intro_titlescreen:
 	ld a,(wTmpcbb3)
 	and $20
 	ret nz
-	; FR: "PRESS START" moves below AGES on the combined titlescreen
 	ld hl,bank3f.titlescreenPressStartSprites
-	ld a,(OPT_TITLE_COMBINED)
-	or a
-	jr nz,+
-	ld hl,bank3f.titlescreenPressStartSpritesOrig
-+
 	ld e,:bank3f.titlescreenPressStartSprites
 	jp addSpritesFromBankToOam
 

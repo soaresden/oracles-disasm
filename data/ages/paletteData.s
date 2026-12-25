@@ -19,33 +19,33 @@ paletteData4008:
 
 paletteData4018:
 ; FR : écran titre combiné (généré par fr/import_title.py)
-	m_RGB16 $0b $00 $11
-	m_RGB16 $0c $18 $1c
-	m_RGB16 $0e $0e $12
-	m_RGB16 $1c $1e $1f
-
 	m_RGB16 $0c $18 $1c
 	m_RGB16 $0e $0c $04
 	m_RGB16 $1c $1e $1f
 	m_RGB16 $1e $0d $00
-
-	m_RGB16 $14 $00 $00
-	m_RGB16 $18 $0e $00
-	m_RGB16 $1a $16 $00
-	m_RGB16 $1c $1e $1f
-
-	m_RGB16 $0a $12 $1f
-	m_RGB16 $0c $18 $1c
-	m_RGB16 $0e $0c $04
-	m_RGB16 $1c $1e $1f
 
 	m_RGB16 $1e $0d $00
 	m_RGB16 $1f $10 $03
 	m_RGB16 $1f $14 $09
 	m_RGB16 $1f $19 $10
 
+	m_RGB16 $07 $07 $00
+	m_RGB16 $0e $0c $04
+	m_RGB16 $11 $18 $0b
+	m_RGB16 $18 $0e $00
+
+	m_RGB16 $07 $07 $00
+	m_RGB16 $0c $18 $1c
+	m_RGB16 $0e $0c $04
+	m_RGB16 $1c $1e $1f
+
 	m_RGB16 $0a $12 $1f
 	m_RGB16 $0e $0c $04
+	m_RGB16 $1a $16 $00
+	m_RGB16 $1c $1e $1f
+
+	m_RGB16 $0e $0c $04
+	m_RGB16 $14 $00 $00
 	m_RGB16 $1a $16 $00
 	m_RGB16 $1c $1e $1f
 
@@ -57,7 +57,49 @@ paletteData4018:
 	m_RGB16 $0a $12 $1f
 	m_RGB16 $10 $16 $1f
 	m_RGB16 $16 $1a $1f
-	m_RGB16 $1e $1e $1f
+	m_RGB16 $1c $1e $1f
+
+paletteDataTitleComboSpr:
+; FR: sprites of the combined titlescreen (fr/title_src/make_title.py)
+	m_RGB16 $1e $0d $00
+	m_RGB16 $00 $06 $0a
+	m_RGB16 $03 $10 $12
+	m_RGB16 $0a $18 $1c
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $00 $0a $15
+	m_RGB16 $10 $13 $12
+	m_RGB16 $1f $1e $07
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $0b $00 $11
+	m_RGB16 $0c $18 $1c
+	m_RGB16 $1d $1f $1f
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $1f $0c $1e
+	m_RGB16 $1c $07 $13
+	m_RGB16 $0f $05 $0a
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $09 $1b $0d
+	m_RGB16 $09 $12 $0a
+	m_RGB16 $01 $0a $07
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $1a $16 $00
+	m_RGB16 $14 $00 $00
+	m_RGB16 $0e $0c $04
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $11 $18 $0b
+	m_RGB16 $09 $0f $05
+	m_RGB16 $07 $07 $00
+
+	m_RGB16 $1e $0d $00
+	m_RGB16 $06 $17 $1d
+	m_RGB16 $07 $0e $14
+	m_RGB16 $16 $06 $10
 
 paletteData4058:
 	m_RGB16 $0c $12 $1f

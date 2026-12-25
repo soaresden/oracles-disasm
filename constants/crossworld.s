@@ -51,7 +51,7 @@
 .define FR_PALH_TITLE_ORIG		$cb
 
 ; FR: BG palette of the icons above Vasu's doors
-.define FR_DOOR_ICON_PALETTE		$00
+.define FR_DOOR_ICON_PALETTE		$03
 
 ; FR: Vasu's shop, where the door to the other game is
 .ifdef ROM_AGES

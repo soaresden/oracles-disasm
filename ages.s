@@ -1252,23 +1252,9 @@ titlescreenMakuSeedSprite:
 	.db $44 $68 $5e $26
 	.db $74 $00 $46 $02
 
+; FR: original titlescreen only (OPT_TITLE_COMBINED off); the combined one has its own
+; sprites (code/ages/titleComboSprites.s)
 titlescreenPressStartSprites:
-	; FR: "PRESS" / "START" on two lines, below AGES (combined titlescreen), above
-	; the credits at the bottom (fr/title_src/add_credits.py)
-	.db $0a
-	.db $79 $18 $38 $00
-	.db $79 $20 $3a $00
-	.db $79 $28 $3c $00
-	.db $79 $30 $3e $00
-	.db $79 $38 $3e $00
-	.db $84 $24 $3e $00
-	.db $84 $2c $40 $00
-	.db $84 $34 $42 $00
-	.db $84 $3c $3a $00
-	.db $84 $44 $40 $00
-
-; FR: original position (OPT_TITLE_COMBINED off)
-titlescreenPressStartSpritesOrig:
 	.db $0a
 	.db $80 $2c $38 $00
 	.db $80 $34 $3a $00
@@ -1503,6 +1489,8 @@ sound7aChannel2:
 	m_GfxDataSimple gfx_titlecombo_3
 	m_GfxDataSimple map_titlecombo
 	m_GfxDataSimple flg_titlecombo
+	m_GfxDataSimple spr_titlecombo
+	.include "code/ages/titleComboSprites.s"
 	m_GfxDataSimple gfx_fr_hud_icon
 	m_GfxDataSimple gfx_fr_hud_extra
 	m_GfxDataSimple gfx_fr_door_icons

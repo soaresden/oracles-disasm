@@ -213,7 +213,7 @@ paletteHeader02: ; $64c8
 	m_PaletteHeaderSpr 0 1 paletteData5960 $00
 paletteHeader03: ; $64ce
 	m_PaletteHeaderBg  0 8 paletteData4018 $80
-	m_PaletteHeaderSpr 0 8 paletteData4058 $00
+	m_PaletteHeaderSpr 0 8 paletteDataTitleComboSpr $00
 paletteHeader04: ; $64d4
 	m_PaletteHeaderBg  0 4 paletteData4648 $00
 paletteHeader05: ; $64d7
