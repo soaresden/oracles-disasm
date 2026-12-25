@@ -745,8 +745,27 @@ oamData_15_4e0c:
 .DEFINE DATA_BANK $1c
 
 
+.ifdef CART_MBC3
+	.include "build/data/cartGfxFirst.s"
+
+.BANK $1d SLOT 1
+.ORGA $4000
+.REDEFINE DATA_ADDR $4000
+.REDEFINE DATA_BANK $1d
+	; Same graphics as in Ages first (same banks in both games, stored once)
+	.include "build/data/cartGfxShared.s"
+	.include "build/data/cartGfxMain.s"
+	.include "build/data/roomLayoutData.s"
+
+.BANK $35 SLOT 1
+.ORG 0
+.SECTION "Cart gfx rest" FREE
+	.include "build/data/cartGfxRest.s"
+.ENDS
+.else
 	.include "build/data/roomLayoutData.s"
 	.include "build/data/gfxDataMain.s"
+.endif
 
 
 .BANK $3f SLOT 1

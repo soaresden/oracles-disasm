@@ -151,11 +151,19 @@ interBankCall:
 	push af
 	ld a,e
 	ld ($ff97),a
-	ld ($2222),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2222),a
+	.ENDIF
 	call jpHl
 	pop af
 	ld ($ff97),a
-	ld ($2222),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2222),a
+	.ENDIF
 	ret
 
 ;;
@@ -247,6 +255,9 @@ begin:
 	ldh (<hRng2),a
 resetGame:
 	ld sp,wMainStackTop
+	.IFDEF CART_MBC3
+		call cartInitHram
+	.ENDIF
 	jp sramBootstrap
 
 
@@ -1117,7 +1128,15 @@ queueDmaTransfer:
 	ld l,a
 	ld a,(vblankDmaFunctionOffset)
 	ldi (hl),a
-	ld a,c
+	.IFDEF CART_MBC3
+		ldh a,(<hCartGame)
+		or c
+		ld e,a
+		ld d,>cartBankTable
+		ld a,(de)
+	.ELSE
+		ld a,c
+	.ENDIF
 	ldi (hl),a
 	pop de
 	ld a,d
@@ -2155,7 +2174,11 @@ _fillBootstrappedSramWithGame:
 	ld b,a
 	ld hl,$ff00+R_IE
 	res 2,(hl) ; INT_TIMER
-	ld ($3333),a
+	.IFDEF CART_MBC3
+		call cartSetGame
+	.ELSE
+		ld ($3333),a
+	.ENDIF
 	call fillBootstrappedSram
 	ld a,(wCurrentGame)
 	cp b
@@ -2558,6 +2581,13 @@ vblankInterrupt:
 	jr z,+
 	ldh a,(<hSoundDataBaseBank2)
 +
+	.IFDEF CART_MBC3
+		ld hl,hCartGame
+		or (hl)
+		ld l,a
+		ld h,>cartBankTable
+		ld a,(hl)
+	.ENDIF
 	ld ($2222),a
 	pop hl
 	pop de
@@ -2635,7 +2665,11 @@ vblankFunction0a8e:
 ;;
 vblankRunBank4Function:
 	ld a,:vblankRunBank4Function_b04
-	ld ($2222),a
+	.IFDEF CART_MBC3
+		call hCartSetBank
+	.ELSE
+		ld ($2222),a
+	.ENDIF
 	jp vblankRunBank4Function_b04
 
 ;;
@@ -3172,7 +3206,16 @@ timerInterrupt:
 	dec a
 	ld ($ff00+R_TIMA),a
 +
-	ld a,:b39_updateMusicVolume
+	.IFDEF CART_MBC3
+		ld hl,hCartGame
+		ld a,:b39_updateMusicVolume
+		or (hl)
+		ld l,a
+		ld h,>cartBankTable
+		ld a,(hl)
+	.ELSE
+		ld a,:b39_updateMusicVolume
+	.ENDIF
 	ld ($2222),a
 	ldh a,(<hMusicVolume)
 	bit 7,a
@@ -3208,6 +3251,13 @@ timerInterrupt:
 	ld hl,hFFB7
 	res 0,(hl)
 	ldh a,(<hRomBank)
+	.IFDEF CART_MBC3
+		ld hl,hCartGame
+		or (hl)
+		ld l,a
+		ld h,>cartBankTable
+		ld a,(hl)
+	.ENDIF
 	ld ($2222),a
 
 @interruptEnd:
@@ -8311,7 +8361,11 @@ swapGame:
 
 @loadOtherGamesBootstrappedSRAM:
 	ld a,(wSwapGame)
-	ld ($3333),a
+	.IFDEF CART_MBC3
+		call cartSetGame
+	.ELSE
+		ld ($3333),a
+	.ENDIF
 	call fillBootstrappedSram
 
 @done:
@@ -8366,7 +8420,11 @@ sramBootstrap:
 	; Always start on ages
 	lda $00
 	ld (wCurrentGame),a
-	ld ($3333),a
+	.IFDEF CART_MBC3
+		call cartSetGame
+	.ELSE
+		ld ($3333),a
+	.ENDIF
 
 	ld a,$0a
 	ld ($1111),a
@@ -8729,7 +8787,65 @@ frLdiYAddHudOffset:
 	ldi a,(hl)
 	add c
 	ret
+
+.IFDEF CART_MBC3
+;;
+; CART_MBC3: 2 MiB rom for MBC3 flash carts, which have 7 rom bank bits and no MBC5
+; bit 8. Both games keep their own bank numbers; cartBankTable gives the bank of the
+; cart for each of them (index: bank | $80 for Seasons), so that a bank that is the same
+; in both games is only stored once. tools/build/packCart2MiB.py fills the table.
+; Banks 1-7 keep their lower 3 bits: vblankDmaFunction uses the bank for SVBK too.
+; Every write of a rom bank to the mbc goes through hCartSetBank (or reads the table).
+cartSetBankHram:
+	push af
+	push hl
+	or $00
+	ld l,a
+	ld h,>cartBankTable
+	ld a,(hl)
+	ld ($2222),a
+	pop hl
+	pop af
+	ret
+cartSetBankHramEnd:
+
+;;
+; CART_MBC3: copies the hram routine (Ages). Called first thing at startup.
+cartInitHram:
+	ld hl,cartSetBankHram
+	ld c,<hCartSetBank
+	ld b,cartSetBankHramEnd-cartSetBankHram
+-
+	ldi a,(hl)
+	ld ($ff00+c),a
+	inc c
+	dec b
+	jr nz,-
+	ret
+
+;;
+; CART_MBC3: replaces ld ($3333),a (MBC5 rom bank bit 8 = game). Maps the same bank
+; of the other game right away, like the MBC5 write did.
+;
+; @param	a	Game (bit 0: 0 = Ages, 1 = Seasons)
+cartSetGame:
+	push af
+	and $01
+	rrca
+	ldh (<hCartGame),a
+	ldh a,(<hRomBank)
+	call hCartSetBank
+	pop af
+	ret
+.ENDIF
 .ENDS
+
+.IFDEF CART_MBC3
+.SECTION "Cart bank table" ALIGN $100 FREE
+cartBankTable:
+	.dsb $100 $00
+.ENDS
+.ENDIF
 
 .BANK $41 SLOT 4
 .ORG 0
@@ -15956,7 +16072,11 @@ func_3ee4:
 ; Object code tables, moved out of the code copied to SRAM: interactionCodeTable was at
 ; $BC78 (Ages) / $BC8F (Seasons), inside the range that the EverDrive GB X7 covers with
 ; its registers after a save state (see fillBootstrappedSram). Same bank in both games.
-.BANK $4F SLOT 1
+.ifdef CART_MBC3
+	.BANK $42 SLOT 1 ; no free bank in the 2 MiB rom
+.else
+	.BANK $4F SLOT 1
+.endif
 .ORG 0
 
 .SECTION "Object code tables"
