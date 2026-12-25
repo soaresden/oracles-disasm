@@ -2136,21 +2136,34 @@ initializeFile:
 
 fillBootstrappedSramWithAges:
 	push af
-
 	lda $00
-	ld ($3333),a
-	call fillBootstrappedSram
-
-	pop af
-	ret
+	jr _fillBootstrappedSramWithGame
 
 fillBootstrappedSramWithSeasons:
 	push af
-
 	lda $01
+
+;;
+; FR: the sound is updated by the timer interrupt, which reads the music of
+; whichever game is in ROM: while a file operation has the other game in place
+; (wCurrentGame is the one being played), it read garbage from it (long tone in
+; the file menus). It waits until the right game is back.
+; @param	a	0 for Ages, 1 for Seasons (af on the stack)
+_fillBootstrappedSramWithGame:
+	push hl
+	push bc
+	ld b,a
+	ld hl,$ff00+R_IE
+	res 2,(hl) ; INT_TIMER
 	ld ($3333),a
 	call fillBootstrappedSram
-
+	ld a,(wCurrentGame)
+	cp b
+	jr nz,+
+	set 2,(hl)
++
+	pop bc
+	pop hl
 	pop af
 	ret
 
