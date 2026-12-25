@@ -2484,11 +2484,15 @@ vblankInterrupt:
 	ld ($ff00+R_WX),a
 	ldi a,(hl)
 	ld ($ff00+R_LYC),a
-	call frHudBottomVblank
 
 	; increment wVBlankChecker
 	inc (hl)
-	jr nz,++
+	jr z,+
+
+	; FR: no dma queue on this frame (see below)
+	call frHudBottomVblank
+	jr ++
++
 
 ; The following code will only run when the main loop is explicitly waiting for vblank.
 
@@ -2521,6 +2525,12 @@ vblankInterrupt:
 	ldh a,(<hVBlankFunctionQueueTail)
 	or a
 	call nz,runVBlankFunctions
+
+	; FR: status bar at the bottom, after the dma queue: the queue can fill all
+	; of vblank (equipping an item: 1.6 KB), so the time taken here before it
+	; made the last dma go on into line 0, while the screen reads vram, which
+	; corrupts the copied tiles on a real CGB (and in SameBoy).
+	call frHudBottomVblank
 
 	call updateDirtyPalettes
 
@@ -8404,7 +8414,6 @@ frHudBottomVblank:
 	inc a
 +
 	ld (hl),a
-	call frMoveStatusBarItemsDown
 	ld b,$00
 
 	ld a,(wGfxRegsFinal.LYC)
@@ -8419,18 +8428,18 @@ frHudBottomVblank:
 	ld ($ff00+R_LYC),a
 	ld a,FRHUD_PHASE_GAME
 	ld (wFrHudPhase),a
-	jr @end
+	jr @moveItems
 
 @gameNow:
-	; Game registers: wGfxRegs2 when this vblank copies them to wGfxRegs3
+	; Game registers (vblankInterrupt has already copied wGfxRegs2 to them)
 	ld hl,wGfxRegs3
-	ld a,(wVBlankChecker)
-	inc a
-	jr nz,+
-	ld hl,wGfxRegs2
-+
 	call frHudWriteShiftedRegs
 	call frHudAfterGameRegs
+
+@moveItems:
+	; Registers first, before line 0; this only has to be done before the
+	; OAM dma
+	call frMoveStatusBarItemsDown
 @end:
 	pop bc
 	pop hl
