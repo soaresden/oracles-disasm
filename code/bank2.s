@@ -4134,6 +4134,18 @@ inGameDrawHeartDisplay:
 ; @param hl Tile buffer to write to
 ; @param hFF8B
 drawHeartDisplay:
+	; BALLADE: 16 cœurs dessinés au plus : au-delà, l'écriture déborde (jusqu'aux palettes à 21)
+	ld b,a
+	ld a,c
+	cp 16*4+1
+	jr c,+
+	ld c,16*4
++
+	ld a,b
+	cp 16*4+1
+	jr c,+
+	ld a,16*4
++
 	; e = hearts per row (7 normally, 8 if you have 15+ hearts)
 	ld e,$07
 	cp 14*4+1

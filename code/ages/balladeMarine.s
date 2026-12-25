@@ -292,8 +292,8 @@ drawNoctambuleTimer:
 	ld a,d
 	or a
 	jr nz,+
-	; Plus de compte à rebours : des cases vides
-	ld a,$04
+	; Plus de compte à rebours : des cases vides ($00 ; $04 est le rubis : la barre en montrait trois)
+	xor a
 	ldi (hl),a
 	ld (hl),a
 	ret

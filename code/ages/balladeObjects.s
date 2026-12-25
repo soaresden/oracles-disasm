@@ -3103,7 +3103,7 @@ watchman:
 
 ; ==================================================================================================
 ; La chanteuse (subid $29), dans sa maison (3:29) : elle chante en dormant. La Clochette d'Aube
-; (la flûte d'Ages) jouée tout près la réveille (drapeau $01 de la salle 1:b3, pas de 3:29 : les
+; (la flûte d'Ages) jouée tout près la réveille (drapeau $04 de la salle 1:b3, pas de 3:29 : les
 ; salles 3:XX partagent leurs drapeaux avec 1:XX) ; elle donne alors un quart de cœur (drapeau $02).
 ; ==================================================================================================
 singer:
@@ -3167,6 +3167,13 @@ singer:
 
 @flags:
 	ld hl,wGroup1RoomFlags+$b3
+	; Son réveil était le drapeau $01 (ROOMFLAG_LAYOUTSWAP : en sortant, une autre salle à la place de
+	; 1:b3 ; trouvé par josephanimate2021) : les vieilles sauvegardes passent au $04
+	bit 0,(hl)
+	jr z,+
+	res 0,(hl)
+	set 2,(hl)
++
 	ld a,(hl)
 	ret
 

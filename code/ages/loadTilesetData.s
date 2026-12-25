@@ -75,16 +75,10 @@ loadTilesetData_body:
 ;
 ; @param[out]	a,b	The corrected group number
 getAdjustedRoomGroup:
+	; BALLADE: jamais d'échange de salle (ROOMFLAG_LAYOUTSWAP) : nos îles ne s'en servent pas, et les
+	; groupes 2 et 3 sont nos maisons ; une sauvegarde au drapeau $01 (la chanteuse) retrouve 1:b3
 	ld a,(wActiveGroup)
 	ld b,a
-	cp $02
-	ret nc
-	call getThisRoomFlags
-	rrca ; Check ROOMFLAG_LAYOUTSWAP
-	jr nc,+
-	set 1,b
-+
-	ld a,b
 	ret
 
 ;;
