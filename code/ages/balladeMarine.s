@@ -147,6 +147,9 @@ enterDreamFromBed:
 
 ;;
 switchDream:
+	; À l'arrivée, si la case est un mur ou de l'eau : la case libre la plus proche (wakeSpot)
+	ld a,$01
+	ld (wBalladeWake),a
 	; Le temps du noctambule repart de zéro (il recommencera au prochain passage dans le Songe)
 	ld hl,wBalladeNoctambule
 	xor a
@@ -175,6 +178,74 @@ switchDream:
 	ld (wWarpTransition2),a
 	ld a,SND_FADEOUT
 	jp playSound
+
+
+;;
+; L'arrivée après switchDream (objectLoading.s ; la salle est chargée) : le Songe
+; et le Réel n'ont pas les mêmes murs (une rangée de rochers, un buisson creusé, une tombe) ; Link s'y
+; réveillait coincé pour de bon. wWarpDestPos devient la case libre la plus proche.
+wakeSpot:
+	xor a
+	ld (wBalladeWake),a
+	ld a,(wActiveGroup)
+	cp $02
+	ret nc
+	ld a,(wWarpDestPos)
+	ld c,a
+	ld hl,@offsets
+@next:
+	; b = la ligne, e = la colonne
+	ldi a,(hl)
+	cp $80
+	ret z
+	ld b,a
+	ld a,c
+	swap a
+	and $0f
+	add b
+	cp SMALL_ROOM_HEIGHT
+	jr nc,@skip
+	ld b,a
+	ld a,c
+	and $0f
+	add (hl)
+	cp SMALL_ROOM_WIDTH
+	jr nc,@skip
+	inc hl
+	swap b
+	or b
+	ld e,a
+	ld d,>wRoomCollisions
+	ld a,(de)
+	or a
+	jr nz,@next
+	; (Link est déjà posé sur la case de départ)
+	ld a,e
+	ld (wWarpDestPos),a
+	and $f0
+	add $08
+	ld (w1Link.yh),a
+	ld a,e
+	swap a
+	and $f0
+	add $08
+	ld (w1Link.xh),a
+	ret
+@skip:
+	inc hl
+	jr @next
+
+; (ligne, colonne), du plus près au plus loin ; $80 = fin
+@offsets:
+	.db $00 $00
+	.db $ff $00, $01 $00, $00 $ff, $00 $01
+	.db $ff $ff, $ff $01, $01 $ff, $01 $01
+	.db $fe $00, $02 $00, $00 $fe, $00 $02
+	.db $fe $ff, $fe $01, $02 $ff, $02 $01, $ff $fe, $01 $fe, $ff $02, $01 $02
+	.db $fe $fe, $fe $02, $02 $fe, $02 $02
+	.db $fd $00, $03 $00, $00 $fd, $00 $03
+	.db $fd $ff, $fd $01, $03 $ff, $03 $01, $ff $fd, $01 $fd, $ff $03, $01 $03
+	.db $80
 
 
 ;;
@@ -793,7 +864,6 @@ praise:
 	.db $04, $64, <TX_5b39	; Givrolin (le Palais Givré)
 	.db $05, $c4, <TX_5b3a	; Dark Link (la Tour, 2F)
 	.db $05, $c7, <TX_5b3b	; Ganon (la Tour, 3F)
-	.db $05, $ca, <TX_5b3c	; le Cauchemar de Cocolint (la Tour, 4F)
 	.db $04, $d7, <TX_5b3d	; la machine possédée (le Terrier des Serpents)
 	.db $ff
 

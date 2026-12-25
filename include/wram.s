@@ -493,7 +493,12 @@ wBalladeLoadoutA: ; $c5bb
 wBalladeLoadoutB: ; $c5bc
 	db
 
-; $c5bd-$c5bf unused?
+; BALLADE: 1 pendant un réveil (balladeMarine.switchDream) : à l'arrivée, wakeSpot cherche une case
+; libre (Link ne se réveille plus dans un mur)
+wBalladeWake: ; $c5bd
+	db
+
+; $c5be-$c5bf unused?
 
 .ENDS
 

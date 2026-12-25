@@ -70,6 +70,10 @@ singleTileChangeGroup4Data:
 	.db $00 $00
 
 singleTileChangeGroup5Data:
+	; BALLADE: le 4F de la Tour : les trois torches restent allumées (balladeDark.s)
+	.db $c8 $80 $11 $09
+	.db $c8 $80 $37 $09
+	.db $c8 $80 $9d $09
 	.db $19 $01 $08 $34
 	.db $26 $02 $5e $35
 	.db $87 $40 $7c $50

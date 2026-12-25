@@ -1,6 +1,6 @@
 ; Généré par tools/make_tracker.py (ne pas modifier à la main) : les coffres de la Ballade
 ; (groupe, salle), pour l'écran de progression (balladeObjects.progressTracker).
-.define BALLADE_TRACKER_CHESTS 57
+.define BALLADE_TRACKER_CHESTS 58
 
 progressTrackerChests:
 	.db $00, $c1
@@ -40,6 +40,7 @@ progressTrackerChests:
 	.db $04, $1a
 	.db $04, $d3
 	.db $04, $d6
+	.db $05, $c8
 	.db $05, $92
 	.db $05, $93
 	.db $05, $8b

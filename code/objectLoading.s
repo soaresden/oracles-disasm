@@ -38,6 +38,12 @@ parseObjectData:
 	jr z,+
 	callab balladeCreuse.restoreLoadout
 +
+	; BALLADE: un réveil (balladeMarine.switchDream) : jamais dans un mur
+	ld a,(wBalladeWake)
+	or a
+	jr z,+
+	callab balladeMarine.wakeSpot
++
 	; BALLADE: après la fin, Marine suit Link partout (code/ages/balladeFin.s)
 	ld a,(wBalladeMarineFollow)
 	or a

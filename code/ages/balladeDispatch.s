@@ -47,6 +47,7 @@ dispatch:
 	.dw @ringGiver		; $26 un anneau gagné, donné quand la voie est libre (balladeFin.s)
 	.dw @danseArrow		; $27-$28 le boss du Terrier en rythme : une flèche, les cibles (balladeTerrier.s)
 	.dw @danseTargets
+	.dw @dark		; $29 l'étage dans le noir (balladeDark.s)
 
 @creuse:
 	jpab balladeCreuse.main
@@ -130,3 +131,5 @@ dispatch:
 	jpab balladeTerrier.danseArrow
 @danseTargets:
 	jpab balladeTerrier.danseTargets
+@dark:
+	jpab balladeDark.controller

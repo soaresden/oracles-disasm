@@ -152,6 +152,7 @@ chestGroup5Data:
 	; balladePrison.prisonChest qui rend les objets). Un seul coffre par salle (getChestData).
 	m_ChestData $2b, $a1, $0000 ; B1 : le bouclier
 	m_ChestData $1c, $c0, $0000 ; 1F : les graines
+	m_ChestData $2b, $c8, TREASURE_OBJECT_RUPEES_05 ; 4F, le labyrinthe dans le noir : des rubis
 	m_ChestData $17, $c2, $0000 ; 2F : le Boomerang-Toupie, les bombes
 	m_ChestData $2b, $a2, $0000 ; 2F : la Canne, le Grappin, le Bracelet, la Pelle, la Lanterne
 	m_ChestData $23, $a5, $0000 ; 3F : la Cape de Roc, la Clochette d'Aube, le reste

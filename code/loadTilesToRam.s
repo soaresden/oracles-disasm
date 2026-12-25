@@ -131,6 +131,60 @@ updateChangedTileQueue:
 	ret
 
 ;;
+; BALLADE: redessine une case sans toucher à wRoomLayout (l'étage dans le noir : code/ages/balladeDark.s)
+; @param	b	0 : la case telle qu'elle est ; 1 : du noir ; 2 : des yeux dans le noir
+; @param	c	La case
+balladeDrawCell:
+	ld a,($ff00+R_SVBK)
+	push af
+	ld a,:w3VramTiles
+	ld ($ff00+R_SVBK),a
+	push bc
+	call getVramSubtileAddressOfTile
+	pop bc
+	push bc
+	ld a,b
+	or a
+	jr z,@lit
+	ld hl,@darkTiles
+	dec a
+	jr z,+
+	ld hl,@eyesTiles
++
+	push de
+	ld de,wTmpcec0
+	ld b,$08
+	call copyMemory
+	pop de
+	ld hl,wTmpcec0
+	jr @draw
+@lit:
+	ld b,>wRoomLayout
+	ld a,(bc)
+	call setHlToTileMappingDataPlusATimes8
+@draw:
+	push hl
+	push de
+	call write4BytesToVramLayout
+	pop de
+	ld a,$04
+	add d
+	ld d,a
+	call write4BytesToVramLayout
+	pop hl
+	pop bc
+	ld a,c
+	call queueTileWriteAtVBlank
+	pop af
+	ld ($ff00+R_SVBK),a
+	ret
+
+@darkTiles:
+	.db $02 $02 $02 $02 $85 $85 $85 $85
+@eyesTiles:
+	.db $39 $39 $02 $02 $8d $ad $85 $85
+
+;;
 ; @param	c	Tile index
 ; @param[out]	de	Address of tile c's top-left subtile in w3VramTiles
 getVramSubtileAddressOfTile:

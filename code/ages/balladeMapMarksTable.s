@@ -172,4 +172,7 @@ mapMarks:
 	.db $20 ; le coffre de 0:c1
 	.dw wGroup1RoomFlags+$c1
 	.db $20 ; le coffre de 1:c1
+	.db $02, $c9, 1
+	.dw wGroup5RoomFlags+$c8
+	.db $20 ; le coffre de 5:c8
 	.db $ff

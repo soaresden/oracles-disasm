@@ -4836,23 +4836,27 @@ group5Mapc7ObjectData:
 	obj_End
 group5Mapc8ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
-	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $15 $18 $d8
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $16 $58 $48
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $17 $58 $a8
-	obj_Interaction INTERAC_BALLADE_CREUSE $04 $88 $58 ; une boîte en carton (l'arrivée)
-	obj_Interaction INTERAC_BALLADE_CREUSE $04 $98 $98 ; une autre (l'arrivée : les couloirs n'ont qu'une case de large, une boîte posée les boucherait)
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_Interaction $1e $05 $5e $00
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $18 $98
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $58 $28
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $78 $98
 	obj_End
 group5Mapc9ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_Interaction INTERAC_BALLADE_OBJECT $2f $58 $d8
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $88 $a8
 	obj_End
 group5MapcaObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $64 $58 $c8 ; le coffre des objets confisqués
-	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
-	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $23 $58 $78
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $24 $28 $38
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_SpecificEnemyA $00 ENEMY_GIBDO $00 $38 $78
+	obj_SpecificEnemyA     ENEMY_GIBDO $00 $78 $78
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $18 $c8
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $98 $28
 	obj_End
 group5MapcbObjectData:
 	obj_End

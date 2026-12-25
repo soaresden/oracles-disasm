@@ -62,6 +62,7 @@ func_02_7a77:
 ; only (not visual changes).
 ;
 applyRoomSpecificTileChangesAfterGfxLoad:
+	callab balladeDark.roomDrawn ; BALLADE: l'étage dans le noir (la Tour, 4F)
 	ld a,(wActiveRoom)
 	ld hl,@tileChangesGroupTable
 	call findRoomSpecificData

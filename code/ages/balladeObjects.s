@@ -372,8 +372,8 @@ arrivalTalk:
 	.db $05, $c4, <TX_5ada, $ff ; 2F : Dark Link
 	.db $05, $c7, <TX_5adb, $ff ; 3F : Ganon
 	.db $05, $f5, <TX_5adb, $ff ; 3F : Ganon (il pose son arène, 5:f5, à la place de 5:c7)
-	.db $05, $c8, <TX_5aed, $ff ; 4F : des fantômes font leur ronde (Ghost Babel)
-	.db $05, $ca, <TX_5adc, $ff ; 4F : « TU ME RECONNAIS ? »
+	.db $05, $c8, <TX_5aed, $ff ; 4F : dans le noir, trois torches
+	.db $05, $c9, <TX_5adc, $ff ; 4F : le gouffre dans le noir
 	.db $ff
 
 

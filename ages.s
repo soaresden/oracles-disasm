@@ -263,6 +263,16 @@ specialObjectLoadAnimationFrameToBuffer:
 		.include "code/ages/balladeGhost.s"
 	.ends
 
+	 ; BALLADE: l'étage dans le noir, le 4F de la Tour (INTERAC_BALLADE_CREUSE $29)
+	 m_section_superfree Ballade_Dark namespace balladeDark
+		.include "code/ages/balladeDark.s"
+	.ends
+	; (les yeux dans le noir : une tuile, à une adresse multiple de 16 pour la DMA)
+	.section Ballade_DarkGfx ALIGN 16 SUPERFREE
+darkEyesGfx:
+		.db $ff $ff $ff $ff $ff $ff $ff $f3 $ff $f3 $ff $f3 $ff $ff $ff $ff
+	.ends
+
 	 ; BALLADE: la Tour Sans-Nuit, Link prisonnier (INTERAC_BALLADE_OBJECT $62-$65, INTERAC_MARINE $0a)
 	 m_section_superfree Ballade_Prison namespace balladePrison
 		.include "code/ages/balladePrison.s"
