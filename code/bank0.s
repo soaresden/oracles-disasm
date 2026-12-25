@@ -8341,9 +8341,16 @@ fillBootstrappedSram:
 	ld a,SRAMBANK_BOOTSTRAP
 	ld ($4444),a
 
+	; Copied in two parts, leaving $BC00-$BDFF empty: after a save state is saved or
+	; loaded, the EverDrive GB X7 (OS 1.06) maps its own registers there in every SRAM
+	; bank, so nothing the game runs or reads can live in that range.
 	ld hl,bank0p2Start - $a000 + $4000
 	ld de,bank0p2Start
-	ld bc,$2000 - (bank0p2Start - $a000)
+	ld bc,$bc00 - bank0p2Start
+	call copyMemoryBc
+	ld hl,$be00 - $a000 + $4000
+	ld de,$be00
+	ld bc,$0200
 	call copyMemoryBc
 
 	pop af
@@ -13009,6 +13016,12 @@ updateEnemy:
 .endif
 
 ++
+	; The table is in ROM (bank :enemyCodeTable), not in the code copied to SRAM
+	ld e,a
+	ld a,:enemyCodeTable
+	setrombank
+	ld a,e
+
 	; hl = enemyCodeTable + a*2
 	add a
 	add <enemyCodeTable
@@ -13020,15 +13033,11 @@ updateEnemy:
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
-.ifdef ROM_AGES
 	ld a,b
 	setrombank
-.endif
 	ld a,c
 	or a
 	jp hl
-
-.include "data/enemyCodeTable.s"
 
 
 .ifdef ROM_AGES
@@ -15335,6 +15344,14 @@ updateInteractions:
 ; Run once per frame for each interaction.
 ;
 ; @param	d	Interaction to update
+.ENDS
+
+; Second part of the code copied to SRAM, after $BC00-$BDFF (see fillBootstrappedSram)
+.BANK $41 SLOT 4
+.ORG $1E00
+
+.SECTION "Bank 0 SRAM high" FORCE
+
 updateInteraction:
 	ld e,Interaction.id
 	ld a,(de)
@@ -15373,7 +15390,8 @@ updateInteraction:
 .endif
 
 @cnt:
-	ld a,b
+	; The table is in ROM (bank :interactionCodeTable), not in the code copied to SRAM
+	ld a,:interactionCodeTable
 	setrombank
 	ld a,(de)
 	ld hl,interactionCodeTable
@@ -15381,9 +15399,9 @@ updateInteraction:
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
+	ld a,b
+	setrombank
 	jp hl
-
-.include "data/interactionCodeTable.s"
 
 .ifdef ROM_SEASONS
 
@@ -15932,5 +15950,18 @@ func_3ee4:
 
 .endif
 
+
+.ENDS
+
+; Object code tables, moved out of the code copied to SRAM: interactionCodeTable was at
+; $BC78 (Ages) / $BC8F (Seasons), inside the range that the EverDrive GB X7 covers with
+; its registers after a save state (see fillBootstrappedSram). Same bank in both games.
+.BANK $4F SLOT 1
+.ORG 0
+
+.SECTION "Object code tables"
+
+.include "data/interactionCodeTable.s"
+.include "data/enemyCodeTable.s"
 
 .ENDS

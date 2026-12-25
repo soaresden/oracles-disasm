@@ -343,7 +343,10 @@ _getFileAddress2:
 
 	.dw $b000
 	.dw $b550
-	.dw $baa0
+	; File 3's backup copy was at $baa0-$bfef, over $bc00-$bdff, which the EverDrive
+	; GB X7 (OS 1.06) covers with its registers after a save state is saved or loaded.
+	; File 3 keeps a single copy: its backup address is its main address.
+	.dw $aab0
 
 ;;
 ; @param hl Address of initial values (should point to _initialFileVariables or some
