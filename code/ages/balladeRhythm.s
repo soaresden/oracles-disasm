@@ -56,6 +56,7 @@ main:
 	ld a,(wActiveGroup)
 	cp $05
 	jr nz,+
+	call returnLostItems
 	call getThisRoomFlags
 	and $80
 	jp nz,interactionDelete
@@ -348,26 +349,87 @@ startMusic:
 	ret
 
 ;;
-; Salle de test : l'épée, sur A
+; Le combat se joue à l'épée, sur A. L'objet qui était sur A prend la place de l'épée (jusqu'à la
+; v1.0, il était effacé : le Sablier, la Plume... perdus pour de bon).
 giveSword:
 	ld a,TREASURE_SWORD
 	call checkTreasureObtained
 	jr c,+
+	; (la salle de test)
 	ld a,TREASURE_SWORD
 	ld c,$01
 	call giveTreasure
 +
-	ld hl,wInventoryB
-	ld a,(hl)
+	ld a,(wInventoryA)
 	cp ITEM_SWORD
-	jr nz,+
-	ld (hl),$00
+	jr z,@refresh
+	ld c,a
+	ld a,ITEM_SWORD
+	call findSlot
+	jr z,+
+	xor a
+	call findSlot
+	jr nz,++
 +
+	ld (hl),c
+++
 	ld a,ITEM_SWORD
 	ld (wInventoryA),a
+@refresh:
 	ld hl,wStatusBarNeedsRefresh
 	set 0,(hl)
 	ret
+
+;;
+; @param	a	un objet (ITEM_*), ou 0 : une case vide
+; @param[out]	hl	sa case (wInventoryB, wInventoryA, wInventoryStorage)
+; @param[out]	zflag	z s'il y est
+findSlot:
+	ld hl,wInventoryB
+	ld b,2+INVENTORY_CAPACITY
+-
+	cp (hl)
+	ret z
+	inc l
+	dec b
+	jr nz,-
+	or h
+	ret
+
+;;
+; Les parties d'avant la v1.0.1 : un objet obtenu qui n'est plus nulle part (effacé par ce combat)
+; revient dans la première case vide
+returnLostItems:
+	ld a,GLOBALFLAG_BALLADE_PRISON
+	call checkGlobalFlag
+	ret nz
+	ld hl,@items
+@next:
+	ldi a,(hl)
+	or a
+	ret z
+	ld c,a
+	call checkTreasureObtained
+	jr nc,@next
+	push hl
+	ld a,c
+	call findSlot
+	jr z,+
+	xor a
+	call findSlot
+	jr nz,+
+	ld (hl),c
+	ld hl,wStatusBarNeedsRefresh
+	set 0,(hl)
++
+	pop hl
+	jr @next
+
+; (les objets qui se rangent ; TREASURE_* et ITEM_* ont le même numéro)
+@items:
+	.db ITEM_SHIELD, ITEM_BOMB, ITEM_CANE_OF_SOMARIA, ITEM_BOOMERANG, ITEM_SWITCH_HOOK
+	.db ITEM_FLUTE, ITEM_SHOOTER, ITEM_HARP, ITEM_14, ITEM_SHOVEL, ITEM_BRACELET, ITEM_FEATHER
+	.db ITEM_SEED_SATCHEL, $00
 
 ;;
 ; @param[out]	bc	wBalladeRhythmClock
