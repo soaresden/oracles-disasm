@@ -27,8 +27,9 @@
 .define OPT_GBA_SHOP			$3ff9
 .define OPT_MAP_HEARTS			$3ffa
 .define OPT_COMPLETION			$3ffb
-.define OPT_DOORS_PLACE			$3ffc	; 0 = Vasu's shop, 1 = Farore's library (Maku Tree), 2 = both,
-					; 3 = as the original games: Vasu's shop once the game is finished or linked
+.define OPT_DOORS_PLACE			$3ffc	; 0 = Vasu's shop, 1 = Farore's library (Maku Tree), 2 = both
+.define OPT_DOORS_LATER			$3ffd	; 0 = open from the start, 1 = once the first game is finished
+					; (always open in the linked game). Original games: 0, then 1.
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)

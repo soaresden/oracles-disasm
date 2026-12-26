@@ -783,10 +783,8 @@ frRoomTileChangesVasuDoors:
 
 ; Farore's library (OPT_DOORS_PLACE): only the door to the other game
 @farore:
-	ld a,(OPT_DOORS_PLACE)
-	dec a
-	cp $02
-	ret nc
+	call frIsFaroreDoorOpen
+	ret z
 	ld a,($ff00+R_SVBK)
 	push af
 	ld a,:w3VramTiles

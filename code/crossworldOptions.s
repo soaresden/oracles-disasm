@@ -26,6 +26,7 @@
 	.db $00	; OPT_MAP_HEARTS
 	.db $01	; OPT_COMPLETION
 	.db $00	; OPT_DOORS_PLACE (Vasu's shop)
-	.dsb 3 $00
+	.db $00	; OPT_DOORS_LATER (open from the start)
+	.dsb 2 $00
 
 .ENDS

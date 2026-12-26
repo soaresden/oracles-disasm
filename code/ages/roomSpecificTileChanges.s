@@ -1392,16 +1392,17 @@ tileReplacement_group2Mapee:
 
 ;;
 frIsVasuDoorOpen:
-	m_frIsVasuDoorOpen
+	m_frIsDoorOpen $01
+
+;;
+frIsFaroreDoorOpen:
+	m_frIsDoorOpen $00
 
 ;;
 ; FR: Farore's library: door to the other game, bottom-left (OPT_DOORS_PLACE)
 tileReplacement_frFaroreDoor:
-	; 1 or 2
-	ld a,(OPT_DOORS_PLACE)
-	dec a
-	cp $02
-	ret nc
+	call frIsFaroreDoorOpen
+	ret z
 	ld hl,wRoomLayout+$a4
 	ld a,$e2
 	ldi (hl),a
