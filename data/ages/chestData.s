@@ -81,7 +81,7 @@ chestGroup4Data:
 	m_ChestData $57, $31, TREASURE_OBJECT_BOOMERANG_04  ; le Boomerang-Toupie (quand les soldats sont battus)
 	m_ChestData $2c, $34, TREASURE_OBJECT_SMALL_KEY_03  ; le grelot : la petite clé 2
 	m_ChestData $57, $3a, TREASURE_OBJECT_COMPASS_02    ; la boussole
-	m_ChestData $57, $3b, TREASURE_OBJECT_MAP_02        ; la carte
+	m_ChestData $27, $3b, TREASURE_OBJECT_MAP_02        ; la carte (le cube posé sur sa case, le bleu dessus)
 	m_ChestData $57, $2c, TREASURE_OBJECT_BOSS_KEY_03   ; le Soldat de Plomb : la clé du boss
 	; BALLADE: le Phare Éteint (story/salles/phare.txt ; un coffre par salle, le premier compte)
 	m_ChestData $57, $1e, TREASURE_OBJECT_SMALL_KEY_03   ; les Zols (quand ils sont battus)
@@ -164,7 +164,7 @@ chestGroup5Data:
 	m_ChestData $37, $8e, TREASURE_OBJECT_RUPEES_03     ; le reliquaire : des rubis (20)
 	m_ChestData $12, $8d, TREASURE_OBJECT_SWITCH_HOOK_00 ; la nef : le Grappin-Écho
 	m_ChestData $54, $80, TREASURE_OBJECT_SMALL_KEY_03  ; le bout ouest : la petite clé 2
-	m_ChestData $37, $7c, TREASURE_OBJECT_RUPEES_02     ; la tribune ouest : des rubis (10)
+	m_ChestData $3b, $7c, TREASURE_OBJECT_RUPEES_04     ; la tribune ouest : le diamant posé sur le bouton : des rubis (30)
 	m_ChestData $5a, $89, TREASURE_OBJECT_BOSS_KEY_03   ; le bout est : la clé du chœur
 	m_ChestData $37, $7f, TREASURE_OBJECT_RUPEES_02     ; la tribune est : des rubis (10)
 	m_ChestData $1c, $b0, TREASURE_OBJECT_TRADEITEM_0c ; BALLADE: la grotte de la Boîte : Sire Bouchon, le jouet de Lila
@@ -178,7 +178,7 @@ chestGroup5Data:
 	;m_ChestData $82, $d2, TREASURE_OBJECT_HEART_PIECE_01 ; trésor flottant, 3 m : un quart de cœur
 	;m_ChestData $42, $d3, TREASURE_OBJECT_RUPEES_05      ; trésor flottant, 4 m : des rubis (30)
 	; BALLADE: le Récif Murmurant (story/salles/recif.txt)
-	m_ChestData $53, $3a, TREASURE_OBJECT_COMPASS_02    ; la boussole
+	m_ChestData $2d, $3a, TREASURE_OBJECT_COMPASS_02    ; la boussole (le reflet)
 	m_ChestData $2b, $40, TREASURE_OBJECT_MAP_02        ; la carte
 	m_ChestData $5b, $3d, TREASURE_OBJECT_RUPEES_04  ; des rubis (la petite clé 2 ne sert plus : l'antichambre s'ouvre avec la clé du boss)
 	m_ChestData $57, $37, TREASURE_OBJECT_MERMAID_SUIT_00 ; Vire battu : les Écailles de Sirène

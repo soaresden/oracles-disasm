@@ -48,6 +48,9 @@ dispatch:
 	.dw @danseArrow		; $27-$28 le boss du Terrier en rythme : une flèche, les cibles (balladeTerrier.s)
 	.dw @danseTargets
 	.dw @dark		; $29 l'étage dans le noir (balladeDark.s)
+	.dw @pattern		; $2a une énigme de blocs (balladePuzzles.s)
+	.dw @refill		; $2b un pot : toujours des bombes (balladePuzzles.s)
+	.dw @refill		; $2c un pot : toujours des graines de feu (balladePuzzles.s)
 
 @creuse:
 	jpab balladeCreuse.main
@@ -133,3 +136,7 @@ dispatch:
 	jpab balladeTerrier.danseTargets
 @dark:
 	jpab balladeDark.controller
+@pattern:
+	jpab balladePuzzles.pattern
+@refill:
+	jpab balladePuzzles.refill

@@ -314,15 +314,20 @@ arrivalTalk:
 	inc hl
 	ldi a,(hl)
 	ld c,a
-	; Ce que Marine apprend en le disant (un drapeau global, $ff = rien)
+	ld b,>TX_5a00
+	; Ce que Marine apprend en le disant (un drapeau global, $ff = rien ; $fe : rien, et le texte est
+	; dans le groupe $5b)
 	ld a,(hl)
 	cp $ff
-	jr z,++
+	jp z,showText
+	cp $fe
+	jr nz,++
+	inc b
+	jp showText
+++
 	push bc
 	call setGlobalFlag
 	pop bc
-++
-	ld b,>TX_5a00
 	jp showText
 +
 	inc hl
@@ -383,6 +388,9 @@ arrivalTalk:
 	.db $01, $32, <TX_5a57, $ff ; devant la falaise de la grotte de la Boîte
 	.db $05, $b0, <TX_5a56, GLOBALFLAG_BALLADE_MARINE_BOMB ; la grotte : Marine porte les bombes
 	.db $04, $34, <TX_5a62, $ff ; le Coffre à Jouets : encore un grelot
+	.db $04, $3b, <TX_5b76, $fe ; le Coffre à Jouets : le cube qui roule
+	.db $04, $b2, <TX_5b77, $fe ; la Forge : les dalles froides, d'un seul trait
+	.db $05, $7c, <TX_5b7d, $fe ; la Cathédrale : le bouton et le diamant
 	.db $04, $2b, <TX_5a63, $ff ; Pantin-Sans-Fil menace, Marine répond
 	.db $01, $24, <TX_5a70, $ff ; la Lagune des Serments, le ponton
 	.db $05, $b1, <TX_5a7a, $ff ; la grotte des amoureux

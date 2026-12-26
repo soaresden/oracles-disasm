@@ -3738,6 +3738,8 @@ group0Mapb1ObjectData:
 group0Mapb2ObjectData:
 	obj_Part $05 $40 $54
 	obj_Interaction INTERAC_BALLADE_OBJECT $2e $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $18 ; un buisson : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $88 ; un buisson : toujours des graines de feu
 	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
 	obj_End
 group0Mapb3ObjectData:
@@ -4355,11 +4357,13 @@ group4Map32ObjectData:
 	obj_SpecificEnemyA     ENEMY_STALFOS $00 $78 $78
 	obj_End
 group4Map33ObjectData:
-	obj_RandomEnemy $20 ENEMY_ROPE $00
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
 	obj_End
 group4Map34ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $03 $58 $b8
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
 	obj_End
 group4Map37ObjectData:
 	obj_RandomEnemy $60 ENEMY_ZOL $00
@@ -4369,9 +4373,19 @@ group4Map39ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
 	obj_End
 group4Map3aObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $01 $18 $58
+	obj_SpecificEnemyA     ENEMY_BLADE_TRAP $01 $98 $98
+	obj_RandomEnemy $20 ENEMY_KEESE $00
 	obj_End
 group4Map3bObjectData:
+	obj_Interaction $19 $03 $58 $38
+	obj_Interaction $1a $00 $3e $98
+	obj_Interaction $1a $00 $3e $b8
+	obj_Interaction $1a $00 $5e $98
+	obj_Interaction $1a $00 $5e $b8
+	obj_Interaction $21 $03 $58 $a8
+	obj_Interaction $21 $12 $28 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_End
 group4Map3cObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
@@ -4391,7 +4405,9 @@ group4Map40ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $4f $00 $00
 	obj_End
 group4Map41ObjectData:
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $40 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
 	obj_End
 group4Map42ObjectData:
 	obj_Interaction $25 $00 $88 $68
@@ -4410,6 +4426,8 @@ group4Map44ObjectData:
 	obj_Interaction $24 $61 $00 $00
 	obj_Interaction $1e $05 $5e $06
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
 	obj_End
 group4Map45ObjectData:
 	obj_Part $05 $20 $17
@@ -4437,15 +4455,19 @@ group4Map4bObjectData:
 	obj_RandomEnemy $30 ENEMY_KEESE $00
 	obj_End
 group4Map4cObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
 	obj_End
 group4Map4dObjectData:
 	obj_Part $05 $80 $7b
 	obj_Interaction INTERAC_BALLADE_OBJECT $50 $08 $08
 	obj_Interaction $24 $71 $00 $00
 	obj_Interaction $21 $17 $65 $80
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
 	obj_End
 group4Map4eObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_WIZZROBE $01
 	obj_End
 group4Map4fObjectData:
 	obj_RandomEnemy $30 ENEMY_KEESE $00
@@ -4459,7 +4481,8 @@ group4Map51ObjectData:
 group4Map52ObjectData:
 	obj_Interaction $1e $0a $a7 $00
 	obj_Interaction $1e $09 $5e $00
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $20 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_RandomEnemy $20 ENEMY_STALFOS $00
 	obj_RandomEnemy $30 ENEMY_KEESE $00
 	obj_End
 group4Map53ObjectData:
@@ -4485,7 +4508,7 @@ group4Map57ObjectData:
 group4Map58ObjectData:
 	obj_End
 group4Map59ObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_IRON_MASK $00
 	obj_End
 group4Map5aObjectData:
 	obj_Interaction $1e $09 $5e $00
@@ -4496,6 +4519,8 @@ group4Map5aObjectData:
 group4Map5bObjectData:
 	obj_Interaction $20 $02 $88 $78
 	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $d8 ; un pot : toujours des graines de feu
 	obj_End
 group4Map5cObjectData:
 	obj_End
@@ -4503,16 +4528,21 @@ group4Map5dObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $2f $58 $78
 	obj_End
 group4Map5eObjectData:
-	obj_RandomEnemy $40 ENEMY_KEESE $00
+	obj_RandomEnemy $20 ENEMY_ARM_MIMIC $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
 	obj_End
 group4Map5fObjectData:
 	obj_Interaction $20 $02 $58 $38
 	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $18 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
 	obj_End
 group4Map60ObjectData:
 	obj_Part $05 $01 $37
 	obj_Interaction $24 $01 $00 $00
 	obj_Interaction $20 $03 $88 $78
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $d8 ; un pot : toujours des graines de feu
 	obj_End
 group4Map61ObjectData:
 	obj_End
@@ -4535,7 +4565,7 @@ group4MapaeObjectData:
 	obj_Interaction $21 $17 $77 $03
 	obj_End
 group4MapafObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_FIRE_KEESE $00
 	obj_End
 group4Mapb0ObjectData:
 	obj_Part $09 $80 $83
@@ -4550,16 +4580,19 @@ group4Mapb1ObjectData:
 	obj_BeforeEvent group4Map4aBeforeEventObjectData
 	obj_End
 group4Mapb2ObjectData:
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_Interaction $25 $00 $58 $48
+	obj_Interaction $21 $11 $58 $b8
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_End
 group4Mapb6ObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $03 $57 $28
+	obj_RandomEnemy $20 ENEMY_FIRE_KEESE $00
 	obj_End
 group4Mapb9ObjectData:
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $60 ENEMY_STALFOS $00
 	obj_End
 group4MapbaObjectData:
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
 	obj_End
 group4MapbbObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
@@ -4568,7 +4601,7 @@ group4MapbcObjectData:
 	obj_RandomEnemy $40 ENEMY_STALFOS $00
 	obj_End
 group4MapbdObjectData:
-	obj_RandomEnemy $60 ENEMY_ROPE $00
+	obj_RandomEnemy $60 ENEMY_TEKTITE $00
 	obj_Interaction $12 $01 $58 $78
 	obj_End
 group4MapbeObjectData:
@@ -4659,26 +4692,26 @@ group5Map39ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $43 $58 $b8
 	obj_End
 group5Map3aObjectData:
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_Interaction INTERAC_BALLADE_CREUSE $2a $2d $00
 	obj_End
 group5Map3bObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_TEKTITE $00
 	obj_End
 group5Map3cObjectData:
 	obj_RandomEnemy $40 ENEMY_BARI $00
 	obj_End
 group5Map3dObjectData:
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_RandomEnemy $40 ENEMY_SAND_CRAB $00
 	obj_End
 group5Map3eObjectData:
-	obj_RandomEnemy $60 ENEMY_ROPE $00
+	obj_RandomEnemy $60 ENEMY_SAND_CRAB $00
 	obj_Interaction $12 $01 $58 $78
 	obj_End
 group5Map3fObjectData:
 	obj_RandomEnemy $40 ENEMY_BARI $00
 	obj_End
 group5Map40ObjectData:
-	obj_RandomEnemy $40 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_OCTOROK $00
 	obj_End
 group5Map44ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
@@ -4688,12 +4721,14 @@ group5Map7bObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $08 $68 $78
 	obj_End
 group5Map7cObjectData:
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_Part $09 $80 $53
+	obj_Interaction $21 $17 $3b $01
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_End
 group5Map7dObjectData:
 	obj_End
 group5Map7fObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_GHINI $00
 	obj_End
 group5Map80ObjectData:
 	obj_RandomEnemy $30 ENEMY_KEESE $00
@@ -4716,7 +4751,7 @@ group5Map86ObjectData:
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $14 $58 $b8
 	obj_End
 group5Map89ObjectData:
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $40 ENEMY_GIBDO $00
 	obj_End
 group5Map8bObjectData:
 	obj_End
@@ -4737,7 +4772,7 @@ group5Map91ObjectData:
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $12 $78 $c8
 	obj_End
 group5Map92ObjectData:
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $60 ENEMY_KEESE $00
 	obj_End
 group5Map93ObjectData:
 	obj_RandomEnemy $60 ENEMY_STALFOS $00
@@ -4842,6 +4877,7 @@ group5Mapc8ObjectData:
 	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $18 $98
 	obj_SpecificEnemyA     ENEMY_KEESE $00 $58 $28
 	obj_SpecificEnemyA     ENEMY_KEESE $00 $78 $98
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $b8 ; un pot : toujours des graines de feu
 	obj_End
 group5Mapc9ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08

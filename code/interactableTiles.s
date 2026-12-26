@@ -896,6 +896,23 @@ checkTileAfterNext:
 	and $0f
 	ret nz
 
+.ifdef ROM_AGES
+	; BALLADE: dans un donjon, jamais dans l'ouverture d'une porte : Link serait enfermé
+	ld a,(wActiveGroup)
+	cp $04
+	jr c,+
+	ld a,c
+	cp $a0
+	ret nc
+	and $f0
+	ret z
+	ld a,c
+	and $0f
+	ret z
+	cp $0e
+	ret nc
++
+.endif
 	scf
 	ret
 

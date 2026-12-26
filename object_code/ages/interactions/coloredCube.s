@@ -66,6 +66,17 @@ interactionCode19:
 	ld (de),a
 	call interactionCheckAdjacentTileIsSolid
 	jr nz,@resetCounter1
+	; BALLADE: jamais dans l'ouverture d'une porte (l = la case visée)
+	ld a,l
+	and $0f
+	jr z,@resetCounter1
+	cp $0e
+	jr nc,@resetCounter1
+	ld a,l
+	cp $a0
+	jr nc,@resetCounter1
+	and $f0
+	jr z,@resetCounter1
 
 	; Set collisions to 0
 	call objectGetShortPosition

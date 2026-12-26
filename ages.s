@@ -273,6 +273,11 @@ darkEyesGfx:
 		.db $ff $ff $ff $ff $ff $ff $ff $f3 $ff $f3 $ff $f3 $ff $ff $ff $ff
 	.ends
 
+	 ; BALLADE: les énigmes de blocs des donjons (INTERAC_BALLADE_CREUSE $2a)
+	 m_section_superfree Ballade_Puzzles namespace balladePuzzles
+		.include "code/ages/balladePuzzles.s"
+	.ends
+
 	 ; BALLADE: la Tour Sans-Nuit, Link prisonnier (INTERAC_BALLADE_OBJECT $62-$65, INTERAC_MARINE $0a)
 	 m_section_superfree Ballade_Prison namespace balladePrison
 		.include "code/ages/balladePrison.s"

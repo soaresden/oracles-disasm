@@ -900,6 +900,9 @@ interactionebSubidData:
 	m_InteractionSubidData $e6 $1c $11 ; $27 une flèche qui monte (un sprite ; palette 1 ou 2)
 	m_InteractionSubidData $e6 $00 $66 ; $28 les quatre cibles, en haut de l'écran (palette 6, animation 6)
 	m_InteractionSubidData $00 $00 $00 ; $29 l'étage dans le noir, le 4F de la Tour (invisible : code/ages/balladeDark.s)
+	m_InteractionSubidData $00 $00 $00 ; $2a une énigme de blocs (invisible : code/ages/balladePuzzles.s)
+	m_InteractionSubidData $00 $00 $00 ; $2b un pot : toujours des bombes (invisible)
+	m_InteractionSubidData $00 $00 $00 ; $2c un pot : toujours des graines de feu (invisible)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =

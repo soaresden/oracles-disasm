@@ -90,6 +90,7 @@ signTextGroup4Data:
 
 signTextGroup5Data:
 	.db $6c, $bf, <TX_2e20
+	.db $7d, $3a, <TX_2e1a ; BALLADE: le Récif Murmurant, l'énigme du reflet
 signTextGroup6Data:
 signTextGroup7Data:
 	.db $00

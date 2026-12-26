@@ -1079,10 +1079,10 @@ groups:
     text: |-
       La \col(1)Cape de
       Roc\col(0)!\stop
-      Saute, puis
-      appuie encore:
-      tu sautes une
-      deuxième fois!
+      Saute, et garde
+      le bouton
+      appuyé: un
+      deuxième saut!
   - name: TX_00_GET_RODOFSEASONS
     index: auto
     text: |-
@@ -14195,11 +14195,9 @@ groups:
   - name: TX_2e1a
     index: 0x1a
     text: |-
-      \up King Zora's
-         Palace
-      \left Jabu-Jabu's
-         Shrine
-
+      L'eau ne ment
+      jamais: à droite
+      comme à gauche.
   - name: TX_2e1b
     index: 0x1b
     text: |-
@@ -25462,6 +25460,48 @@ groups:
       Bruitage \num1
        \opt()+1 \opt()-1
        \opt()Jouer \opt()Fin
+
+  # le Coffre à Jouets (4:3b) : le cube qui roule
+  - name: TX_5b76
+    index: 0x76
+    text: |-
+      \col(1)Marine\col(0): Un
+      cube de couleur!
+      Pousse-le, il
+      roule...\stop
+      Sa case, entre
+      les 4 braseros,
+      veut du bleu sur
+      le dessus!\stop
+      Mauvaise face?
+      Fais un détour.
+
+  # la Forge (4:b2) : les dalles froides
+  - name: TX_5b77
+    index: 0x77
+    text: |-
+      \col(1)Marine\col(0): Brrr,
+      ces dalles sont
+      glacées!\stop
+      Pars de la jaune
+      et chauffe-les
+      toutes, d'un
+      seul trait!\stop
+      Raté? Sors et
+      reviens.
+
+  # la Cathédrale (5:7c) : le bouton et le diamant
+  - name: TX_5b7d
+    index: 0x7d
+    text: |-
+      \col(1)Marine\col(0): Un
+      bouton, là-bas,
+      et un diamant.\stop
+      Et si vous
+      échangiez vos
+      places? Deux
+      fois!
+
   # Marine sur son île, tout fini (les quatre anneaux des jeux) : sa bague (Denis)
   - name: TX_5b72
     index: 0x72
