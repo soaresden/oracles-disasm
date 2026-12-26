@@ -646,4 +646,9 @@ treasureCollectionBehaviourTable:
 	.db $00
 	.db SND_GETITEM
 
+	; TREASURE_S_BOMB_FLOWER_BOTTOM (0x7a)
+	.db $00
+	.db $00
+	.db SND_GETITEM
+
 

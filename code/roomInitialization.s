@@ -111,10 +111,9 @@ checkAndSpawnMaple:
 	ret nz
 
 	ld a,(wAnimalCompanion)
-.ifdef ROM_AGES
+	; FR: also possible in Seasons (linked game before Ages gave a companion)
 	or a
 	jr z,+
-.endif
 	sub SPECIALOBJECTID_RICKY
 +
 	ld hl,maplePresentLocationsTable

@@ -61,6 +61,14 @@ interactionCode5f:
 	or a
 	jp z,@showTextAndDelete
 
+	; FR: not before the Maku Tree is saved (flute from the other game): the
+	; scenes until then (Impa, Maku Tree disappearing, Ralph and the portal)
+	; move Link by themselves. On a companion's back he went past Impa and into
+	; the next screen, where the scene never ended
+	ld a,GLOBALFLAG_MAKU_TREE_SAVED
+	call checkGlobalFlag
+	jp z,@showTextAndDelete
+
 	; If in the present, check if companion is callable in this room
 	ld a,(wActiveRoom)
 	ld hl,companionCallableRooms
@@ -703,17 +711,26 @@ interactionCode69:
 	ld a,GLOBALFLAG_RAFTON_CHANGED_ROOMS
 	call checkGlobalFlag
 	jp nz,interactionDelete
-	ld c,$04
-	ld a,TREASURE_ISLAND_CHART
-	call checkTreasureObtained
-	jr c,@setBehaviour
 
-	dec c
+	; FR: with Ricky's flute (or Moosh's, or the cape) from Seasons, Tingle's
+	; chart can be had long before this quest. It counted first here, so the
+	; raft was ready before Link had the Tune of Echoes, the only way out of
+	; Crescent Island in the past. The rope comes first now, and the raft waits
+	; for the tune.
 	ld a,GLOBALFLAG_GAVE_ROPE_TO_RAFTON
 	call checkGlobalFlag
-	jr nz,@setBehaviour
-
-	dec c
+	jr z,+
+	ld c,$03
+	ld a,TREASURE_ISLAND_CHART
+	call checkTreasureObtained
+	jr nc,@setBehaviour
+	ld a,TREASURE_TUNE_OF_ECHOES
+	call checkTreasureObtained
+	jr nc,@setBehaviour
+	inc c
+	jr @setBehaviour
++
+	ld c,$02
 	ld a,TREASURE_CHEVAL_ROPE
 	call checkTreasureObtained
 	jr c,@setBehaviour
@@ -2806,6 +2823,12 @@ _companionScript_subid00:
 	and $60
 	jp nz,_companionScript_deleteSelf
 
+	; FR: if Link came with a companion (flute from Seasons), Moosh isn't there:
+	; the scene would close the screen and wait for him forever. It'll be played
+	; when Link comes back on foot.
+	call _companionScript_checkCameWithCompanion
+	jp nz,_companionScript_deleteSelf
+
 	ld a,$01
 	ld (wDisableScreenTransitions),a
 	ld (wDiggingUpEnemiesForbidden),a
@@ -2842,6 +2865,21 @@ _companionScript_subid05:
 	.dw _companionScript_restrictLowerX
 
 
+;;
+; FR: INTERACID_COMPANION_SPAWNER clears wRememberedCompanionId when it places the
+; companion of a scene.
+; @param[out]	zflag	nz if the companion slot is taken by one Link came with
+_companionScript_checkCameWithCompanion:
+	ld a,(w1Companion.enabled)
+	or a
+	ret z
+	ld a,(wLinkObjectIndex)
+	and $01
+	ret nz
+	ld a,(wRememberedCompanionId)
+	or a
+	ret
+
 ; Delete self if game is completed; otherwise, stay in state 0 until Link mounts the
 ; companion.
 _companionScript_genericState0:
@@ -2855,8 +2893,14 @@ _companionScript_genericState0:
 	ld a,$01
 	ld (de),a
 
+	; FR: no barrier either for the companion whose flute Link has from Seasons
 	ld a,(w1Companion.id)
-	sub SPECIALOBJECTID_RICKY
+	sub SPECIALOBJECTID_RICKY-1
+	ld hl,wFluteIcon
+	cp (hl)
+	jp z,_companionScript_deleteSelf
+
+	dec a
 	ld e,Interaction.var30
 	ld (de),a
 	add <wRickyState
@@ -3041,8 +3085,10 @@ _companionScript_subid06:
 
 @state0:
 	; Delete self if dimitri isn't here or the event has happened already
+	; FR: or if he wasn't saved from the tokays yet (called with Seasons' flute)
 	ld a,(wDimitriState)
-	and $40
+	and $60
+	cp $20
 	jr nz,_companionScript_deleteSelf
 	ld hl,w1Companion.id
 	ld a,(hl)
@@ -3662,6 +3708,10 @@ interactionCode73:
 
 	ld a,(wMooshState)
 	and $60
+	jr nz,@delete
+
+	; FR: same condition as the scene itself (_companionScript_subid00)
+	call _companionScript_checkCameWithCompanion
 	jr nz,@delete
 
 	call interactionInitGraphics

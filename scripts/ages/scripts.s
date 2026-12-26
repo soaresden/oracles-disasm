@@ -10149,6 +10149,13 @@ tingleScript:
 	callscript @koolooLimpah
 	wait 60
 
+	; FR: Link can come here without him (Seasons' cape, other companion): the
+	; game waited forever for his cutscene to give the control back
+	jumpifmemoryeq w1Companion.id, SPECIALOBJECTID_RICKY, @rickyLeaves
+	enableinput
+	jump2byte @loop
+
+@rickyLeaves:
 	; Tell Ricky to go away?
 	writememory w1Companion.var03, $02
 	setdisabledobjectsto11

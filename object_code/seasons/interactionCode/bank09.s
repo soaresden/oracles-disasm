@@ -245,6 +245,13 @@ interactionCode5f:
 	or a
 	jp z,@showTextAndDelete
 
+	; FR: not before the introduction is done (flute from the other game): its
+	; scenes move Link by themselves, a companion took him past Impa and
+	; into the next screen, where the scene never ended
+	ld a,GLOBALFLAG_INTRO_DONE
+	call checkGlobalFlag
+	jp z,@showTextAndDelete
+
 	; If in the present, check if companion is callable in this room
 	ld a,(wActiveRoom)
 	ld hl,companionCallableRooms
@@ -2778,6 +2785,10 @@ interactionCode6a:
 	ld a,($c643)
 	and $20
 	jr nz,@@@func_5e56
+	; FR: Link can already have one, from Ages
+	ld a,TREASURE_FLUTE
+	call checkTreasureObtained
+	jr c,@@@func_5e56
 	ld hl,danceLeaderScript_giveFlute
 	jr @@@func_5e68
 @@@func_5e40:
@@ -5293,7 +5304,13 @@ _companionScript_subid08:
 _companionScript_subid09:
 	ld h,$c6
 	call checkIsLinkedGame
+	jr z,++
+	; FR: in a linked game he was chosen in Ages, but Link can come here before
+	; that, and he then had no companion at all
+	ld a,(wAnimalCompanion)
+	or a
 	jr nz,+
+++
 	ld a,TREASURE_FLUTE
 	call checkTreasureObtained
 	jr c,+
