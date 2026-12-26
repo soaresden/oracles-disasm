@@ -2275,10 +2275,43 @@ _tokayThief_countdownToStealNextItem:
 	ld a,TREASURE_EMBER_SEEDS
 	call loseTreasure
 	ld a,TREASURE_MYSTERY_SEEDS
+	call loseTreasure
+	call _frTokayThief_fixSelectedSeeds
+	jr ++
 +
 	call loseTreasure
+++
 	ld a,SND_UNKNOWN5
 	jp playSound
+
+;;
+; FR: the Tokays leave the slingshot and the seed shooter (brought from the other
+; game or obtained before): if they were set on the stolen ember or mystery seeds,
+; set them on the first seeds left.
+_frTokayThief_fixSelectedSeeds:
+	ld hl,wShooterSelectedSeeds
+	call @fix
+	inc l ; wSlingshotSelectedSeeds
+@fix:
+	ld a,(hl)
+	add TREASURE_EMBER_SEEDS
+	call checkTreasureObtained
+	ret c
+	ld b,TREASURE_SCENT_SEEDS
+-
+	ld a,b
+	call checkTreasureObtained
+	jr c,@found
+	inc b
+	ld a,b
+	cp TREASURE_MYSTERY_SEEDS
+	jr c,-
+	ret
+@found:
+	ld a,b
+	sub TREASURE_EMBER_SEEDS
+	ld (hl),a
+	ret
 
 
 _tokayThiefSubstate1:

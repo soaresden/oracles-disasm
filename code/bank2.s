@@ -4279,8 +4279,15 @@ _inventoryMenuState2:
 	cp e
 	jr z,++
 
+	; FR: the selected seeds may not be obtained anymore: the Tokays steal the
+	; ember and mystery seeds with the satchel, but not the slingshot/shooter
+	; brought from the other game. Show the first seeds instead of searching
+	; forever (cbb8 = number of seed types obtained).
 	inc d
-	jr -
+	ld a,(wInventory.cbb8)
+	cp d
+	jr nz,-
+	ld d,$00
 ++
 	ld a,d
 	ld (wInventory.itemSubmenuIndex),a
