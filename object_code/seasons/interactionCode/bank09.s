@@ -6793,11 +6793,7 @@ interactionCode81:
 	ld (hl),a
 	ld l,$45
 	ld (hl),$04
-	ld hl,$c6ab
-	ld a,(hl)
-	add $20
-	ldd (hl),a
-	ld (hl),a
+	m_frUpgradeBombs
 	call setStatusBarNeedsRefreshBit1
 	jp fadeinFromWhite
 @substate4:

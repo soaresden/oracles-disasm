@@ -1259,11 +1259,7 @@ unluckySailor_checkHave777OreChunks:
 	ret
 
 unluckySailor_increaseBombCapacityAndCount:
-	ld hl,wMaxBombs
-	ld a,(hl)
-	add $20
-	ldd (hl),a
-	ld (hl),a
+	m_frUpgradeBombs
 	jp setStatusBarNeedsRefreshBit1
 
 
@@ -1690,10 +1686,12 @@ seasonsFunc_15_5cf7:
 	ld ($cbea),a
 	ld h,$c6
 	ld de,$cfdf
-	ld c,$80
+	; FR: were $80 and $81 (see INVENTORY_CAPACITY): the items came back over two
+	; stored ones
+	ld c,<wInventoryB
 	call seasonsFunc_15_5d12
 	ld e,$de
-	ld c,$81
+	ld c,<wInventoryA
 	call seasonsFunc_15_5d12
 	pop de
 +

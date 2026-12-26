@@ -207,18 +207,24 @@ frRestoreHudIconOnRoomLoad:
 	ld a,(OPT_DOOR_ICONS)
 	or a
 	jr z,++
-	ld a,(OPT_DOORS_PLACE)
-	or a
-	ldbc VASU_GROUP, VASU_ROOM
-	jr z,+
-	ldbc FARORE_GROUP, FARORE_ROOM
-+
 	ld a,(wActiveGroup)
-	cp b
-	jr nz,++
+	ld b,a
 	ld a,(wActiveRoom)
-	cp c
+	ld c,a
+	ld a,b
+	cp VASU_GROUP
+	ld a,c
+	jr nz,+
+	cp VASU_ROOM
+	jr z,@doors
++
+	ld a,b
+	cp FARORE_GROUP
 	jr nz,++
+	ld a,c
+	cp FARORE_ROOM
+	jr nz,++
+@doors:
 	ld hl,gfx_fr_door_icons
 	ld de,$93a0
 	ldbc $03, :gfx_fr_door_icons

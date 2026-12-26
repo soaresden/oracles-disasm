@@ -2440,11 +2440,7 @@ tokayPlantScentSeedling:
 
 ;;
 tokayGiveBombUpgrade:
-	ld hl,wMaxBombs
-	ld a,(hl)
-	add $20
-	ldd (hl),a
-	ld (hl),a
+	m_frUpgradeBombs
 	jp setStatusBarNeedsRefreshBit1
 
 ;;

@@ -4762,11 +4762,12 @@ _bombUpgradeFairy_subid00:
 	ld (hl),$12
 
 	ld hl,wTextNumberSubstitution
+	; FR: was 30, or 50 if the bag was already bigger than 10
 	ld a,(wMaxBombs)
-	cp $10
-	ld a,$30
-	jr z,+
-	ld a,$50
+	add $20
+	cp $99
+	jr c,+
+	ld a,$99
 +
 	ldi (hl),a
 	xor a

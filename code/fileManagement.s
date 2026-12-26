@@ -110,7 +110,7 @@ _saveFile:
 	call _copyFileFromHlToDe
 
 	; Redundant?
-	jr _verifyFileCopies
+	jp _verifyFileCopies
 
 ;;
 _loadFile:
@@ -136,8 +136,111 @@ _loadFile:
 	jr c,+
 	ld (hl),$03
 +
+	call _frRepairInventory
 	pop af
 	ret
+;;
+; FR: gives back the stored items erased by the ending of Seasons and by the
+; golden cave's boomerang game until v1.9. They are the items which both games of
+; the file say Link has (an item lost in the normal way isn't owned anymore in the
+; game where he lost it), but which aren't in the inventory.
+; Also removes the second copy of an item (same boomerang game) and repairs a bomb
+; capacity over 99.
+_frRepairInventory:
+	ld a,(wMaxBombs)
+	cp $9a
+	jr c,+
+	ld a,$99
+	ld (wMaxBombs),a
++
+	; hFF8C-hFF8F = flags of the inventory items in the other game
+	call getFileAddress1
+.ifdef ROM_AGES
+	ld hl,$c692-wFileStart ; seasons wObtainedTreasureFlags
+	add hl,bc
+	ld a,SRAMBANK_SEASONS
+.else
+	ld hl,$c69a-wFileStart ; ages wObtainedTreasureFlags
+	add hl,bc
+	ld a,SRAMBANK_AGES
+.endif
+	ld ($4444),a
+	ld de,hFF8C
+	ld b,$04
+	call copyMemory
+.ifdef ROM_AGES
+	ld a,SRAMBANK_AGES
+.else
+	ld a,SRAMBANK_SEASONS
+.endif
+	ld ($4444),a
+
+	ld de,@items
+@nextItem:
+	ld a,(de)
+	or a
+	ret z
+	inc de
+	ld b,a
+
+	; Count it in the inventory
+	ld hl,wInventoryB
+	ldi a,(hl)
+	cp TREASURE_BIGGORON_SWORD ; takes both buttons
+	jr z,+
+	dec l
++
+	ld c,$00
+--
+	ld a,(hl)
+	cp b
+	jr nz,++
+	inc c
+	ld a,c
+	cp $02
+	jr c,++
+	ld (hl),$00
+++
+	inc l
+	ld a,l
+	cp <(wInventoryB+INVENTORY_CAPACITY+2)
+	jr c,--
+
+	ld a,c
+	or a
+	jr nz,@nextItem
+
+	; Not there: does he have it?
+	ld a,b
+	ld hl,hFF8C
+	call checkFlag
+	jr z,@nextItem
+	ld a,b
+	ld hl,wObtainedTreasureFlags
+	call checkFlag
+	jr z,@nextItem
+
+	ld hl,wInventoryStorage
+--
+	ld a,(hl)
+	or a
+	jr z,+
+	inc l
+	ld a,l
+	cp <(wInventoryB+INVENTORY_CAPACITY+2)
+	jr c,--
+	ret
++
+	ld (hl),b
+	jr @nextItem
+
+@items:
+	.db TREASURE_SHIELD TREASURE_BOMBS TREASURE_CANE_OF_SOMARIA TREASURE_SWORD
+	.db TREASURE_BOOMERANG TREASURE_ROD_OF_SEASONS TREASURE_MAGNET_GLOVES
+	.db TREASURE_SWITCH_HOOK TREASURE_BIGGORON_SWORD TREASURE_BOMBCHUS
+	.db TREASURE_FLUTE TREASURE_SHOOTER TREASURE_HARP TREASURE_SLINGSHOT
+	.db TREASURE_SHOVEL TREASURE_BRACELET TREASURE_FEATHER TREASURE_SEED_SATCHEL
+	.db $00
 
 ;;
 _eraseFile:

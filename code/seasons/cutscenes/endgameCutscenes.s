@@ -1523,10 +1523,12 @@ _endgameCutsceneHandler_0a_stage1:
 	ldd a,(hl)
 	ld (hl),a
 	xor a
-	ld l,$80
+	; FR: was $80, wInventoryB before the crossworld hack made the inventory
+	; bigger: the ending erased two stored items
+	ld l,<wInventoryB
 	ldi (hl),a
 	ld (hl),a
-	ld l,$c5
+	ld l,<wActiveRing
 	ld (hl),$ff
 ++
 	jp fadeoutToWhite

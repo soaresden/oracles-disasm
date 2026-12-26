@@ -1381,10 +1381,9 @@ tileReplacement_group2Mapee:
 	ld a,$e1
 	ldi (hl),a
 
-	; FR: only the way out when the door to the other game is elsewhere
-	ld a,(OPT_DOORS_PLACE)
-	or a
-	ret z
+	; FR: only the way out when the door to the other game is elsewhere (or closed)
+	call frIsVasuDoorOpen
+	ret nz
 	ld hl,wRoomLayout+$76
 	ld a,$b2
 	ldi (hl),a
@@ -1392,11 +1391,17 @@ tileReplacement_group2Mapee:
 	ret
 
 ;;
+frIsVasuDoorOpen:
+	m_frIsVasuDoorOpen
+
+;;
 ; FR: Farore's library: door to the other game, bottom-left (OPT_DOORS_PLACE)
 tileReplacement_frFaroreDoor:
+	; 1 or 2
 	ld a,(OPT_DOORS_PLACE)
-	or a
-	ret z
+	dec a
+	cp $02
+	ret nc
 	ld hl,wRoomLayout+$a4
 	ld a,$e2
 	ldi (hl),a

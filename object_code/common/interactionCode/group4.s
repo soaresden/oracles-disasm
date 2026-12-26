@@ -270,11 +270,7 @@ _interactiond9_state2:
 @bombUpgrade:
 	ldbc TREASURE_BOMB_UPGRADE, $00
 	call @createTreasureAndIncState2
-	ld hl,wMaxBombs
-	ld a,(hl)
-	add $20
-	ldd (hl),a
-	ld (hl),a
+	m_frUpgradeBombs
 	jp setStatusBarNeedsRefreshBit1
 
 @satchelUpgrade:

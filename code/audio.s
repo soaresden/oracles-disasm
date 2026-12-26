@@ -1951,6 +1951,10 @@ _playSound:
 	jp @playSoundEnd
 
 @normalSound:
+	; FR: not in _soundPointers (ex. wActiveMusic is $ff until the first music):
+	; the sound's data was read anywhere, down to writing over IE (freeze)
+	cp $df
+	jp nc,@playSoundEnd
 	ld a,$00
 	ld (wSoundFadeDirection),a
 	ld a,(wSoundTmp)
@@ -1968,16 +1972,13 @@ _playSound:
 
 	ld hl,_soundPointers
 	add hl,de
-	ld a,(hl)
-	and $80
-	jr z,+
 
-	; What were the programmers on? Clearly this part of the code is unused
-	call _noiseFrequencyTable
+	; FR: 6 bytes left from the unused code that was here, whose place is taken by
+	; the check above (_soundPointers is at a fixed address right after the code)
+	.rept 6
+		nop
+	.endr
 
-	jp @setVolumeAndEnd
-
-+
 	ldi a,(hl)
 	ld c,a
 	ldh a,(<hSoundDataBaseBank)

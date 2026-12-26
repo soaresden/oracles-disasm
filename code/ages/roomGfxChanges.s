@@ -718,9 +718,8 @@ frRoomTileChangesVasuDoors:
 	jr z,@farore
 	cp VASU_GROUP
 	ret nz
-	ld a,(OPT_DOORS_PLACE)
-	or a
-	ret nz
+	call frIsVasuDoorOpen_b02
+	ret z
 
 	ld a,($ff00+R_SVBK)
 	push af
@@ -750,8 +749,9 @@ frRoomTileChangesVasuDoors:
 ; Farore's library (OPT_DOORS_PLACE): only the door to the other game
 @farore:
 	ld a,(OPT_DOORS_PLACE)
-	or a
-	ret z
+	dec a
+	cp $02
+	ret nc
 	ld a,($ff00+R_SVBK)
 	push af
 	ld a,:w3VramTiles
@@ -767,5 +767,9 @@ frRoomTileChangesVasuDoors:
 	pop af
 	ld ($ff00+R_SVBK),a
 	ret
+
+;;
+frIsVasuDoorOpen_b02:
+	m_frIsVasuDoorOpen
 
 .ends

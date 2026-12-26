@@ -8122,49 +8122,66 @@ crossworldExtraTreasuresTable:
 	.db TREASURE_ROCK_BRISKET
 	.db $00
 
-saveSeasonsTreasureDataForAges:
-	; Copy inventory items and wObtainedTreasureFlags for each
-	; $c67c is wInventoryB - seasons, $c684 is same for ages
-	ld hl,$c67c-wFileStart+SEASONS_BACKUP
-	ld de,$c684
+;;
+; FR: copies the inventory and the obtained treasure flags of the other game.
+; wObtainedTreasureFlags comes right after the inventory in both games.
+; @param	hl	wInventoryB in the other game's backup
+; @param	de	wInventoryB
+frCopyTreasures:
 	ld b,INVENTORY_CAPACITY+2
---
-	ld a,(hl)
-	ld (de),a
-
+	push de
+	call copyMemory
+	pop bc
 	push hl
-	ld hl,$c69a ; ages wObtainedTreasureFlags
-	call setFlag
-	pop hl
 
-	inc hl
-	inc de
-	dec b
+	; The flags of the inventory items are exactly the items that are there: an
+	; item lost in the other game (shield eaten by a Like-Like, items stolen by
+	; the Tokays...) was still owned here, so that nobody would sell it again.
+	ld h,d
+	ld l,e
+	ld (hl),1<<TREASURE_PUNCH
+	inc l
+	xor a
+	ldi (hl),a
+	ldi (hl),a
+	ld (hl),a
+	ld l,e
+--
+	ld a,(bc)
+	call setFlag
+	inc c
+	ld a,c
+	cp e
 	jr nz,--
 
 	; copy extra treasures
 	; FR: exactly (also when not obtained anymore: used keys, ores, potion...),
 	; not only the obtained ones, else they come back after two swaps
-	ld hl,crossworldExtraTreasuresTable
-	push hl
+	pop de
+	ld bc,crossworldExtraTreasuresTable
 --
-	pop hl
-	ldi a,(hl)
+	ld a,(bc)
 	or a
-	jr z,++
-	ld b,a
+	ret z
 	push hl
-	ld hl,$c692-wFileStart+SEASONS_BACKUP
+	ld h,d
+	ld l,e
 	call checkFlag
-	ld hl,$c69a
-	ld a,b
+	pop hl
+	ld a,(bc)
+	inc bc
 	jr z,+
 	call setFlag
 	jr --
 +
 	call unsetFlag
 	jr --
-++
+
+saveSeasonsTreasureDataForAges:
+	; $c67c is wInventoryB - seasons, $c684 is same for ages
+	ld hl,$c67c-wFileStart+SEASONS_BACKUP
+	ld de,$c684
+	call frCopyTreasures
 
 	; FR: unappraised rings (the count is copied below, the list was not)
 	ld hl,wUnappraisedRings-wFileStart+SEASONS_BACKUP
@@ -8198,48 +8215,10 @@ saveSeasonsTreasureDataForAges:
 	jp frCopyLinkData
 
 saveAgesTreasureDataForSeasons:
-	; Copy inventory items and wObtainedTreasureFlags for each
 	; $c67c is wInventoryB - seasons, $c684 is same for ages
 	ld hl,$c684-wFileStart+AGES_BACKUP
 	ld de,$c67c
-	ld b,INVENTORY_CAPACITY+2
---
-	ld a,(hl)
-	ld (de),a
-
-	push hl
-	ld hl,$c692 ; seasons wObtainedTreasureFlags
-	call setFlag
-	pop hl
-
-	inc hl
-	inc de
-	dec b
-	jr nz,--
-
-	; copy extra treasures
-	; FR: exactly (also when not obtained anymore: used keys, ores, potion...),
-	; not only the obtained ones, else they come back after two swaps
-	ld hl,crossworldExtraTreasuresTable
-	push hl
---
-	pop hl
-	ldi a,(hl)
-	or a
-	jr z,++
-	ld b,a
-	push hl
-	ld hl,$c69a-wFileStart+AGES_BACKUP
-	call checkFlag
-	ld hl,$c692
-	ld a,b
-	jr z,+
-	call setFlag
-	jr --
-+
-	call unsetFlag
-	jr --
-++
+	call frCopyTreasures
 
 	; FR: unappraised rings (the count is copied below, the list was not)
 	ld hl,wUnappraisedRings-wFileStart+AGES_BACKUP

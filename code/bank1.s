@@ -2630,18 +2630,28 @@ frCheckLinkedWarning:
 	ret
 
 ;;
-; Where the door to the other game is (OPT_DOORS_PLACE)
+; The room of the door Link is using: Farore's library, else Vasu's shop
+; (OPT_DOORS_PLACE: there can be a door in both)
 ; @param[out]	b	Group
 ; @param[out]	c	Room
 ; @param[out]	e	Position in front of the door
 frGetDoorsRoom:
-	ld a,(OPT_DOORS_PLACE)
-	or a
+	call frIsInFaroresLibrary
 	ldbc VASU_GROUP, VASU_ROOM
 	ld e,VASU_OTHER_GAME_DOOR_POS
-	ret z
+	ret nz
 	ldbc FARORE_GROUP, FARORE_ROOM
 	ld e,FARORE_DOOR_POS
+	ret
+
+;;
+; @param[out]	zflag	z if Link is in Farore's library
+frIsInFaroresLibrary:
+	ld a,(wActiveGroup)
+	cp FARORE_GROUP
+	ret nz
+	ld a,(wActiveRoom)
+	cp FARORE_ROOM
 	ret
 
 ;;
@@ -2656,10 +2666,9 @@ frSwapToOtherGame:
 	ld (wSwapGame),a
 
 	call setDeathRespawnPoint
+	call frIsInFaroresLibrary
 	ld hl,wDeathRespawnBuffer
-	ld a,(OPT_DOORS_PLACE)
-	or a
-	jr nz,@farore
+	jr z,@farore
 
 	lda, $00
 	ldi (hl),a

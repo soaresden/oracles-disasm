@@ -504,3 +504,38 @@
 	.db \1>>8, \1&$ff
 	.db \2, \3, \4
 .endm
+
+; FR: body of a function: is the door to the other game open in Vasu's shop?
+; (OPT_DOORS_PLACE). A macro as it is needed in two banks, and can't be in bank 0
+; (it must be identical in both games).
+; @param[out]	zflag	nz if open
+.macro m_frIsVasuDoorOpen
+	ld a,(OPT_DOORS_PLACE)
+	cp $01
+	ret z
+	cp $03
+	jr nz,@open
+
+	; As the original games: only when finished, or in the linked game
+	call checkIsLinkedGame
+	ret nz
+	ld a,GLOBALFLAG_FINISHEDGAME
+	jp checkGlobalFlag
+@open:
+	or $01
+	ret
+.endm
+
+; FR: +20 bombs. There are six upgrades for one bag in the crossworld file, so it
+; has to stop at 99 (it's a bcd number).
+.macro m_frUpgradeBombs
+	ld hl,wMaxBombs
+	ld a,(hl)
+	add $20
+	cp $99
+	jr c,++
+	ld a,$99
+++
+	ldd (hl),a
+	ld (hl),a
+.endm
