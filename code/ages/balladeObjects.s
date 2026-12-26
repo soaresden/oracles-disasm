@@ -6306,7 +6306,7 @@ easterJukebox:
 	ld e,Interaction.subid
 	ld a,(de)
 	cp $4a
-	ld a,$4c		; (les bruitages : $4c-$df)
+	ld a,$4c		; (les bruitages : $4c-$d6)
 	jr z,+
 	ld a,$01		; (les musiques : $01-$4b)
 +
@@ -6393,7 +6393,7 @@ easterJukebox:
 	ld a,(de)
 	pop de
 	cp $4a
-	ld bc,$4cdf
+	ld bc,($4c<<8)|SND_BALLADE_GULL	; (plus loin, la table des sons est finie : le jeu plantait)
 	ret z
 	ld bc,$014b
 	ret

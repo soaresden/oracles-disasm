@@ -997,6 +997,17 @@ createFinPuffAt:
 ;;
 ; Le terrain ($16)
 volley:
+	; En entrant dans la salle : pas de partie. (Link s'endormait avec la Lanterne, ou mourait, en
+	; plein match : au retour, plus de ballon ni de Marine, et il restait colle a la ligne de fond)
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call interactionIncState
+	xor a
+	ld (wBalladeVolleyState),a
+	ret
++
 	ld a,(wBalladeVolleyState)
 	rst_jumpTable
 	.dw @nothing

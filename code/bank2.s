@@ -3283,6 +3283,9 @@ reloadGraphicsOnExitMenu_body:
 	call reloadObjectGfx
 	call loadTilesetData
 	call loadTilesetGraphics
+.ifdef ROM_AGES
+	callab balladeDark.eyesOnExitMenu ; BALLADE: la tuile des yeux (l'etage noir de la Tour)
+.endif
 	call reloadTileMap
 	call fastFadeinFromWhiteToRoom
 	ld a,(wExtraBgPaletteHeader)

@@ -404,6 +404,17 @@ dispelEnemies:
 	ret
 
 ;;
+; Un menu se referme : le decor vient d'etre remis, il efface la tuile des yeux (bank2.s)
+eyesOnExitMenu:
+	call isDark
+	ret z
+loadEyesTile:
+	ld hl,darkEyesGfx
+	ld de,$9391
+	ld bc,:darkEyesGfx
+	jp queueDmaTransfer
+
+;;
 ; Les yeux suivent les ennemis et clignotent
 updateEyes:
 	ld h,d
@@ -412,12 +423,8 @@ updateEyes:
 	or a
 	jr nz,+
 	ld (hl),DARK_EYES_TIME
-	; (la tuile des yeux : le menu l'efface, on la remet à chaque clignement)
 	push de
-	ld hl,darkEyesGfx
-	ld de,$9391
-	ld bc,:darkEyesGfx
-	call queueDmaTransfer
+	call loadEyesTile
 	pop de
 	ld h,d
 	ld l,darkBlink
