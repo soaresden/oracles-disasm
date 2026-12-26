@@ -31,10 +31,10 @@
 	ret
 
 .ORGA $0038
-; Not used as rst $38
-	nop
-	nop
-	nop
+; FR: rst $38 is what the cpu runs when the cartridge RAM is disabled
+	jp frRestoreSram
+
+; End of the interrupts
 	pop hl
 	pop de
 	pop bc
@@ -8411,6 +8411,31 @@ sramBootstrap:
 	call fillBootstrappedSram
 
 	jpfrombank0 init
+
+;;
+; FR: rst $38. The combined game runs code from the cartridge RAM ($a000-$bfff). A write
+; to $0000-$1fff disables it: the original games do that by accident here and there
+; (null object pointer, harmless with their code in ROM), and the combined game crashed:
+; the cpu then reads $ff everywhere in $a000-$bfff, which is "rst $38". So enable the RAM
+; again, and run the instruction which was read as $ff once more.
+frRestoreSram:
+	push af
+	push hl
+	ld a,$0a
+	ld ($1111),a
+
+	; Return address -= 1
+	ld hl,sp+$04
+	ld a,(hl)
+	sub $01
+	ldi (hl),a
+	ld a,(hl)
+	sbc $00
+	ld (hl),a
+
+	pop hl
+	pop af
+	ret
 
 ;;
 ; FR: status bar at the bottom of the screen (OPT_HUD_BOTTOM), like Link's
