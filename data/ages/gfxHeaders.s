@@ -30,7 +30,7 @@
 ; copy the data quickly enough to fit within vblank. If you need to draw stuff while the screen is
 ; on, see the "queueDmaTransfer" function or "data/{game}/uniqueGfxHeaders.s".
 
-.define NUM_GFX_HEADERS $d5 ; BALLADE: +2 (GFXH_FILM, GFXH_TITLE), +12 (menus en français), +8 (noms des donjons 1-8 en français), +3 (les photos de Cocolint), +1 (le Terrier en français)
+.define NUM_GFX_HEADERS $d6 ; BALLADE: +2 (GFXH_FILM, GFXH_TITLE), +12 (menus en français), +8 (noms des donjons 1-8 en français), +3 (les photos de Cocolint), +2 (le Terrier et la Fosse en français)
 
 gfxHeaderTable:
 	.repeat NUM_GFX_HEADERS index COUNT
@@ -198,7 +198,7 @@ m_GfxHeaderStart $18, GFXH_DUNGEON_8_BLURB
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $19, GFXH_DUNGEON_9_BLURB
-	m_GfxHeader gfx_blurb_blacktowerturret, $8c00
+	m_GfxHeader gfx_blurb_fosse, $8c00 ; BALLADE: la Fosse de Bulle (tools/make_blurbs.py ; c'était « Black Tower Turret »)
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $1a, GFXH_DUNGEON_A_BLURB
@@ -1150,6 +1150,7 @@ balladeLangGfxHeaders:
 	.db GFXH_DUNGEON_7_BLURB,		GFXH_DUNGEON_7_BLURB_FR
 	.db GFXH_DUNGEON_8_BLURB,		GFXH_DUNGEON_8_BLURB_FR
 	.db GFXH_DUNGEON_B_BLURB,		GFXH_DUNGEON_B_BLURB_FR
+	.db GFXH_DUNGEON_9_BLURB,		GFXH_DUNGEON_9_BLURB_FR
 	.db $00
 
 ; BALLADE: les photos de Cocolint (code/ages/cutscenes/photos.s, tools/make_photos.py) : les tuiles en
@@ -1179,4 +1180,9 @@ m_GfxHeaderStart $d3, GFXH_PHOTO_3
 ; Carte d'un donjon : le nom du Terrier des Serpents en français (tools/make_blurbs.py)
 m_GfxHeaderStart $d4, GFXH_DUNGEON_B_BLURB_FR
 	m_GfxHeader gfx_blurb_terrier_fr, $8c00
+	m_GfxHeaderEnd
+
+; Et celui de la Fosse de Bulle
+m_GfxHeaderStart $d5, GFXH_DUNGEON_9_BLURB_FR
+	m_GfxHeader gfx_blurb_fosse_fr, $8c00
 	m_GfxHeaderEnd

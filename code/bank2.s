@@ -9179,15 +9179,17 @@ dungeonMapFloorListStartPositions:
 ; b1: Y position at which to draw the Boss symbol in a dungeon (next to the floor indicator)
 dungeonMapSymbolPositions:
 	.ifdef ROM_AGES
+		; BALLADE: la tête du boss devant son étage à nous (nos donjons n'ont pas les étages de ceux
+		; d'Ages) : le Récif 1F, la Forge, la Spirale et le Palais (un seul étage), la Tour 6F
 		.db $50 $00
 		.db $50 $50
 		.db $50 $50
-		.db $50 $58
-		.db $50 $58
 		.db $50 $50
-		.db $50 $00
-		.db $48 $50
-		.db $40 $58
+		.db $50 $50
+		.db $50 $50
+		.db $50 $50
+		.db $48 $48
+		.db $40 $40
 		.db $48 $48
 		.db $48 $48
 		.db $48 $48

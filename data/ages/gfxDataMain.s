@@ -583,3 +583,5 @@
 	m_GfxData gfx_blurb_d8_fr
 	m_GfxData gfx_blurb_terrier
 	m_GfxData gfx_blurb_terrier_fr
+	m_GfxData gfx_blurb_fosse
+	m_GfxData gfx_blurb_fosse_fr
