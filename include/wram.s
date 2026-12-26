@@ -1619,6 +1619,7 @@ wOpenedMenuType: ; $cbcb
 ;  $08: ring linking
 ;  $09: fake reset
 ;  $0a: farore's secret list
+;  $0b: BALLADE: l'écran de la progression
 	db
 
 wMenuLoadState: ; $cbcc

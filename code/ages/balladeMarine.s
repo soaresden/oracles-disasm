@@ -1091,11 +1091,20 @@ finale:
 	ld bc,$f800
 	call objectCreateFloatingMusicNote
 ++
+	; (au bord de la salle : pas dans le mur, elle passe de l'autre côté)
 	ld a,(w1Link.yh)
 	sub $10
+	cp $18
+	jr nc,+
+	ld a,$18
++
 	ld b,a
 	ld a,(w1Link.xh)
 	add $0c
+	cp $d8
+	jr c,+
+	sub $1c
++
 	ld c,a
 	ld l,Interaction.zh
 	ld h,d

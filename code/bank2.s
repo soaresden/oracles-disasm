@@ -3165,6 +3165,11 @@ menuSpecificCode:
 	.dw runGameLinkMenu
 	.dw runFakeReset
 	.dw runSecretListMenu
+	.dw @balladeProgress
+
+; BALLADE: l'écran de la progression (code/ages/cutscenes/generique.s)
+@balladeProgress:
+	jpab balladeGenerique.progress
 
 ;;
 ; Game is fading out just after initial start/select press

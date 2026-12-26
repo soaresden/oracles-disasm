@@ -271,30 +271,19 @@ setPalettes:
 	m_RGB16 $1f $19 $08
 
 ;;
-; BALLADE: la progression (CUTSCENE_BALLADE_PROGRESS ; Denis : « l'écran comme les secrets d'Ages, et ça
-; le dit tout simplement »). Demandée dans le menu (3e page, B) : balladeTracker.s compte, met les
-; nombres dans wTmpcbb6-cbbc (couplets, cœurs, quarts, objets, anneaux, coffres, pour cent) et la
-; case de Link dans wTmpcbbf. Un écran noir : le titre en or, une ligne par sorte (le nombre, son
-; maximum), le total ; A, B ou Start : un fondu au blanc et Link revient où il était (comme les
-; photos). Les libellés : tools/make_credits.py (progressMapFr / En, mêmes tuiles que le générique).
+; BALLADE: la progression (MENU_BALLADE_PROGRESS, un menu du jeu ; Denis : « l'écran comme les secrets
+; d'Ages, et ça te le dit tout simplement »). Demandée dans l'inventaire (3e page, B) : balladeTracker.s
+; compte, garde les nombres dans son objet (var30-36 : couplets, cœurs, quarts, objets, anneaux,
+; coffres, pour cent ; son adresse : wcbaa+1) et ouvre ce menu. Un écran noir : le titre en or, une
+; ligne par sorte (le nombre, son maximum), le total ; A, B ou Start : retour au jeu, comme de
+; l'inventaire. (C'était une cinématique qui finissait par une téléportation sur place : pendant un
+; mini-boss, le combat repartait de zéro, portes déjà fermées, et Link restait figé pour toujours.)
+; Les libellés : tools/make_credits.py (progressMapFr / En, mêmes tuiles que le générique).
 progress:
-	ld a,(wCutsceneState)
-	rst_jumpTable
-	.dw @start
-	.dw @load
-	.dw @wait
-	.dw @back
-	.dw @done
-
-@start:
-	ld hl,wCutsceneState
-	inc (hl)
-	jp fadeoutToBlack
-
-@load:
-	ld a,(wPaletteThread_mode)
+	ld a,(wMenuActiveState)
 	or a
-	ret nz
+	jp nz,@wait
+
 	call disableLcd
 	call clearOam
 	ld hl,creditsTiles
@@ -350,13 +339,17 @@ progress:
 	jr nz,--
 	xor a
 	ld ($ff00+R_VBK),a
-	; les nombres : chaque sorte et son maximum, puis le total
+	; les nombres : chaque sorte et son maximum, puis le total (l'objet de balladeTracker.s)
+	ld a,$01
+	ld ($ff00+R_SVBK),a
 	ld b,$00
 -
 	push bc
+	ld a,(wcbaa+1)
+	ld h,a
 	ld a,b
-	ld hl,wTmpcbb6
-	rst_addAToHl
+	add Interaction.var30
+	ld l,a
 	ld a,(hl)
 	ld e,a
 	ld a,b
@@ -390,7 +383,10 @@ progress:
 	ld a,b
 	cp 6
 	jr c,-
-	ld a,(wTmpcbbc)
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.var36
+	ld a,(hl)
 	ld d,PROGRESS_TOTAL_ROW
 	ld c,PROGRESS_SLASH_COL
 	call drawNumber
@@ -402,51 +398,29 @@ progress:
 	ldh (<hCameraY),a
 	ld (wScreenOffsetX),a
 	ld (wScreenOffsetY),a
-	ld hl,wCutsceneState
+	ld hl,wMenuActiveState
 	inc (hl)
-	jp fadeinFromBlack
+	jp fastFadeinFromWhite
 
 ; Le maximum de chaque sorte (balladeTracker.s)
 @maximums:
 	.db 8, 11, 4, 18, 5, BALLADE_TRACKER_CHESTS
 
-	; A, B ou Start : on revient
+	; A, B ou Start : on revient (comme closeMenu, bank2.s)
 @wait:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
-	; (pendant une cinématique, wGameKeysJustPressed ne bouge pas)
 	ld a,(wKeysJustPressed)
 	and BTN_A | BTN_B | BTN_START
 	ret z
-	ld hl,wCutsceneState
-	inc (hl)
-	jp fadeoutToWhite
-
-@back:
-	ld a,(wPaletteThread_mode)
-	or a
-	ret nz
-	ld hl,wCutsceneState
-	inc (hl)
-	; (la musique de la salle : en y revenant, le jeu ne la relance pas)
-	ld a,(wActiveMusic)
-	call playSound
-	ld a,(wActiveGroup)
-	or $80
-	ld (wWarpDestGroup),a
-	ld a,(wActiveRoom)
-	ld (wWarpDestRoom),a
-	ld a,(wTmpcbbf)
-	ld (wWarpDestPos),a
 	xor a
-	ld (wWarpTransition),a
-	ld a,$03 ; fondu
-	ld (wWarpTransition2),a
-	ret
-
-@done:
-	ret
+	ld (wcbaa+1),a
+	ld hl,wMenuLoadState
+	inc (hl)
+	ld a,SND_CLOSEMENU
+	call playSound
+	jp fastFadeoutToWhite
 
 ;;
 ; Écrit le nombre a (0-199) en chiffres de la police, aligné à droite sur la colonne c, à la rangée

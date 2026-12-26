@@ -74,10 +74,40 @@ towerEnding:
 	ld (wDisabledObjects),a
 	ld (wMenuDisabled),a
 	; Zelda, devant Link (la salle défile : on la met là où il regarde)
+	; Link en bas de l'écran : les textes sont en haut (textbox.s, $48) et la cacheraient ; elle est
+	; alors à côté de lui, de l'autre côté de Marine (à sa droite ; au bord droit, à sa gauche)
+	ldh a,(<hCameraY)
+	ld b,a
 	ld a,(w1Link.yh)
+	ld h,a
+	sub b
+	cp $48
+	jr c,@inFront
+	ld a,h
+	sub $10
+	ld h,a
+	ld a,(w1Link.xh)
+	cp $cc
+	jr c,+
+	sub $14 ; (Marine est à sa gauche : encore plus à gauche)
++
+	sub $14
+	cp $18
+	jr nc,@place
+	add $38 ; (au bord gauche : à droite de Marine)
+	jr @place
+
+@inFront:
+	; (Link tout en haut : elle serait dans le mur ; plus bas que lui, alors)
+	ld a,h
+	cp $40
+	jr nc,+
+	add $50
++
 	sub $28
 	ld h,a
 	ld a,(w1Link.xh)
+@place:
 	ld l,a
 	ld b,$11
 	call createFinObjectAt

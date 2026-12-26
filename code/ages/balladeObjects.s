@@ -4753,6 +4753,13 @@ photoScene:
 	call getThisRoomFlags
 	and $40
 	jp z,interactionDelete
+	; (entré par la porte et non par le lit : elle attend que Link soit près d'elle pour le fouiller)
+	ld a,(w1Link.yh)
+	cp $48
+	ret nc
+	ld a,(w1Link.xh)
+	cp $50
+	ret c
 	call interactionIncState
 	ld a,$91
 	ld (wDisabledObjects),a

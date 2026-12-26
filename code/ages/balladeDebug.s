@@ -400,8 +400,9 @@ debugEntries:
 	.dw debugNone
 	.db $01, $04, $24, $97 ; le hall du Phare Éteint
 	.dw debugNone
-	.db $02, $04, $18, $97 ; le mini-boss (le Ghini géant), avec la Lanterne
-	.dw debugNone
+	.db $02, $04, $16, $47 ; devant le mini-boss (le Ghini géant), avec la Lanterne : deux torches, un bloc à clé. Pas dans sa
+	; salle : son combat attend que la porte par où l'on entre se referme
+	.dw debugPhareSmallKey
 	.db $02, $04, $12, $27 ; sous la porte de Jack, avec la clé du boss
 	.dw debugPhareBossKey
 	.db $03, $01, $7b, $58 ; le cap : l'essence est là, la fin du chapitre 1
@@ -496,8 +497,8 @@ debugEntries:
 	.dw debugTourPrison
 	.db $24, $05, $cc, $87 ; 6F, l'Insomnis (Dark Link vaincu, Marine libre)
 	.dw debugNone
-	.db $ff, $00, $00, $00 ; (la fin : à écrire)
-	.dw debugNone
+	.db $24, $05, $c7, $77 ; le sommet de la tour, Ganon battu : Zelda, le duo, l'épilogue, le générique
+	.dw debugFin
 
 ; Les étapes de l'histoire, dans l'ordre du jeu (chacune finit par DBG_END)
 debugMilestones:
@@ -667,6 +668,18 @@ debugNone:
 ; Link encore prisonnier (Marine en cage, les gardes)
 debugTourPrison:
 	.db DBG_GLOBALFLAG, GLOBALFLAG_BALLADE_PRISON
+	.db DBG_END
+
+; La fin du jeu : l'Insomnis et Ganon battus
+debugFin:
+	.db DBG_ROOMFLAG, $05, $cc, $80
+	.db DBG_ROOMFLAG, $05, $c7, $80
+	.db DBG_END
+
+debugPhareSmallKey:
+	.db DBG_WRITE
+	.dw wDungeonSmallKeys+1
+	.db $01
 	.db DBG_END
 
 debugPhareBossKey:

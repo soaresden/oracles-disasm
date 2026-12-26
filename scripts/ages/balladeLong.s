@@ -98,6 +98,13 @@ marineHumanScript:
 	initcollisions
 	jumpifroomflagset $40, @talk
 
+	; Entré par la porte du Songe (x = $50) sans avoir jamais dormi ici : la scène attend qu'il vienne
+	; lui parler (lancée pendant ses pas d'entrée, elle le posait au lit et il marchait dans le mur)
+	jumpifmemoryeq w1Link.xh, $50, @byDoor
+	scriptjump @reunion
+@byDoor:
+	checkabutton
+@reunion:
 	setdisabledobjectsto91
 	; Link au pied du lit, toujours au même endroit (il sort du lit plus ou moins haut) : le câlin
 	; doit superposer les deux sprites

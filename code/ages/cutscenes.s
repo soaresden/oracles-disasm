@@ -138,12 +138,3 @@ cutscene23:
 	jp nz,applyWarpTransition2
 	jpab balladeGenerique.run
 
-;;
-; BALLADE: CUTSCENE_BALLADE_PROGRESS : l'écran de la progression (code/ages/cutscenes/generique.s) ; il
-; finit par une téléportation sur place
-cutscene24:
-	ld a,(wWarpTransition2)
-	or a
-	jp nz,applyWarpTransition2
-	jpab balladeGenerique.progress
-

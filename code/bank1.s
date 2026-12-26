@@ -3364,6 +3364,12 @@ initializeGame:
 	ld a,PALH_0f
 	call loadPaletteHeader
 
+	; BALLADE: pas de boutique GBA chez nous : ce correctif déplaçait le point de retour quand on
+	; sauvegardait en 1:58 (la corniche du Nid des Vents) ou en 3:fe
+	.ifdef ROM_AGES
+		jr +++
+	.endif
+
 	; This code might be checking if you saved in the advance shop?
 	ldh a,(<hGameboyType)
 	rlca
@@ -3636,7 +3642,6 @@ standardGameState:
 	.dw cutscene21
 	.dw cutscene22 ; BALLADE: les photos de Cocolint
 	.dw cutscene23 ; BALLADE: le générique qui défile
-	.dw cutscene24 ; BALLADE: l'écran de la progression
 .endif
 
 

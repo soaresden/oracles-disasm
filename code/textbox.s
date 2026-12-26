@@ -2560,6 +2560,10 @@ textOptionCode_checkDirectionButtons:
 	ld l,<w7TextboxOptionPositions
 	ld e,l
 ---
+	; BALLADE: huit choix pile (le menu de test) : pas de zéro après le dernier, on lisait plus loin
+	ld a,l
+	cp <w7TextboxOptionPositions+8
+	jr z,@end
 	ld a,(hl)
 	or a
 	jr z,@end
@@ -2613,10 +2617,14 @@ textOptionCode_checkBButton:
 	ld h,d
 	ld l,<w7TextboxOptionPositions
 -
+	; BALLADE: (huit choix pile : voir @updateSelectedTextOption)
+	ld a,l
+	cp <w7TextboxOptionPositions+8
 	ldi a,(hl)
+	jr z,+
 	or a
 	jr nz,-
-
++
 	ld a,l
 	sub <w7TextboxOptionPositions+2
 	ld l,<w7SelectedTextOption

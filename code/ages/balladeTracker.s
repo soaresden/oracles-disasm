@@ -1,7 +1,7 @@
 ; ==================================================================================================
 ; BALLADE: la progression (INTERAC_BALLADE_OBJECT $53, balladeObjects.progressTracker ; Denis : « un tracker pour savoir si on est près des 100 % : quarts de
 ; cœur, anneaux, objets »). Dans le menu, 3e page, B : le menu se ferme et l'écran de la progression
-; s'ouvre (CUTSCENE_BALLADE_PROGRESS ; Denis : « l'écran comme les secrets d'Ages »).
+; s'ouvre (MENU_BALLADE_PROGRESS ; Denis : « l'écran comme les secrets d'Ages »).
 ; - les couplets (les essences, 7, + le 8e, chanté à Zelda à la fin : GLOBALFLAG_BALLADE_FIN) ;
 ; - les cœurs (11 au plus : 3 + 6 réceptacles + 10 quarts, les deux derniers restent des quarts) et les quarts
 ;   du cœur suivant ;
@@ -22,7 +22,6 @@ main:
 	rst_jumpTable
 	.dw @count
 	.dw @second
-	.dw @end
 
 @count:
 	call interactionIncState
@@ -177,32 +176,16 @@ main:
 	call @points
 	call @addPoints
 
-	; L'écran de la progression (CUTSCENE_BALLADE_PROGRESS, cutscenes/generique.s ; Denis : « l'écran
-	; comme les secrets d'Ages ») : les nombres dans wTmpcbb6-cbbc, la case de Link dans wTmpcbbf
-	ld e,Interaction.var30
-	ld hl,wTmpcbb6
-	ld b,7
--
-	ld a,(de)
-	ldi (hl),a
-	inc e
-	dec b
-	jr nz,-
-	ld a,(w1Link.yh)
-	and $f0
-	ld b,a
-	ld a,(w1Link.xh)
-	swap a
-	and $0f
-	or b
-	ld (wTmpcbbf),a
-	ld a,CUTSCENE_BALLADE_PROGRESS
-	ld (wCutsceneTrigger),a
-	jp interactionDelete
+	; L'écran de la progression (MENU_BALLADE_PROGRESS, cutscenes/generique.s ; Denis : « l'écran
+	; comme les secrets d'Ages ») : il lit les nombres ici, var30-36
+	ld a,d
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_PROGRESS
+	jp openMenu
 
+; Le menu est refermé
 @second:
-@end:
-	ret
+	jp interactionDelete
 
 ; a = b * 20 / c (arrondi en dessous)
 @points:
