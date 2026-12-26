@@ -608,6 +608,12 @@ _galeSeedTryToWarpLink:
 	call objectCheckCollidedWithLink
 	jr nc,_galeSeedUpdateAnimationAndCounter
 
+	; FR: nor if Link hasn't visited any seed tree of this game yet (seeds from the
+	; other game): the warp menu looked for one forever (freeze)
+	callab bank2.frCheckSeedTreeVisited
+	dec c
+	jr nz,_galeSeedUpdateAnimationAndCounter
+
 	ld hl,w1Link
 	call objectTakePosition
 	ld e,Item.counter2

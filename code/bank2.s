@@ -7926,6 +7926,39 @@ _mapMenu_drawWarpSites:
 	.db $0c $08 $10 $07
 
 ;;
+; FR: can the gale seed menu open? (see _galeSeedMenu_addOffsetToWarpIndex)
+; @param[out]	c	$01 if at least one of the seed trees of the warp list was visited
+frCheckSeedTreeVisited:
+	ld b,$08
+@next:
+	ld a,b
+	dec a
+	call _getTreeWarpDataIndex
+	ld a,(hl)
+	or a
+	jr z,@notVisited
+	ld c,a
+	ld hl,wPresentRoomFlags
+.ifdef ROM_AGES
+	; Check TILESETFLAG_PAST
+	ld a,(wTilesetFlags)
+	rlca
+	jr nc,+
+	ld hl,wPastRoomFlags
++
+.endif
+	ld a,c
+	rst_addAToHl
+	bit 4,(hl)
+	ld c,$01
+	ret nz
+@notVisited:
+	dec b
+	jr nz,@next
+	ld c,b
+	ret
+
+;;
 ; Returns an entry in the "Tree Warp Data" for the current age.
 ;
 ; @param	a	Entry index
