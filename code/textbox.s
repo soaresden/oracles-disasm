@@ -794,7 +794,15 @@ inventoryTextCode:
 ;;
 ; Initializes text stuff, particularly position variables for the textbox.
 _initTextboxStuff:
-	ld a,(wActiveLanguage)
+	; FR: tight letters, except for the text scrolling in the inventory
+	ld a,(wTextDisplayMode)
+	cp $02
+	ld a,$00
+	jr z,+
+	ld a,(OPT_TIGHT_TEXT)
+	and $01
++
+	ld (w7FrTight),a
 	ld b,a
 	add a
 	add b
@@ -983,39 +991,36 @@ _getTextAddress:
 	ld b,a
 
 ; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1
-	ld a,(wActiveLanguage)
-	add a
-	ld hl,textOffset1Table
-	rst_addDoubleIndex
-	ldi a,(hl)
-	ld e,a
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
+	; FR: the texts for the tight letters have their own split indices
+	ld a,(w7FrTight)
+	or a
+	ld de,(TEXT_OFFSET_SPLIT_INDEX<<8)|TEXT_OFFSET_SPLIT_INDEX_2
+	jr z,+
+	ld de,(TIGHT_TEXT_OFFSET_SPLIT_INDEX<<8)|TIGHT_TEXT_OFFSET_SPLIT_INDEX_2
++
 	ld a,(wTextIndexH)
-	cp TEXT_OFFSET_SPLIT_INDEX
+	ld hl,textOffset1Table
+	cp d
 	jr c,+
 
+; Else, text is relative to TEXT_OFFSET_2
+	ld hl,textOffset2Table
 	; FR: the French text needs a 3rd offset (like the European version).
 	; If wTextIndexH >= TEXT_OFFSET_SPLIT_INDEX_2, text is relative to TEXT_OFFSET_3
-	cp TEXT_OFFSET_SPLIT_INDEX_2
-	jr c,@offset2
-	ld e,:TEXT_OFFSET_3
-	ld hl,TEXT_OFFSET_3&$3fff
-	jr +
-
-; Else, text is relative to TEXT_OFFSET_2
-@offset2:
-	ld a,(wActiveLanguage)
+	cp e
+	jr c,+
+	ld hl,textOffset3Table
++
+	; FR: 2nd entry of each table = texts for the tight letters
+	ld a,(w7FrTight)
 	add a
-	ld hl,textOffset2Table
 	rst_addDoubleIndex
 	ldi a,(hl)
 	ld e,a
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
-+
+
 	ld a,e
 	add $04
 	add hl,bc
@@ -1038,50 +1043,29 @@ textOffset1Table:
 	.db :TEXT_OFFSET_1
 	.dw TEXT_OFFSET_1&$3fff
 	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
+	.db :TEXT_OFFSET_T1
+	.dw TEXT_OFFSET_T1&$3fff
 	.db 0
 
 textOffset2Table:
 	.db :TEXT_OFFSET_2
 	.dw TEXT_OFFSET_2&$3fff
 	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_2&$3fff
+	.db :TEXT_OFFSET_T2
+	.dw TEXT_OFFSET_T2&$3fff
 	.db 0
-; These seem to be corrupted. Only the first entry is used anyway, though.
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
+
+textOffset3Table:
+	.db :TEXT_OFFSET_3
+	.dw TEXT_OFFSET_3&$3fff
 	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
+	.db :TEXT_OFFSET_T3
+	.dw TEXT_OFFSET_T3&$3fff
 	.db 0
 
 textTableTable:
 	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
+	Pointer3Byte textTableTGT
 
 ;;
 ; This peeks at the text to check if the next command is something particular.
@@ -1171,6 +1155,9 @@ _drawLineOfText:
 	call _clearTextGfxBuffer
 	call _clearLineTextBuffer
 	pop hl
+	xor a
+	ld (w7FrPen),a
+	ld (w7FrInk),a
 	ld bc,w7TextGfxBuffer
 --
 	call _readByteFromW7ActiveBankAndIncHl
@@ -1186,8 +1173,7 @@ _drawLineOfText:
 
 	jr ++
 +
-	call _setLineTextBuffers
-	call retrieveTextCharacter
+	call _frDrawCharacter
 	jr --
 ++
 	pop de
@@ -1202,7 +1188,55 @@ _drawLineOfText:
 	ret
 
 ;;
+; FR: draws a character of a textbox (tight letters or original ones).
+; @param	a	Character
+; @param	de	Address in w7LineTextBuffer (not used with the tight letters)
+; @param	bc	Address in w7TextGfxBuffer (same)
+_frDrawCharacter:
+	push hl
+	ld hl,w7FrTight
+	bit 0,(hl)
+	jr nz,@tight
+	pop hl
+	call _setLineTextBuffers
+	jp retrieveTextCharacter
+
+@tight:
+	ld l,<w7FrChar
+	ld (hl),a
+	push de
+	push bc
+	callab frTightDrawCharacter
+	pop bc
+	pop de
+	pop hl
+	ret
+
+;;
+; FR: tight letters: next free tile, for the symbols and the cursor of the choices.
+; Nothing changes with the original letters.
+; @param[out]	de	Address in w7LineTextBuffer
+; @param[out]	bc	Address in w7TextGfxBuffer
+_frNextTile:
+	push af
+	ld a,(w7FrTight)
+	or a
+	jr z,+
+	push hl
+	callab frTightNextTile
+	pop hl
++
+	pop af
+	ret
+
+;;
 _clearTextGfxBuffer:
+	ld a,(w7FrTight)
+	or a
+	jr z,+
+	callab frTightClearBuffer
+	ret
++
 	ld hl,w7TextGfxBuffer
 	ld bc,$0200
 	ld a,$ff
@@ -2713,6 +2747,7 @@ _handleTextControlCode:
 	ld a,b
 ++
 	pop bc
+	call _frNextTile
 	push af
 	ld a,$06
 	call _setLineTextBuffers
@@ -2864,8 +2899,7 @@ _handleTextControlCode:
 	or a
 	jr z,+
 
-	call _setLineTextBuffers
-	call retrieveTextCharacter
+	call _frDrawCharacter
 	jr --
 +
 	pop hl
@@ -3051,13 +3085,17 @@ _textControlCodeC_1:
 
 @drawDigit:
 	add $30
-	call _setLineTextBuffers
-	jp retrieveTextCharacter
+	jp _frDrawCharacter
 
 ;;
 ; An option is presented, ie. yes/no. This command marks a possible position
 ; for the cursor.
 _textControlCodeC_2:
+	pop hl
+	pop bc
+	call _frNextTile
+	push bc
+	push hl
 	call @getNextTextboxOptionPosition
 	ld a,(w7d0c1)
 	or $04

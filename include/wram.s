@@ -3642,6 +3642,12 @@ w6Filler2:			dsb $550	; $d700
 .define w7TextTableAddr $d0f0
 .define w7TextTableBank $d0f2
 
+; FR: tight letters (code/crossworldTightText.s)
+.define w7FrTight	$d0f3	; 1 = on for this textbox (index of the text table)
+.define w7FrPen		$d0f4	; Position of the next character in the line (pixels)
+.define w7FrInk		$d0f5	; Position after the last character that isn't a space
+.define w7FrChar	$d0f6
+
 ; How big is this?
 .define w7TextboxAttributes	$d100
 

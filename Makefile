@@ -148,7 +148,7 @@ cartgfxfiles: $(GFXFILES) $(ROOMLAYOUTFILES) $(GAMEDATAFILES)
 build/audio.o: $(AUDIO_FILES)
 build/*.o: $(COMMON_INCLUDE_FILES) Makefile
 
-build/$(GAME).o: $(GAME).s build/textData.s build/textDefines.s Makefile | build
+build/$(GAME).o: $(GAME).s build/textData.s build/textDefines.s build/textDataTight.s Makefile | build
 	$(CC) -o $@ $(CFLAGS) $<
 
 build/%.o: code/%.s | build
@@ -295,6 +295,16 @@ build/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/pars
 build/textDefines.s: build/textData.s
 
 endif
+
+
+# FR: tight letters: font, widths, texts with other line breaks
+build/frTightFont.bin: build/gfx/gfx_font.bin tools/build/tightText.py | build
+	@$(PYTHON) tools/build/tightText.py font $< build/frTightFont.bin build/frTightWidths.bin build/frTightShifts.bin
+
+build/textDataTight.s: build/textData.s build/frTightFont.bin tools/build/tightText.py
+	@echo "Compressing text (tight letters)..."
+	@$(PYTHON) tools/build/tightText.py wrap build/gfx/gfx_font.bin text/$(GAME)/text.yaml build/textTight.yaml
+	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml build/textTight.yaml $@ $$((0x180000)) --tight
 
 
 build/data: | build

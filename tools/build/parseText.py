@@ -32,12 +32,16 @@ startAddress = int(sys.argv[argIndex])
 argIndex+=1
 
 useVwf = False
+tight = False
 
 while len(sys.argv) > argIndex:
     s = sys.argv[argIndex]
     argIndex+=1
     if s == '--vwf':
         useVwf = True
+    # FR: 2nd copy of the texts (see tightText.py): other labels, same names
+    if s == '--tight':
+        tight = True
 
 
 
@@ -315,6 +319,8 @@ def parseTextFile(textFile, isDictionary):
                 state = TextState()
 
                 def addWidth(state, w):
+                    if tight:   # FR: the lines are already wrapped (tightText.py)
+                        return
                     oldWidth = state.lineWidth
                     state.lineWidth += w
                     if state.lineWidth > MAX_LINE_WIDTH:
@@ -726,6 +732,15 @@ while i < numGroups:
 
 # Begin generating output
 outFile = open(outFilename, 'w')
+if tight:
+    class TightFile:
+        def write(self, s, f=outFile):
+            f.write(s.replace('_ADDR', '_TADDR').replace('textTableENG', 'textTableTGT')
+                    .replace('TEXT_OFFSET_', 'TEXT_OFFSET_T').replace('TEXT_END', 'TEXT_TIGHT_END'))
+
+        def close(self, f=outFile):
+            f.close()
+    outFile = TightFile()
 
 address = (startAddress%0x4000)+0x4000
 bank = startAddress//0x4000
@@ -736,13 +751,14 @@ textOffset3 = groupDict[textOffsetSplitIndex2].textStructs[0] if textOffsetSplit
 
 # Print defines
 
-definesFile = open('build/textDefines.s', 'w')
+definesFile = open('build/textDefines%s.s' % ('Tight' if tight else ''), 'w')
+prefix = '.define ' + ('TIGHT_' if tight else '')
 
-definesFile.write('.define TEXT_OFFSET_SPLIT_INDEX ' + wlahex(textOffsetSplitIndex, 2) + '\n')
-definesFile.write('.define TEXT_OFFSET_SPLIT_INDEX_2 ' + wlahex(textOffsetSplitIndex2, 2) + '\n\n')
+definesFile.write(prefix + 'TEXT_OFFSET_SPLIT_INDEX ' + wlahex(textOffsetSplitIndex, 2) + '\n')
+definesFile.write(prefix + 'TEXT_OFFSET_SPLIT_INDEX_2 ' + wlahex(textOffsetSplitIndex2, 2) + '\n\n')
 
 for group in groupDict.values():
-    if group.index >= 4:
+    if group.index >= 4 and not tight:
         for textStruct in group.textStructs:
             for i in range(len(textStruct.names)):
                 fullIndex = ((textStruct.getGroupIndex() - 4) << 8) | textStruct.indices[i]

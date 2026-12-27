@@ -31,6 +31,8 @@
 .define OPT_DOORS_LATER			$3ffd	; 0 = open from the start, 1 = once the first game is finished
 					; (always open in the linked game). Original games: 0, then 1.
 
+.define OPT_TIGHT_TEXT			$3fef	; the table grows downwards from here (7 bytes)
+
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)
 .define FR_TRACKER_MARK			$ff

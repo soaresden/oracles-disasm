@@ -9,7 +9,8 @@
 
 	.ASC "ZOCFROPT"		; signature the patcher looks for
 	.db $01			; table version
-	.dsb 7 $00
+	.dsb 6 $00
+	.db $00	; OPT_TIGHT_TEXT (original letters)
 
 ; Default values (all on, except: bottom status bar (top by default), map
 ; markers and map hearts (no spoilers), Advance shop on)

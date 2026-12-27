@@ -1,0 +1,337 @@
+; FR: tight letters (OPT_TIGHT_TEXT). In the dialogues, each letter takes its own
+; width instead of 8 pixels, and the texts are wrapped again to fill the lines.
+;
+; - tools/build/tightText.py makes the font (letters moved to the left, 1 = ink),
+;   the widths, and a second copy of the texts with other line breaks. The widths
+;   it computes must match this code.
+; - code/textbox.s calls these functions when w7FrTight is set (textboxes only:
+;   the scrolling text of the inventory keeps the original letters and texts).
+;
+; The textbox still shows its lines tile by tile: the buffers w7LineTextBuffer and
+; the next ones have one entry per tile, whatever is drawn in it.
+
+; See tightText.py
+.define FR_THIN_SPACE $9e	; 1 pixel
+.define FR_WIDE_SPACE $9f	; 8 pixels
+
+;;
+; Draws the character [w7FrChar] at [w7FrPen] and moves the pen. Wram bank 7.
+frTightDrawCharacter:
+	ld a,(w7FrPen)
+	cp $80
+	ret nc
+
+	ld a,(w7FrChar)
+	ld hl,frTightWidths
+	rst_addAToHl
+	ld a,(hl)
+	ldh (<hFF8C),a
+
+	ld a,(w7FrChar)
+	cp $20
+	jr z,@space
+	cp FR_WIDE_SPACE
+	jr z,@space
+	cp FR_THIN_SPACE
+	jr nz,@letter
+
+@space:
+	ld a,$20
+	ld (w7FrChar),a
+	ld a,(w7FrPen)
+	call frTightMarkTile
+	ld hl,w7FrPen
+	ldh a,(<hFF8C)
+	add (hl)
+	ld (hl),a
+	ret
+
+@letter:
+	; The tile was started with another palette: go to the next one
+	ld a,(w7FrPen)
+	and $07
+	jr z,@draw
+	ld a,(w7FrPen)
+	call frTightGetTile
+	ld a,(hl)
+	or a
+	jr z,@draw
+	cp $20
+	jr z,@draw
+	set 4,l ; w7LineAttributesBuffer
+	ld a,(w7TextAttribute)
+	cp (hl)
+	jr z,@draw
+	call frTightAlign
+	ld a,(w7FrPen)
+	cp $80
+	ret nc
+
+@draw:
+	call frTightDrawLetter
+
+	; Tiles used by this letter: from the first to the last pixel (the width
+	; includes the space after the letter, except when it's 8 pixels wide)
+	ld a,(w7FrPen)
+	call frTightMarkTile
+	ldh a,(<hFF8C)
+	cp $08
+	jr z,+
+	dec a
++
+	dec a
+	ld hl,w7FrPen
+	add (hl)
+	bit 7,a
+	jr nz,+
+	ld b,a
+	xor (hl)
+	and $78
+	ld a,b
+	call nz,frTightMarkTile
++
+
+	ld hl,w7FrPen
+	ldh a,(<hFF8C)
+	add (hl)
+	ldi (hl),a
+	ld (hl),a ; w7FrInk
+	ret
+
+;;
+; Moves the pen to the next free tile, and past it (for what takes a whole tile).
+; @param[out]	de	Address of this tile in w7LineTextBuffer
+; @param[out]	bc	Address of this tile in w7TextGfxBuffer
+frTightNextTile:
+	call frTightAlign
+	ld a,(w7FrPen)
+	cp $80
+	jr c,+
+	ld a,$78
++
+	push af
+	add $08
+	ld hl,w7FrPen
+	ldi (hl),a
+	ld (hl),a ; w7FrInk
+	pop af
+
+	push af
+	call frTightGetTile
+	ld d,h
+	ld e,l
+	pop af
+	add a
+	add a
+	ld c,a
+	ld a,>w7TextGfxBuffer
+	adc $00
+	ld b,a
+	ret
+
+;;
+; Moves the pen to the start of a tile. Keeps at least 2 pixels if there was a space.
+frTightAlign:
+	ld a,(w7FrPen)
+	and $07
+	ret z
+
+	; The tile of the pen may be skipped: it must not stay empty (0 = end of the line)
+	ld hl,w7FrChar
+	ld a,(hl)
+	push af
+	ld (hl),$20
+	ld a,(w7FrPen)
+	bit 7,a
+	call z,frTightMarkTile
+	pop af
+	ld (w7FrChar),a
+
+	ld hl,w7FrPen
+	ldi a,(hl)
+	ld b,a
+	ldd a,(hl) ; w7FrInk
+	ld c,$07
+	cp b
+	jr z,+
+	ld c,$09
++
+	add c
+	and $f8
+	ld (hl),a
+	ret
+
+;;
+; @param	a	Position in pixels
+; @param[out]	hl	Address of this tile in w7LineTextBuffer
+frTightGetTile:
+	rrca
+	rrca
+	rrca
+	and $0f
+	ld l,a
+	ld h,>w7LineTextBuffer
+	ret
+
+;;
+; Sets the values of a tile in the line buffers, like _setLineTextBuffers.
+; @param	a	Position in pixels
+frTightMarkTile:
+	call frTightGetTile
+	ld a,(hl)
+	or a
+	jr nz,@used
+
+	set 6,l ; w7LineSoundEffectsBuffer
+	ld (hl),a
+	res 6,l
+	jr @write
+
+@used:
+	; A letter replaces a space, and nothing else
+	cp $20
+	jr nz,@soundEffect
+	ld a,(w7FrChar)
+	cp $20
+	jr z,@soundEffect
+
+@write:
+	ld a,(w7FrChar)
+	ld (hl),a
+	set 4,l ; w7LineAttributesBuffer
+	ld a,(w7TextAttribute)
+	ld (hl),a
+	res 4,l
+	set 5,l ; w7LineDelaysBuffer
+	ld a,(w7CharacterDisplayLength)
+	ld (hl),a
+	set 4,l ; w7LineSoundsBuffer
+	ld a,(w7TextSound)
+	ld (hl),a
+	ld a,l
+	and $0f
+	ld l,a
+
+@soundEffect:
+	ld a,(w7SoundEffect)
+	or a
+	ret z
+	set 6,l
+	ld (hl),a
+	xor a
+	ld (w7SoundEffect),a
+	ret
+
+;;
+; Draws the letter over the graphics of the line (background color: 3).
+frTightDrawLetter:
+	; hFF8D: bit 0 = the letter clears the first bitplane, bit 1 = the second one
+	; (see retrieveTextCharacter: color 0 = both, 1 = second, 2 = first)
+	ld a,(w7FrChar)
+	cp $14 ; the heart is always red
+	ld a,$02
+	jr z,+
+	ld a,(wTextGfxColorIndex)
+	and $0f
+	ld b,$03
+	jr z,++
+	dec a
+	ld b,$02
+	jr z,++
+	ld b,$01
+++
+	ld a,b
++
+	ldh (<hFF8D),a
+
+	; de = letter
+	ld a,(w7FrChar)
+	call multiplyABy16
+	ld hl,frTightFont
+	add hl,bc
+	ld d,h
+	ld e,l
+
+	; h = table for this position in the tile
+	ld a,(w7FrPen)
+	and $07
+	add a
+	add >frTightShifts
+	ld h,a
+
+	; bc = tile
+	ld a,(w7FrPen)
+	and $78
+	add a
+	add a
+	ld c,a
+	ld a,>w7TextGfxBuffer
+	adc $00
+	ld b,a
+	call @drawTile
+
+	; Next tile (there is none after the 16th)
+	ld a,(w7FrPen)
+	and $07
+	ld l,a
+	ldh a,(<hFF8C)
+	add l
+	cp $09
+	ret c
+	ld a,(w7FrPen)
+	cp $78
+	ret nc
+	inc h
+	ld a,c
+	add $20
+	ld c,a
+	jr nc,@drawTile
+	inc b
+
+;;
+; @param	bc	Tile (unchanged)
+; @param	de	Letter (unchanged)
+; @param	h	Table (unchanged)
+@drawTile:
+	ldh a,(<hFF8D)
+	rrca
+	call c,@drawBitplane
+	ldh a,(<hFF8D)
+	bit 1,a
+	ret z
+	inc c
+	call @drawBitplane
+	dec c
+	ret
+
+@drawBitplane:
+	; Unrolled: a whole line must be drawn in the same frame
+	push bc
+	push de
+	.rept 16
+		ld a,(de)
+		inc e
+		ld l,a
+		ld a,(bc)
+		and (hl)
+		ld (bc),a
+		inc c
+		inc c
+	.endr
+	pop de
+	pop bc
+	ret
+
+;;
+; Same as _clearTextGfxBuffer, faster.
+frTightClearBuffer:
+	ld hl,w7TextGfxBuffer
+	ld a,$ff
+	ld b,$20
+-
+	.rept 16
+		ldi (hl),a
+	.endr
+	dec b
+	jr nz,-
+	ret
