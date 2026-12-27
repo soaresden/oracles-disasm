@@ -105,3 +105,32 @@
 .define FR_FARORE_MAP_GROUP		$00
 .define FR_FARORE_MAP_ROOM		$c9
 .endif
+
+; FR: body of a function: does Link have this ring already, appraised or not? There is one
+; copy in each bank that needs it. bc, de and hl are preserved.
+; @param	a	Ring
+; @param[out]	zflag	nz if he does
+.macro m_FrCheckHasRing
+	push hl
+	push bc
+	ld b,a
+	ld hl,wRingsObtained
+	call checkFlag
+	jr nz,++
+	ld hl,wUnappraisedRings
+	ld c,$40
+-
+	ldi a,(hl)
+	xor b
+	and $bf ; bit 6: not appraised; bit 7: empty slot
+	jr z,+
+	dec c
+	jr nz,-
+	jr ++
++
+	inc a
+++
+	pop bc
+	pop hl
+	ret
+.endm

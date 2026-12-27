@@ -9418,6 +9418,7 @@ _ringMenu_unappraisedRings_state1:
 	or a
 	jr nz,_ringMenu_state1_restart
 
+_frRingMenu_appraiseSelectedRing: ; FR
 	; First time appraising, it's free
 	call _ringMenu_checkObtainedRingBox
 	jr z,++
@@ -9433,6 +9434,11 @@ _ringMenu_unappraisedRings_state1:
 	ld hl,wNumRingsAppraised
 	call incHlRefWithCap
 
+	; FR: no name and no description for a ring that Link has already (OPT_LESS_GRIND)
+	call _frRingMenu_checkKnownRing
+	ld a,$03
+	jr nz,@setSubmenuState
+
 	; Get the text to display for this ring's name
 	call _ringMenu_getUnappraisedRingIndex
 	res 6,(hl)
@@ -9444,6 +9450,7 @@ _ringMenu_unappraisedRings_state1:
 	call _ringMenu_showExitableText
 
 	ld a,$02
+@setSubmenuState:
 	ld (wSubmenuState),a
 
 	call _ringMenu_drawUnappraisedRings
@@ -9505,6 +9512,7 @@ _ringMenu_unappraisedRings_state3:
 	jp z,_closeMenu
 
 	ld a,40 ; Wait 40 frames after the next textbox closes
+	call _frRingMenu_getDelay
 	ld (wRingMenu.textDelayCounter2),a
 
 	ld a,$04
@@ -9532,8 +9540,7 @@ _ringMenu_unappraisedRings_state4:
 	call _ringMenu_drawUnappraisedRings
 	call _ringMenu_copyTilemapToVram
 
-	ld a,(wNumRingsAppraised)
-	cp 100
+	call _frRingMenu_check100thRing
 	jr nz,@not100th
 
 	; 100th ring
@@ -9546,7 +9553,7 @@ _ringMenu_unappraisedRings_state4:
 	; If we still have some rings left, go back to state 0
 	ld a,(wNumUnappraisedRingsBcd)
 	or a
-	jp nz,_ringMenu_state1_restart
+	jp nz,_frRingMenu_nextRing
 
 	; Otherwise, proceed to exit the ring menu.
 	ld b,<TX_3002 ; "I've appraised all your rings"
@@ -9574,6 +9581,101 @@ _ringMenu_showExitableText:
 	ld a,TEXTBOXFLAG_NOCOLORS | TEXTBOXFLAG_DONTCHECKPOSITION
 	ld (wTextboxFlags),a
 	jp showText
+
+;;
+; FR: quick appraisal (OPT_LESS_GRIND): after the first ring, all the other rings are
+; appraised one after the other. Hold B to stop. Link's duplicates are bought without
+; comment, and the ring for 100 appraised rings is given for 50.
+
+;;
+; Appraise the next ring on the list, or go back to the choice.
+_frRingMenu_nextRing:
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jp z,_ringMenu_state1_restart
+	ld a,(wKeysPressed)
+	bit BTN_BIT_B,a
+	jp nz,_ringMenu_state1_restart
+
+	ld hl,wUnappraisedRings
+	ld b,$00
+-
+	ldi a,(hl)
+	inc a
+	jr nz,+
+	inc b
+	jr -
++
+	ld a,b
+	ld (wRingMenu.selectedRing),a
+	and $0f
+	ld (wRingMenu.ringListCursorIndex),a
+	ld a,b
+	swap a
+	and $0f
+	ld (wRingMenu.page),a
+	call _ringMenu_drawUnappraisedRings
+	call _ringMenu_copyTilemapToVram
+	jp _frRingMenu_appraiseSelectedRing
+
+;;
+; @param[out]	zflag	nz if only the refund must be shown for this ring
+_frRingMenu_checkKnownRing:
+	ld a,(OPT_LESS_GRIND)
+	or a
+	ret z
+	call _ringMenu_getUnappraisedRingIndex
+	res 6,(hl)
+	ld a,(hl)
+	ld hl,wRingsObtained
+	call checkFlag
+	ret nz
+	; The same text can be shown again after this ring's name and description
+	ld a,$ff
+	ld (wRingMenu.descriptionTextIndex),a
+	xor a
+	ret
+
+;;
+; @param	a	Delay after the last text
+; @param	b	Low byte of this text
+; @param[out]	a	Shorter delay with OPT_LESS_GRIND
+_frRingMenu_getDelay:
+	ld c,a
+	ld a,(OPT_LESS_GRIND)
+	or a
+	ld a,c
+	ret z
+	ld a,b
+	cp <TX_3007
+	ld a,10
+	ret z
+	ld a,30
+	ret
+
+;;
+; @param[out]	zflag	z if Link gets the ring for 100 appraised rings
+_frRingMenu_check100thRing:
+	ld a,(wNumRingsAppraised)
+	ld b,a
+	ld a,(OPT_LESS_GRIND)
+	or a
+	ld a,b
+	jr nz,+
+	cp 100
+	ret
++
+	cp 50
+	jr c,+
+	ld a,HUNDREDTH_RING
+	jp @checkHasRing
++
+	ld a,$01
+	or a
+	ret
+
+@checkHasRing:
+	m_FrCheckHasRing
 
 ;;
 ; State 5: exit ring menu after a delay.

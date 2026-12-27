@@ -965,6 +965,15 @@ linkedNpc_calcLowTextIndex:
 subrosian_checkSignsDestroyed:
 	ld a,(wTotalSignsDestroyed)
 	ld b,a
+	; FR: each sign counts twice with OPT_LESS_GRIND (ring for 50 signs)
+	ld a,(OPT_LESS_GRIND)
+	or a
+	ld a,b
+	jr z,+
+	add a
+	jr nc,+
+	ld a,$ff
++
 	or a
 	ld c,0
 	jr z,+

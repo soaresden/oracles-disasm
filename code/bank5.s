@@ -9520,6 +9520,14 @@ _mapleSpawnItemDrops:
 @nextMapleItem:
 	ld e,SpecialObject.var03 ; If var03 is 0, rarer items will be dropped
 	ld a,(de)
+	; FR: 4 times more heart pieces with OPT_LESS_GRIND
+	or a
+	jr nz,+
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,+
+	ld a,$02
++
 	ld hl,_maple_itemDropDistributionTable
 	rst_addDoubleIndex
 	ldi a,(hl)
@@ -9642,10 +9650,15 @@ _mapleSpawnItemDrops:
 _maple_itemDropDistributionTable: ; Probabilities that Maple will drop something
 	.dw @rareItems
 	.dw @standardItems
+	.dw @frRareItems
 
 @rareItems:
 	.db $14 $0e $0e $1e $20 $00 $00 $00
 	.db $00 $00 $28 $2e $28 $14
+
+@frRareItems: ; FR: OPT_LESS_GRIND ($50 instead of $14 for the heart piece)
+	.db $50 $0e $0e $1e $20 $00 $00 $00
+	.db $00 $00 $18 $1b $17 $0c
 
 @standardItems:
 	.db $00 $02 $04 $08 $0a $00 $00 $00
@@ -9733,6 +9746,11 @@ _mapleDecideItemToCollect:
 ; Search for item IDs 0-4 first
 
 	ld b,$00
+	; FR: with OPT_LESS_GRIND, Maple takes the heart piece after the items 1-4
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,@idLoop1
+	inc b
 
 @idLoop1
 	ldhl FIRST_PART_INDEX, Part.enabled
@@ -9762,10 +9780,23 @@ _mapleDecideItemToCollect:
 	cp LAST_PART_INDEX+1
 	jr c,@partLoop1
 
+	; FR: order 1, 2, 3, 4, 0 with OPT_LESS_GRIND
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,+
+	ld a,b
+	or a
+	jr z,++
+	cp $04
+	jr c,+
+	ld b,$00
+	jr @idLoop1
++
 	inc b
 	ld a,b
 	cp $05
 	jr c,@idLoop1
+++
 
 ; Now search for item IDs $05-$0d
 

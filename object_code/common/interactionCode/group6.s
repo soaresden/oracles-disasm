@@ -968,8 +968,24 @@ interactionCodeb6:
 	add c
 
 	rst_addAToHl
+	push hl
 	call getRandomIndexFromProbabilityDistribution
+	pop hl
 
+	; FR: a second try to get the heart piece (OPT_LESS_GRIND: twice as likely)
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,+
+	ld a,b
+	or a ; GASHATREASURE_HEART_PIECE
+	jr z,+
+	ld c,b
+	call getRandomIndexFromProbabilityDistribution
+	ld a,b
+	or a
+	jr z,+
+	ld b,c
++
 	; If it would be a potion, but he has one already, just refill his health
 	ld a,b
 	cp GASHATREASURE_POTION

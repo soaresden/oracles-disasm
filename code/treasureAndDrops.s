@@ -390,7 +390,17 @@ giveTreasure_body:
 	ld h,d
 	ld l,<wTotalRupeesCollected
 	call addDecimalToHlRef
-	jr nc,++
+	jr c,+
+	; FR: 5000 rupees are enough with OPT_LESS_GRIND
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,++
+	ld h,d
+	ld l,<wTotalRupeesCollected+1
+	ld a,(hl)
+	cp $50
+	jr c,++
++
 	ld a,GLOBALFLAG_10000_RUPEES_COLLECTED
 	call setGlobalFlag
 
@@ -890,6 +900,63 @@ checkItemDropAvailable_body:
 ; Each tier has 8 ring types (except for the last one, which only has 2). Some have
 ; repeated rings in order to fill that list.
 ;
+;
+; FR: body of getRandomRingOfGivenTier.
+; OPT_LESS_GRIND: if Link already has the chosen ring, takes the next one in the tier that
+; he doesn't have (if there is one).
+; @param	c	Ring tier
+; @param[out]	c	Ring
+frGetRandomRing:
+	ld b,$01
+	ld a,c
+	cp $04
+	jr z,+
+	ld b,$07
++
+	ld hl,ringTierTable
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+
+	call getRandomNumber
+	and b
+	ld c,a
+
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,@end
+	push de
+	ld d,c
+@next:
+	call @getRing
+	call @checkHasRing
+	jr z,@found
+	ld a,c
+	inc a
+	and b
+	ld c,a
+	cp d
+	jr nz,@next
+@found:
+	pop de
+@end:
+	call @getRing
+	ld c,a
+	ld b,$00
+	ret
+
+@getRing:
+	push hl
+	ld a,c
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	ret
+
+@checkHasRing:
+	m_FrCheckHasRing
+
 ringTierTable:
 	.dw @tier0
 	.dw @tier1

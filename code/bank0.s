@@ -5414,24 +5414,8 @@ getRandomRingOfGivenTier:
 	ld a,:bank3f.ringTierTable
 	setrombank
 
-	ld b,$01
-	ld a,c
-	cp $04
-	jr z,+
-	ld b,$07
-+
-	call ldhl_bank3f_ringTierTable
-	rst_addDoubleIndex
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-
-	call getRandomNumber
-	and b
-	ld c,a
-	ld b,$00
-	add hl,bc
-	ld c,(hl)
+	; FR: the rest of the function moved to bank 3f
+	call bank3f_frGetRandomRing_caller
 
 	pop af
 	setrombank
@@ -9507,9 +9491,9 @@ ldhl_wStatusBarNeedsRefresh:
 	ld hl,wStatusBarNeedsRefresh
 	ret
 
-ldhl_bank3f_ringTierTable:
-	ld hl,bank3f.ringTierTable
-	ret
+bank3f_frGetRandomRing_caller: ; FR: was "ldhl_bank3f_ringTierTable" (same size)
+	jp bank3f.frGetRandomRing
+	nop
 
 ldhl_wGashaMaturity:
 	ld hl,wGashaMaturity

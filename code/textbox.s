@@ -967,9 +967,50 @@ _initTextboxStuff:
 	.dw $0020 $00a0 $0140 $0180 $0160 $00c0 $0060
 
 ;;
+; FR: with OPT_LESS_GRIND, the texts about the rings to earn have other numbers. The texts
+; "TX_xxxx_LESS" are made by fr/make_fr_text.py from the original ones.
+_frGetLessGrindText:
+	ld a,(OPT_LESS_GRIND)
+	or a
+	ret z
+	ld hl,@texts
+@next:
+	ldi a,(hl)
+	or a
+	ret z
+	ld b,a
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld e,a
+	ld a,(wTextIndexH)
+	cp b
+	jr nz,@next
+	ld a,(wTextIndexL)
+	cp c
+	jr nz,@next
+	ld a,e
+	ld (wTextIndexL),a
+	ret
+
+@texts:
+	.db >TX_3037+4, <TX_3037, <TX_3037_LESS ; 10,000 rupees
+	.db >TX_3038+4, <TX_3038, <TX_3038_LESS ; 100 rings
+	.db >TX_30b5+4, <TX_30b5, <TX_30b5_LESS
+	.db >TX_30b7+4, <TX_30b7, <TX_30b7_LESS ; 100 signs
+	.db >TX_30b8+4, <TX_30b8, <TX_30b8_LESS
+.ifdef ROM_AGES
+	.db >TX_5435+4, <TX_5435, <TX_5435_LESS
+	.db >TX_5437+4, <TX_5437, <TX_5437_LESS
+	.db >TX_5438+4, <TX_5438, <TX_5438_LESS
+.endif
+	.db $00
+
+;;
 ; Gets address of the text index in hl, stores bank number in [w7ActiveBank]
 _getTextAddress:
 	push de
+	call _frGetLessGrindText
 	ld a,(w7TextTableAddr)
 	ld l,a
 	ld a,(w7TextTableAddr+1)

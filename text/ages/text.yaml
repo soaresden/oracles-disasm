@@ -6062,7 +6062,7 @@ groups:
       va changer de
       boulot.
       \jump(TX_0e0f)
-    null_terminator: false
+    null_terminator: true
   - name: TX_0e0e
     index: 0x0e
     text: Bienvenue.\n
@@ -15018,6 +15018,40 @@ groups:
     text: |-
       \call(0xfd)
       \call(0xfc)
+  - name: TX_3037_LESS
+    index: auto
+    text: |-
+      \call(TX_3034)\stop
+      Tu as ramass\xa6
+      5.000 Rubis!
+      \jump(TX_3035)
+    null_terminator: false
+  - name: TX_3038_LESS
+    index: auto
+    text: |-
+      \call(TX_3034)\stop
+      Tu as fait
+      \xa6valuer 50
+      anneaux!
+      \col(3)Vasu\col(0) t'aime
+      bien!
+      \jump(TX_3035)
+    null_terminator: false
+  - name: TX_30b5_LESS
+    index: auto
+    text: |-
+      5.000 Rubis
+      ramass\xa6s
+  - name: TX_30b7_LESS
+    index: auto
+    text: |-
+      50 pancartes
+      cass\xa6es
+  - name: TX_30b8_LESS
+    index: auto
+    text: |-
+      50 anneaux
+      \xa6valu\xa6s
 - group: 0x31
   data:
   - name: TX_3100
@@ -19563,6 +19597,21 @@ groups:
   - name: TX_5440
     index: 0x40
     text: ''
+  - name: TX_5435_LESS
+    index: auto
+    text: |-
+      5,000 Rubis
+      ramass\xa6es
+  - name: TX_5437_LESS
+    index: auto
+    text: |-
+      50 pancartes
+      cass\xa6es
+  - name: TX_5438_LESS
+    index: auto
+    text: |-
+      50 anneaux
+      \xa6valu\xa6s
 - group: 0x55
   data:
   - name:

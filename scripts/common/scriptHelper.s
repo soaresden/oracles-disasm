@@ -592,21 +592,15 @@ frGiveTwinRing:
 	or a
 	ret z
 	ld a,b
-	ld hl,wRingsObtained
-	call checkFlag
+	call frCheckHasRing
 	ret nz
-
-	; Not appraised yet?
-	ld hl,wUnappraisedRings
-	ld c,$40
--
-	ldi a,(hl)
-	and $3f
-	cp b
-	ret z
-	dec c
-	jr nz,-
+	ld c,$00
 	jp giveRingToLink
+
+;;
+; FR
+frCheckHasRing:
+	m_FrCheckHasRing
 
 ;;
 ; Checks for 1000 enemies ring, 1000 rupee ring, victory ring. Writes a value to var3b

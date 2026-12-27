@@ -3919,6 +3919,13 @@ goronDance_checkNumFailedRounds:
 
 	inc hl
 	ld (hl),$00
+	; FR: with OPT_LESS_GRIND, the 2 mistakes allowed don't count
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,+
+	xor a
+	jp _writeFlagsTocddb
++
 	ld a,(wTmpcfc0.goronDance.numFailedRounds)
 	or a
 	jp _writeFlagsTocddb
@@ -3942,10 +3949,27 @@ goronDance_giveRandomRingPrize:
 	call getRandomNumber
 	and $01
 	add b
+	ld c,a
+	; FR: rather the ring that Link doesn't have (OPT_LESS_GRIND)
+	ld a,(OPT_LESS_GRIND)
+	or a
+	jr z,+
+	call @getRing
+	call frCheckHasRing
+	jr z,+
+	ld a,c
+	xor $01
+	ld c,a
++
+	call @getRing
+	jp giveRingAToLink
+
+@getRing:
+	ld a,c
 	ld hl,@rings
 	rst_addAToHl
 	ld a,(hl)
-	jp giveRingAToLink
+	ret
 
 @rings:
 	.db BOMBERS_RING,   PROTECTION_RING ; Platinum level
