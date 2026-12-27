@@ -812,6 +812,7 @@ gfxHeader96: ; $756a
 	m_GfxHeader unk_0e3b39 $db06 $27
 gfxHeader97: ; $758e
 	m_GfxHeader spr_fileselect_decorations $8200 $13|$80
+	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
 	m_GfxHeader gfx_hud $9000 $07|$80
 	m_GfxHeader gfx_hud $9001 $1f|$80
 	m_GfxHeader gfx_fileselect $9201 $5f|$80
@@ -896,6 +897,7 @@ gfxHeadera0: ; $7738
 	m_GfxHeader gfx_hud $9000 $1f|$80
 	m_GfxHeader gfx_hud $9001 $1f|$80
 	m_GfxHeader spr_fileselect_decorations $8200 $13|$80
+	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
 	m_GfxHeader gfx_fileselect $9201 $5f
 gfxHeaderba: ; $775c
 	m_GfxHeader unk_0e200c $d244 $07|$80

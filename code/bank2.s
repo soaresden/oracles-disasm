@@ -219,6 +219,7 @@ _fileSelectMode0:
 _fileSelectMode1:
 	call @mode1SubModes
 	call _fileSelectDrawAcornCursor
+	call _fileSelectDrawGameOrder
 	jp _fileSelectDrawLink
 
 ;;
@@ -388,9 +389,23 @@ _fileSelectMode1:
 
 ;;
 ; Choose between new game, secret, game link
+;
+; FR: replaced by the order in which the two games are played: "AGES -> SEASONS" or
+; "SEASONS -> AGES" (graphics: fr/patch_newgame_menu.py). The game link, which only
+; made a linked game from another cartridge, was useless with both games in one.
 _fileSelectMode5:
 	call @mode5States
+	ld hl,@gameIcons
+	call addSpritesToOam
 	jp _fileSelectDrawAcornCursor
+
+; Icons of the games on the two buttons
+@gameIcons:
+	.db $04
+	.db $4d $26 $34 $02
+	.db $4d $59 $36 $02
+	.db $65 $26 $36 $02
+	.db $65 $6e $34 $02
 
 ;;
 @mode5States:
@@ -406,12 +421,64 @@ _fileSelectMode5:
 	call loadGfxHeader
 	ld a,GFXH_a6
 	call loadGfxHeader
+
+	; FR: this tile map, shared with the save menu, has 3 buttons of 12 columns: put
+	; 2 buttons of 17 columns instead (tiles $a0-$c1 and $c2-$e3)
+	ld de,$0b02
+	ld c,$a0
+	ld hl,w4TileMap+$0e2
+	call @drawButton
+	ld c,$c2
+	ld hl,w4TileMap+$142
+	call @drawButton
+	ld de,$0a00
+	ld c,$02
+	ld hl,w4TileMap+$1a2
+	call @drawButton
+
 	ld a,UNCMP_GFXH_08
 	call loadUncompressedGfxHeader
 	call _setFileSelectCursorOffsetToFileSelectMode
 	xor a
 	call _func_02_4149
 	jp _loadGfxRegisterState5AndIncFileSelectMode2
+
+;;
+; Draws 2 rows of 16 or 17 tiles on the tile map
+; @param	c	First tile (the one below it is the next one)
+; @param	d	Attributes
+; @param	e	$02 for a button (columns of 2 tiles), $00 to fill with tile c
+; @param	hl	Address in w4TileMap
+@drawButton:
+	push hl
+	push bc
+	call @drawRow
+	pop bc
+	pop hl
+	ld a,e
+	rrca
+	add c
+	ld c,a
+	ld a,$20
+	rst_addAToHl
+@drawRow:
+	; The last column is part of the background's border on the empty row
+	ld a,e
+	rrca
+	add $10
+	ld b,a
+-
+	ld (hl),c
+	set 2,h
+	ld (hl),d ; w4AttributeMap
+	res 2,h
+	inc l
+	ld a,c
+	add e
+	ld c,a
+	dec b
+	jr nz,-
+	ret
 
 ;;
 @state1:
@@ -432,30 +499,18 @@ _fileSelectMode5:
 	and BTN_A | BTN_START
 	ret z
 
-	; FR: the first two buttons are "AGES" and "SEASONS": which game to start with
+	; FR: which game to start with (the other one will be the linked game)
 	ld a,(wFileSelect.cursorPos)
 	ld (wNewGameFirstGame),a
-	ld hl,@selectionModes
-	rst_addAToHl
-	ld a,(hl)
+	ld a,$02 ; Name entry
 	call _setFileSelectMode
 	ld a,SND_SELECTITEM
 	jp playSound
 
-@selectionModes:
-	.db $02 ; Name entry, starting with Ages
-	.db $02 ; Name entry, starting with Seasons
-	.db $07 ; Game link
-
 @upOrDown:
 	ld hl,wFileSelect.cursorPos
 	ld a,(hl)
--
-	add c
-	and $03
-	cp $03
-	jr nc,-
-
+	xor $01
 	ld (hl),a
 	ld a,SND_MENU_MOVE
 	jp playSound
@@ -602,6 +657,7 @@ _fileSelectMode3:
 _fileSelectMode4:
 	call @mode4Update
 	call _fileSelectDrawAcornCursor
+	call _fileSelectDrawGameOrder
 	jp _fileSelectDrawLink
 
 @mode4Update:
@@ -1708,7 +1764,24 @@ _loadFileDisplayVariables:
 	ldi (hl),a
 	ld a,(wDeathCounter+1)
 	ldi (hl),a
+
+	; FR: bit 1 = game in which the file was last saved (see _fileSelectDrawGameOrder)
+	push hl
+	ld a,SRAMBANK_OTHERGAME_BACKUP
+	ld ($4444),a
+	ldh a,(<hActiveFileSlot)
+	ld hl,CURRENT_SAVED_GAME_START
+	rst_addAToHl
+	ld a,(hl)
+	and $01
+	add a
+	ld b,a
+	ld a,SRAMBANK_BOOTSTRAP
+	ld ($4444),a
+	pop hl
+
 	ld a,(wFileIsLinkedGame)
+	or b
 	ldi (hl),a
 	ld a,(wFileIsHeroGame)
 	add a
@@ -1921,9 +1994,8 @@ _fileSelectDrawAcornCursor:
 	.dw @data61
 
 @data61:
-	.db $38 $20
-	.db $50 $20
-	.db $68 $20
+	.db $38 $07
+	.db $50 $07
 
 ;;
 ; This is probably for linking to transfer ring secrets
@@ -2224,6 +2296,58 @@ fileSelect_redrawDecorationsAndSetWramBank4:
 	.db $31 $9a $22 $25
 	.db $39 $92 $20 $05
 	.db $39 $9a $22 $05
+
+;;
+; FR: draws the order in which the games are played on the file under the cursor,
+; for example "Ages -> Seasons" with their icons. The icon of the game in which the
+; file was last saved is in color, the other one is only a shape.
+_fileSelectDrawGameOrder:
+	ld a,(wFileSelect.cursorPos)
+	cp $03
+	ret nc
+
+	ld d,$00
+	call _getFileDisplayVariableAddress
+	bit 7,(hl)
+	ret nz ; Blank file
+
+	; Bit 0: Ages is a linked game, so Seasons comes first. Bit 1: last game played.
+	ld d,$06
+	call _getFileDisplayVariableAddress_paramE
+	ld a,(hl)
+	and $03
+	ld hl,@table
+	rst_addAToHl
+	ld a,(hl)
+	rst_addAToHl
+	jp addSpritesToOam
+
+@table:
+	.db @agesFirstInAges-CADDR
+	.db @seasonsFirstInAges-CADDR
+	.db @agesFirstInSeasons-CADDR
+	.db @seasonsFirstInSeasons-CADDR
+
+@agesFirstInAges:
+	.db $03
+	.db $50 $7b $34 $02
+	.db $50 $86 $38 $00
+	.db $50 $92 $3c $06
+@seasonsFirstInAges:
+	.db $03
+	.db $50 $7b $3c $06
+	.db $50 $86 $38 $00
+	.db $50 $92 $34 $02
+@agesFirstInSeasons:
+	.db $03
+	.db $50 $7b $3a $06
+	.db $50 $86 $38 $00
+	.db $50 $92 $36 $02
+@seasonsFirstInSeasons:
+	.db $03
+	.db $50 $7b $36 $02
+	.db $50 $86 $38 $00
+	.db $50 $92 $3a $06
 
 ;;
 _fileSelectDrawLinkInOtherGame:

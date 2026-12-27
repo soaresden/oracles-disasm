@@ -275,6 +275,13 @@ interactionCode5f:
 	ld a,$40
 	and (hl)
 	jr nz,@deleteSelf
+
+	; FR: not if he was never saved from the ghosts (rope taken without his help,
+	; see @subid04)
+	ld a,$20
+	and (hl)
+	jr z,@deleteSelf
+
 	ld a,TREASURE_CHEVAL_ROPE
 	call checkTreasureObtained
 	jr c,@loadCompanionPresetIfHasntLeft
@@ -306,6 +313,23 @@ interactionCode5f:
 	ld a,GLOBALFLAG_COMPANION_LOST_IN_FOREST
 	call checkGlobalFlag
 	jr z,@deleteSelf
+
+	; FR: he can only be talked to here if he left Link after his sidequest (bit 6),
+	; which is always so in the original games. With the items or the flute from
+	; Seasons, that sidequest can be skipped (Moosh: rope taken without him) or left
+	; halfway: he stayed silent and Symmetry's bridge could never be built.
+	; Consider it done, if it was started (bit 5) or if it's Moosh, who needs both.
+	ld a,(wAnimalCompanion)
+	add <wCompanionStates - SPECIALOBJECTID_FIRST_COMPANION
+	ld l,a
+	ld h,>wCompanionStates
+	cp <wMooshState
+	jr nz,+
+	set 5,(hl)
++
+	bit 5,(hl)
+	jr z,@label_0a_052
+	set 6,(hl)
 	jr @label_0a_052
 
 
