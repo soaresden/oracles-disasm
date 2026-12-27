@@ -86,6 +86,10 @@ partCode01:
 	call _itemDrop_initSpeed
 	ld e,Part.subid
 	ld a,(de)
+	cp ITEM_DROP_BOMBCHUS ; FR: 2 sprites wide, like the big rupee
+	jr nz,+
+	ld a,ITEM_DROP_100_RUPEES_OR_ENEMY
++
 	jp partSetAnimation
 
 @state1:
@@ -256,7 +260,7 @@ partCode01:
 	.db TREASURE_PEGASUS_SEEDS, $00,            $05, $0a ; ITEM_DROP_PEGASUS_SEEDS
 	.db TREASURE_GALE_SEEDS,    $00,            $05, $0a ; ITEM_DROP_GALE_SEEDS
 	.db TREASURE_MYSTERY_SEEDS, $00,            $05, $0a ; ITEM_DROP_MYSTERY_SEEDS
-	.db $00,                    $00,            $00, $00 ; ITEM_DROP_0a
+	.db TREASURE_BOMBCHUS,      $00,            $02, $04 ; ITEM_DROP_BOMBCHUS
 	.db $00,                    $00,            $00, $00 ; ITEM_DROP_0b
 	.db TREASURE_ORE_CHUNKS,    GREEN_JOY_RING, RUPEEVAL_1,   RUPEEVAL_2   ; ITEM_DROP_1_ORE_CHUNK
 	.db TREASURE_ORE_CHUNKS,    GREEN_JOY_RING, RUPEEVAL_10,  RUPEEVAL_20  ; ITEM_DROP_10_ORE_CHUNKS
@@ -268,6 +272,8 @@ partCode01:
 _itemDrop_initGfx:
 	ld e,Part.subid
 	ld a,(de)
+	cp ITEM_DROP_BOMBCHUS
+	jr z,@bombchus
 	ld hl,@spriteData
 	rst_addDoubleIndex
 	ld e,Part.oamTileIndexBase
@@ -277,6 +283,18 @@ _itemDrop_initGfx:
 	inc hl
 	dec e
 	ld a,(hl)
+	ld (de),a ; [Part.oamFlags]
+	dec e
+	ld (de),a ; [Part.oamFlagsBackup]
+	jp objectSetVisiblec1
+
+; FR: the bombchu that Link uses (graphics that are always loaded)
+@bombchus:
+	ld e,Part.oamTileIndexBase
+	ld a,$32
+	ld (de),a
+	dec e
+	ld a,$0d
 	ld (de),a ; [Part.oamFlags]
 	dec e
 	ld (de),a ; [Part.oamFlagsBackup]
@@ -297,7 +315,7 @@ _itemDrop_initGfx:
 	.db $16 $01 ; ITEM_DROP_PEGASUS_SEEDS
 	.db $18 $01 ; ITEM_DROP_GALE_SEEDS
 	.db $1a $00 ; ITEM_DROP_MYSTERY_SEEDS
-	.db $1c $00 ; ITEM_DROP_0a
+	.db $00 $00 ; ITEM_DROP_BOMBCHUS (see above)
 	.db $1e $00 ; ITEM_DROP_0b
 	.db $0c $01 ; ITEM_DROP_1_ORE_CHUNK
 	.db $0c $02 ; ITEM_DROP_10_ORE_CHUNKS
@@ -2055,6 +2073,16 @@ partCode10:
 	ld hl,@textIndices
 	rst_addAToHl
 	ld c,(hl)
+
+	; FR: gale seeds: tell that they work in dungeons too (OPT_GALE_DUNGEON)
+	ld a,c
+	cp <TX_002c
+	jr nz,+
+	ld a,(OPT_GALE_DUNGEON)
+	or a
+	jr z,+
+	ld c,<TX_FR_GALE_DUNGEON
++
 	ld b,>TX_0000
 	call showText
 	ld c,$06

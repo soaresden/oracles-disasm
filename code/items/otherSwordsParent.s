@@ -66,8 +66,8 @@ _parentItemCode_punch:
 	call itemCreateChild
 
 	; Check for fist ring (weak punch) or expert's ring (strong punch)
-	ld a,(wActiveRing)
-	cp EXPERTS_RING
+	ld a,EXPERTS_RING
+	call cpActiveRing
 
 .ifdef ROM_SEASONS
 	ret nz

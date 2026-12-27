@@ -1040,6 +1040,52 @@ interactionCode7e:
 .ifdef ROM_SEASONS
 	.dw @subid02
 .endif
+	.dw @bossCave
+
+
+; FR: portal to the cave of the bosses (OPT_BOSS_CAVE), in the first dungeon, once the game
+; is finished. Subid $02 in Ages, $03 in Seasons.
+@bossCave:
+	ld e,Interaction.state
+	ld a,(de)
+	rst_jumpTable
+	.dw @@state0
+	.dw @@state1
+	.dw @state2
+	.dw @@state3
+	.dw @@state4
+
+@@state0:
+	callab frCheckBossCave
+	dec c
+	jp nz,interactionDelete
+	jp @commonState0
+
+; Waiting for Link to touch the portal: ask first
+@@state1:
+	call interactionAnimate
+	call @checkLinkTouched
+	ret nc
+	ld a,$04
+	ld (de),a ; [state]
+	ld bc,TX_FR_BOSS_CAVE
+	jp showText
+
+; Got the answer
+@@state4:
+	ld a,(wSelectedTextOption)
+	or a
+	jr z,@startWarp
+	ld a,$02
+	ld (de),a ; [state]
+	ret
+
+@@state3:
+	ld hl,w1Link
+	call objectCopyPosition
+	call @spinLink
+	ret nz
+	jpab frStartBossRush
 
 
 ; Subid $00: miniboss portals
@@ -1091,15 +1137,10 @@ interactionCode7e:
 ; State 1: waiting for Link to touch the portal to initiate the warp.
 @state1:
 	call interactionAnimate
-	call objectCheckCollidedWithLink_notDeadAndNotGrabbing
+	call @checkLinkTouched
 	ret nc
 
-	; Check that [w1Link.id] == SPECIALOBJECTID_LINK, check collisions are enabled
-	ld a,(w1Link.id)
-	or a
-	call z,checkLinkCollisionsEnabled
-	ret nc
-
+@startWarp:
 	call resetLinkInvincibility
 	ld a,$03
 	ld e,Interaction.state
@@ -1118,6 +1159,22 @@ interactionCode7e:
 	ld (wDisabledObjects),a
 	ld a,SND_TELEPORT
 	jp playSound
+
+
+;;
+; @param[out]	cflag	c if Link is on the portal
+; @param[out]	de	Interaction.state
+@checkLinkTouched:
+	ld e,Interaction.state
+	call objectCheckCollidedWithLink_notDeadAndNotGrabbing
+	ret nc
+
+	; Check that [w1Link.id] == SPECIALOBJECTID_LINK, check collisions are enabled
+	ld a,(w1Link.id)
+	or a
+	call z,checkLinkCollisionsEnabled
+	ld e,Interaction.state
+	ret
 
 
 ; State 2: wait for Link to get off the portal before detecting collisions

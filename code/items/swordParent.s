@@ -324,12 +324,12 @@ _parentItemCode_sword:
 	jp specialObjectSetAnimationWithLinkData
 
 @checkCreateSwordBeam:
-	ld c,$08
-	ld a,LIGHT_RING_L1
-	call cpActiveRing
-	jr z,++
 	ld c,$0c
 	ld a,LIGHT_RING_L2
+	call cpActiveRing
+	jr z,++
+	ld c,$08
+	ld a,LIGHT_RING_L1
 	call cpActiveRing
 	jr z,++
 	ld c,$00

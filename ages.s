@@ -1533,6 +1533,14 @@ sound7aChannel2:
 	;.REDEFINE DATA_ADDR TEXT_END_ADDR
 	;.REDEFINE DATA_BANK TEXT_END_BANK
 
+; FR: options of the v2.3
+.BANK $70 SLOT 1
+.ORG 0
+
+ m_section_free "FR_Extras"
+	.include "code/crossworldExtras.s"
+.ends
+
 ; FR: tight letters (OPT_TIGHT_TEXT): font, code, then the texts (from bank $60, the
 ; original letters use the banks before)
 .BANK $5f SLOT 1

@@ -393,11 +393,32 @@ _fileSelectMode1:
 ; FR: replaced by the order in which the two games are played: "AGES -> SEASONS" or
 ; "SEASONS -> AGES" (graphics: fr/patch_newgame_menu.py). The game link, which only
 ; made a linked game from another cartridge, was useless with both games in one.
+; A third button, once both games were finished: hero game (like the hero's secret of the
+; original games). It's a switch: then the order of the two games is chosen as usual.
 _fileSelectMode5:
 	call @mode5States
 	ld hl,@gameIcons
 	call addSpritesToOam
+	ld a,(wNewGameFirstGame)
+	bit 2,a
+	jr z,++
+	bit 1,a
+	ld hl,@heroOff
+	jr z,+
+	ld hl,@heroOn
++
+	call addSpritesToOam
+++
 	jp _fileSelectDrawAcornCursor
+
+@heroOff:
+	.db $02
+	.db $7a $38 $30 $04
+	.db $7a $40 $32 $04
+@heroOn:
+	.db $02
+	.db $7a $38 $30 $06
+	.db $7a $40 $32 $06
 
 ; Icons of the games on the two buttons
 @gameIcons:
@@ -436,6 +457,17 @@ _fileSelectMode5:
 	ld hl,w4TileMap+$1a2
 	call @drawButton
 
+	; FR: hero button
+	callab frCheckHeroUnlocked
+	ld a,c
+	ld (wNewGameFirstGame),a
+	or a
+	jr z,+
+	ld de,$0b02
+	ld c,$e8
+	ld hl,w4TileMap+$1a4
+	call @drawButton
++
 	ld a,UNCMP_GFXH_08
 	call loadUncompressedGfxHeader
 	call _setFileSelectCursorOffsetToFileSelectMode
@@ -467,6 +499,11 @@ _fileSelectMode5:
 	rrca
 	add $10
 	ld b,a
+	ld a,c
+	cp $e8
+	jr c,+
+	ld b,$0c ; hero button
++
 -
 	ld (hl),c
 	set 2,h
@@ -500,17 +537,45 @@ _fileSelectMode5:
 	ret z
 
 	; FR: which game to start with (the other one will be the linked game)
+	ld hl,wNewGameFirstGame
 	ld a,(wFileSelect.cursorPos)
-	ld (wNewGameFirstGame),a
+	cp $02
+	jr nz,+
+	xor (hl) ; hero game or not (bit 1)
+	ld (hl),a
+	ld a,SND_SELECTITEM
+	jp playSound
++
+	ld c,a
+	ld a,(hl)
+	and $02
+	or c
+	ld (hl),a
 	ld a,$02 ; Name entry
 	call _setFileSelectMode
 	ld a,SND_SELECTITEM
 	jp playSound
 
 @upOrDown:
+	; 2 buttons, or 3
+	ld a,(wNewGameFirstGame)
+	and $04
+	rrca
+	rrca
+	add $02
+	ld b,a
 	ld hl,wFileSelect.cursorPos
 	ld a,(hl)
-	xor $01
+	add c
+	cp $ff
+	jr nz,+
+	ld a,b
+	dec a
++
+	cp b
+	jr c,+
+	xor a
++
 	ld (hl),a
 	ld a,SND_MENU_MOVE
 	jp playSound
@@ -2891,6 +2956,9 @@ _menuStateFadeIntoGame:
 
 ;;
 _playHeartBeepAtInterval:
+	ld a,(OPT_NO_BEEP) ; FR
+	or a
+	ret nz
 	ld a,(w1Link.id)
 	dec a
 	ret z
@@ -3555,9 +3623,11 @@ _drawTreasureExtraTiles:
 	ldd (hl),a
 	ld (hl),$1d
 .else
-	ld a,$5f
+	call _frGetHudExtraTile
+	add $04
 	ldd (hl),a
-	ld (hl),$5d
+	sub $02
+	ld (hl),a
 .endif
 	set 2,h
 	ld a,$80
@@ -3576,9 +3646,11 @@ _drawTreasureExtraTiles:
 	ldi (hl),a
 	ld (hl),$1e
 .else
-	ld a,$5c
+	call _frGetHudExtraTile
+	inc a
 	ldi (hl),a
-	ld (hl),$5e
+	add $02
+	ld (hl),a
 .endif
 	ret
 
@@ -3640,6 +3712,11 @@ _drawTreasureExtraTiles:
 	jr ++
 +
 	ld (hl),$5b
+	ld a,c
+	cp $07 ; inventory
+	jr z,++
+	call _frGetHudExtraTile
+	ld (hl),a
 ++
 	ld a,c
 	cp $80
@@ -3701,6 +3778,21 @@ _drawTreasureExtraTiles:
 	ld (hl),c
 	res 2,h
 	ret
+
+;;
+; Seasons: first of the 5 status bar tiles "S" (magnet gloves) and harp. In the tree gfx slot
+; (frRestoreHudExtras), where the text box doesn't write, except in the room of the caravan,
+; whose graphics use the whole slot.
+; @param[out]	a	Tile index
+_frGetHudExtraTile:
+.ifdef ROM_SEASONS
+	ld a,(wLoadedTreeGfxActive) ; (it's actually the index of the graphics)
+	cp $02 ; spr_caravan
+	ld a,$5b
+	ret z
+	ld a,$32
+	ret
+.endif
 
 ;;
 ; @param b Number of heart containers
@@ -4296,21 +4388,10 @@ _inventoryMenuState1:
 	ld a,b
 .endif
 
-	ld hl,wActiveRing
-	ld c,(hl)
-	ld l,<wRingBoxContents
+	ld hl,wRingBoxContents
 	rst_addAToHl
-	ld a,(hl)
-	cp c
-	jr nz,+
-
-	cp $ff
-	ret z
-	ld a,$ff
-+
-	ld (wActiveRing),a
-	ld a,SND_SELECTITEM
-	jp playSound
+	ld c,(hl)
+	jpab frToggleRing
 
 ;;
 ; Main code for last item screen (essences, heart pieces, s&q option)
@@ -5218,17 +5299,22 @@ _drawEquippedSpriteForActiveRing:
 	call _getRingBoxCapacity
 	ret z
 
+	; FR: there can be several of them (OPT_THREE_RINGS)
 	ld b,a
-	ld a,(wActiveRing)
-	cp $ff
-	ret z
-
 	ld hl,wRingBoxContents
 	ld c,$00
 -
-	cp (hl)
-	jr z,@foundRing
-	inc hl
+	ldi a,(hl)
+	cp $ff
+	jr z,+
+	call cpActiveRing
+	jr nz,+
+	push hl
+	push bc
+	call @foundRing
+	pop bc
+	pop hl
++
 	inc c
 	dec b
 	jr nz,-
@@ -8096,6 +8182,17 @@ frCheckSeedTreeVisited:
 _getTreeWarpDataIndex:
 	ld c,a
 	call _getWarpTreeData
+.ifdef ROM_SEASONS
+	; FR: skip the second entry (Goron Mountain) without OPT_GORON_TREE
+	or a
+	jr z,+
+	ld a,(OPT_GORON_TREE)
+	or a
+	jr nz,+
+	inc c
++
+	ld a,c
+.endif
 	add a
 	add c
 	rst_addAToHl
@@ -8110,6 +8207,15 @@ _getTreeWarpDataIndex:
 ; @param[out]	cflag	Set on failure (no tree exists for this room)
 _getTreeWarpDataForRoom:
 	ld c,a
+.ifdef ROM_SEASONS
+	; FR: no tree in Goron Mountain without OPT_GORON_TREE
+	cp $39
+	jr nz,+
+	ld a,(OPT_GORON_TREE)
+	cp $01
+	ret c
++
+.endif
 	call _getWarpTreeData
 --
 	ldi a,(hl)
@@ -9773,6 +9879,8 @@ _ringMenu_ringList_substate0:
 	ld a,$ff
 	ld (wActiveRing),a
 +
+	callab frRemoveRingsNotInBox
+
 	; Exit the ring menu
 	xor a
 	ld (wTextIsActive),a
@@ -10167,15 +10275,28 @@ _ringMenu_drawSprites:
 ; Draws the "E" for equipped next to the equipped ring in the ring box.
 ;
 _ringMenu_drawEquippedRingSprite:
-	ld a,(wActiveRing)
+	; FR: there can be several of them (OPT_THREE_RINGS)
+	ld b,$05
+--
+	ld a,b
+	ld hl,wRingBoxContents-1
+	rst_addAToHl
+	ld a,(hl)
 	cp $ff
-	ret z
-	call _ringMenu_checkRingIsInBox
-	ret c
-
+	jr z,+
+	call cpActiveRing
+	jr nz,+
+	push bc
+	ld a,b
+	dec a
 	call _ringMenu_getSpriteOffsetForRingBoxPosition
 	ld hl,@equippedSprite
-	jp addSpritesToOam_withOffset
+	call addSpritesToOam_withOffset
+	pop bc
++
+	dec b
+	jr nz,--
+	ret
 
 @equippedSprite:
 	.db $01

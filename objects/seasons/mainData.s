@@ -1233,6 +1233,7 @@ group0Map38ObjectData:
 	obj_End
 
 group0Map39ObjectData:
+	obj_SpecificEnemyA $00 $5a06 $40 $30 ; FR: seed tree (OPT_GORON_TREE)
 	obj_Pointer group0Map39EnemyObjectData
 	obj_End
 
@@ -2288,6 +2289,7 @@ group4Map03ObjectData:
 
 group4Map04ObjectData:
 	obj_Interaction $1200 $88 $78
+	obj_Interaction $7e03 $48 $38 ; FR: portal to the cave of the bosses
 	obj_Pointer group4Map04EnemyObjectData
 	obj_End
 

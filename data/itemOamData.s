@@ -365,3 +365,22 @@ itemOamData4d1d0:
 	.db $fa $fd $02 $25
 	.db $fa $f5 $04 $25
 
+; FR: ITEMID_FR_ROCK, ITEMID_FR_ARROW
+itemOamDataFrRock:
+	.db $02
+	.db $08 $00 $00 $00
+	.db $08 $08 $00 $20
+itemOamDataFrArrowUp:
+	.db $01
+	.db $08 $04 $04 $00
+itemOamDataFrArrowRight:
+	.db $02
+	.db $08 $00 $02 $20
+	.db $08 $08 $00 $20
+itemOamDataFrArrowDown:
+	.db $01
+	.db $08 $04 $04 $40
+itemOamDataFrArrowLeft:
+	.db $02
+	.db $08 $00 $00 $00
+	.db $08 $08 $02 $00

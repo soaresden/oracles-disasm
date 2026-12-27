@@ -7936,7 +7936,7 @@ enemyCode5a:
 	ld e,Enemy.state
 	ld a,(de)
 	or a
-	jr nz,@state1
+	jp nz,@state1
 
 
 ; Initialization
@@ -7991,6 +7991,11 @@ enemyCode5a:
 	ld a,(wRoomStateModifier)
 	cp b
 	jp nz,enemyDelete
+	; FR: Goron Mountain (OPT_GORON_TREE) has its own memory
+	ld a,(hl)
+	or a
+	jr z,@goronTree
+
 	ld a,(hl)
 	cpl
 	ld e,Enemy.direction
@@ -7998,6 +8003,22 @@ enemyCode5a:
 	ld a,(wSeedTreeRefilledBitset)
 	and (hl)
 	jp z,enemyDelete
+	jr @spawnSeeds
+
+@goronTree:
+	ld a,(OPT_GORON_TREE)
+	or a
+	jp z,enemyDelete
+	ld a,:w3FrGoronTree
+	ld ($ff00+R_SVBK),a
+	ld a,(w3FrGoronTree)
+	ld b,a
+	xor a
+	ld ($ff00+R_SVBK),a
+	ld a,b
+	or a
+	jp nz,enemyDelete
+@spawnSeeds:
 .endif
 
 	; Spawn the 3 seed objects
@@ -8050,6 +8071,7 @@ enemyCode5a:
 	.db $02	SEASON_FALL	$10
 	.db $03	SEASON_SUMMER	$08
 	.db $03	SEASON_SUMMER	$04
+	.db $02	SEASON_WINTER	$00 ; FR: Goron Mountain
 .endif
 
 
@@ -8069,6 +8091,18 @@ enemyCode5a:
 	ld hl,wSeedTreeRefilledBitset
 	call unsetFlag
 .else
+	; FR: Goron Mountain
+	ld e,Enemy.subid
+	ld a,(de)
+	cp $06
+	jr nz,+
+	ld a,:w3FrGoronTree
+	ld ($ff00+R_SVBK),a
+	ld (w3FrGoronTree),a
+	xor a
+	ld ($ff00+R_SVBK),a
+	jp enemyDelete
++
 	ld e,Enemy.direction
 	ld a,(de)
 	ld hl,wSeedTreeRefilledBitset

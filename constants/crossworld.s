@@ -33,7 +33,19 @@
 
 .define OPT_FULL_COMPLETION		$3ffe
 .define OPT_LESS_GRIND			$3fff
-.define OPT_TIGHT_TEXT			$3fef	; the table grows downwards from here (7 bytes)
+.define OPT_TIGHT_TEXT			$3fef	; the table grows downwards from here
+.define OPT_NO_BEEP			$3fee	; no low health beep
+.define OPT_HOLD_SWIM			$3fed	; mermaid suit: hold the d-pad instead of tapping it
+.define OPT_SHORT_SCENES		$3fec	; shorter harp / flute / time travel / season change
+.define OPT_SOFT_SOIL			$3feb	; soft soil (gasha spots) marked on the map
+.define OPT_GALE_DUNGEON		$3fea	; gale seeds in a dungeon: back to the entrance
+.define OPT_GORON_TREE			$3fe9	; seed tree in Goron Mountain (Seasons)
+; Second table, below the signature
+.define OPTIONS2_ADDR			$3fd8
+.define OPT_BOMBCHUS			$3fdf	; bombchus dropped by enemies, 20 at most
+.define OPT_THREE_RINGS			$3fde	; three rings at once
+.define OPT_RING_ATTACKS		$3fdd	; transformed Link attacks like the enemy
+.define OPT_BOSS_CAVE			$3fdc	; cave of the bosses
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)

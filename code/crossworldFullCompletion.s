@@ -14,13 +14,14 @@
 ;   text, but forgets the victory).
 
 ;;
-; Called at the end of the linked game, after the credits. This game never saves:
-; writes only Ganon's defeat in the last save.
+; Called at the end of both games, after the credits. The first game asks to save (then
+; gameCompleteDialog_markGameAsComplete), but the linked one never saves: writes only its
+; end in the last save. wFileIsCompleted: $01 for the first game (original
+; code), $02 for the linked one, which must keep its companions' scenes
+; (_companionScript_genericState0). It's what shows the hero button and the boss cave.
 frMarkGanonBeaten:
-	ld a,(OPT_FULL_COMPLETION)
-	or a
+	call checkIsLinkedGame
 	ret z
-
 .ifdef ROM_AGES
 	ld a,SRAMBANK_AGES
 .else
@@ -30,6 +31,12 @@ frMarkGanonBeaten:
 	ld c,$02
 	call fileManagement_caller ; load
 
+	ld a,$02
+	ld (wFileIsCompleted),a
+	ld a,(OPT_FULL_COMPLETION)
+	or a
+	jr z,+
 	ld a,GLOBALFLAG_BEAT_GANON
 	call setGlobalFlag
++
 	jp saveFileInGame

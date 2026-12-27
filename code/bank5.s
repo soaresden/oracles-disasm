@@ -3055,7 +3055,12 @@ _warpTransition6:
 	call itemIncState2
 
 	ld l,SpecialObject.counter1
+	ld a,(OPT_SHORT_SCENES) ; FR
+	or a
 	ld (hl),$1e
+	jr z,+
+	ld (hl),$04
++
 	ld l,SpecialObject.direction
 	ld (hl),DIR_DOWN
 
@@ -3108,7 +3113,11 @@ _warpTransition6:
 	call itemDecCounter1
 	ret nz
 
+	ld a,(OPT_SHORT_SCENES) ; FR
+	or a
 	ld (hl),$1e
+	jr z,@makeLinkVisibleAndPlaySound
+	ld (hl),$0c
 
 @makeLinkVisibleAndPlaySound:
 	ld a,SND_TIMEWARP_COMPLETED
@@ -5155,18 +5164,19 @@ _func_5631:
 ; @param	wTmpcec0	Offsets of Link's movement, to be added to wHeartRingCounter.
 _updateHeartRingCounter:
 	ld e,a
-	ld a,(wActiveRing)
 
 	; b = number of steps (divided by $100, in pixels) until you get a heart refill.
 	; c = number of quarter hearts to refill (times 4).
 
-	ldbc $02,$08
-	cp HEART_RING_L1
+	ldbc $03,$10
+	ld a,HEART_RING_L2
+	call cpActiveRing
 	jr z,@heartRingEquipped
 
-	cp HEART_RING_L2
+	ldbc $02,$08
+	ld a,HEART_RING_L1
+	call cpActiveRing
 	jr nz,@clearCounter
-	ldbc $03,$10
 
 @heartRingEquipped:
 	ld a,e
@@ -5749,8 +5759,8 @@ _linkUpdateVelocity:
 @mermaidSuit:
 	ld c,$98
 	call updateLinkSpeed_withParam
-	ld a,(wActiveRing)
-	cp SWIMMERS_RING
+	ld a,SWIMMERS_RING
+	call cpActiveRing
 	jr nz,+
 
 	ld e,SpecialObject.speedTmp
@@ -5765,6 +5775,14 @@ _linkUpdateVelocity:
 	ld a,(wGameKeysJustPressed)
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
 	jr nz,@directionButtonPressed
+
+	; FR: holding the d-pad swims too (OPT_HOLD_SWIM)
+	ld a,(OPT_HOLD_SWIM)
+	or a
+	jr z,+
+	ld a,(wGameKeysPressed)
+	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
+	jr nz,@directionButtonHeld
 +
 	ld l,SpecialObject.var3e
 	dec (hl)
@@ -5779,6 +5797,7 @@ _linkUpdateVelocity:
 	ld a,SND_SPLASH
 	call playSound
 	ld h,d
+@directionButtonHeld:
 	ld l,SpecialObject.var3e
 	ld (hl),$04
 ++
@@ -8007,6 +8026,9 @@ specialObjectCode_transformedLink:
 
 	ld l,SpecialObject.collisionType
 	set 7,(hl)
+
+	callab frTransformedAttack
+	ld h,d
 
 	; Update gravity
 	ld l,SpecialObject.zh

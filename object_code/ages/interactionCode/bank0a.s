@@ -2908,8 +2908,8 @@ _companionScript_checkCameWithCompanion:
 ; companion.
 _companionScript_genericState0:
 	ld a,(wFileIsCompleted)
-	or a
-	jp nz,_companionScript_deleteSelf
+	dec a ; FR: not in a linked game ($02)
+	jp z,_companionScript_deleteSelf
 	ld a,(wLinkObjectIndex)
 	rrca
 	ret nc

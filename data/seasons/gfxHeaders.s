@@ -260,14 +260,14 @@ gfxHeader0d: ; $6be6
 	m_GfxHeader gfx_minimap_tiles_holodrum_2 $9001 $7f|$80
 	m_GfxHeader spr_minimap_icons $8000 $6b|$80
 	m_GfxHeader gfx_minimap_tiles_dungeon $8800 $3f|$80
-	m_GfxHeader gfx_fr_map_heart $86c0 $01|$80 ; FR: map heart (heart pieces)
+	m_GfxHeader gfx_fr_map_heart $86c0 $03|$80 ; FR: map heart (heart pieces), sprout (soft soil)
 	m_GfxHeader map_holodrum_minimap $d004 $23|$80
 	m_GfxHeader flg_holodrum_minimap $d404 $23
 gfxHeader0e: ; $6c0a
 	m_GfxHeader gfx_minimap_tiles_subrosia $9001 $72|$80
 	m_GfxHeader spr_minimap_icons $8000 $6b|$80
 	m_GfxHeader gfx_minimap_tiles_dungeon $8800 $3f|$80
-	m_GfxHeader gfx_fr_map_heart $86c0 $01|$80 ; FR: map heart (heart pieces)
+	m_GfxHeader gfx_fr_map_heart $86c0 $03|$80 ; FR: map heart (heart pieces), sprout (soft soil)
 	m_GfxHeader map_subrosia_minimap $d004 $23|$80
 	m_GfxHeader flg_subrosia_minimap $d404 $23
 gfxHeader0f: ; $6c28
@@ -306,6 +306,7 @@ gfxHeader1f: ; $6c88
 gfxHeader20: ; $6c88
 	m_GfxHeader gfx_hud $9000 $1f|$80
 	m_GfxHeader gfx_extra_hud $9500 $0f|$80
+	m_GfxHeader gfx_fr_hud_extra $9320 $04|$80 ; FR: S and harp of the status bar (see frRestoreHudExtras)
 	m_GfxHeader gfx_fr_door_icons $93a0 $03|$80 ; FR: icons above Vasu's doors (OPT_DOOR_ICONS)
 	m_GfxHeader gfx_fr_hud_icon $93f0 $00 ; FR: game icon (OPT_HUD_GAME_ICON)
 gfxHeader21: ; $6c8e
@@ -946,7 +947,7 @@ gfxHeadera6: ; $7822
 	m_GfxHeader unk_0e21c8 $d1e4 $07|$80
 	m_GfxHeader unk_0e21ea $d5e4 $07
 gfxHeadera7: ; $7846
-	m_GfxHeader gfx_newfilescreen $8801 $67
+	m_GfxHeader gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
 gfxHeadera8: ; $784c
 	m_GfxHeader gfx_savescreen $8801 $67
 gfxHeadera9: ; $7852

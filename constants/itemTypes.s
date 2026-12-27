@@ -70,4 +70,9 @@
 	ITEMID_29			db ; 0x29
 	ITEMID_RICKY_TORNADO		db ; 0x2a
 	ITEMID_DIMITRI_MOUTH		db ; 0x2b: invisible item
+
+	; FR: attacks of Link when a ring turns him into a creature (OPT_RING_ATTACKS)
+	ITEMID_FR_ROCK			db ; 0x2c
+	ITEMID_FR_ARROW			db ; 0x2d
+	ITEMID_FR_MOUTH			db ; 0x2e: invisible item
 .ende

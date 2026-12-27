@@ -10,6 +10,7 @@
 
 frDrawRewardMarkers:
 	call frDrawMapHearts
+	call frDrawSoftSoil
 	ld a,(OPT_REWARD_MARKERS)
 	or a
 	ret z
@@ -201,6 +202,12 @@ frRestoreHudIconOnRoomLoad:
 	xor a
 	ld (wLoadedTreeGfxActive),a
 
+.ifdef ROM_SEASONS
+	; Coming from the caravan's room, the status bar used other tiles (see frRestoreHudIcon)
+	ld hl,wStatusBarNeedsRefresh
+	set 1,(hl)
+.endif
+	ld c,a
 	call frRestoreHudExtras
 
 	; Vasu's shop / Farore's library (OPT_DOORS_PLACE): icons of the doors
@@ -239,17 +246,24 @@ frRestoreHudIconOnRoomLoad:
 	jp queueDmaTransfer
 
 ;;
-; FR: Ages: status bar tiles of the Seasons items ($2c-$31: seasons, magnet
-; polarity) in the tree gfx slot. Nothing in Seasons.
+; FR: status bar tiles of the other game's items, in the tree gfx slot.
+; Ages: $2c-$31 (seasons, magnet polarity).
+; Seasons: $32-$36 (magnet polarity "S", harp): $5b-$5f are overwritten by the text box.
+; @param	c	Tree gfx index that has just been loaded (0 if none)
 frRestoreHudExtras:
 .ifdef ROM_AGES
+	ld a,c
+	cp $03 ; shops: the inventory graphics (prices) use $2c-$31
+	ret z
 	ld hl,frHudExtraRaw
 	ld de,$92c0
 	ldbc $05, :frHudExtraRaw
-	jp queueDmaTransfer
 .else
-	ret
+	ld hl,gfx_fr_hud_extra
+	ld de,$9320
+	ldbc $04, :gfx_fr_hud_extra
 .endif
+	jp queueDmaTransfer
 
 .ifdef ROM_AGES
 frHudExtraRaw:
@@ -296,3 +310,66 @@ frDrawMapHearts:
 @heartSprite:
 	.db $01
 	.db $0c $08 $6c $05
+
+;;
+; FR: blinking sprout on the overworld map where there is soft soil with nothing
+; planted yet (OPT_SOFT_SOIL), only on the squares Link has visited. It alternates
+; with the hearts, as both can be on the same square.
+frDrawSoftSoil:
+	ld a,(OPT_SOFT_SOIL)
+	or a
+	ret z
+	ld a,(wFrameCounter)
+	and $10
+	ret nz
+
+	ld c,$00
+@next:
+	ld a,c
+	ld hl,wGashaSpotsPlantedBitset
+	call checkFlag
+	jr nz,@skip
+
+	; The spots are in the order of their subids (see gashaSpotRooms)
+	ld a,c
+	ld hl,@rooms
+	rst_addAToHl
+	ld b,(hl)
+
+	ld hl,wPresentRoomFlags
+	ld e,$00
+.ifdef ROM_AGES
+	bit 3,c
+	jr z,+
+	ld hl,wPastRoomFlags
+	inc e
++
+.endif
+	ld a,b
+	rst_addAToHl
+	bit ROOMFLAG_BIT_VISITED,(hl)
+	jr z,@skip
+
+	push bc
+	ld a,e
+	ld hl,@sproutSprite
+	call frDrawMapSprite
+	pop bc
+@skip:
+	inc c
+	bit 4,c
+	jr z,@next
+	ret
+
+@sproutSprite:
+	.db $01
+	.db $0c $08 $6e $00
+
+@rooms:
+.ifdef ROM_AGES
+	.db $05 $2c $30 $7b $90 $ad $cb $d7 ; present
+	.db $01 $0a $28 $34 $55 $95 $d0 $ca ; past
+.else
+	.db $1f $22 $38 $3b $44 $3f $75 $80
+	.db $89 $95 $a6 $ac $c0 $ef $f0 $c8
+.endif

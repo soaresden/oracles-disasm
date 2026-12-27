@@ -1039,6 +1039,10 @@ _endgameCutsceneHandler_0f:
 	ld (de),a
 	ld hl,wActiveRing
 	ld (hl),$ff
+	ld l,<wActiveRing2
+	xor a
+	ldi (hl),a
+	ld (hl),a
 	xor a
 	ldh (<hActiveObjectType),a
 	ld de,$d000

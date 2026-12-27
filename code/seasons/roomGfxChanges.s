@@ -69,6 +69,7 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 	.dw _roomTileChangesAfterLoad0e
 	.dw _roomTileChangesAfterLoad0f
 	.dw frRoomTileChangesVasuDoors
+	.dw _frRoomTileChangesGoronTree
 
 @tileChangesGroupTable:
 	.dw @group0
@@ -98,6 +99,7 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 ; $0e: West of din's troupe: create wagon
 ; $0f: Maku tree entrance & one screen south: forbid digging up enemies
 ; $10: FR: Vasu's shop (icons above the doors)
+; $11: FR: Load pegasus tree graphics (Goron Mountain)
 
 @group0:
 	.db $98 $03
@@ -123,6 +125,7 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 	.db $c8 $08
 	.db $67 $09
 	.db $72 $0a
+	.db $39 $11
 	.db $10 $0b
 	.db $5f $0c
 	.db $9e $0d
@@ -173,6 +176,25 @@ _label_04_291:
 _roomTileChangesAfterLoad0a:
 	ld a,TREE_GFXH_08
 	jr _label_04_291
+
+;;
+; $11: FR: Load pegasus tree graphics (Goron Mountain)
+_frRoomTileChangesGoronTree:
+	ld a,(OPT_GORON_TREE)
+	or a
+	ret z
+	ld a,TREE_GFXH_08
+	call loadTreeGfx
+	ld hl,@rect
+	jp drawRectangleToVramTiles
+
+@rect:
+	.dw w3VramTiles+$c4
+	.db $03 $04
+	.db $20 $02 $21 $02 $22 $02
+	.db $23 $02 $24 $02 $25 $02
+	.db $26 $02 $27 $02 $28 $03
+	.db $29 $03 $2a $03 $2b $03
 
 ;;
 ; $0b: Load gale tree graphics (tarm ruins)

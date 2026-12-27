@@ -193,8 +193,12 @@ _rickyState1:
 	ld (hl),$1e
 	dec l
 	inc (hl)
-	ld hl,$c6c5
+	ld hl,wActiveRing
 	ld (hl),$ff
+	ld l,<wActiveRing2
+	xor a
+	ldi (hl),a
+	ld (hl),a
 	ld a,$81
 	ld ($cc77),a
 	ld hl,$d010

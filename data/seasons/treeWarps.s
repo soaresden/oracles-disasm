@@ -8,6 +8,7 @@
 
 treeWarps:
 	.db $10 $34 $18
+	.db $39 $52 $17 ; FR: Goron Mountain (skipped without OPT_GORON_TREE, see _getTreeWarpDataIndex)
 	.db $5f $43 $18
 	.db $67 $23 $16
 	.db $72 $44 $17

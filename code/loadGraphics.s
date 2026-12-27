@@ -610,18 +610,19 @@ _insertIndexIntoLoadedObjectGfx:
 ; (game icon $3f, OPT_HUD_GAME_ICON; in Ages the Seasons items' tiles $2c-$31,
 ; see frRestoreHudIconOnRoomLoad). Loading something there always copies 32
 ; tiles, whatever the size of the graphics: put them back afterwards, except
-; for Seasons' caravan (whole slot) and, for $2c-$31, the shops (prices).
+; for Seasons' caravan (whole slot: the status bar is drawn again, with other tiles) and,
+; for Ages' $2c-$31, the shops (prices).
 ; Same size in both games: bank 0 calls functions of this bank at fixed
 ; addresses (index 2 is an unused dummy in Ages).
 ; @param	e	Tree gfx index
 frRestoreHudIcon:
 	ld a,e
+	ld c,a
 	cp $02 ; Seasons: spr_caravan uses the whole slot
+	ld hl,wStatusBarNeedsRefresh
+	set 1,(hl)
 	ret z
-	cp $03 ; shops: the inventory graphics (prices) use $2c-$31
-	jr z,+
 	callab frRestoreHudExtras
-+
 	ld a,(OPT_HUD_GAME_ICON)
 	or a
 	ret z

@@ -1086,6 +1086,23 @@ groups:
     text: |-
       Vous obtenez le
       \col(1)Filet de Roc\col(0)!
+  - name: TX_FR_GALE_DUNGEON
+    index: auto
+    text: |-
+      Vous obtenez les
+      \col(1)Graines Vent\col(0)!
+      Elles peuvent
+      vous
+      transporter
+      n'importe o\xae.
+      Ouvrez votre
+      \col(1)Poche \xa0 Graines\col(0)
+      et
+      utilisez-les.\stop
+      Dans un donjon,
+      elles vous
+      ram\xa5nent \xa0
+      l'entr\xa6e!
 - group: 0x01
   data:
   - name: TX_0100
@@ -1561,6 +1578,20 @@ groups:
       cette aventure.\stop
       Continuer?
         \opt()Oui \opt()Non
+  - name: TX_FR_BOSS_CAVE
+    index: auto
+    text: |-
+      Les huit boss
+      vous attendent!\stop
+      Les combattre?
+        \opt()Oui \opt()Non
+  - name: TX_FR_BOSS_CAVE_DONE
+    index: auto
+    text: |-
+      Les huit boss
+      sont vaincus!\stop
+      Voici votre
+      r\xa6compense!
 - group: 0x04
   data:
   - name: TX_0400

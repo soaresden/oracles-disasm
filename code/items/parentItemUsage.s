@@ -207,10 +207,11 @@ _checkItemUsed:
 .endif
 
 	; Nothing equipped; return unless Link is wearing a punching ring
-	ld a,(wActiveRing)
-	cp EXPERTS_RING
+	ld a,EXPERTS_RING
+	call cpActiveRing
 	jr z,@punch
-	cp FIST_RING
+	ld a,FIST_RING
+	call cpActiveRing
 	ret nz
 
 	; Punch if nothing equipped

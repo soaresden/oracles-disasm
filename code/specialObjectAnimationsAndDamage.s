@@ -462,10 +462,23 @@ getTransformedLinkID:
 	jr nz,++
 
 	ld a,(wActiveRing)
+	call @checkRing
+	ret nz
+	ld a,(OPT_THREE_RINGS)
+	or a
+	jr z,++
+	ld a,(wActiveRing2)
+	dec a
+	call @checkRing
+	ret nz
+	ld a,(wActiveRing3)
+	dec a
+@checkRing:
 	ld e,a
 	ld hl,@ringToID
 	call lookupKey
 	ld b,a
+	or a
 	ret
 ++
 	ld b,$00
@@ -488,10 +501,69 @@ linkUpdateDamageToApplyForRings:
 	or a
 	ret z
 
+	push de
 	ld b,a
-	ld hl,@ringDamageModifierTable
+	ld c,$00
+	ld d,c
 	ld a,(wActiveRing)
+	call @countRing
+	ld a,(OPT_THREE_RINGS)
+	or a
+	jr z,+
+	ld a,(wActiveRing2)
+	dec a
+	call @countRing
+	ld a,(wActiveRing3)
+	dec a
+	call @countRing
++
+	ld a,b
+	sub c
+	add d
 	ld e,a
+	ld a,c
+	or d
+	ld a,e
+	pop de
+	ret z ; no ring that changes the damage
+
+	bit 7,a
+	jr nz,+
+	ld a,$ff
++
+	ld e,SpecialObject.damageToApply
+	ld (de),a
+	ret
+
+; FR: with several rings (OPT_THREE_RINGS) the effects don't add up: only the best bonus
+; and the worst penalty count.
+; @param	a	Ring
+; @param	b	Damage without ring
+; @param[in,out]	c	Biggest amount of damage added by a ring
+; @param[in,out]	d	Biggest amount of damage removed by a ring
+@countRing:
+	ld e,a
+	call @applyRing
+	sub b
+	bit 7,a
+	jr nz,@moreDamage
+	cp d
+	ret c
+	ld d,a
+	ret
+@moreDamage:
+	cpl
+	inc a
+	cp c
+	ret c
+	ld c,a
+	ret
+
+; @param	b	Damage without ring
+; @param	e	Ring
+; @param[out]	a	Damage with this ring
+@applyRing:
+	ld hl,@ringDamageModifierTable
 --
 	ldi a,(hl)
 	or a
@@ -511,18 +583,18 @@ linkUpdateDamageToApplyForRings:
 	jr z,@greenRing
 
 	cp CURSED_RING
+	ld a,b
 	ret nz
 
 ; Cursed ring: damage *= 2
-	ld a,b
 	add a
-	jr @writeDamageToApply
+	ret
 
 ; Blue ring: damage /= 2
 @blueRing:
 	ld a,b
 	sra a
-	jr @writeDamageToApply
+	ret
 
 ; Green ring: damage /= 1.5
 @greenRing:
@@ -536,19 +608,11 @@ linkUpdateDamageToApplyForRings:
 	sra a
 	cpl
 	inc a
-	jr @writeDamageToApply
+	ret
 
 @matchingRingFound:
 	ld a,(hl)
 	add b
-
-@writeDamageToApply:
-	bit 7,a
-	jr nz,+
-	ld a,$ff
-+
-	ld e,SpecialObject.damageToApply
-	ld (de),a
 	ret
 
 ; This is a table of values to add to any amount of damage that Link takes.

@@ -2402,6 +2402,7 @@ group4Map03ObjectData:
 
 group4Map04ObjectData:
 	obj_Interaction $1200 $88 $78
+	obj_Interaction $7e02 $48 $38 ; FR: portal to the cave of the bosses
 	obj_Interaction $e201
 	obj_End
 

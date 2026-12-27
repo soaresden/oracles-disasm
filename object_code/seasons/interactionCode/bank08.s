@@ -25,7 +25,12 @@ interactionCode15:
 	call setSeason
 	ld a,SND_ENERGYTHING
 	call playSound
+	ld a,(OPT_SHORT_SCENES) ; FR: twice faster
+	or a
 	ld a,$02
+	jr z,@setFadeSpeed
+	dec a
+@setFadeSpeed:
 	ld (wPaletteThread_updateRate),a
 +
 	jp interactionDelete

@@ -824,6 +824,7 @@ sounda1Channel2:
 	m_GfxDataSimple gfx_fr_door_icons
 	m_GfxDataSimple gfx_fr_map_heart
 	m_GfxDataSimple gfx_fr_order_icons
+	m_GfxDataSimple gfx_fr_hud_extra
 
 	.include "code/crossworldSecrets.s"
 	.include "code/crossworldMapMarkers.s"
@@ -858,6 +859,14 @@ sounda1Channel2:
 
 	;.REDEFINE DATA_ADDR TEXT_END_ADDR
     ;.REDEFINE DATA_BANK TEXT_END_BANK
+
+; FR: options of the v2.3
+.BANK $70 SLOT 1
+.ORG 0
+
+ m_section_free "FR_Extras"
+	.include "code/crossworldExtras.s"
+.ends
 
 ; FR: tight letters (OPT_TIGHT_TEXT): font, code, then the texts (from bank $60, the
 ; original letters use the banks before)

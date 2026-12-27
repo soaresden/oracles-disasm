@@ -579,11 +579,17 @@ _galeSeedTryToWarpLink:
 	ld a,(wTilesetFlags)
 .ifdef ROM_AGES
 	rrca
-	jr nc,@setSubstate3
+	jr c,@canBeUsed
 .else
 	dec a
-	jr nz,@setSubstate3
+	jr z,@canBeUsed
 .endif
+
+	; FR: in a dungeon, back to its entrance (OPT_GALE_DUNGEON)
+	callab frCheckGaleInDungeon
+	dec c
+	jp nz,@setSubstate3
+@canBeUsed:
 
 	; Check warps enabled, Link not riding companion
 	ld a,(wWarpsDisabled)
@@ -610,10 +616,13 @@ _galeSeedTryToWarpLink:
 
 	; FR: nor if Link hasn't visited any seed tree of this game yet (seeds from the
 	; other game): the warp menu looked for one forever (freeze)
+	callab frCheckGaleInDungeon
+	dec c
+	jr z,+
 	callab bank2.frCheckSeedTreeVisited
 	dec c
-	jr nz,_galeSeedUpdateAnimationAndCounter
-
+	jp nz,_galeSeedUpdateAnimationAndCounter
++
 	ld hl,w1Link
 	call objectTakePosition
 	ld e,Item.counter2
@@ -666,6 +675,10 @@ _galeSeedTryToWarpLink:
 	dec (hl)
 	bit 7,(hl)
 	jr nz,@flickerAndCopyPositionToLink
+
+	callab frWarpToDungeonEntrance ; FR: OPT_GALE_DUNGEON
+	dec c
+	jp z,_seedItemDelete
 
 	ld a,$02
 	ld (w1Link.state2),a
@@ -2270,15 +2283,15 @@ itemCode06:
 	ld l,Item.counter1
 	ld (hl),c
 
-	ld c,-1
-	ld a,RANG_RING_L1
+	ld c,-2
+	ld a,RANG_RING_L2
 	call cpActiveRing
 	jr z,+
 
-	ld a,RANG_RING_L2
+	ld a,RANG_RING_L1
 	call cpActiveRing
 	jr nz,++
-	ld c,-2
+	ld c,-1
 +
 	; One of the rang rings are equipped; damage output increased (value of 'c')
 	ld l,Item.damage
@@ -4947,7 +4960,48 @@ itemCode02:
 
 
 ;;
+; FR: the mouth of Link as a Like-Like (OPT_RING_ATTACKS), see ITEMID_DIMITRI_MOUTH
+; ITEMID_FR_MOUTH
+itemCode2e:
+	ld e,Item.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call _itemLoadAttributesAndGraphics
+	call itemIncState
+	ld l,Item.counter1
+	ld (hl),$0c
+	ld a,SND_LINK_SWIM
+	call playSound
++
+	ld a,(w1Link.direction)
+	ld hl,itemCode2b@offsets
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld c,(hl)
+	ld b,a
+	ld hl,w1Link.yh
+	call objectTakePositionWithOffset
+
+	ld h,d
+	ld l,Item.var2a
+	bit 1,(hl)
+	jr nz,@swallow
+	call itemDecCounter1
+	ret nz
+	jp itemDelete
+@swallow:
+	ld a,SND_DIMITRI
+	call playSound
+	jp itemDelete
+
+
+;;
 ; ITEMID_SWORD_BEAM
+; FR: ITEMID_FR_ROCK, ITEMID_FR_ARROW: what Link shoots as an Octorok or a Moblin
+; (OPT_RING_ATTACKS)
+itemCode2c:
+itemCode2d:
 itemCode27:
 	ld e,Item.state
 	ld a,(de)
@@ -4977,7 +5031,15 @@ itemCode27:
 	call itemSetAnimation
 	call objectSetVisible81
 
+	ld e,Item.id
+	ld a,(de)
+	cp ITEMID_SWORD_BEAM
 	ld a,SND_SWORDBEAM
+	jp z,playSound
+	ld e,Item.speed
+	ld a,SPEED_200
+	ld (de),a
+	ld a,SND_THROW
 	jp playSound
 
 @initialOffsetsTable:
@@ -5000,6 +5062,11 @@ itemCode27:
 	jr nz,@collision
 
 @noCollision:
+	ld e,Item.id
+	ld a,(de)
+	cp ITEMID_SWORD_BEAM
+	jr nz,+
+
 	; Flip palette every 4 frames
 	ld a,(wFrameCounter)
 	and $03
@@ -5510,9 +5577,56 @@ _itemCalculateSwordDamage:
 	or a
 	jr nz,@applyDamageModifier
 
-	ld hl,@swordDamageModifiers
+	push de
+	ld c,a ; 0
+	ld d,a
 	ld a,(wActiveRing)
+	call @countRing
+	ld a,(OPT_THREE_RINGS)
+	or a
+	jr z,+
+	ld a,(wActiveRing2)
+	dec a
+	call @countRing
+	ld a,(wActiveRing3)
+	dec a
+	call @countRing
++
+	ld a,b
+	sub c
+	add d
+	pop de
+	jr @setDamage
+
+; FR: with several rings (OPT_THREE_RINGS) the effects don't add up: only the best bonus
+; and the worst penalty count.
+; @param	a	Ring
+; @param	b	Damage without ring
+; @param[in,out]	c	Biggest amount of damage added by a ring
+; @param[in,out]	d	Biggest amount of damage removed by a ring
+@countRing:
 	ld e,a
+	call @applyRing
+	sub b
+	bit 7,a
+	jr nz,@moreDamage
+	cp d
+	ret c
+	ld d,a
+	ret
+@moreDamage:
+	cpl
+	inc a
+	cp c
+	ret c
+	ld c,a
+	ret
+
+; @param	b	Damage without ring
+; @param	e	Ring
+; @param[out]	a	Damage with this ring
+@applyRing:
+	ld hl,@swordDamageModifiers
 @nextRing:
 	ldi a,(hl)
 	or a
@@ -5532,20 +5646,17 @@ _itemCalculateSwordDamage:
 	jr z,@cursedRing
 
 	ld a,b
-	jr @setDamage
+	ret
 
 @redRing:
 	ld a,b
-	jr @applyDamageModifier
+	add b
+	ret
 
 @greenRing:
-	ld a,b
-	cpl
-	inc a
-	sra a
-	cpl
-	inc a
-	jr @applyDamageModifier
+	call @cursedRing
+	add b
+	ret
 
 @cursedRing:
 	ld a,b
@@ -5554,10 +5665,12 @@ _itemCalculateSwordDamage:
 	sra a
 	cpl
 	inc a
-	jr @setDamage
+	ret
 
 @foundRingModifier:
 	ld a,(hl)
+	add b
+	ret
 
 @applyDamageModifier:
 	add b

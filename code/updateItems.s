@@ -111,6 +111,9 @@ updateItems:
 	.dw itemCode29 ; 0x29
 	.dw itemCode2a ; 0x2a
 	.dw itemCode2b ; 0x2b
+	.dw itemCode2c ; 0x2c
+	.dw itemCode2d ; 0x2d
+	.dw itemCode2e ; 0x2e
 
 ;;
 ; The main difference between this and the above "updateItems" is that this is called
@@ -186,6 +189,9 @@ _updateItemPost:
 	.dw itemCodeNilPost	; 0x29
 	.dw itemCodeNilPost	; 0x2a
 	.dw itemCodeNilPost	; 0x2b
+	.dw itemCodeNilPost	; 0x2c
+	.dw itemCodeNilPost	; 0x2d
+	.dw itemCodeNilPost	; 0x2e
 
 ;;
 _loadAttributesAndGraphicsAndIncState:

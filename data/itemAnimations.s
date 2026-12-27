@@ -179,9 +179,17 @@ item29Animations:
 	.dw itemAnimation1e7b0
 item2aAnimations:
 	.dw itemAnimation1e84b
+item2cAnimations: ; FR: ITEMID_FR_ROCK
+	.dw itemAnimation1e7ad
+	.dw itemAnimation1e7ad
+	.dw itemAnimation1e7ad
+	.dw itemAnimation1e7ad
+item2dAnimations: ; FR: ITEMID_FR_ARROW
+	.dw itemAnimation1e7ad
+	.dw itemAnimation1e7b0
+	.dw itemAnimation1e7b3
+	.dw itemAnimation1e7b6
 item2bAnimations:
-item2cAnimations:
-item2dAnimations:
 item2eAnimations:
 item2fAnimations:
 	.dw itemAnimation1e777
@@ -523,9 +531,15 @@ item2aOamDataPointers: ; 0x1e996
 	.dw itemOamData4cfab
 	.dw itemOamData4cfb4
 
+item2cOamDataPointers: ; FR: ITEMID_FR_ROCK
+	.dw itemOamDataFrRock
+item2dOamDataPointers: ; FR: ITEMID_FR_ARROW
+	.dw itemOamDataFrArrowUp
+	.dw itemOamDataFrArrowRight
+	.dw itemOamDataFrArrowDown
+	.dw itemOamDataFrArrowLeft
+
 item2bOamDataPointers: ; 0x1e99a
-item2cOamDataPointers: ; 0x1e99a
-item2dOamDataPointers: ; 0x1e99a
 item2eOamDataPointers: ; 0x1e99a
 item2fOamDataPointers: ; 0x1e99a
 	.dw itemOamData4cf40

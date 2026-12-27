@@ -263,7 +263,7 @@ gfxHeader0d:
 	m_GfxHeader         gfx_minimap_tiles_present_2  $9601           $1f|$80
 	m_GfxHeader         spr_minimap_icons            $8000           $6b|$80
 	m_GfxHeader         gfx_minimap_tiles_dungeon    $8800           $3f|$80
-	m_GfxHeader         gfx_fr_map_heart       $86c0           $01|$80 ; FR: map heart (heart pieces)
+	m_GfxHeader         gfx_fr_map_heart       $86c0           $03|$80 ; FR: map heart (heart pieces), sprout (soft soil)
 	m_GfxHeaderDestRam  map_present_minimap          w4TileMap       $23|$80
 	m_GfxHeaderDestRam  flg_present_minimap          w4AttributeMap  $23
 gfxHeader0e:
@@ -272,7 +272,7 @@ gfxHeader0e:
 	m_GfxHeader         gfx_minimap_tiles_past_2   $9601           $1f|$80
 	m_GfxHeader         spr_minimap_icons          $8000           $6b|$80
 	m_GfxHeader         gfx_minimap_tiles_dungeon  $8800           $3f|$80
-	m_GfxHeader         gfx_fr_map_heart       $86c0           $01|$80 ; FR: map heart (heart pieces)
+	m_GfxHeader         gfx_fr_map_heart       $86c0           $03|$80 ; FR: map heart (heart pieces), sprout (soft soil)
 	m_GfxHeaderDestRam  map_past_minimap           w4TileMap       $23|$80
 	m_GfxHeaderDestRam  flg_past_minimap           w4AttributeMap  $23
 gfxHeader0f:
@@ -886,7 +886,7 @@ gfxHeadera6:
 	m_GfxHeader unk_0e21c8 $d1e4 $07|$80
 	m_GfxHeader unk_0e21ea $d5e4 $07
 gfxHeadera7:
-	m_GfxHeader gfx_newfilescreen $8801 $67
+	m_GfxHeader gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
 gfxHeadera8:
 	m_GfxHeader gfx_savescreen $8801 $67
 gfxHeadera9:

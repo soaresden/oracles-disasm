@@ -352,10 +352,17 @@ interactionCode12:
 	call checkInteractionState
 	jr nz,@initialized
 
+	; FR: same as walking in when a gale seed brings Link here (frWarpToDungeonEntrance)
+	ld a,(wWarpTransition)
+	and $7f
+	cp TRANSITION_DEST_FALL | $10
+	jr z,+
+
 	; Delete self Link is not currently walking in from a whiteout transition
 	ld a,(wScrollMode)
 	and SCROLLMODE_02
 	jp z,interactionDelete
++
 
 	; Delete self if Link entered from the wrong side of the room
 	ld a,(w1Link.yh)

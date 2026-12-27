@@ -165,6 +165,10 @@ _rickyCutscene_state1:
 
 	ld hl,wActiveRing
 	ld (hl),$ff
+	ld l,<wActiveRing2
+	xor a
+	ldi (hl),a
+	ld (hl),a
 	ld a,$81
 	ld (wLinkInAir),a
 	ld hl,w1Link.speed

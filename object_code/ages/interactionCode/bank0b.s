@@ -2566,6 +2566,9 @@ interactionCodea8:
 	ld hl,wActiveRing
 	ld (hl),FIST_RING
 	xor a
+	ld l,<wActiveRing2
+	ldi (hl),a
+	ld (hl),a
 	ld l,<wInventoryB
 	ldi (hl),a
 	ld (hl),a

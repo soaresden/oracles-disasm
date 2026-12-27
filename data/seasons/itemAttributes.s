@@ -51,3 +51,6 @@ itemAttributes:
 	.db $98 $66 $fc $7e ; $29: ITEMID_29
 	.db $99 $66 $fc $00 ; $2a: ITEMID_RICKY_TORNADO
 	.db $8f $88 $fc $00 ; $2b: ITEMID_DIMITRI_MOUTH
+	.db $99 $33 $fe $00 ; $2c: ITEMID_FR_ROCK
+	.db $99 $33 $fe $00 ; $2d: ITEMID_FR_ARROW
+	.db $8f $88 $fc $00 ; $2e: ITEMID_FR_MOUTH

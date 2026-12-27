@@ -47,6 +47,7 @@ presentMinimapPopups:
 	.db $d0 $88
 	.db $03 $88
 	.db $10 $ff
+	.db $39 $ff ; FR: seed tree of Goron Mountain
 	.db $5f $ff
 	.db $67 $ff
 	.db $72 $ff

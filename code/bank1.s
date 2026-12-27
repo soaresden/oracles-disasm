@@ -3521,6 +3521,8 @@ runGameLogic:
 ;;
 ; Clears a lot of memory, loads common palette header $0f,
 _initializeGame:
+	xor a
+	ld (wFrBossRush),a ; FR
 	ld hl,wOamEnd
 	ld bc,$d000-wOamEnd
 	call clearMemoryBc
@@ -3862,7 +3864,11 @@ cutscene01:
 	; Returns if a menu is being displayed
 
 	call frUpdateLinkedWarning
-
+	ld a,(wFrBossRush) ; FR
+	or a
+	jr z,+
+	callab frUpdateBossRush
++
 .ifdef ROM_AGES
 	call updatePirateShip
 	call updateAllObjects
@@ -5008,9 +5014,55 @@ updateSeedTreeRefillData:
 	dec b
 	jr nz,--
 
+.ifdef ROM_SEASONS
+	call frUpdateGoronTree
+.endif
 	xor a
 	ld ($ff00+R_SVBK),a
 	ret
+
+.ifdef ROM_SEASONS
+
+;;
+; FR: seed tree of Goron Mountain (OPT_GORON_TREE): like the others, it grows back after 8
+; other rooms of the overworld. (All the bits of wSeedTreeRefilledBitset are used.)
+frUpdateGoronTree:
+	ld hl,w3FrGoronTree
+	ldi a,(hl)
+	or a
+	ret z
+
+	ld a,(wActiveRoom)
+	cp $39
+	jr z,@treeScreen
+
+	ld c,a
+	ld b,$08
+--
+	ld a,(hl)
+	or a
+	jr z,@addRoom
+	cp c
+	ret z
+	inc l
+	dec b
+	jr nz,--
+	ret
+
+@addRoom:
+	ld (hl),c
+	ret
+
+@treeScreen:
+	ld a,(w3FrGoronTree+8)
+	or a
+	jr z,+
+	xor a
+	ld (w3FrGoronTree),a
++
+	ld b,$08
+	jp clearMemory
+.endif
 
 .include "build/data/seedTreeRefillData.s"
 
@@ -5179,6 +5231,11 @@ initializeSeedTreeRefillData:
 	ld hl,wxSeedTreeRefillData
 	ld b,NUM_SEED_TREES*8
 	call clearMemory
+.ifdef ROM_SEASONS
+	ld hl,w3FrGoronTree
+	ld b,$10
+	call clearMemory
+.endif
 	xor a
 	ld ($ff00+R_SVBK),a
 	ret

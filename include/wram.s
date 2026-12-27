@@ -326,6 +326,7 @@ wNewGameFirstGame:
 ; FR: game chosen in the new game menu to start with (other one becomes a linked game)
 ; $00: ages
 ; $01: seasons
+; Bit 1: hero game; bit 2: the hero button is there (frCheckHeroUnlocked)
 	db
 
 wFrLinkedWarningState:
@@ -384,7 +385,18 @@ wFrCompDone: ; $c5a2
 ; Total of things done (completion percentage)
 	db
 
-; $c5a3-$c5af unused?
+; FR: cave of the bosses (OPT_BOSS_CAVE, frUpdateBossRush). Not saved.
+wFrBossRush: ; $c5a3
+; 0 = not in the cave; 1-8 = boss that Link is fighting; 9 = all beaten, back to the
+; portal; 10 = the last text is shown. While it's not 0, "getThisRoomFlags" uses
+; wFrBossRushFlags instead of the flags of the save file.
+	db
+wFrBossRushFlags: ; $c5a4
+	db
+wFrBossRushCounter: ; $c5a5
+	db
+
+; $c5a6-$c5af unused?
 
 .ENDS
 
@@ -790,8 +802,13 @@ wPirateBellState: ; -/$c6bd
 	db
 .endif
 
-wUnknown2:
-	dsb 2
+; FR: the two other rings worn with OPT_THREE_RINGS (these 2 bytes were unused). Ring
+; index + 1, or 0; bit 7 set when disabled. bank0.s (frCpWornRings) counts on their
+; position 7 and 6 bytes before wActiveRing, in both games.
+wActiveRing2: ; $c6c4/$c6be
+	db
+wActiveRing3: ; $c6c5/$c6bf
+	db
 
 wRingBoxContents: ; $c6c6/$c6c0
 	dsb 5
@@ -3450,7 +3467,10 @@ w3VramAttributes:	.db		; $dc00
 w3TileMappingIndices:	dsb $200	; $dc00
 
 
-w3Filler2:		dsb $100
+w3Filler2:		dsb $f0
+; FR: seed tree of Goron Mountain, see frUpdateGoronTree (Seasons). First byte: nonzero if
+; its seeds were taken; then the rooms visited since (8 for the seeds to grow back).
+w3FrGoronTree:		dsb $10
 
 w3RoomLayoutBuffer:	dsb $c0	; $df00
 

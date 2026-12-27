@@ -49,4 +49,7 @@ itemData:
 	.db $00 $00 $00 ; $28: ITEMID_28
 	.db $72 $0a $02 ; $29: ITEMID_29
 	.db $00 $28 $09 ; $2a: ITEMID_RICKY_TORNADO
-	; Item $2b (dimitri mouth) exists, but it's invisible, so this doesn't matter.
+	.db $00 $00 $00 ; $2b: ITEMID_DIMITRI_MOUTH (invisible)
+	.db $8f $0c $03 ; $2c: ITEMID_FR_ROCK
+	.db $8e $00 $02 ; $2d: ITEMID_FR_ARROW
+	.db $00 $00 $00 ; $2e: ITEMID_FR_MOUTH (invisible)

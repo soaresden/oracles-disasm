@@ -2139,7 +2139,9 @@ initializeFile:
 ; @param	a	1 to make the file being initialized a linked game
 @setLinkedGame:
 	ld (wFileIsLinkedGame),a
-	xor a
+	ld a,(wNewGameFirstGame)
+	rrca
+	and $01
 	ld (wFileIsHeroGame),a
 	ret
 
@@ -5732,6 +5734,15 @@ readByteFromW7TextTableBank:
 
 ;;
 getThisRoomFlags:
+	; FR: in the cave of the bosses, the rooms use a draft: the bosses are there again, and
+	; the save file doesn't change
+	ld a,(wFrBossRush)
+	or a
+	jr z,+
+	ld hl,wFrBossRushFlags
+	ld a,(hl)
+	ret
++
 	call lda_wActiveRoom
 getARoomFlags:
 	push bc
@@ -8037,6 +8048,8 @@ seasonsToAgesItemCountsLevelsTable:
 	.db $c3 $c9
 	.db $c4 $ca
 	.db $c5 $cb ; wActiveRing
+	.db $be $c4 ; wActiveRing2
+	.db $bf $c5 ; wActiveRing3
 	.db $c6 $cc ; wRingBoxLevel
 	.db $c7 $cd ; wNumUnappraisedRingsBcd
 	.db $c8 $ce ; wNumRingsAppraised
@@ -8232,6 +8245,61 @@ saveAgesTreasureDataForSeasons:
 ++
 	ld hl,$c600-wFileStart+AGES_BACKUP
 	jp frCopyLinkData
+
+;;
+; FR: up to 3 rings worn at the same time (OPT_THREE_RINGS). This is in the bank 0 that
+; both games share, so the address of wActiveRing is given.
+; @param	a	Ring to check for
+; @param	hl	wActiveRing
+; @param[out]	zflag	Set if this ring is worn
+frCpWornRings:
+	cp (hl)
+	ret z
+	push bc
+	ld c,a
+	ld a,(OPT_THREE_RINGS)
+	or a
+	jr z,@no
+	ld a,l
+	sub $07 ; wActiveRing2
+	ld l,a
+	ld a,c
+	inc a
+	cp (hl)
+	jr z,@end
+	inc l ; wActiveRing3
+	cp (hl)
+@end:
+	ld a,c
+	pop bc
+	ret
+@no:
+	inc a
+	jr @end
+
+;;
+; @param	hl	wActiveRing
+frDisableOtherRings:
+	push af
+	ld a,l
+	sub $07
+	ld l,a
+	set 7,(hl)
+	inc l
+	set 7,(hl)
+	pop af
+	ret
+
+;;
+; @param	hl	wActiveRing
+frEnableOtherRings:
+	ld a,l
+	sub $07
+	ld l,a
+	res 7,(hl)
+	inc l
+	res 7,(hl)
+	ret
 
 ;;
 ; FR: what the game link secret of the original games carries and the crossworld
@@ -10189,7 +10257,7 @@ add16BitRefs:
 cpActiveRing:
 	push hl
 	ld hl,wActiveRing
-	cp (hl)
+	call frCpWornRings
 	pop hl
 	ret
 
@@ -10198,6 +10266,7 @@ disableActiveRing:
 	push hl
 	ld hl,wActiveRing
 	set 6,(hl)
+	call frDisableOtherRings
 	pop hl
 	ret
 
@@ -10210,6 +10279,7 @@ enableActiveRing:
 	jr z,+
 	res 6,(hl)
 +
+	call frEnableOtherRings
 	pop hl
 	ret
 

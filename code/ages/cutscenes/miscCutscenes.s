@@ -2432,7 +2432,12 @@ func_03_7244:
 	call getFreeInteractionSlot
 	ld (hl),INTERACID_TIMEWARP
 	ld l,$46
+	ld a,(OPT_SHORT_SCENES) ; FR
+	or a
 	ld a,$78
+	jr z,+
+	ld a,$28
++
 	ld (hl),a
 	ld (wTmpcbb4),a
 	ld a,(wTilesetFlags)
@@ -2450,7 +2455,12 @@ func_03_7244:
 @@cbb3_02:
 	call _timewarpCutscene_decCBB4
 	ret nz
+	ld a,(OPT_SHORT_SCENES) ; FR
+	or a
 	ld (hl),$3c
+	jr z,+
+	ld (hl),$14
++
 	call getFreeInteractionSlot
 	jr nz,+
 	ld (hl),INTERACID_TIMEWARP
@@ -2474,7 +2484,12 @@ func_03_7244:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
-	call fadeoutToWhite
+	ld a,(OPT_SHORT_SCENES) ; FR
+	or a
+	push af
+	call z,fadeoutToWhite
+	pop af
+	call nz,fastFadeoutToWhite
 	jp _timewarpCutscene_incState
 
 @state3:

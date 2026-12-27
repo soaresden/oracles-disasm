@@ -64,6 +64,23 @@ _parentItemCode_harp:
 	pop de
 ++
 	call _specialObjectAnimate
+
+	; FR: play four times faster with OPT_SHORT_SCENES
+	ld a,(OPT_SHORT_SCENES)
+	or a
+	jr z,@animated
+	ld b,$03
+@fasterAnimation:
+	ld e,Item.animParameter
+	ld a,(de)
+	and $c0
+	jr nz,@animated
+	push bc
+	call _specialObjectAnimate
+	pop bc
+	dec b
+	jr nz,@fasterAnimation
+@animated:
 	call @getSelectedSongAddr
 
 	ld a,$ff

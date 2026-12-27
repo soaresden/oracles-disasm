@@ -53,6 +53,7 @@ applyRoomSpecificTileChanges:
 	.dw tileReplacement_group4Map61 ; $2e
 	.dw tileReplacement_group2_3Map91 ; $2f
 	.dw tileReplacement_frFaroreDoor ; $30
+	.dw tileReplacement_frGoronTree ; $31
 
 roomTileChangerCodeGroupTable:
 	.dw roomTileChangerCodeGroup0Data
@@ -65,6 +66,7 @@ roomTileChangerCodeGroupTable:
 	.dw roomTileChangerCodeGroup7Data
 
 roomTileChangerCodeGroup0Data:
+	.db $39 $31
 	.db $c5 $00
 	.db $d9 $01
 	.db $54 $10
@@ -956,6 +958,24 @@ frIsVasuDoorOpen:
 ;;
 frIsFaroreDoorOpen:
 	m_frIsDoorOpen $00
+
+;;
+; FR: seed tree of Goron Mountain
+tileReplacement_frGoronTree:
+	ld a,(OPT_GORON_TREE)
+	or a
+	ret z
+	ld hl,wRoomLayout+$32
+	ld a,$73
+	ldi (hl),a
+	inc a
+	ld (hl),a
+	ld l,$42
+	ld a,$83
+	ldi (hl),a
+	inc a
+	ld (hl),a
+	ret
 
 ;;
 ; FR: Farore's library: door to the other game, bottom-left (OPT_DOORS_PLACE)

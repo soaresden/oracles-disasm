@@ -860,6 +860,21 @@ decideItemDrop_body:
 	ld a,(hl)
 	ld c,a
 
+	; FR: one time in three, bombchus instead of bombs if Link has already had some
+	; (OPT_BOMBCHUS)
+	cp ITEM_DROP_BOMBS
+	jr nz,checkItemDropAvailable_body
+	ld a,(OPT_BOMBCHUS)
+	or a
+	jr z,checkItemDropAvailable_body
+	ld a,(wObtainedTreasureFlags+TREASURE_BOMBCHUS/8)
+	and 1<<(TREASURE_BOMBCHUS&7)
+	jr z,checkItemDropAvailable_body
+	call getRandomNumber
+	cp $55
+	jr nc,checkItemDropAvailable_body
+	ld c,ITEM_DROP_BOMBCHUS
+
 ;;
 ; Checks whether an item drop of a given type can spawn.
 ;
@@ -1013,7 +1028,7 @@ _itemDropAvailabilityTable:
 	.db (<wObtainedTreasureFlags+TREASURE_PEGASUS_SEEDS/8), 1<<(TREASURE_PEGASUS_SEEDS&7)
 	.db (<wObtainedTreasureFlags+TREASURE_GALE_SEEDS/8)   , 1<<(TREASURE_GALE_SEEDS&7)
 	.db (<wObtainedTreasureFlags+TREASURE_MYSTERY_SEEDS/8), 1<<(TREASURE_MYSTERY_SEEDS&7)
-	.db <wLinkNameNullTerminator, $00	; ITEM_DROP_0a
+	.db (<wObtainedTreasureFlags+TREASURE_BOMBCHUS/8)     , 1<<(TREASURE_BOMBCHUS&7)
 	.db <wLinkNameNullTerminator, $00	; ITEM_DROP_0b
 .ifdef ROM_AGES
 	.db <wLinkNameNullTerminator, $00	; ITEM_DROP_1_ORE_CHUNK
