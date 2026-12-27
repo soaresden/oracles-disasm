@@ -383,6 +383,7 @@ agesFunc_10_7298:
 	ret nz
 	call incCbc2
 	call disableLcd
+	callab frMarkGanonBeaten
 	callab generateGameTransferSecret
 	ld a,$ff
 	ld (wTmpcbba),a

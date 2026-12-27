@@ -1504,6 +1504,7 @@ sound7aChannel2:
 	.include "code/crossworldSecretNames.s"
 	.include "code/crossworldCompletion.s"
 	.include "code/crossworldCompletionData.s"
+	.include "code/crossworldFullCompletion.s"
 .ends
 
 .BANK $42 SLOT 1

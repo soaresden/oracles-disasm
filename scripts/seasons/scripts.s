@@ -9215,6 +9215,10 @@ masterDiverScript_swimmingChallengeDone:
 	setcounter1 $02
 	setglobalflag GLOBALFLAG_DONE_DIVER_SECRET
 -
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, +
+	asm15 scriptHlp.frGiveTwinRing, SNOWSHOE_RING ; FR
+	wait 8
++
 	showtextlowindex <TX_4c3a
 	enableinput
 @showDoneText:
@@ -9267,6 +9271,11 @@ templeGreatFairyScript_beginningSecret:
 	asm15 scriptHlp.linkedScript_giveRing, HEART_RING_L1
 	wait 30
 -
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, +
+	disableinput
+	asm15 scriptHlp.frGiveTwinRing, SPIN_RING ; FR
+	wait 8
++
 	showtextlowindex <TX_4104
 	setglobalflag GLOBALFLAG_DONE_TEMPLE_SECRET
 	enableinput

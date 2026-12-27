@@ -31,6 +31,8 @@
 .define OPT_DOORS_LATER			$3ffd	; 0 = open from the start, 1 = once the first game is finished
 					; (always open in the linked game). Original games: 0, then 1.
 
+.define OPT_FULL_COMPLETION		$3ffe
+.define OPT_LESS_GRIND			$3fff
 .define OPT_TIGHT_TEXT			$3fef	; the table grows downwards from here (7 bytes)
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the

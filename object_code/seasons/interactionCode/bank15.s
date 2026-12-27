@@ -245,6 +245,25 @@ _func_6744:
 _table_675a:
 	.db $65 $64 $63
 
+;;
+; FR: does the Hero's Cave door lead to the linked game's cave? In the first game
+; (OPT_FULL_COMPLETION), only once the 3 chests of the first cave are open (small key,
+; rupees, sword): the sword is needed at the beginning.
+; @param[out]	zflag	nz if it does (a is nonzero)
+_frCheckLinkedHerosCave:
+	call checkIsLinkedGame
+	ret nz
+	ld a,(OPT_FULL_COMPLETION)
+	or a
+	ret z
+	ld a,(wGroup4Flags+$03)
+	ld hl,wGroup4Flags+$05
+	and (hl)
+	inc l
+	and (hl)
+	and ROOMFLAG_ITEM
+	ret
+
 _interactionCodedc_subid1:
 	ld e,$44
 	ld a,(de)
@@ -255,7 +274,7 @@ _interactionCodedc_subid1:
 @state0:
 	ld a,$01
 	ld (de),a
-	call checkIsLinkedGame
+	call _frCheckLinkedHerosCave ; FR
 	jp z,interactionDelete
 	ld (wcc90),a
 	ret

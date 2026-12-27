@@ -1860,6 +1860,7 @@ _endgameCutsceneHandler_0a_stage3:
 	ret nz
 	call incCbc2
 	call disableLcd
+	callab frMarkGanonBeaten
 	call generateGameTransferSecret
 	ld a,$ff
 	ld ($cbba),a

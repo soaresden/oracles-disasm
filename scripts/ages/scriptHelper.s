@@ -2950,7 +2950,10 @@ mamamuYanScript:
 	asm15 giveRingAToLink, SNOWSHOE_RING
 	orroomflag $40
 	wait 30
-
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, +
+	asm15 frGiveTwinRing, SWIMMERS_RING ; FR
+	wait 30
++
 	showtextlowindex <TX_0b42
 	enableinput
 	jump2byte @genericNpc
@@ -2959,6 +2962,18 @@ mamamuYanScript:
 	setcoords $1a, $18
 
 @genericNpc:
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, ++
+	; FR: files where she had already given her ring
+	initcollisions
+-
+	checkabutton
+	disableinput
+	asm15 frGiveTwinRing, SWIMMERS_RING
+	wait 8
+	showtextlowindex <TX_0b44
+	enableinput
+	jump2byte -
+++
 	rungenericnpclowindex <TX_0b44
 
 
@@ -8345,10 +8360,18 @@ plenSubid0Script:
 	asm15 giveRingAToLink, SPIN_RING
 	setglobalflag GLOBALFLAG_DONE_PLEN_SECRET
 	wait 30
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, +
+	asm15 frGiveTwinRing, HEART_RING_L1 ; FR
+	wait 30
++
 	showtext TX_3704
 	jump2byte @resume
 
 @alreadyCompletedSecret:
+	jumpifmemoryeq OPT_FULL_COMPLETION, $00, +
+	asm15 frGiveTwinRing, HEART_RING_L1
+	wait 8
++
 	showtext TX_3705
 
 @resume:

@@ -623,14 +623,39 @@ applySingleTileChanges:
 	jr @next
 
 @unlinkedOnly:
+	call @frCheckOpen
+	jr nz,@notMatch
 	call checkIsLinkedGame
 	jr nz,@notMatch
 	jr @match
 
 @linkedOnly:
+	call @frCheckOpen
+	jr nz,@notMatch
 	call checkIsLinkedGame
 	jr z,@notMatch
 	jr @match
+
+; FR: the tiles that depend on the linked game close the Hero's Cave (first game), and
+; the Sea of Storms of the present (first game) or of the past (linked game). With
+; OPT_FULL_COMPLETION, the cave is always open, and the other sea opens when the pirates
+; are gone (before that, Link could look for their ship in the wrong sea).
+; @param[out]	zflag	nz if open
+@frCheckOpen:
+	ld a,(OPT_FULL_COMPLETION)
+	or a
+	ret z
+	ld a,(wActiveGroup)
+	or a
+	ld a,GLOBALFLAG_PIRATES_GONE
+	jr nz,+
+	or a
+	ret
++
+	push hl
+	call checkGlobalFlag
+	pop hl
+	ret
 
 @finishedGameOnly:
 	ld a,GLOBALFLAG_FINISHEDGAME

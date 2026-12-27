@@ -28,6 +28,7 @@
 	.db $01	; OPT_COMPLETION
 	.db $00	; OPT_DOORS_PLACE (Vasu's shop)
 	.db $00	; OPT_DOORS_LATER (open from the start)
-	.dsb 2 $00
+	.db $01	; OPT_FULL_COMPLETION
+	.db $00	; OPT_LESS_GRIND
 
 .ENDS

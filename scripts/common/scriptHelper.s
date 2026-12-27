@@ -583,6 +583,32 @@ blueSnake_linkOrFortune:
 	jp showText
 
 ;;
+; FR: gives a second ring after the reward of a secret, if Link doesn't have it yet
+; (OPT_FULL_COMPLETION; see code/crossworldFullCompletion.s).
+; @param	a	Ring
+frGiveTwinRing:
+	ld b,a
+	ld a,(OPT_FULL_COMPLETION)
+	or a
+	ret z
+	ld a,b
+	ld hl,wRingsObtained
+	call checkFlag
+	ret nz
+
+	; Not appraised yet?
+	ld hl,wUnappraisedRings
+	ld c,$40
+-
+	ldi a,(hl)
+	and $3f
+	cp b
+	ret z
+	dec c
+	jr nz,-
+	jp giveRingToLink
+
+;;
 ; Checks for 1000 enemies ring, 1000 rupee ring, victory ring. Writes a value to var3b
 ; indicating the action to be taken, and a ring index to var3a if applicable.
 vasu_checkEarnedSpecialRing:
