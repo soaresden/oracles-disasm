@@ -3,6 +3,8 @@
 # Usage: build_mbc3.sh [lang|""] [outname]
 # With a lang, runs the fr/*.py generators of ZeldaOracleCombinedFR (parent directory) first.
 # Only en fits (128 of 128 banks); the texts of fr, de, es and it need 6 to 9 banks more.
+# 2 MiB has no room for the tight letters (OPT_TIGHT_TEXT is off and its font/texts
+# are not included); FR_Extras is placed in the free tail of the $42 data bank.
 # The rom goes to out/ of the parent directory. PYTHON and JOBS can be set.
 set -e
 DISASM="$(cd "$(dirname "$0")/../.." && pwd)"
