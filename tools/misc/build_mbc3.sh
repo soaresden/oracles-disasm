@@ -16,7 +16,7 @@ cd "$ROOT"
 mkdir -p out
 if [ -n "$1" ]; then
   for s in make_fr_text import_fr_gfx; do "$PYTHON" fr/$s.py --lang="$1" >/dev/null; done
-  "$PYTHON" fr/patch_newgame_menu.py >/dev/null
+  "$PYTHON" fr/patch_newgame_menu.py --lang="$1" >/dev/null
   for s in make_secret_names make_completion; do "$PYTHON" fr/$s.py --lang="$1" >/dev/null; done
 fi
 cd "$DISASM"
