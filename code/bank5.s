@@ -5776,13 +5776,23 @@ _linkUpdateVelocity:
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
 	jr nz,@directionButtonPressed
 
-	; FR: holding the d-pad swims too (OPT_HOLD_SWIM)
+	; FR: holding the d-pad swims too (OPT_HOLD_SWIM). The counter goes down to 0 and stays there:
+	; setting it to 4 again made Link brake for 5 frames on release, so tapping hardly moved him.
 	ld a,(OPT_HOLD_SWIM)
 	or a
 	jr z,+
 	ld a,(wGameKeysPressed)
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
-	jr nz,@directionButtonHeld
+	jr z,+
+	ld l,SpecialObject.var3e
+	ld a,(hl)
+	dec a
+	cp $04
+	jr c,@keepSwimming
+	xor a
+@keepSwimming:
+	ld (hl),a
+	jr ++
 +
 	ld l,SpecialObject.var3e
 	dec (hl)
@@ -5797,7 +5807,6 @@ _linkUpdateVelocity:
 	ld a,SND_SPLASH
 	call playSound
 	ld h,d
-@directionButtonHeld:
 	ld l,SpecialObject.var3e
 	ld (hl),$04
 ++
