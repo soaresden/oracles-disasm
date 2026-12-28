@@ -2059,11 +2059,15 @@ vblankInterrupt:
 	ld ($ff00+R_WX),a
 	ldi a,(hl)
 	ld ($ff00+R_LYC),a
-	call frHudBottomVblank
 
 	; increment wVBlankChecker
 	inc (hl)
-	jr nz,++
+	jr z,+
+
+	; FR: no dma queue on this frame (see below)
+	call frHudBottomVblank
+	jr ++
++
 
 ; The following code will only run when the main loop is explicitly waiting for vblank.
 
@@ -2096,6 +2100,12 @@ vblankInterrupt:
 	ldh a,(<hVBlankFunctionQueueTail)
 	or a
 	call nz,runVBlankFunctions
+
+	; FR: status bar at the bottom, after the dma queue: the queue can fill all
+	; of vblank (equipping an item: 1.6 KB), so the time taken here before it
+	; made the last dma go on into line 0, while the screen reads vram, which
+	; corrupts the copied tiles on a real CGB (999sian, oracles-disasm PR 1).
+	call frHudBottomVblank
 
 	call updateDirtyPalettes
 

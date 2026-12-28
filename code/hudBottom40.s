@@ -47,7 +47,6 @@ frHudBottomVblank_body:
 	inc a
 +
 	ld (hl),a
-	call frMoveStatusBarItemsDown
 	ld b,$00
 
 	ld a,(wGfxRegsFinal.LYC)
@@ -62,18 +61,18 @@ frHudBottomVblank_body:
 	ld ($ff00+R_LYC),a
 	ld a,FRHUD_PHASE_GAME
 	ld (wFrHudPhase),a
-	jr @end
+	jr @moveItems
 
 @gameNow:
-	; Game registers: wGfxRegs2 when this vblank copies them to wGfxRegs3
+	; Game registers (vblankInterrupt has already copied wGfxRegs2 to them)
 	ld hl,wGfxRegs3
-	ld a,(wVBlankChecker)
-	inc a
-	jr nz,+
-	ld hl,wGfxRegs2
-+
 	call frHudWriteShiftedRegs
 	call frHudAfterGameRegs
+
+@moveItems:
+	; Registers first, before line 0; this only has to be done before the
+	; OAM dma
+	call frMoveStatusBarItemsDown
 @end:
 	pop bc
 	pop hl
