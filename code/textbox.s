@@ -795,6 +795,9 @@ inventoryTextCode:
 ; Initializes text stuff, particularly position variables for the textbox.
 _initTextboxStuff:
 	; FR: tight letters, except for the text scrolling in the inventory
+.ifdef CART_MBC3
+	xor a
+.else
 	ld a,(wTextDisplayMode)
 	cp $02
 	ld a,$00
@@ -802,6 +805,7 @@ _initTextboxStuff:
 	ld a,(OPT_TIGHT_TEXT)
 	and $01
 +
+.endif
 	ld (w7FrTight),a
 	ld b,a
 	add a
@@ -1084,29 +1088,37 @@ textOffset1Table:
 	.db :TEXT_OFFSET_1
 	.dw TEXT_OFFSET_1&$3fff
 	.db 0
+.ifndef CART_MBC3
 	.db :TEXT_OFFSET_T1
 	.dw TEXT_OFFSET_T1&$3fff
 	.db 0
+.endif
 
 textOffset2Table:
 	.db :TEXT_OFFSET_2
 	.dw TEXT_OFFSET_2&$3fff
 	.db 0
+.ifndef CART_MBC3
 	.db :TEXT_OFFSET_T2
 	.dw TEXT_OFFSET_T2&$3fff
 	.db 0
+.endif
 
 textOffset3Table:
 	.db :TEXT_OFFSET_3
 	.dw TEXT_OFFSET_3&$3fff
 	.db 0
+.ifndef CART_MBC3
 	.db :TEXT_OFFSET_T3
 	.dw TEXT_OFFSET_T3&$3fff
 	.db 0
+.endif
 
 textTableTable:
 	Pointer3Byte textTableENG
+.ifndef CART_MBC3
 	Pointer3Byte textTableTGT
+.endif
 
 ;;
 ; This peeks at the text to check if the next command is something particular.

@@ -1534,13 +1534,20 @@ sound7aChannel2:
 	;.REDEFINE DATA_BANK TEXT_END_BANK
 
 ; FR: options of the v2.3
+.ifdef CART_MBC3
+; 2 MiB MBC3 build: reuse free space at the end of the bank $42 data bank.
+.BANK $42 SLOT 1
+.ORG $3000
+.else
 .BANK $70 SLOT 1
 .ORG 0
+.endif
 
  m_section_free "FR_Extras"
 	.include "code/crossworldExtras.s"
 .ends
 
+.ifndef CART_MBC3
 ; FR: tight letters (OPT_TIGHT_TEXT): font, code, then the texts (from bank $60, the
 ; original letters use the banks before)
 .BANK $5f SLOT 1
@@ -1559,3 +1566,4 @@ frTightWidths:
 .ends
 
 	.include "build/textDataTight.s"
+.endif
