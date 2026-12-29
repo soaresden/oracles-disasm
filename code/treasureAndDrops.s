@@ -464,6 +464,8 @@ giveTreasure_body:
 	; Add the ring to the end of the list
 	ld a,c
 	ld (wUnappraisedRingsEnd-1),a
+	ld hl,wFrRingNew ; FR: it can be appraised at once (OPT_REMOTE_APPRAISAL)
+	inc (hl)
 	jr realignUnappraisedRings
 
 ;;

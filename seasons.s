@@ -830,6 +830,7 @@ sounda1Channel2:
 
 	.include "code/crossworldSecrets.s"
 	.include "code/crossworldMapMarkers.s"
+	.include "code/crossworldGasha.s"
 	.include "code/crossworldSecretList.s"
 	.include "code/crossworldSecretNames.s"
 	.include "code/crossworldCompletion.s"
@@ -874,6 +875,8 @@ sounda1Channel2:
 
  m_section_free "FR_Extras"
 	.include "code/crossworldExtras.s"
+	.include "code/crossworldGashaMenu.s"
+	.include "code/crossworldRings.s"
 .ends
 
 .include "code/tightTextBank.s"

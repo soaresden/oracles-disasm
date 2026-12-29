@@ -7,7 +7,10 @@
 
 .SECTION "FR_Options2" FORCE
 
-	.dsb 4 $00
+	.dsb 1 $00
+	.db $01	; OPT_REMOTE_APPRAISAL
+	.db $01	; OPT_MAP_COORDS
+	.db $00	; OPT_REMOTE_GASHA
 	.db $01	; OPT_BOSS_CAVE
 	.db $01	; OPT_RING_ATTACKS
 	.db $00	; OPT_THREE_RINGS

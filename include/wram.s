@@ -395,7 +395,23 @@ wFrBossRushFlags: ; $c5a4
 wFrBossRushCounter: ; $c5a5
 	db
 
-; $c5a6-$c5af unused?
+; FR: rings appraised at a distance (OPT_REMOTE_APPRAISAL, frRing_update). Not saved.
+wFrRingNew: ; $c5a6
+; Number of rings that Link has just received
+	db
+wFrRingState: ; $c5a7
+; 0 = nothing; 1 = question; 2 = name of the ring; 3 = its description
+	db
+wFrRingValue: ; $c5a8
+; Ring that has just been appraised; bit 7: Link had it already
+	db
+wFrRingDelay: ; $c5a9
+	db
+wFrRingGiftTold: ; $c5aa
+; Nonzero once the message about the ring for 100 appraised rings has been shown
+	db
+
+; $c5ab-$c5af unused?
 
 .ENDS
 

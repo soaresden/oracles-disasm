@@ -2712,6 +2712,7 @@ _copyW4PaletteDataToW2TilesetBgPalettes:
 	ret
 
 ;;
+frCloseMenu: ; FR: name used in the other banks
 _closeMenu:
 	ld hl,wMenuLoadState
 	inc (hl)
@@ -2734,6 +2735,9 @@ b2_updateMenus:
 	ld a,(wScrollMode)
 	and $0e
 	ret nz
+
+	; FR: rings to appraise, ripe gasha nuts (OPT_REMOTE_APPRAISAL, OPT_REMOTE_GASHA)
+	callab frUpdateMessages
 
 	; Return if text is on screen
 	call retIfTextIsActive
@@ -4363,6 +4367,11 @@ _inventoryMenuState1:
 	jr ++
 +
 	call @checkEquipRing
+
+	; FR: the list of the soft soils has just been opened (see frGasha_openList)
+	ld a,(wOpenedMenuType)
+	dec a
+	ret nz
 ++
 	call _inventorySubmenu1_drawCursor
 	ld a,(wInventorySubmenu1CursorPos)
@@ -4375,7 +4384,7 @@ _inventoryMenuState1:
 @checkEquipRing:
 	ld a,(wInventorySubmenu1CursorPos)
 	sub $10
-	ret c
+	jr c,@notRing
 
 .ifdef ROM_SEASONS
 	; Can't equip rings while boxing
@@ -4392,6 +4401,9 @@ _inventoryMenuState1:
 	rst_addAToHl
 	ld c,(hl)
 	jpab frToggleRing
+
+@notRing:
+	jpab frInventory_openMenu ; FR: A on the gasha seeds or the unappraised rings
 
 ;;
 ; Main code for last item screen (essences, heart pieces, s&q option)
@@ -6357,6 +6369,19 @@ _runMapMenu:
 	.dw _mapMenu_state0
 	.dw _mapMenu_state1
 	.dw _mapMenu_state2
+	.dw _mapMenu_state3
+	.dw _mapMenu_state4
+
+;;
+; FR: State 4: list of the soft soils, next to the map (code/crossworldGashaMenu.s)
+_mapMenu_state4:
+	jpab frGashaMenu_run
+
+;;
+; FR: State 3: asked whether to plant or harvest a gasha seed; waiting for the answer
+_mapMenu_state3:
+	callab frGasha_answer
+	jp _mapMenu_drawSprites
 
 ;;
 ; FR: is the cursor on Vasu's square of the overworld map? (only reachable once
@@ -6411,7 +6436,9 @@ _mapMenu_state2:
 	jp fadeoutToWhite
 
 ;;
+frMapMenu_state0: ; FR: name used in the other banks
 _mapMenu_state0:
+	call disableLcd ; FR: still on when the map is opened from the inventory
 	ld a,:w4TileMap
 	ld ($ff00+R_SVBK),a
 
@@ -6809,6 +6836,9 @@ _mapMenu_state1:
 	call _mapMenu_checkVasuShortcut
 	jr c,@vasuPrompt
 
+	; FR: on a square with soft soil, bc = its own text (OPT_REMOTE_GASHA)
+	callab frGasha_checkSquare
+
 	ld hl,wSubmenuState
 	inc (hl)
 	jp showText
@@ -7018,6 +7048,7 @@ _mapGetRoomText:
 ;;
 ; Checks for popups that should appear? (ie. house, gasha spot)
 ;
+frMapMenu_loadPopupData: ; FR: name used in the other banks
 _mapMenu_loadPopupData:
 	call _mapMenu_checkCursorRoomVisited
 	jr z,@noIcon
@@ -7661,6 +7692,7 @@ _dungeonMap_scrollingState1:
 	; Fall through
 
 ;;
+frMapMenu_copyTilemapToVram: ; FR: name used in the other banks
 _mapMenu_copyTilemapToVram:
 	xor a
 	ld (wStatusBarNeedsRefresh),a
@@ -8038,6 +8070,7 @@ _mapMenu_checkRoomVisited:
 	ret
 
 ;;
+frMapMenu_drawArrow: ; FR: name used in the other banks
 _mapMenu_drawArrow:
 	ld a,(wFrameCounter)
 	and $20
@@ -8051,6 +8084,7 @@ _mapMenu_drawArrow:
 	.db $06 $08 $0e $47
 
 ;;
+frMapMenu_drawCursor: ; FR: name used in the other banks
 _mapMenu_drawCursor:
 	ld hl,@sprite
 	ld a,(wMapMenu.cursorIndex)

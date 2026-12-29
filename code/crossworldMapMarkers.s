@@ -9,6 +9,12 @@
 ;   frAutoFaroreSecret).
 
 frDrawRewardMarkers:
+	; While the map is loading, once its tilemap is ready: letters and numbers around it
+	ld a,(wMenuActiveState)
+	or a
+	jr nz,+
+	callab frMapLoading
++
 	call frDrawMapHearts
 	call frDrawSoftSoil
 	ld a,(OPT_REWARD_MARKERS)
@@ -310,66 +316,3 @@ frDrawMapHearts:
 @heartSprite:
 	.db $01
 	.db $0c $08 $6c $05
-
-;;
-; FR: blinking sprout on the overworld map where there is soft soil with nothing
-; planted yet (OPT_SOFT_SOIL), only on the squares Link has visited. It alternates
-; with the hearts, as both can be on the same square.
-frDrawSoftSoil:
-	ld a,(OPT_SOFT_SOIL)
-	or a
-	ret z
-	ld a,(wFrameCounter)
-	and $10
-	ret nz
-
-	ld c,$00
-@next:
-	ld a,c
-	ld hl,wGashaSpotsPlantedBitset
-	call checkFlag
-	jr nz,@skip
-
-	; The spots are in the order of their subids (see gashaSpotRooms)
-	ld a,c
-	ld hl,@rooms
-	rst_addAToHl
-	ld b,(hl)
-
-	ld hl,wPresentRoomFlags
-	ld e,$00
-.ifdef ROM_AGES
-	bit 3,c
-	jr z,+
-	ld hl,wPastRoomFlags
-	inc e
-+
-.endif
-	ld a,b
-	rst_addAToHl
-	bit ROOMFLAG_BIT_VISITED,(hl)
-	jr z,@skip
-
-	push bc
-	ld a,e
-	ld hl,@sproutSprite
-	call frDrawMapSprite
-	pop bc
-@skip:
-	inc c
-	bit 4,c
-	jr z,@next
-	ret
-
-@sproutSprite:
-	.db $01
-	.db $0c $08 $6e $00
-
-@rooms:
-.ifdef ROM_AGES
-	.db $05 $2c $30 $7b $90 $ad $cb $d7 ; present
-	.db $01 $0a $28 $34 $55 $95 $d0 $ca ; past
-.else
-	.db $1f $22 $38 $3b $44 $3f $75 $80
-	.db $89 $95 $a6 $ac $c0 $ef $f0 $c8
-.endif

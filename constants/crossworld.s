@@ -46,6 +46,9 @@
 .define OPT_THREE_RINGS			$3fde	; three rings at once
 .define OPT_RING_ATTACKS		$3fdd	; transformed Link attacks like the enemy
 .define OPT_BOSS_CAVE			$3fdc	; cave of the bosses
+.define OPT_REMOTE_GASHA		$3fdb	; gasha seeds planted and harvested from the map
+.define OPT_REMOTE_APPRAISAL		$3fd9	; new rings appraised without going to Vasu's
+.define OPT_MAP_COORDS			$3fda	; letters and numbers around the map
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)

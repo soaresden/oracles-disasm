@@ -1592,6 +1592,56 @@ groups:
       sont vaincus!\stop
       Voici votre
       r\xa6compense!
+  - name: TX_FR_GASHA_PLANT
+    index: auto
+    text: |-
+      Planter? (x\num1)
+        \opt()Oui \opt()Non
+  - name: TX_FR_GASHA_HARVEST
+    index: auto
+    text: |-
+      Ouvrir la noix?
+        \opt()Oui \opt()Non
+  - name: TX_FR_GASHA_GROWING
+    index: auto
+    text: |-
+      Ennemis encore
+      \xa0 battre: \num1
+  - name: TX_FR_GASHA_HERE
+    index: auto
+    text: |-
+      C'est juste ici,
+      sur cet \xa6cran!
+  - name: TX_FR_GASHA_BURIED
+    index: auto
+    text: |-
+      Terre meuble \xa0
+      d\xa6terrer ici!
+  - name: TX_FR_GASHA_NUT_RIPE
+    index: auto
+    text: |-
+      Une \col(1)Noix Gasha\col(0)
+      est m\xafre!
+  - name: TX_FR_RING_ASK
+    index: auto
+    text: |-
+      Evaluer l'anneau
+      pour 20 Rubis?
+        \opt()Oui \opt()Non
+  - name: TX_FR_RING_POOR
+    index: auto
+    text: |-
+      L'\xa6valuation
+      co\xafte 20 Rubis.\stop
+      Plus tard: A sur
+      l'anneau dans
+      l'inventaire.
+  - name: TX_FR_RING_GIFT
+    index: auto
+    text: |-
+      \col(3)Vasu\col(0) a un cadeau
+      pour vous:
+      allez le voir!
 - group: 0x04
   data:
   - name: TX_0400

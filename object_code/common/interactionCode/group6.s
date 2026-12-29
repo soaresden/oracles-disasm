@@ -925,6 +925,20 @@ interactionCodeb6:
 	jp showText
 
 @state5:
+	; FR: the choice of the treasure is a function, also called from the map
+	ld e,Interaction.var03
+	ld a,(de)
+	call @getTreasure
+	jp @treasureObtained
+
+;;
+; FR: chooses the treasure of a gasha nut and gives it to Link.
+;
+; @param	a	Gasha spot
+; @param[out]	b	GASHATREASURE_X
+@getTreasure:
+	ld e,a
+
 	; Check if this is the first gasha nut harvested ever
 	ld hl,wGashaSpotFlags
 	bit 0,(hl)
@@ -952,8 +966,7 @@ interactionCodeb6:
 ++
 	; Get the probability distribution to use, based on 'c' (above) and which gasha
 	; spot this is (var03)
-	ld e,Interaction.var03
-	ld a,(de)
+	ld a,e
 	ld hl,@gashaSpotRanks
 	rst_addAToHl
 	ld a,(hl)
@@ -1027,11 +1040,8 @@ interactionCodeb6:
 	ld (hl),a
 
 @spawnTreasure:
-	; This object, which was previously the nut, will now become the item sprite being
-	; held over Link's head; set the subid accordingly.
+	push bc
 	ld a,b
-	ld e,Interaction.subid
-	ld (de),a
 	ld hl,@gashaTreasures
 	rst_addDoubleIndex
 	ldi a,(hl)
@@ -1042,6 +1052,15 @@ interactionCodeb6:
 +
 	ld b,a
 	call giveTreasure
+	pop bc
+	ret
+
+@treasureObtained:
+	; This object, which was previously the nut, will now become the item sprite being
+	; held over Link's head; set the subid accordingly.
+	ld a,b
+	ld e,Interaction.subid
+	ld (de),a
 
 	; Set Link's animation
 	ld hl,wLinkForceState
@@ -1476,6 +1495,13 @@ interactionCodeb6:
 	.db GFXH_3d GFXH_3d GFXH_3d GFXH_3d GFXH_3f GFXH_3d GFXH_3d GFXH_3d
 	.db GFXH_3d GFXH_3d GFXH_3d GFXH_3d GFXH_3d GFXH_3e GFXH_3d GFXH_3d
 .endif
+
+
+;;
+; FR: for the map (code/crossworldGasha.s)
+frGashaGetTreasure:
+	ld a,c
+	jp interactionCodeb6@getTreasure
 
 
 ; ==============================================================================

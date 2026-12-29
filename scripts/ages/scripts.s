@@ -939,6 +939,9 @@ vasuScript:
 
 
 @alreadyGaveRingBox:
+	; FR: the 100th ring was appraised elsewhere (OPT_REMOTE_APPRAISAL)
+	jumpifglobalflagset GLOBALFLAG_APPRAISED_HUNDREDTH_RING, @giveHundredthRing
+
 	; Check whether to give special rings
 	asm15 scriptHlp.vasu_checkEarnedSpecialRing
 	jumptable_objectbyte Interaction.var3b
