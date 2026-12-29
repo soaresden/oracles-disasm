@@ -464,12 +464,3 @@ _frBossRushRooms:
 	.db $85, <ROOM_SEASONS_564, $93 ; Medusa Head
 	.db $84, <ROOM_SEASONS_404, $53
 .endif
-
-.ifdef CART_MBC3
-; FR: the 2 MiB build has no room for the tight letters data (OPT_TIGHT_TEXT is
-; kept off); textbox never calls these, they only satisfy the linker.
-frTightDrawCharacter:
-frTightNextTile:
-frTightClearBuffer:
-	ret
-.endif

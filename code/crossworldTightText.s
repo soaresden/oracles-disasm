@@ -252,12 +252,19 @@ frTightDrawLetter:
 	ld d,h
 	ld e,l
 
-	; h = table for this position in the tile
 	ld a,(w7FrPen)
 	and $07
+.ifdef CART_MBC3
+	; Rotate each row instead of storing all 4096 shifted masks.
+	ld hl,@masks
+	rst_addAToHl
+	ld h,(hl)
+.else
+	; h = table for this position in the tile
 	add a
 	add >frTightShifts
 	ld h,a
+.endif
 
 	; bc = tile
 	ld a,(w7FrPen)
@@ -281,7 +288,14 @@ frTightDrawLetter:
 	ld a,(w7FrPen)
 	cp $78
 	ret nc
+.ifdef CART_MBC3
+	; Only the bits that wrapped around belong in the next tile.
+	ld a,h
+	cpl
+	ld h,a
+.else
 	inc h
+.endif
 	ld a,c
 	add $20
 	ld c,a
@@ -291,7 +305,7 @@ frTightDrawLetter:
 ;;
 ; @param	bc	Tile (unchanged)
 ; @param	de	Letter (unchanged)
-; @param	h	Table (unchanged)
+; @param	h	Shift table page or ink mask (unchanged)
 @drawTile:
 	ldh a,(<hFF8D)
 	rrca
@@ -304,6 +318,76 @@ frTightDrawLetter:
 	dec c
 	ret
 
+.ifdef CART_MBC3
+@masks:
+	.db $ff $7f $3f $1f $0f $07 $03 $01
+
+@drawBitplane:
+	push bc
+	push de
+	push hl
+	push bc ; destination, popped into hl after rst_jumpTable
+	ld b,h
+	ld c,$04
+	ld a,(w7FrPen)
+	and $07
+	rst_jumpTable
+	.dw @shift0 @shift1 @shift2 @shift3 @shift4 @shift5 @shift6 @shift7
+
+	; Select the shortest rotation once per plane. Four rows per iteration
+	; keep the entire line fast without a second copy of the font.
+	.macro m_frTightPlane
+	pop hl
+-
+	.rept 4
+		ld a,(de)
+		inc e
+		.if \1 != 0
+			.if \1 < 4
+				.rept \1
+					rrca
+				.endr
+			.endif
+			.if \1 == 4
+				swap a
+			.endif
+			.if \1 > 4
+				.rept 8-\1
+					rlca
+				.endr
+			.endif
+			and b
+		.endif
+		cpl
+		and (hl)
+		ldi (hl),a
+		inc l
+	.endr
+	dec c
+	jr nz,-
+	pop hl
+	pop de
+	pop bc
+	ret
+	.endm
+
+@shift0:
+	m_frTightPlane 0
+@shift1:
+	m_frTightPlane 1
+@shift2:
+	m_frTightPlane 2
+@shift3:
+	m_frTightPlane 3
+@shift4:
+	m_frTightPlane 4
+@shift5:
+	m_frTightPlane 5
+@shift6:
+	m_frTightPlane 6
+@shift7:
+	m_frTightPlane 7
+.else
 @drawBitplane:
 	; Unrolled: a whole line must be drawn in the same frame
 	push bc
@@ -321,6 +405,7 @@ frTightDrawLetter:
 	pop de
 	pop bc
 	ret
+.endif
 
 ;;
 ; Same as _clearTextGfxBuffer, faster.

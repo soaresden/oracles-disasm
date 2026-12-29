@@ -33,6 +33,7 @@ argIndex+=1
 
 useVwf = False
 tight = False
+cart = None
 
 while len(sys.argv) > argIndex:
     s = sys.argv[argIndex]
@@ -42,6 +43,9 @@ while len(sys.argv) > argIndex:
     # FR: 2nd copy of the texts (see tightText.py): other labels, same names
     if s == '--tight':
         tight = True
+    if s == '--cart':
+        cart, otherText, otherTight = sys.argv[argIndex:argIndex+3]
+        argIndex += 3
 
 
 
@@ -266,12 +270,7 @@ MAX_LINE_WIDTH = 16*8+1
 groupDict = {}
 parsedGroups = set()
 
-totalTextDataSize = 0
-textOffsetSplitIndex = 0xff # This will be changed if necessary
-textOffsetSplitIndex2 = 0xff # FR: 2nd split, the French text doesn't fit in 2*64KB
-
 def parseTextFile(textFile, isDictionary):
-    global groupDict, totalTextDataSize, textOffsetSplitIndex, textOffsetSplitIndex2
 
     yamlData = yaml.safe_load(textFile)
     textFile.close()
@@ -647,7 +646,8 @@ def parseTextFile(textFile, isDictionary):
                 if not 'null_terminator' in yamlTextData:
                     yamlTextData['null_terminator'] = True
 
-                if yamlTextData['null_terminator']:
+                textStruct.terminated = yamlTextData['null_terminator']
+                if textStruct.terminated:
                     textStruct.data.append(0)
 
 
@@ -665,29 +665,9 @@ def parseTextFile(textFile, isDictionary):
                 except ValueError:
                     raise ValueError('Error: \"' + name + '\" is an invalid name to jump to from %s.' % struct.getPrimaryName())
 
-        # Now compress text (if not a dictionary entry) and check whether the "textOffsetSplitIndex"
-        # needs to be updated
-        groupTextDataSize = 0
-        for textStruct in textGroup.textStructs:
-            if totalTextDataSize >= 0x10000:
-                #print(hex(textGroup.index)) # Debugging
-                #print(textStruct.getPrimaryName())
-                if textOffsetSplitIndex == 0xff:
-                    textOffsetSplitIndex = textGroup.index
-                elif textOffsetSplitIndex2 == 0xff:
-                    textOffsetSplitIndex2 = textGroup.index
-                else:
-                    raise Exception("Too much text; needs a 3rd textOffsetSplitIndex")
-
-                # Reset totalTextDataSize to be only the size of this group so far (the new
-                # textOffsetSplitIndex applies to the entire group, not just this entry)
-                totalTextDataSize = groupTextDataSize
-
-            if not isDictionary:
+        if not cart and not isDictionary:
+            for textStruct in textGroup.textStructs:
                 textStruct.compressedData = compressTextMemoised(bytes(textStruct.data), len(textStruct.data))
-
-            totalTextDataSize += len(textStruct.getFinalData())
-            groupTextDataSize += len(textStruct.getFinalData())
 
 
 # Parse dictionary text file
@@ -710,6 +690,41 @@ for i in range(4):
 
 # Parse main text file
 parseTextFile(textFile, False)
+
+shared = {}
+offsetLimit = 0x10000
+if cart:
+    import cartText
+
+    def readLayout(filename, wrapped):
+        global groupDict, tight
+        groupDict, tight = {}, wrapped
+        parseTextFile(open(filename), False)
+        return groupDict
+
+    original = groupDict
+    shared = cartText.pack(original, readLayout(cart, True), readLayout(otherText, False),
+                           readLayout(otherTight, True))
+    groupDict, tight = original, False
+    offsetLimit = cartText.SHARED
+
+# Text pointers are relative to one of three bases. Each group must use one base.
+textOffsetSplitIndex = textOffsetSplitIndex2 = 0xff
+totalTextDataSize = 0
+for group in groupDict.values():
+    groupSize = 0
+    for entry in group.textStructs:
+        if totalTextDataSize >= offsetLimit:
+            if textOffsetSplitIndex == 0xff:
+                textOffsetSplitIndex = group.index
+            elif textOffsetSplitIndex2 == 0xff:
+                textOffsetSplitIndex2 = group.index
+            else:
+                raise ValueError('Too much text for three relative offsets')
+            totalTextDataSize = groupSize
+        size = len(entry.getFinalData())
+        totalTextDataSize += size
+        groupSize += size
 
 
 numGroups = max(groupDict)+1
@@ -799,6 +814,9 @@ for group in groupDict.values():
             outFile.write('\t.dw $0000 ; Undefined\n')
             print('WARNING: Text index ' + myhex(((group.index-4) << 8) | i, 4) + ' undefined.')
             address += 2
+        elif textName in shared:
+            outFile.write('\t.dw ' + wlahex(shared[textName], 4) + '\n')
+            address += 2
         else:
             outFile.write(
                 '\tm_RelativePointer ' + textName + '_ADDR  ' + textOffset + '\n')
@@ -820,7 +838,8 @@ for group in groupDict.values():
             outFile.write('TEXT_OFFSET_3:\n')
 
         for name in textStruct.names:
-            outFile.write(name + '_ADDR:\n')
+            if name not in shared:
+                outFile.write(name + '_ADDR:\n')
         i = 0
         lineEntries = 0
         while i < len(data):
