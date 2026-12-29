@@ -16,7 +16,9 @@
 .include "include/musicMacros.s"
 
 .include "build/textDefines.s"
+.ifndef CART_MBC3
 .include "build/textDefinesTight.s"
+.endif
 
 
 .BANK $00 SLOT 0
@@ -874,23 +876,4 @@ sounda1Channel2:
 	.include "code/crossworldExtras.s"
 .ends
 
-.ifndef CART_MBC3
-; FR: tight letters (OPT_TIGHT_TEXT): font, code, then the texts (from bank $60, the
-; original letters use the banks before)
-.BANK $5f SLOT 1
-.ORG 0
-
- m_section_free "FR_TightText"
-; At the start of the bank: frTightShifts must be aligned to $100, frTightFont to $10
-frTightShifts:
-	.incbin "build/frTightShifts.bin"
-frTightFont:
-	.incbin "build/frTightFont.bin"
-frTightWidths:
-	.incbin "build/frTightWidths.bin"
-
-	.include "code/crossworldTightText.s"
-.ends
-
-	.include "build/textDataTight.s"
-.endif
+.include "code/tightTextBank.s"

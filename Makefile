@@ -148,7 +148,7 @@ cartgfxfiles: $(GFXFILES) $(ROOMLAYOUTFILES) $(GAMEDATAFILES)
 build/audio.o: $(AUDIO_FILES)
 build/*.o: $(COMMON_INCLUDE_FILES) Makefile
 
-build/$(GAME).o: $(GAME).s build/textData.s build/textDefines.s build/textDataTight.s Makefile | build
+build/$(GAME).o: $(GAME).s build/textData.s build/textDefines.s Makefile | build
 	$(CC) -o $@ $(CFLAGS) $<
 
 build/%.o: code/%.s | build
@@ -239,13 +239,6 @@ build/rooms/room%.cmp: precompressed/rooms/$(GAME)/room%.cmp | build/rooms
 	@echo "Copying $< to $@..."
 	@cp $< $@
 
-# Parse & compress text
-build/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py | build
-	@echo "Compressing text..."
-	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ $$(($(TEXT_INSERT_ADDRESS)))
-
-build/textDefines.s: build/textData.s
-
 else
 
 # The parseTilesetLayouts script generates all of these files.
@@ -287,23 +280,32 @@ build/rooms/room06%.cmp: rooms/$(GAME)/large/room06%.bin | build/rooms
 	@echo "Compressing $< to $@..."
 	@$(PYTHON) tools/build/compressRoomLayout.py $< $@ -d rooms/$(GAME)/dictionary6.bin
 
-# Parse & compress text
-build/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py | build
+endif
+
+# MBC3 packs both layouts in one dictionary; other carts keep separate tables.
+ifdef CART_MBC3
+CART_TEXT = --cart build/textTight.yaml
+build/textData.s: build/textTight.yaml tools/build/cartText.py
+else
+build/$(GAME).o: build/textDataTight.s
+endif
+
+build/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py Makefile | build
 	@echo "Compressing text..."
-	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ $$(($(TEXT_INSERT_ADDRESS)))
+	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml text/$(GAME)/text.yaml $@ $$(($(TEXT_INSERT_ADDRESS))) $(CART_TEXT)
 
 build/textDefines.s: build/textData.s
-
-endif
 
 
 # FR: tight letters: font, widths, texts with other line breaks
 build/frTightFont.bin: build/gfx/gfx_font.bin tools/build/tightText.py | build
 	@$(PYTHON) tools/build/tightText.py font $< build/frTightFont.bin build/frTightWidths.bin build/frTightShifts.bin
 
-build/textDataTight.s: build/textData.s build/frTightFont.bin tools/build/tightText.py
+build/textTight.yaml: text/$(GAME)/text.yaml build/frTightFont.bin tools/build/tightText.py
+	@$(PYTHON) tools/build/tightText.py wrap build/gfx/gfx_font.bin $< $@
+
+build/textDataTight.s: build/textData.s build/textTight.yaml
 	@echo "Compressing text (tight letters)..."
-	@$(PYTHON) tools/build/tightText.py wrap build/gfx/gfx_font.bin text/$(GAME)/text.yaml build/textTight.yaml
 	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml build/textTight.yaml $@ $$((0x180000)) --tight
 
 

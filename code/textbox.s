@@ -601,7 +601,7 @@ inventoryTextCode:
 
 	call _shiftTextGfxBufferLeft
 --
-	call _readByteFromW7ActiveBankAndIncHl
+	call _readTextToken
 
 	cp $10
 	jr nc,@drawCharacter
@@ -700,7 +700,7 @@ inventoryTextCode:
 
 	call _shiftTextGfxBufferLeft
 ---
-	call _readByteFromW7ActiveBankAndIncHl
+	call _readTextToken
 	cp $10
 	jr nc,@drawCharacter
 
@@ -795,9 +795,6 @@ inventoryTextCode:
 ; Initializes text stuff, particularly position variables for the textbox.
 _initTextboxStuff:
 	; FR: tight letters, except for the text scrolling in the inventory
-.ifdef CART_MBC3
-	xor a
-.else
 	ld a,(wTextDisplayMode)
 	cp $02
 	ld a,$00
@@ -805,8 +802,10 @@ _initTextboxStuff:
 	ld a,(OPT_TIGHT_TEXT)
 	and $01
 +
-.endif
 	ld (w7FrTight),a
+.ifdef CART_MBC3
+	xor a ; one table for both layouts
+.endif
 	ld b,a
 	add a
 	add b
@@ -1037,12 +1036,16 @@ _getTextAddress:
 
 ; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1
 	; FR: the texts for the tight letters have their own split indices
+.ifndef CART_MBC3
 	ld a,(w7FrTight)
 	or a
+.endif
 	ld de,(TEXT_OFFSET_SPLIT_INDEX<<8)|TEXT_OFFSET_SPLIT_INDEX_2
+.ifndef CART_MBC3
 	jr z,+
 	ld de,(TIGHT_TEXT_OFFSET_SPLIT_INDEX<<8)|TIGHT_TEXT_OFFSET_SPLIT_INDEX_2
 +
+.endif
 	ld a,(wTextIndexH)
 	ld hl,textOffset1Table
 	cp d
@@ -1056,10 +1059,12 @@ _getTextAddress:
 	jr c,+
 	ld hl,textOffset3Table
 +
+.ifndef CART_MBC3
 	; FR: 2nd entry of each table = texts for the tight letters
 	ld a,(w7FrTight)
 	add a
 	rst_addDoubleIndex
+.endif
 	ldi a,(hl)
 	ld e,a
 	ldi a,(hl)
@@ -1213,7 +1218,7 @@ _drawLineOfText:
 	ld (w7FrInk),a
 	ld bc,w7TextGfxBuffer
 --
-	call _readByteFromW7ActiveBankAndIncHl
+	call _readTextToken
 	cp $10
 	jr nc,+
 
@@ -2195,7 +2200,7 @@ _doInventoryTextFirstPass:
 	push hl
 	ld e,$00
 --
-	call _readByteFromW7ActiveBankAndIncHl
+	call _readTextToken
 	cp $00
 	jr z,@nullTerminator
 
@@ -2257,7 +2262,7 @@ _doInventoryTextFirstPass:
 	pop hl
 
 @nextCharacter:
-	call _readByteFromW7ActiveBankAndIncHl
+	call _readTextToken
 	cp $10
 	jr c,+
 
@@ -2696,6 +2701,62 @@ _popFromTextStack:
 	ret
 
 ;;
+; Decode only at token boundaries, never inside a command's parameter.
+_readTextToken:
+.ifdef CART_MBC3
+	call _readByteFromW7ActiveBankAndIncHl
+	cp $7b
+	ret c
+	cp $b8
+	jr c,@short
+	cp $bc
+	ret c ; button glyphs
+	cp $fb
+	jr nc,@layout
+@short:
+	; One-byte reference to dictionary 0, indexed by the token itself.
+	ld (wTextIndexL),a
+	call _pushToTextStack
+	xor a
+	ld (wTextIndexH),a
+	push bc
+	call _getTextAddress
+	pop bc
+	jr _readTextToken
+@layout:
+	; $fb newline/space, $fc space/newline, $fd space/wide space.
+	; $fe and $ff quote a normal-only or tight-only glyph respectively.
+	push hl
+	ld hl,w7FrTight
+	bit 0,(hl)
+	pop hl
+	jr nz,@tight
+	cp $fe
+	jp z,_readByteFromW7ActiveBankAndIncHl
+	jr nc,@skip
+	cp $fb
+	jr z,@newline
+@space:
+	ld a,$20
+	ret
+@tight:
+	cp $ff
+	jp z,_readByteFromW7ActiveBankAndIncHl
+	cp $fe
+	jr z,@skip
+	cp $fb
+	jr z,@space
+	cp $fc
+	ld a,$9f
+	ret nz
+@newline:
+	ld a,$01
+	ret
+@skip:
+	call _incHlAndUpdateBank
+	jr _readTextToken
+.endif
+
 _readByteFromW7ActiveBankAndIncHl:
 	call readByteFromW7ActiveBank
 
