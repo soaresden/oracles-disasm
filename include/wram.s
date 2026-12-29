@@ -141,13 +141,12 @@ wThread0Stack: 		dsb $70
 wThread0StackTop: 	.db	; $c180
 wThread1Stack: 		dsb $a0
 wThread1StackTop: 	.db	; $c220
-wThread2Stack: 		dsb $50
-wThread2StackTop: 	.db	; $c270
+; FR: $20 more bytes than the original (the unused bytes at $c2c0-$c2df): tight letters read
+; the texts deeper, and with the status bar at the bottom the vblank interrupt needs more too
+wThread2Stack: 		dsb $70
+wThread2StackTop: 	.db	; $c290
 wThread3Stack: 		dsb $50
-wThread3StackTop: 	.db	; $c2c0
-
-wc2c0:
-	dsb $20
+wThread3StackTop: 	.db	; $c2e0
 
 wThreadStateBuffer: ; $c2e0
 ; $20 byte buffer (with a few 2-byte gaps)
