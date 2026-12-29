@@ -1033,6 +1033,20 @@ _getTextAddress:
 	ld c,a
 	call readByteFromW7TextTableBank
 	ld b,a
+.ifdef CART_MBC3
+	; $f000-$ffff address the shared pool instead of a relative offset.
+	cp $f0
+	jr c,+
+	sub $f0
+	add >cartSharedText
+	ld h,a
+	ld l,c
+	xor a
+	ld (w7ActiveBank),a
+	pop de
+	ret
++
+.endif
 
 ; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1
 	; FR: the texts for the tight letters have their own split indices
@@ -2707,13 +2721,14 @@ _readTextToken:
 	call _readByteFromW7ActiveBankAndIncHl
 	cp $7b
 	ret c
-	cp $b8
-	jr c,@short
-	cp $bc
-	ret c ; button glyphs
 	cp $fb
 	jr nc,@layout
-@short:
+	push hl
+	ld l,a
+	ld h,>cartTextTokens
+	bit 0,(hl)
+	pop hl
+	ret z ; literal glyph, including accents and button icons
 	; One-byte reference to dictionary 0, indexed by the token itself.
 	ld (wTextIndexL),a
 	call _pushToTextStack

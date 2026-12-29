@@ -129,8 +129,12 @@ combined: ages seasons
 	@$(PYTHON) tools/misc/merge_games.py
 
 $(GAME).gbc: $(OBJS) linkfile_$(GAME)
+ifdef CART_MBC3
+	$(LD) -v -S linkfile_$(GAME) $@ > build/cartLink.log 2>&1 || { cat build/cartLink.log; exit 1; }
+else
 	$(LD) -S linkfile_$(GAME) $@
 	@-tools/build/verify-checksum.sh $(GAME)
+endif
 
 
 $(MAPPINGINDICESFILES): build/tileset_layouts/mappingsDictionary.bin
@@ -284,8 +288,9 @@ endif
 
 # MBC3 packs both layouts in one dictionary; other carts keep separate tables.
 ifdef CART_MBC3
-CART_TEXT = --cart build/textTight.yaml
-build/textData.s: build/textTight.yaml tools/build/cartText.py
+OTHER_TIGHT = build_$(OTHERGAME)_$(if $(filter true,$(BUILD_VANILLA)),v,e)_mbc3/textTight.yaml
+CART_TEXT = --cart build/textTight.yaml text/$(OTHERGAME)/text.yaml $(OTHER_TIGHT)
+build/textData.s: build/textTight.yaml tools/build/cartText.py text/$(OTHERGAME)/text.yaml $(OTHER_TIGHT)
 else
 build/$(GAME).o: build/textDataTight.s
 endif

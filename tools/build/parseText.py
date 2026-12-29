@@ -44,8 +44,8 @@ while len(sys.argv) > argIndex:
     if s == '--tight':
         tight = True
     if s == '--cart':
-        cart = sys.argv[argIndex]
-        argIndex += 1
+        cart, otherText, otherTight = sys.argv[argIndex:argIndex+3]
+        argIndex += 3
 
 
 
@@ -646,7 +646,8 @@ def parseTextFile(textFile, isDictionary):
                 if not 'null_terminator' in yamlTextData:
                     yamlTextData['null_terminator'] = True
 
-                if yamlTextData['null_terminator']:
+                textStruct.terminated = yamlTextData['null_terminator']
+                if textStruct.terminated:
                     textStruct.data.append(0)
 
 
@@ -690,14 +691,22 @@ for i in range(4):
 # Parse main text file
 parseTextFile(textFile, False)
 
+shared = {}
+offsetLimit = 0x10000
 if cart:
     import cartText
-    original, groupDict = groupDict, {}
-    tight = True
-    parseTextFile(open(cart), False)
-    tight = False
-    cartText.pack(original, groupDict)
-    groupDict = original
+
+    def readLayout(filename, wrapped):
+        global groupDict, tight
+        groupDict, tight = {}, wrapped
+        parseTextFile(open(filename), False)
+        return groupDict
+
+    original = groupDict
+    shared = cartText.pack(original, readLayout(cart, True), readLayout(otherText, False),
+                           readLayout(otherTight, True))
+    groupDict, tight = original, False
+    offsetLimit = cartText.SHARED
 
 # Text pointers are relative to one of three bases. Each group must use one base.
 textOffsetSplitIndex = textOffsetSplitIndex2 = 0xff
@@ -705,7 +714,7 @@ totalTextDataSize = 0
 for group in groupDict.values():
     groupSize = 0
     for entry in group.textStructs:
-        if totalTextDataSize >= 0x10000:
+        if totalTextDataSize >= offsetLimit:
             if textOffsetSplitIndex == 0xff:
                 textOffsetSplitIndex = group.index
             elif textOffsetSplitIndex2 == 0xff:
@@ -805,6 +814,9 @@ for group in groupDict.values():
             outFile.write('\t.dw $0000 ; Undefined\n')
             print('WARNING: Text index ' + myhex(((group.index-4) << 8) | i, 4) + ' undefined.')
             address += 2
+        elif textName in shared:
+            outFile.write('\t.dw ' + wlahex(shared[textName], 4) + '\n')
+            address += 2
         else:
             outFile.write(
                 '\tm_RelativePointer ' + textName + '_ADDR  ' + textOffset + '\n')
@@ -826,7 +838,8 @@ for group in groupDict.values():
             outFile.write('TEXT_OFFSET_3:\n')
 
         for name in textStruct.names:
-            outFile.write(name + '_ADDR:\n')
+            if name not in shared:
+                outFile.write(name + '_ADDR:\n')
         i = 0
         lineEntries = 0
         while i < len(data):

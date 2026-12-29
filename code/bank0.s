@@ -5699,9 +5699,47 @@ retrieveTextCharacter:
 readByteFromW7ActiveBank:
 	push bc
 	ld a,(w7ActiveBank)
+.ifdef CART_MBC3
+	; Bank zero holds complete messages shared by both games.
+	or a
+	jr z,@shared
+	; Last virtual text bank: $4a in Ages, $48 in Seasons. Each page
+	; lives in linker-reported free space of an existing logical bank.
+	cp $48
+	jr c,@direct
+	ld b,a
+	ldh a,(<hCartGame)
+	or b
+	cp $4a
+	ld a,b
+	jr c,@direct
+	push hl
+	ld a,h
+	and $3f
+	add a
+	ld b,a
+	ldh a,(<hCartGame)
+	or b
+	ld l,a
+	ld h,>cartTextPages
+	ldi a,(hl)
 	setrombank
 	ld b,(hl)
-
+	pop hl
+	push hl
+	ld h,b
+	ld b,(hl)
+	pop hl
+	jr @restore
+@shared:
+	ld a,(hl)
+	pop bc
+	ret
+@direct:
+.endif
+	setrombank
+	ld b,(hl)
+@restore:
 	ld a,BANK_3f
 	setrombank
 
@@ -8900,6 +8938,16 @@ cartSetGame:
 .SECTION "Cart bank table" ALIGN $100 FREE
 cartBankTable:
 	.dsb $100 $00
+cartTextPages:
+	.dsb $100 $00
+cartTextTokens:
+	.incbin "build/cartTokens.bin"
+.ENDS
+
+.ORG $2c00
+.SECTION "Shared messages" FORCE
+cartSharedText:
+	.incbin "build/cartShared.bin"
 .ENDS
 .ENDIF
 
