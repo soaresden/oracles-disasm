@@ -596,6 +596,7 @@
 	m_GfxData unk_0e25a4 ; $0e25a4
 	m_GfxData unk_0e262f ; $0e262f
 	m_GfxData gfx_0e264f ; $0e264f
+	m_GfxData gfx_progress ; FR
 	m_GfxData unk_0e28a8 ; $0e28a8
 	m_GfxData unk_0e2a57 ; $0e2a57
 	m_GfxData unk_0e2aa2 ; $0e2aa2

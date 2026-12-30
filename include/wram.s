@@ -3724,6 +3724,11 @@ w6Filler2:			dsb $550	; $d700
 ; A/B buttons.
 .define w7LineAdvanceableBuffer		$d450
 
+; FR: text of a row or of the box of the lists, for the tight letters (code/crossworldSecretList.s,
+; frTightMenuRow). The textbox is not used at the same time.
+.define w7FrMenuPos		$d400	; characters written
+.define w7FrMenuText		$d401	; up to $3f characters
+
 .define w7SecretText1		$d460
 .define w7SecretText2		$d46c
 

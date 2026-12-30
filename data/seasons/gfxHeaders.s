@@ -186,6 +186,8 @@ gfxHeaderTable:
 	.dw gfxHeaderb8
 	.dw gfxHeaderb9
 	.dw gfxHeaderba
+	.dw gfxHeaderbc ; (unused: $bb is for Ages)
+	.dw gfxHeaderbc
 
 gfxHeader00: ; $6a9c
 	m_GfxHeader gfx_dmg_text $8800 $2f|$80
@@ -1009,3 +1011,7 @@ gfxHeaderb8: ; $7942
 	m_GfxHeader unk_0e2aa2 $cf00 $0a
 gfxHeaderb9: ; $7948
 	m_GfxHeader unk_0e2ad7 $cf00 $0a
+
+; FR: title of the progress screen (code/crossworldCompletion.s), over the one of the secret list
+gfxHeaderbc:
+	m_GfxHeaderLang gfx_progress $87e0 $1d

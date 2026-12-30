@@ -244,6 +244,9 @@ frTightDrawLetter:
 +
 	ldh (<hFF8D),a
 
+;;
+; @param	hFF8D	Color of the letter (see above)
+frTightDrawLetterWithColor:
 	; de = letter
 	ld a,(w7FrChar)
 	call multiplyABy16
@@ -420,6 +423,151 @@ frTightClearBuffer:
 	dec b
 	jr nz,-
 	ret
+
+;;
+; Lists of the menus (code/crossworldSecretList.s): draws the row in w7FrMenuText (see
+; frTightMenuDraw), as wide as 16 characters.
+; @param	bc	Destination (vram, lcd off)
+frTightMenuRow:
+	push bc
+	call frTightClearBuffer
+	xor a
+	ld (w7FrPen),a
+	ld hl,w7FrMenuText
+	call frTightMenuDraw
+	pop de
+	ld hl,w7TextGfxBuffer
+	ld bc,$0200
+	jp copyMemoryBc
+
+;;
+; Same for the bottom box: two lines of 12 characters in w7FrMenuText, centered again, white
+; on black, to w7d800.
+frTightMenuBox:
+	ld hl,w7FrMenuText+$c
+	ld de,w7d800+$180
+	call @line
+	ld hl,w7FrMenuText
+	ld de,w7d800
+
+@line:
+	push de
+	push hl
+	; Cut the spaces at the end, skip the ones at the beginning
+	ld a,$0c
+	ld b,a
+	rst_addAToHl
+-
+	ld (hl),$00
+	dec hl
+	ld a,(hl)
+	cp $20
+	jr nz,+
+	dec b
+	jr nz,-
++
+	pop hl
+-
+	ldi a,(hl)
+	cp $20
+	jr z,-
+	dec hl
+
+	call frTightMenuWidth
+	ld a,$61
+	sub b
+	srl a
+	ld (w7FrPen),a
+	push hl
+	call frTightClearBuffer
+	pop hl
+	call frTightMenuDraw
+
+	pop de
+	ld hl,w7TextGfxBuffer
+	ld bc,$0180
+-
+	ldi a,(hl)
+	cpl
+	ld (de),a
+	inc de
+	dec bc
+	ld a,b
+	or c
+	jr nz,-
+	ret
+
+;;
+; @param	hl	Text ($00 = end)
+; @param[out]	b	Width in pixels
+frTightMenuWidth:
+	push hl
+	ld b,$00
+-
+	ldi a,(hl)
+	or a
+	jr z,+
+	ld de,frTightWidths
+	add e
+	ld e,a
+	jr nc,++
+	inc d
+++
+	ld a,(de)
+	add b
+	ld b,a
+	jr -
++
+	pop hl
+	ret
+
+;;
+; Draws a text at [w7FrPen] in w7TextGfxBuffer, in color 0. Codes:
+;   $00 end    $02 the rest goes to the right end of the row    $03 xx go to pixel xx
+; @param	hl	Text
+frTightMenuDraw:
+	ldi a,(hl)
+	or a
+	ret z
+	cp $02
+	jr z,@right
+	cp $03
+	jr z,@goto
+
+	push hl
+	ld (w7FrChar),a
+	ld hl,frTightWidths
+	rst_addAToHl
+	ld a,(hl)
+	ldh (<hFF8C),a
+	ld a,(w7FrPen)
+	cp $80
+	jr nc,@next
+	ld a,(w7FrChar)
+	cp $20
+	jr z,+
+	ld a,$03
+	ldh (<hFF8D),a
+	call frTightDrawLetterWithColor
++
+	ld hl,w7FrPen
+	ldh a,(<hFF8C)
+	add (hl)
+	ld (hl),a
+@next:
+	pop hl
+	jr frTightMenuDraw
+
+@right:
+	call frTightMenuWidth
+	ld a,$7f
+	sub b
+	jr @setPen
+@goto:
+	ldi a,(hl)
+@setPen:
+	ld (w7FrPen),a
+	jr frTightMenuDraw
 
 .ifndef CART_MBC3
 ;;

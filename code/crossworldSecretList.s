@@ -1,9 +1,9 @@
 ; FR: Farore's secret list (menu $0a), moved out of bank 2 (no room left there)
 ; with its names localized (code/crossworldSecretNames.s), and the secrets
-; tracker (OPT_SECRETS_TRACKER).
+; tracker.
 ;
-; The tracker is the same menu opened from the inventory (A on the top icon of
-; the third page), marked with wSubmenuState = FR_TRACKER_MARK. It lists the 10
+; The tracker is the same menu opened from the progress screen (A on the secrets,
+; code/crossworldCompletion.s), marked with wSubmenuState = FR_TRACKER_MARK. It lists the 10
 ; exchanges between the games, named after the character of the first
 ; adventure who gives the reward, with a symbol and a status in the bottom box:
 ;   -  no secret yet
@@ -19,6 +19,21 @@
 .endif
 
 frRunSecretListMenu:
+	; State $ff: comes from the inventory (frOpenExtraPage), fade out first
+	ld a,(wSecretListMenu.state)
+	inc a
+	jr nz,+
+	ld (wSecretListMenu.state),a
+	ld a,SND_OPENMENU
+	call playSound
+	jp fastFadeoutToWhite
++
+	dec a
+	jr nz,+
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
++
 	call clearOam
 	ld a,TEXT_BANK
 	ld ($ff00+R_SVBK),a
@@ -46,6 +61,9 @@ frSecretList_state0:
 
 	ld a,GFXH_05
 	call loadGfxHeader
+	call frCompletion_isOpen
+	ld a,GFXH_bc ; its own title
+	call z,loadGfxHeader
 	ld a,PALH_SECRET_LIST_MENU
 	call loadPaletteHeader
 	xor a
@@ -80,7 +98,7 @@ frSecretList_state1:
 +
 	ld a,(wKeysJustPressed)
 	and (BTN_START|BTN_SELECT|BTN_B)
-	jp nz,frSecretList_close
+	jp nz,frSecretList_leave
 
 	call getInputWithAutofire
 	ld c,a
@@ -152,6 +170,30 @@ frSecretList_state2:
 	ld l,<wSecretListMenu.state
 	dec (hl) ; Go to state 1
 	ret
+
+;;
+; Select goes on to the settings, unless this is Farore's own list.
+; @param	a	Buttons pressed (Start, Select, B)
+frSecretList_leave:
+	ld b,a
+	ld a,(wSubmenuState)
+	cp FR_COMPLETION_MARK
+	jr c,frSecretList_close
+	bit BTN_BIT_SELECT,b
+	jp nz,frOpenSettingsMenu
+.ifndef FR_COMP_NO_SECRETS
+	; B: from the secrets back to the progress screen they were opened from
+	bit BTN_BIT_B,b
+	jr z,frSecretList_close
+	ld a,(wSecretListMenu.cbb4)
+	or a
+	jr z,frSecretList_close
+	ld a,FR_COMPLETION_MARK
+	ld (wSubmenuState),a
+	xor a
+	ld (wSecretListMenu.cbb4),a
+	jp frCompletion_input@reload
+.endif
 
 ;;
 ; Same as _closeMenu in bank 2
@@ -226,7 +268,6 @@ frSecretList_printSecret:
 
 	call @getSecretText
 	ld hl,w7SecretText1
-@copyText:
 	ld de,w7d800
 	ld b,$c*2
 	call frCopyTextCharacters
@@ -257,7 +298,7 @@ frSecretList_printSecret:
 	ld l,a
 	ld a,$ff
 	ld (wFileSelect.fontXor),a
-	jr @copyText
+	jp frSecretList_copyBoxText
 .endif
 
 @getSecretText:
@@ -288,6 +329,7 @@ frSecretList_printSecret:
 ; $8a00.
 frSecretList_loadAllNames:
 	xor a
+	ld (w7FrMenuPos),a
 	ld ($ff00+R_VBK),a
 
 	ld de,$8a00
@@ -334,6 +376,9 @@ frSecretList_setNumEntries:
 ;;
 ; Adjust de to point to the next row
 frSecretList_nextRow:
+	ld a,(OPT_TIGHT_TEXT)
+	or a
+	call nz,frTightMenu_flushRow
 	dec de
 	ld e,$00
 	ld a,d
@@ -448,13 +493,18 @@ frCopyName:
 	ld l,a
 
 ;;
-; Same as _copyTextCharactersFromHlUntilNull in bank 2
+; Same as _copyTextCharactersFromHlUntilNull in bank 2.
+; Tight letters (OPT_TIGHT_TEXT): the row is only drawn by frSecretList_nextRow, de doesn't move.
 frCopyTextCharactersUntilNull:
+	ld a,(OPT_TIGHT_TEXT)
+	or a
+	jr nz,frTightMenu_append
+@nextCharacter:
 	ldi a,(hl)
 	or a
 	ret z
 	cp $01
-	jr z,frCopyTextCharactersUntilNull
+	jr z,@nextCharacter
 	ld c,$00
 	cp $06
 	jr nz,+
@@ -462,7 +512,73 @@ frCopyTextCharactersUntilNull:
 	ldi a,(hl)
 +
 	call copyTextCharacterGfx
-	jr frCopyTextCharactersUntilNull
+	jr @nextCharacter
+
+;;
+; Adds a text to the row (w7FrMenuText).
+; @param	hl	Text
+frTightMenu_append:
+	ldi a,(hl)
+	or a
+	ret z
+	cp $01
+	call nz,frTightMenu_appendCharacter
+	jr frTightMenu_append
+
+;;
+; @param	a	Character, or code (see frTightMenuDraw)
+frTightMenu_appendCharacter:
+	push hl
+	push af
+	ld hl,w7FrMenuPos
+	ld a,(hl)
+	inc (hl)
+	inc a
+	add l
+	ld l,a
+	pop af
+	ld (hl),a
+	pop hl
+	ret
+
+;;
+; Draws the row, and starts the next one.
+; @param	de	Vram destination of the row
+frTightMenu_flushRow:
+	push bc
+	push de
+	push hl
+	xor a
+	call frTightMenu_appendCharacter
+	xor a
+	ld (w7FrMenuPos),a
+	ld b,d
+	ld c,e
+	callab frTightMenuRow
+	pop hl
+	pop de
+	pop bc
+	inc de ; as if something was written there (frSecretList_nextRow)
+	ret
+
+;;
+; Text of the bottom box, except the secrets themselves (always in columns).
+; @param	hl	Two lines of 12 characters
+frSecretList_copyBoxText:
+	ld b,$c*2
+	ld a,(OPT_TIGHT_TEXT)
+	or a
+	jr nz,+
+	ld de,w7d800
+	call frCopyTextCharacters
+	jr ++
++
+	ld de,w7FrMenuText
+	call copyMemory
+	callab frTightMenuBox
+++
+	ld a,UNCMP_GFXH_35
+	jp loadUncompressedGfxHeader
 
 ;;
 ; @param	b	Number of characters to copy
@@ -510,6 +626,7 @@ frTracker_loadRows:
 	jr nz,+
 	ld hl,frTrackerUnavailableRow
 	call frCopyTextCharactersUntilNull
+	call frSecretList_nextRow
 	ld b,$01
 	jp frSecretList_setNumEntries
 +
@@ -526,11 +643,24 @@ frTracker_loadRows:
 +
 	ld a,b
 	rst_addAToHl
-	ld a,(hl)
+	ld b,(hl)
+	ld a,(OPT_TIGHT_TEXT)
+	or a
+	ld a,b
+	jr z,+
+	; The names begin at the same place after all symbols
+	call frTightMenu_appendCharacter
+	ld a,$03
+	call frTightMenu_appendCharacter
+	ld a,$0c
+	call frTightMenu_appendCharacter
+	jr ++
++
 	ld c,$00
 	call copyTextCharacterGfx
 	ld a,' '
 	call copyTextCharacterGfx
+++
 
 	; Name of the character who gives the reward in the first game
 	pop bc

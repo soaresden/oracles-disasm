@@ -187,6 +187,7 @@ gfxHeaderTable: ; 1:69da
 	.dw gfxHeaderb9
 	.dw gfxHeaderba
 	.dw gfxHeaderbb ; FR_GFXH_TITLE_ORIG
+	.dw gfxHeaderbc
 
 
 gfxHeader00:
@@ -960,3 +961,7 @@ gfxHeaderbb:
 	m_GfxHeader gfx_titlescreen_6 $8cd1 $05|$80
 	m_GfxHeader map_titlescreen $9800 $23|$80
 	m_GfxHeader flg_titlescreen $9801 $23
+
+; FR: title of the progress screen (code/crossworldCompletion.s), over the one of the secret list
+gfxHeaderbc:
+	m_GfxHeaderLang gfx_progress $87e0 $1d

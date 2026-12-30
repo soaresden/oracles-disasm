@@ -4420,24 +4420,8 @@ _inventoryMenuState1:
 
 	ld a,(wInventory.submenu2CursorPos2)
 	cp $02
-	jr z,@saveButton
+	jr nz,+
 
-	; FR: A on the top icon opens Farore's secret list as the secrets tracker,
-	; A on the heart pieces as the completion menu
-	ld b,FR_TRACKER_MARK
-	or a
-	ld a,(OPT_SECRETS_TRACKER)
-	jr z,++
-	dec b
-	ld a,(OPT_COMPLETION)
-++
-	or a
-	jr z,+
-	ld a,b
-	ld (wSubmenuState),a
-	ld a,$0a-1
-
-@saveButton:
 	; Save button selected
 	inc a
 	ld (wOpenedMenuType),a
@@ -4681,7 +4665,7 @@ _inventoryMenuState3:
 	ld a,(hl)
 	inc a
 	cp $03
-	jp nc,frOpenSettingsMenu ; FR: one more page (bank 0)
+	jp nc,frOpenExtraPage ; FR: two more pages (bank 0)
 	ld (hl),a
 	ld a,(wInventory.cbba)
 	xor $01

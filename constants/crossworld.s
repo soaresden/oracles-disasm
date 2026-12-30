@@ -23,10 +23,10 @@
 .define OPT_AUTO_SECRETS		$3ff5
 .define OPT_HUD_BOTTOM			$3ff6	; until it is chosen in the game (wFrHudAtBottom)
 .define OPT_REWARD_MARKERS		$3ff7
-.define OPT_SECRETS_TRACKER		$3ff8
+; $3ff8: free (was the list of the secrets, now in the progress screen: OPT_COMPLETION)
 .define OPT_GBA_SHOP			$3ff9
 .define OPT_MAP_HEARTS			$3ffa
-.define OPT_COMPLETION			$3ffb
+.define OPT_COMPLETION			$3ffb	; progress screen after the pages of the inventory
 .define OPT_DOORS_PLACE			$3ffc	; 0 = Vasu's shop, 1 = Farore's library (Maku Tree), 2 = both
 .define OPT_DOORS_LATER			$3ffd	; 0 = open from the start, 1 = once the first game is finished
 					; (always open in the linked game). Original games: 0, then 1.
@@ -54,9 +54,10 @@
 					; Italian, Spanish, without asking
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
-; secrets tracker opened from the inventory (openMenu clears it otherwise)
+; secrets tracker opened from the progress screen (openMenu clears it otherwise)
+.define MENU_FR_SECRET_LIST		$0a
 .define FR_TRACKER_MARK			$ff
-; FR: same for the completion menu (OPT_COMPLETION), opened from the heart pieces
+; FR: same for the completion menu (OPT_COMPLETION), opened after the inventory
 .define FR_COMPLETION_MARK		$fe
 
 ; FR: wFrHudPhase values (see frHudBottomVblank)

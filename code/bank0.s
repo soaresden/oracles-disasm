@@ -8828,8 +8828,25 @@ frHudRunPhase:
 	ret
 
 ;;
-; FR: page of the settings, after the last page of the inventory (code/crossworldSettings.s,
-; at the same place in both games)
+; FR: after the last page of the inventory: the progress screen (OPT_COMPLETION,
+; code/crossworldCompletion.s), then the settings.
+frOpenExtraPage:
+	ld a,(OPT_COMPLETION)
+	or a
+	jr z,frOpenSettingsMenu
+	ld a,FR_COMPLETION_MARK
+	ld (wSubmenuState),a
+	ld a,MENU_FR_SECRET_LIST
+	ld (wOpenedMenuType),a
+	ld hl,wTmpcbb3
+	ld b,$10
+	call clearMemory
+	ld a,$ff ; first the fadeout (frRunSecretListMenu)
+	ld (wSecretListMenu.state),a
+	ret
+
+;;
+; FR: page of the settings (code/crossworldSettings.s, at the same place in both games)
 frOpenSettingsMenu:
 	xor a
 	ld (wMenuActiveState),a

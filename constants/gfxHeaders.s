@@ -196,3 +196,4 @@
 .DEFINE GFXH_b9 $b9
 .DEFINE GFXH_ba $ba
 .DEFINE GFXH_bb $bb
+.DEFINE GFXH_bc $bc
