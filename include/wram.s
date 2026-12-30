@@ -330,6 +330,12 @@ wBalladeMarineFollow: ; $c4bf
 .ENDS
 
 
+; BALLADE: wChariot
+.define CHARIOT_WON_BIT 6
+.define CHARIOT_LOST_BIT 7
+.define CHARIOT_WON 1<<CHARIOT_WON_BIT
+.define CHARIOT_LOST 1<<CHARIOT_LOST_BIT
+
 .RAMSECTION Wram0_c4c0
 
 wTerrainEffectsBuffer: ; $c4c0
@@ -398,8 +404,9 @@ wBalladeSongesMasks: ; $c596
 	db
 wBalladeSongesWorn: ; $c597
 	db
-; (libre)
-wBalladeUnused98: ; $c598
+; BALLADE: la couleur de la tunique (code/ages/balladeTunique.s) : la palette de Link, et celle qui est
+; à l'écran (4 bits chacune, $f aucune)
+wBalladeTunic: ; $c598
 	db
 ; BALLADE: le Mamono (code/ages/balladeMamono.s) : Link a été blessé (pas de « perfect »), des
 ; cases vides à faire découvrir leurs voisines, la case regardée, les cases qu'on peut encore
@@ -412,7 +419,9 @@ wBalladeMamonoScan: ; $c59b
 	db
 wBalladeMamonoBudget: ; $c59c
 	db
-; BALLADE: Link vient d'arriver par l'Arbre-Passage (balladeObjects.s) : l'arbre dit l'île et son nom
+; BALLADE: bit 0 : Link vient d'arriver par l'Arbre-Passage (balladeObjects.s) : l'arbre dit l'île et son nom ;
+; bit 7 : devant Ganon, Marine a conseillé « Sauvegarder et Quitter » (0 : la partie a été rechargée depuis) ; bit 6 :
+; Ganon a battu Link sans la Master Sword
 wBalladeTreeArrival: ; $c59d
 	db
 ; BALLADE: le bip des cœurs (balladeMarine.kissCheck) : depuis combien de bips (toutes les 64
@@ -424,23 +433,24 @@ wBalladeBeepIdle: ; $c59e
 wBalladeTunicEdit: ; $c59f
 	db
 
-; BALLADE: le Labyrinthe des Lynels (code/ages/balladePac.s) : l'état (0 rien, 1 en jeu, 2 gagné,
-; 3 perdu, 4 on rentre), les rubis qui restent, la peur des Lynels (images / 2), les Lynels mangés
-; d'affilée, un Lynel a attrapé Link, les compteurs « gemme » et « tout le monde à l'enclos » (chaque
-; Lynel compare au sien)
-wBalladePacState: ; $c5a0
+; BALLADE: le casse-pierres des Gorons (code/ages/balladeBriques.s) : l'état, les pierres qui restent, le
+; tableau, les chances, où est Roulo, les renvois pour rien
+wBriquesState: ; $c5a0
 	db
-wBalladePacLeft: ; $c5a1
+wBriquesLeft: ; $c5a1
 	db
-wBalladePacPower: ; $c5a2
+wBriquesLevel: ; $c5a2
 	db
-wBalladePacCombo: ; $c5a3
+wBriquesChances: ; $c5a3
 	db
-wBalladePacCaught: ; $c5a4
+wBriquesBall: ; $c5a4
 	db
-wBalladePacPowerGen: ; $c5a5
+wBriquesRally: ; $c5a5
 	db
-wBalladePacResetGen: ; $c5a6
+
+; BALLADE: le grand huit des Lynels (code/ages/balladeChariot.s) : le circuit (0, 1) ; bits 6-7 : au retour,
+; CHARIOT_WON, CHARIOT_LOST
+wChariot: ; $c5a6
 	db
 
 ; BALLADE: les gardes de la Tour (code/ages/balladeGardes.s) : la boîte en carton que Link porte (son
@@ -507,7 +517,7 @@ wBalladeSong: ; $c5be
 	db
 
 ; BALLADE: les picross de Zelda (code/ages/balladePicross.s) : combien de grilles finies ; 20 et plus :
-; toutes, on les refait (39 + 1 : retour à 20)
+; toutes (plus de 20 : une vieille partie, qui comptait aussi les grilles refaites)
 wBalladePicross: ; $c5bf
 	db
 
@@ -2747,9 +2757,23 @@ wScreenShakeCounterY: ; $cd18
 wScreenShakeCounterX: ; $cd19
 	db
 
-wcd1a:
-	; $cd1a-$cd1e unused?
-	dsb 5
+; BALLADE: Marine chante dans le Palais Givré, une fois par visite (code/ages/balladeChante.s) : 0 pas encore, 1 elle a
+; chanté et va s'excuser, 2 fini, 3 elle a demandé la permission, 4 elle l'a, 5 on la lui a refusée ; et un compteur. À 0
+; hors du donjon
+wBalladeChante: ; $cd1a
+	db
+wBalladeChanteWait: ; $cd1b
+	db
+
+; BALLADE: Marine humaine chante la mélodie du palais, le canal prend sa voix : bit 0 la chanson entière, à partir du refrain ;
+; bit 1 la suite, jusqu'au refrain suivant ; bit 7 jusqu'à la fin du refrain, bit 6 il a commencé. Puis le vibrato et le
+; volume de la partition
+wBalladeChanteVoice: ; $cd1c
+	db
+wBalladeChanteVib: ; $cd1d
+	db
+wBalladeChanteVol: ; $cd1e
+	db
 
 wObjectTileIndex: ; $cd1f
 ; This is set when calling "objectCheckIsOverHazard". Might be ages-exclusive?
@@ -2798,7 +2822,13 @@ wDeleteEnergyBeads: ; $cd2d
 ; When nonzero, energy beads (part ID $53) delete themselves? Used when getting essence.
 	db
 
-; $cd2e-$cd2f unused?
+; BALLADE: Marine chante au Palais Givré (code/ages/balladeChante.s mood) : bit 0 la bouche ouverte, bit 1 elle chante, bit 2
+; c'est le refrain, bit 3 une longue note, bits 4-7 depuis combien d'images la mélodie se tait ; puis bits 0-4 les images depuis
+; le dernier temps de la mesure, bits 5-7 le numéro de ce temps
+wBalladeChanteMood: ; $cd2e
+	db
+wBalladeChanteBeat: ; $cd2f
+	db
 
 .ENDS
 
@@ -2830,6 +2860,7 @@ wAnimationPointer4: ; $cd3b
 	dw
 
 ; $cd3d-$cd3f unused?
+; BALLADE: $cd3d : le choix de la langue, pendant l'introduction (LANGUE_ASK, code/ages/balladeLangue.s)
 
 .ENDS
 
@@ -3785,6 +3816,14 @@ w5BalladePicross:	dsb $100 ; $d800
 ; sert que pendant la leçon
 w5BalladeLecon:		dsb $100 ; $d900
 
+; BALLADE: le grand huit des Lynels (code/ages/balladeChariot.s) : les Lynels, les variables, une colonne de la
+; carte, la barre du bas ; et, pendant qu'on y joue, la carte de l'écran en $d000
+w5Chariot:		dsb $200 ; $da00
+
+; BALLADE: les grilles de picross commencées, pendant qu'on n'y joue pas (balladePicross.keepGrid) : leurs
+; places, picrossKept (tools/make_picross.py)
+w5BalladePicrossKept:	dsb $400 ; $dc00
+
 .ENDS
 
 ; ==================================================================================================
@@ -4063,8 +4102,26 @@ w7SecretGenerationBuffer: ; $d478
 
 .RAMSECTION RAM_7_Extra BANK 7 SLOT 3
 
+.union
+
 w7d800:
 ; Used for a lot of various graphical storage things?
 	dsb $800
+
+.nextu
+
+; BALLADE: une ligne du générique ou de la progression, avant d'aller à l'écran (code/ages/balladeTightText.s,
+; code/ages/cutscenes/generique.s) : ses 40 tuiles, ses deux rangées de la carte, leurs attributs
+w7TightLine: ; $d800
+	dsb 640
+w7TightLineMap: ; $da80
+	dsb 64
+w7TightLineAttributes: ; $dac0
+	dsb 64
+; Les textes à écrire
+w7TightLineText: ; $db00
+	dsb $100
+
+.endu
 
 .ENDS

@@ -1,7 +1,7 @@
 ; Généré par tools/make_musiques.py (ne pas modifier à la main) : la liste des musiques
 .define MUSIC_COUNT 34
 .define MUSIC_SPRITE_BLOCKS 124 ; les tuiles des sprites (blocs de 16 octets)
-.define MUSIC_TITLE_BLOCKS 26
+.define MUSIC_TITLE_BLOCKS 28
 .define MUSIC_BLANK $80 ; une tuile vide (banque 0)
 
 ; Le ciel et le titre, un air, l'air choisi, l'air qu'on écoute
@@ -64,6 +64,18 @@ musicTitleMapFr:
 musicTitleMapEn:
 	.db $80 $80 $80 $80 $80 $80 $81 $82 $83 $84 $85 $86 $87 $80 $80 $80 $80 $80 $80 $80
 	.db $80 $88 $89 $8a $8b $88 $8c $8d $8e $8f $90 $91 $92 $80 $93 $94 $8a $8b $88 $89
+
+musicTitleMapPt:
+	.db $80 $80 $80 $80 $81 $82 $83 $84 $85 $86 $87 $88 $89 $8a $8b $80 $80 $80 $80 $80
+	.db $80 $8c $8d $8e $8f $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9a $8e $9b $8c $8d
+
+musicTitleMapDe:
+	.db $80 $80 $80 $80 $80 $81 $82 $83 $84 $85 $86 $87 $88 $89 $8a $80 $80 $80 $80 $80
+	.db $80 $8b $8c $8d $8e $8f $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $8d $8e $8b $8c
+
+musicTitleMapEs:
+	.db $80 $80 $80 $80 $81 $82 $83 $84 $85 $86 $87 $88 $89 $8a $8b $80 $80 $80 $80 $80
+	.db $80 $8c $8d $8e $8f $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9a $8e $9b $8c $8d
 
 ; Les dessins
 musicIcons:

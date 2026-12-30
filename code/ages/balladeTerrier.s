@@ -6,9 +6,9 @@
 ;   wBalladeSoulState). Ensuite, chaque ennemi battu laisse une âme ($0b) qui vole jusqu'à Link :
 ;   le gantelet l'absorbe (wBalladeSouls). Une jarre ($0e), dans le coin de l'écran, se remplit.
 ; - Le contrôleur de chaque salle ($0a) : les âmes des ennemis qui meurent ; les ennemis qui
-;   reviennent toujours (@config) ; les portes des âmes (le volet du haut, $07) qui s'ouvrent à 4, 8
-;   et 12 âmes ; dans l'arène (4:d7), à 16 âmes, le boss. Les serpents (ENEMY_ROPE) sont gris (la palette 6) et
-;   tiennent quatre coups d'épée.
+;   reviennent toujours (@config) ; les portes des âmes (le volet du haut, $07) qui s'ouvrent à 20, 30
+;   et 40 âmes ; dans l'arène (4:d7), à 64 âmes, le boss. Les serpents (ENEMY_ROPE), dix à la fois, sont gris (la
+;   palette 7) et tiennent deux coups d'épée.
 ; - Le boss ($0c) : une machine de guerre, possédée par un fantôme.
 ;   Elle danse :
 ;   cinq morceaux de la série, des flèches ($27) qui montent vers quatre cibles ($28) ; voir plus
@@ -17,16 +17,22 @@
 ;   Link revient à l'entrée du Terrier (pas tout le chemin à l'envers).
 ; ==================================================================================================
 
-.define TERRIER_BOSS_SOULS	16	; les âmes qu'il faut pour que le boss apparaisse
+.define TERRIER_DOOR1		20	; les âmes de chaque porte : les serpents, les fantômes, l'antichambre
+.define TERRIER_DOOR2		30
+.define TERRIER_DOOR3		40
+.define TERRIER_BOSS_SOULS	64	; les âmes qu'il faut pour que le boss apparaisse
 .define TERRIER_BOSS_HP		12
 .define TERRIER_GHOST_HP	3
 .define TERRIER_RESPAWN		100	; un ennemi revient toutes les 100 images (s'il en manque)
-.define TERRIER_SNAKE_HP	8	; un serpent : quatre coups d'épée (l'épée L-1 enlève 2)
+.define TERRIER_SNAKE_RESPAWN	30	; un serpent, plus vite
+.define TERRIER_SNAKE_MAX	10	; combien de serpents à la fois (il y a 16 emplacements d'ennemis)
+.define TERRIER_SNAKE_HP	4	; un serpent : deux coups d'épée (l'épée L-1 enlève 2)
 
 ;;
 ; Le contrôleur d'une salle du Terrier (d = le contrôleur). var31 l'ennemi qui revient, var32
 ; combien au plus, var33 la porte des âmes (0 : pas de porte), var34-var35 les ennemis déjà
-; comptés (un bit par emplacement), var36 le texte de la porte est dit, var37 le boss est là
+; comptés (un bit par emplacement), var36 le texte de la porte est dit, var37 le boss est là, var38 le temps
+; avant qu'un ennemi revienne
 controller:
 	ld e,Interaction.state
 	ld a,(de)
@@ -36,6 +42,8 @@ controller:
 	inc a
 	ld (de),a
 	ld a,PALH_TERRIER
+	call loadPaletteHeader
+	ld a,PALH_TERRIER_SNAKES
 	call loadPaletteHeader
 	; La configuration de la salle
 	ld a,(wActiveRoom)
@@ -50,6 +58,7 @@ controller:
 	inc hl
 	inc hl
 	inc hl
+	inc hl
 	jr -
 +
 	ld e,Interaction.var31
@@ -59,12 +68,14 @@ controller:
 	ldi a,(hl)
 	ld (de),a
 	inc e
+	ldi a,(hl)
+	ld (de),a
 	ld a,(hl)
+	ld e,Interaction.var38
+	ld (de),a
+	ld e,Interaction.counter1
 	ld (de),a
 @configDone:
-	ld e,Interaction.counter1
-	ld a,TERRIER_RESPAWN
-	ld (de),a
 	; La jarre des âmes, si Link a le gantelet
 	ld a,(wBalladeSoulState)
 	rrca
@@ -138,8 +149,9 @@ controller:
 	jp @arena
 
 ;;
-; Les serpents du Terrier : gris (la palette 6, PALH_TERRIER) et solides (TERRIER_SNAKE_HP), une
-; fois qu'ils sont initialisés (Enemy.state non nul ; la palette 6 dit qu'ils sont déjà réglés)
+; Les serpents du Terrier : gris (la palette 7, PALH_TERRIER_SNAKES ; pas la 6 : une statue qu'on pousse y met ses
+; couleurs, objectMimicBgTile) et solides (TERRIER_SNAKE_HP), une fois qu'ils sont initialisés (Enemy.state non
+; nul ; la palette 7 dit qu'ils sont déjà réglés)
 @snakes:
 	ld h,FIRST_ENEMY_INDEX
 -
@@ -158,11 +170,10 @@ controller:
 	ld l,Enemy.oamFlagsBackup
 	ld a,(hl)
 	and $07
-	cp $06
+	cp $07
 	jr z,+
 	ld a,(hl)
-	and $f8
-	or $06
+	or $07
 	ldi (hl),a		; oamFlagsBackup, puis oamFlags
 	ld (hl),a
 	ld l,Enemy.health
@@ -289,20 +300,19 @@ controller:
 	; un de moins : il revient dans un moment
 	call interactionDecCounter1
 	ret nz
-	ld (hl),TERRIER_RESPAWN
-	; dans un coin, loin de Link
+	ld e,Interaction.var38
+	ld a,(de)
+	ld (hl),a
+	; contre un mur, loin de Link
 	call getRandomNumber
 	and $03
 	ld b,a
 	ld a,(w1Link.yh)
 	cp $58
 	ld a,b
-	jr c,+
-	and $01			; Link en bas : un coin du haut
-	jr ++
+	jr nc,+			; Link en bas : en haut
+	or $04			; Link en haut : en bas
 +
-	or $02			; Link en haut : un coin du bas
-++
 	add a
 	ld hl,@corners
 	rst_addAToHl
@@ -329,7 +339,8 @@ controller:
 	jp createTerrierPuffAt
 
 @corners:
-	.db $28 $28, $28 $c8, $88 $28, $88 $c8	; haut gauche, haut droite, bas gauche, bas droite
+	.db $28 $28, $28 $58, $28 $98, $28 $c8	; en haut
+	.db $88 $28, $88 $58, $88 $98, $88 $c8	; en bas
 
 ;;
 ; La porte des âmes (le volet du haut, $07) : elle s'ouvre quand le gantelet a assez d'âmes ; sinon,
@@ -343,9 +354,14 @@ controller:
 	ld a,(wRoomLayout+$07)
 	cp $78
 	ret nz
+	; (Link arrive par cette porte, d'en haut : elle s'ouvre)
+	ld a,(w1Link.yh)
+	cp $18
+	jr c,+
 	ld a,(wBalladeSouls)
 	cp b
 	jr c,@notEnough
++
 	ld c,$07
 	ld a,$a0
 	call setTile
@@ -371,7 +387,7 @@ controller:
 	jp showText
 
 ;;
-; L'arène : à 24 âmes, les ennemis s'en vont et le boss apparaît
+; L'arène : à TERRIER_BOSS_SOULS âmes, les ennemis s'en vont et le boss apparaît
 @arena:
 	ld e,Interaction.var37
 	ld a,(de)
@@ -421,12 +437,12 @@ controller:
 	ld bc,TX_5a1c
 	jp showText
 
-; salle, l'ennemi qui revient, combien au plus, la porte des âmes (0 : pas de porte)
+; salle, l'ennemi qui revient, combien au plus, la porte des âmes (0 : pas de porte), tous les combien
 @config:
-	.db $d2, ENEMY_ROPE, 3, 4
-	.db $d4, ENEMY_GHINI, 2, 8
-	.db $d6, ENEMY_KEESE, 3, 12
-	.db $d7, ENEMY_ROPE, 3, 0
+	.db $d2, ENEMY_ROPE,  TERRIER_SNAKE_MAX, TERRIER_DOOR1, TERRIER_SNAKE_RESPAWN
+	.db $d4, ENEMY_GHINI, 2,                 TERRIER_DOOR2, TERRIER_RESPAWN
+	.db $d6, ENEMY_KEESE, 3,                 TERRIER_DOOR3, TERRIER_RESPAWN
+	.db $d7, ENEMY_ROPE,  TERRIER_SNAKE_MAX, 0,             TERRIER_SNAKE_RESPAWN
 	.db $ff
 
 
@@ -612,7 +628,7 @@ gauntlet:
 
 ;;
 ; La jarre des âmes ($0e) : fixe à l'écran (en haut à droite), elle se remplit ; pleine à chaque
-; porte des âmes (4, 8, 12) et pour le boss (16). var30 : le dessin de la jarre vide
+; porte des âmes et pour le boss (@steps). var30 : le dessin de la jarre vide
 jar:
 	ld e,Interaction.state
 	ld a,(de)
@@ -635,16 +651,22 @@ jar:
 	add $90
 	ld e,Interaction.xh
 	ld (de),a
+	; Combien de pas franchis ? Quatre par porte
 	ld a,(wBalladeSouls)
-	cp TERRIER_BOSS_SOULS
-	ld b,$04
-	jr nc,++
-	and $03
-	ld hl,@fill
-	rst_addAToHl
-	ld b,(hl)
-++
+	ld hl,@steps
+	ld b,$ff
+-
+	inc b
+	cp (hl)
+	inc hl
+	jr nc,-
 	ld a,b
+	cp $10
+	ld a,$04
+	jr nc,++
+	ld a,b
+	and $03
+++
 	add a
 	add a
 	ld b,a
@@ -655,35 +677,41 @@ jar:
 	ld (de),a
 	ret
 
-@fill:
-	.db 0, 1, 2, 3
+@steps:
+	.db TERRIER_DOOR1/4, TERRIER_DOOR1/2, TERRIER_DOOR1*3/4, TERRIER_DOOR1
+	.db (TERRIER_DOOR1*3+TERRIER_DOOR2)/4, (TERRIER_DOOR1+TERRIER_DOOR2)/2, (TERRIER_DOOR1+TERRIER_DOOR2*3)/4, TERRIER_DOOR2
+	.db (TERRIER_DOOR2*3+TERRIER_DOOR3)/4, (TERRIER_DOOR2+TERRIER_DOOR3)/2, (TERRIER_DOOR2+TERRIER_DOOR3*3)/4, TERRIER_DOOR3
+	.db (TERRIER_DOOR3*3+TERRIER_BOSS_SOULS)/4, (TERRIER_DOOR3+TERRIER_BOSS_SOULS)/2, (TERRIER_DOOR3+TERRIER_BOSS_SOULS*3)/4, TERRIER_BOSS_SOULS
+	.db $ff
 
 
 ; ==================================================================================================
 ; Le boss ($0c) : la machine possédée, en grand, au fond de l'arène : 7 x 5 briques du décor
 ; (tools/make_rex.py) qui sortent de l'ombre quand elle apparaît. Puis elle danse :
-; cinq morceaux de la série (balladeDanseRounds, data/ages/balladeDanseCharts.s, écrit par
-; tools/make_music.py : la Berceuse de Zelda, la Ballade de la Déesse, le Chant des Tempêtes, la
-; Vallée Gerudo, le Château de Lorule). Des flèches ($27) montent vers les quatre cibles grises ($28,
+; le mégamedley (music/medley.txt : la Berceuse de Zelda, la Ballade de la Déesse, le Chant des Tempêtes, la
+; Vallée Gerudo, Lorule Castle), d'une traite. Des flèches ($27) montent vers les quatre cibles grises ($28,
 ; en haut de l'écran) ; la croix dans la bonne direction quand une flèche touche sa cible (à
-; DANSE_WINDOW images près) = coup juste : la voix du thème s'entend jusqu'à la flèche suivante
-; (sinon elle est coupée, NR51, comme le prototype balladeRhythm.s). Les deux tiers de coups justes :
-; la machine a mal (une manche de moins) ; sinon elle frappe du pied, Link perd un cœur (jamais le
-; dernier quart) et la manche recommence. Cinq manches gagnées : elle explose.
-; Le temps : wBalladeRhythmClock (compté par le moteur son), remis à zéro au début du morceau ;
-; avant, DANSE_TRAVEL images d'avance (un temps négatif) pour que les premières flèches montent.
+; DANSE_WINDOW images près) = coup juste. Une faute : la voix du thème se tait (NR51) jusqu'au prochain coup
+; juste.
+; La jauge de rythme, sur le sol, à droite (quatre briques, JAUGE_BRICK ; ses 16 tuiles, à la place des lettres
+; des textes : aucun texte pendant la danse) : elle monte d'un cran à chaque coup juste, descend de
+; DANSE_MISS à chaque faute. Vide : Link perd un cœur (jamais le dernier quart) et la chanson reprend à son
+; début. Chaque chanson finie : la machine a mal, la suivante est déjà là, son titre s'affiche dans la barre
+; d'état ; au bouquet final, elle explose.
+; Le temps : wBalladeRhythmClock (compté par le moteur son), compté depuis le début du medley.
 ;
-; var30 les manches qui restent, var31 la rangée de briques (en apparaissant, en disparaissant),
-; var32 l'étape de la danse (0 Marine explique, 1 la manche s'annonce, 2 l'avance, 3 le morceau,
-; 4 la fin du morceau), var33-34 la prochaine flèche à lancer, var35-36 la prochaine à juger,
-; var37-38 le temps où la voix se tait, var39 les coups justes, var3a les flèches jugées,
-; var3b le temps où elle reste blanche (touchée) ou les yeux fermés (un coup juste), var3c sa voix (NR51), var3d sa musique,
-; var3e-3f le temps « maintenant » ; counter1 l'avance, la fin du morceau
+; var30 les chansons qui restent, var31 la rangée de briques (en apparaissant, en disparaissant),
+; var32 l'étape de la danse (0 Marine explique, 1 une chanson commence, 2 la danse, 3 perdu),
+; var33-34 la prochaine flèche à lancer, var35-36 la prochaine à juger, var37 la jauge, var38 le thème est
+; coupé, var39 les coups justes, var3a les flèches jugées,
+; var3b le temps où elle reste blanche (touchée) ou les yeux fermés (un coup juste), var3c la voix du thème (NR51),
+; var3d le temps où le titre reste affiché, var3e-3f le temps « maintenant » ; counter1 l'attente (perdu, l'explosion),
+; counter2 la jauge affichée ($ff : à redessiner)
 ; ==================================================================================================
 
 .include "data/ages/balladeDanseCharts.s"
 
-.define REX_HP		5	; les manches
+.define REX_HP		5	; les chansons
 .define REX_BRICK	$c0	; ses briques ($c0-$e2, tools/make_rex.py), 7 par rangée
 .define REX_POS		$14	; la brique en haut à gauche (ligne 1, colonne 4)
 .define REX_BOTTOM	$60	; (en pixels : le bas, la gauche, la droite de la machine)
@@ -696,6 +724,15 @@ jar:
 .define DANSE_CENTER_X	$50	; le milieu des quatre cibles (à 16 pixels l'une de l'autre)
 .define DANSE_LINK_Y	$80	; Link danse ici, figé (l'écran ne bouge plus)
 .define DANSE_LINK_X	$78
+.define DANSE_GAUGE_MAX	20	; la jauge pleine
+.define DANSE_GAUGE_START	10	; au début d'une chanson où l'on revient, et de la danse
+.define DANSE_MISS	4	; une faute
+.define DANSE_TITLE	150	; le titre reste 2 secondes et demie
+.define JAUGE_BRICK	$e3	; ses quatre briques ($e3-$e6, tools/make_rex.py), de haut en bas
+.define JAUGE_POS	$6a	; à droite des flèches (ligne 6, colonne 10)
+.define JAUGE_VRAM	$9600	; ses tuiles (banque 0) : celles des lettres de la 2e ligne des textes
+.define TITRE_TILE	$40
+.define TITRE_VRAM	$9400	; celles de la 1re ligne : le titre de la chanson
 
 rex:
 	ld e,Interaction.state
@@ -802,10 +839,9 @@ rex:
 	ld a,(de)
 	rst_jumpTable
 	.dw @explain
-	.dw @announce
-	.dw @preroll
+	.dw @start
 	.dw @play
-	.dw @tail
+	.dw @lost
 
 ; Marine explique (une fois) ; Link se met face à la machine, figé
 @explain:
@@ -825,35 +861,41 @@ rex:
 	ld b,$28
 	call createTerrierObject
 	call @nextStep
-	ld bc,TX_5c40
-	jr @showDanseText
-
-;;
-; Un texte recharge la palette 1 du décor (PALH_0e) : la visière devenait verte et bleue toute la
-; première manche. var3b à 1 : ses couleurs reviennent à la première image après le texte (@danse ;
-; les objets sont figés pendant qu'il est ouvert)
-@showDanseText:
+	; Un texte recharge la palette 1 du décor (PALH_0e) : la visière devenait verte et bleue. var3b à 1 : ses
+	; couleurs reviennent à la première image après le texte (les objets sont figés pendant qu'il est ouvert)
 	ld e,Interaction.var3b
 	ld a,$01
 	ld (de),a
+	ld bc,TX_5c40
 	jp showText
 
-; La manche s'annonce (son nom) ; ses flèches, sa musique
-@announce:
+;;
+; hl = la chanson en cours (balladeDanseSongs : 8 octets chacune)
+@song:
 	ld e,Interaction.var30
 	ld a,(de)
 	ld b,a
 	ld a,REX_HP
-	sub b			; a = la manche (0-4)
-	push af
+	sub b
 	add a
 	add a
-	ld hl,balladeDanseRounds
+	add a
+	ld hl,balladeDanseSongs
 	rst_addAToHl
-	ld e,Interaction.var3d
+	ret
+
+; Une chanson commence, ou reprend : le medley, pris à cet endroit ; ses flèches ; la jauge à moitié
+@start:
+	call @song
+	ldi a,(hl)
+	ld b,a			; b = la musique
+	ld e,Interaction.var3c
 	ldi a,(hl)
 	ld (de),a
-	ld e,Interaction.var3c
+	ld e,Interaction.var3e
+	ldi a,(hl)
+	ld (de),a
+	inc e
 	ldi a,(hl)
 	ld (de),a
 	ldi a,(hl)
@@ -862,64 +904,32 @@ rex:
 	ld e,Interaction.var33
 	call @storeHl
 	call @storeHl		; (var35-36 : la même)
-	; var37-38 : la voix se tait (-DANSE_TRAVEL : avant le tout début de l'avance)
-	ld a,$100-DANSE_TRAVEL
-	ld (de),a
-	inc e
-	ld a,$ff
-	ld (de),a
+	ld a,DANSE_GAUGE_START
+	ld (de),a		; var37
 	inc e
 	xor a
-	ld (de),a		; var39, var3a
+	ld (de),a		; var38, var39, var3a
 	inc e
 	ld (de),a
-	ld e,Interaction.counter1
-	ld a,DANSE_TRAVEL
+	inc e
 	ld (de),a
-	call @nextStep
-	pop af
-	ld bc,TX_5c41
-	add c
-	ld c,a
-	jr @showDanseText
-
-; L'avance : un temps négatif, les premières flèches montent ; puis le morceau commence
-@preroll:
-	ld h,d
-	ld l,Interaction.counter1
-	ld a,(hl)
-	cpl
-	inc a
-	ld l,Interaction.var3e
-	ldi (hl),a
-	ld (hl),$ff
-	call @frame
-	call interactionDecCounter1
-	ret nz
-	ld e,Interaction.var3d
-	ld a,(de)
+	ld e,Interaction.counter2
+	dec a
+	ld (de),a
+	ld a,b
 	ld (wActiveMusic),a
 	di
 	call playSound
-	xor a
+	ld h,d
+	ld l,Interaction.var3e
+	ldi a,(hl)
 	ld (wBalladeRhythmClock),a
+	ld a,(hl)
 	ld (wBalladeRhythmClock+1),a
 	ei
-	jr @nextStep
-
-; Le morceau : jusqu'à la dernière flèche jugée
-@play:
-	call @now
-	call @frame
-	ld e,Interaction.var35
-	call @loadHl
-	ldi a,(hl)
-	and (hl)
-	inc a
-	ret nz
-	ld e,Interaction.counter1
-	ld a,60
-	ld (de),a
+	ld e,JAUGE_BRICK
+	call @gaugeBricks
+	call @showTitle
 @nextStep:
 	ld e,Interaction.var32
 	ld a,(de)
@@ -927,50 +937,33 @@ rex:
 	ld (de),a
 	ret
 
-; La fin du morceau (une seconde), puis le résultat de la manche
-@tail:
+; La danse
+@play:
 	call @now
+	call @spawn
+	call @judge
 	call @voices
-	call interactionDecCounter1
-	ret nz
-	ld a,SNDCTRL_STOPMUSIC
-	call playSound
-	ld a,$ff
-	ld ($ff00+R_NR51),a
-	call @clearArrows
-	; les deux tiers de coups justes ?
+	call @titleTimer
+	call @gaugeStep
+	; la jauge est vide : perdu
 	ld h,d
-	ld l,Interaction.var39
+	ld l,Interaction.var37
 	ld a,(hl)
-	ld b,a
-	add a
-	add b
-	ld b,a			; b = coups justes x 3
-	inc l
-	ld a,(hl)
-	add a			; a = flèches x 2
-	ld l,Interaction.var32
-	ld (hl),$01		; (la manche suivante, ou la même)
-	cp b
-	jr z,@hurt
-	jr c,@hurt
-	; ratée : elle frappe du pied, Link perd un cœur (jamais le dernier quart)
-	ld a,SND_STRONG_POUND
-	call playSound
-	ld a,$20
-	call setScreenShakeCounter
-	ld a,(wLinkHealth)
-	sub $04
-	jr z,+
-	jr nc,++
-+
-	ld a,$01
-++
-	ld (wLinkHealth),a
-	ld bc,TX_5c47
-	jp showText
-
-@hurt:
+	or a
+	jr z,@lose
+	; la chanson suivante (ou le bouquet) a commencé : la machine a mal
+	call @song
+	ld bc,$000a
+	add hl,bc
+	ld e,Interaction.var3e
+	ld a,(de)
+	sub (hl)
+	inc hl
+	inc e
+	ld a,(de)
+	sbc (hl)
+	ret c
+	ld h,d
 	ld l,Interaction.var3b
 	ld (hl),30
 	ld a,PALH_REX_HIT
@@ -980,11 +973,20 @@ rex:
 	ld a,$20
 	call setScreenShakeCounter
 	ld h,d
+	ld l,Interaction.var38
+	ld (hl),$00
 	ld l,Interaction.var30
 	dec (hl)
-	ld bc,TX_5c46
-	jp nz,showText
-	; Cinq manches : elle explose ; Link est libre
+	jr z,@won
+	call @song
+	inc hl
+	ld e,Interaction.var3c
+	ld a,(hl)
+	ld (de),a
+	jp @showTitle
+
+; Les cinq chansons : elle explose, sur le bouquet ; Link est libre
+@won:
 	ld l,Interaction.state
 	ld (hl),$03
 	ld l,Interaction.counter1
@@ -994,49 +996,215 @@ rex:
 	ld (wDisabledObjects),a
 	xor a
 	ld (wMenuDisabled),a
+	dec a
+	ld ($ff00+R_NR51),a
+	call @hideTitle
+	ld e,$00
+	call @gaugeBricks
 	jp @clearTargets
 
-;;
-; Une image de la danse : les flèches à lancer, la flèche à juger, puis la voix
-@frame:
-	call @spawn
-	call @judge
+; Perdu : elle frappe du pied, la musique s'arrête, Link perd un cœur (jamais le dernier quart)
+@lose:
+	ld a,SNDCTRL_STOPMUSIC
+	call playSound
+	ld a,$ff
+	ld ($ff00+R_NR51),a
+	call @clearArrows
+	call @hideTitle
+	ld a,SND_STRONG_POUND
+	call playSound
+	ld a,SND_DAMAGE_LINK
+	call playSound
+	ld a,$20
+	call setScreenShakeCounter
+	ld a,60
+	ld (w1Link.invincibilityCounter),a
+	ld a,(wLinkHealth)
+	sub $04
+	jr z,+
+	jr nc,++
++
+	ld a,$01
+++
+	ld (wLinkHealth),a
+	ld e,Interaction.counter1
+	ld a,75
+	ld (de),a
+	jp @nextStep
+
+; Un peu plus d'une seconde, et la chanson reprend
+@lost:
+	call @gaugeStep
+	call interactionDecCounter1
+	ret nz
+	ld l,Interaction.var32
+	ld (hl),$01
+	ret
 
 ;;
-; La voix du thème : entendue jusqu'au temps var37-38, coupée ensuite
+; Les quatre briques de la jauge, de haut en bas
+; @param	e	La première (JAUGE_BRICK), ou 0 : le sol
+@gaugeBricks:
+	ld c,JAUGE_POS
+	ld b,$04
+-
+	push bc
+	push de
+	ld a,e
+	or a
+	jr nz,+
+	ld a,$a0
++
+	call setTile
+	pop de
+	pop bc
+	ld a,c
+	add $10
+	ld c,a
+	ld a,e
+	or a
+	jr z,+
+	inc e
++
+	dec b
+	jr nz,-
+	ret
+
+;;
+; La jauge affichée rejoint la vraie, un cran par image (ses 16 tuiles, tools/make_rex.py)
+@gaugeStep:
+	ld h,d
+	ld l,Interaction.var37
+	ld b,(hl)
+	ld l,Interaction.counter2
+	ld a,(hl)
+	cp b
+	ret z
+	jr c,@@up
+	cp $ff
+	jr z,@@now
+	dec a
+	jr @@draw
+@@up:
+	inc a
+	jr @@draw
+@@now:
+	ld a,b
+@@draw:
+	ld (hl),a
+	push de
+	add >jaugeTiles
+	ld h,a
+	ld l,$00
+	ld de,JAUGE_VRAM
+	ldbc $0f, :jaugeTiles
+	call queueDmaTransfer
+	pop de
+	ret
+
+;;
+; Le titre de la chanson dans la barre d'état, à la place des objets et des cœurs : 16 x 2 tuiles de la liste
+; des musiques (tools/make_musiques.py)
+@showTitle:
+	ld e,Interaction.var3d
+	ld a,DANSE_TITLE
+	ld (de),a
+	call @song
+	ld a,$06
+	rst_addAToHl
+	ld b,(hl)
+	push de
+	ldLanguagePointer @@names
+	ld a,h
+	add b
+	ld h,a
+	ld de,TITRE_VRAM
+	ld b,$1f
+	call queueDmaTransfer
+	ld a,($ff00+R_SVBK)
+	push af
+	ld a,:w4StatusBarTileMap
+	ld ($ff00+R_SVBK),a
+	ld hl,w4StatusBarAttributeMap
+	ld b,$40
+	ld a,$80
+	call fillMemory
+	ld hl,w4StatusBarTileMap
+	ld b,$40
+	call clearMemory
+	ld hl,w4StatusBarTileMap+$02
+	ld a,TITRE_TILE
+	call @@row
+	ld hl,w4StatusBarTileMap+$22
+	call @@row
+	pop af
+	ld ($ff00+R_SVBK),a
+	; (et les objets de A et B, des sprites)
+	ld hl,wOam
+	ld b,$10
+	call clearMemory
+	ld a,$01
+	ld (wDontUpdateStatusBar),a
+	xor a
+	ld (wStatusBarNeedsRefresh),a
+	ld a,UNCMP_GFXH_03
+	call loadUncompressedGfxHeader
+	pop de
+	ret
+@@names:
+	Pointer3Byte musicNamesEn
+	Pointer3Byte musicNamesFr
+	Pointer3Byte musicNamesPt
+	Pointer3Byte musicNamesDe
+	Pointer3Byte musicNamesEs
+@@row:
+	ld b,$10
+-
+	ldi (hl),a
+	inc a
+	dec b
+	jr nz,-
+	ret
+
+;;
+; Le titre s'en va au bout de DANSE_TITLE images : la barre d'état revient
+@titleTimer:
+	ld h,d
+	ld l,Interaction.var3d
+	ld a,(hl)
+	or a
+	ret z
+	dec (hl)
+	ret nz
+	push de
+	call showStatusBar
+	pop de
+	ret
+@hideTitle:
+	ld h,d
+	ld l,Interaction.var3d
+	ld a,(hl)
+	ld (hl),$00
+	or a
+	ret z
+	push de
+	call showStatusBar
+	pop de
+	ret
+
+;;
+; La voix du thème : coupée après une faute, jusqu'au prochain coup juste
 @voices:
-	call @voiceOver
+	ld e,Interaction.var38
+	ld a,(de)
+	or a
 	ld a,$ff
-	jr nc,+
+	jr z,+
 	ld e,Interaction.var3c
 	ld a,(de)
 	cpl
 +
 	ld ($ff00+R_NR51),a
-	ret
-
-;;
-; @param[out]	cf	1 si le temps var37-38 est passé
-@voiceOver:
-	ld h,d
-	ld l,Interaction.var3e
-	ld c,(hl)
-	inc l
-	ld b,(hl)
-	ld l,Interaction.var37
-	ld a,(hl)
-	sub c
-	ld c,a
-	inc l
-	ld a,(hl)
-	sbc b
-	bit 7,a
-	scf
-	ret nz			; (négatif : passé)
-	or c
-	scf
-	ret z			; (zéro : passé)
-	xor a
 	ret
 
 ;;
@@ -1080,7 +1248,6 @@ rex:
 ; La flèche dont l'adresse est en (de) :
 ; @param[out]	hl	Son temps - maintenant
 ; @param[out]	b	Sa direction (0-3 : gauche, bas, haut, droite)
-; @param[out]	c	Combien de temps la voix s'entend après un coup juste
 ; @param[out]	cf	1 : plus de flèches
 @chartDelta:
 	call @loadHl
@@ -1103,12 +1270,9 @@ rex:
 	sbc (hl)
 	pop hl
 	ld e,a			; (e : le poids fort)
-	ldi a,(hl)
-	ld b,a
-	ld a,(hl)
+	ld b,(hl)
 	ld h,e
 	ld l,c
-	ld c,a
 	or a
 	ret
 
@@ -1144,7 +1308,7 @@ rex:
 	ld h,d
 	ld l,Interaction.var33
 	ld a,(hl)
-	add $04
+	add $03
 	ldi (hl),a
 	ld a,(hl)
 	adc $00
@@ -1181,10 +1345,10 @@ rex:
 @late:
 	ld a,h
 	inc a
-	jr nz,@judged		; (très en retard : ratée)
+	jr nz,@missed		; (très en retard : ratée)
 	ld a,l
 	cp $100-DANSE_WINDOW
-	jr c,@judged		; trop tard : ratée
+	jr c,@missed		; trop tard : ratée
 @near:
 	ld a,(wGameKeysJustPressed)
 	and BTN_UP|BTN_DOWN|BTN_LEFT|BTN_RIGHT
@@ -1195,22 +1359,19 @@ rex:
 	rst_addAToHl
 	ld a,(hl)
 	and e
-	jr z,@judged		; la mauvaise direction : ratée
-	; juste ! la voix s'entend jusqu'à la flèche suivante ; la flèche disparaît
+	jr z,@missed		; la mauvaise direction : ratée
+	; juste ! la jauge monte, le thème s'entend ; la flèche disparaît
 	ld h,d
 	ld l,Interaction.var39
 	inc (hl)
-	ld l,Interaction.var3e
-	ld a,(hl)
-	add c
-	ld e,a
-	inc l
-	ld a,(hl)
-	adc $00
+	ld l,Interaction.var38
+	ld (hl),$00
 	ld l,Interaction.var37
-	ld (hl),e
-	inc l
-	ld (hl),a
+	ld a,(hl)
+	cp DANSE_GAUGE_MAX
+	jr nc,+
+	inc (hl)
++
 	ld a,b
 	call @hitArrow
 	; ses yeux clignotent (elle a senti le coup)
@@ -1219,13 +1380,28 @@ rex:
 	ld (hl),8
 	ld a,PALH_REX_STUN
 	call loadPaletteHeader
+	jr @judged
+@missed:
+	; une faute : la jauge tombe, le thème se tait, Link clignote
+	ld h,d
+	ld l,Interaction.var38
+	ld (hl),$01
+	ld l,Interaction.var37
+	ld a,(hl)
+	sub DANSE_MISS
+	jr nc,+
+	xor a
++
+	ld (hl),a
+	ld a,16
+	ld (w1Link.invincibilityCounter),a
 @judged:
 	ld h,d
 	ld l,Interaction.var3a
 	inc (hl)
 	ld l,Interaction.var35
 	ld a,(hl)
-	add $04
+	add $03
 	ldi (hl),a
 	ld a,(hl)
 	adc $00
@@ -1486,8 +1662,7 @@ danseArrow:
 	dec (hl)
 	; barre d'état en bas : la flèche naît derrière elle, on ne la voit qu'au-dessus (elle se
 	; dessinait sur les cœurs)
-	ld a,(BALLADE_OPT_HUD_BAS)
-	or a
+	m_BalladeHudBas
 	jr z,+
 	ldh a,(<hCameraY)
 	add $78

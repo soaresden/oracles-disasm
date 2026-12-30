@@ -250,3 +250,8 @@ objectGfxHeaderTable:
 	/* $f0 */ m_ObjectGfxHeader spr_ballade_moulin ; les moulins du Nid des Vents (art/moulin.txt)
 	/* $f1 */ m_ObjectGfxHeader spr_ballade_forain ; les coffres du forain et leurs icônes (art/forain.txt)
 	/* $f2 */ m_ObjectGfxHeader spr_ballade_volley ; le volley : le ballon, les chiffres, le cœur (art/volley.txt)
+	/* $f3 */ m_ObjectGfxHeader spr_ballade_briques ; le casse-pierres : Roulo, la poutre, le rubis (art/briques.txt)
+	/* $f4 */ m_ObjectGfxHeader spr_ballade_pnj_5 ; le peuple des plumes (art/ritos.txt)
+	/* $f5 */ m_ObjectGfxHeader spr_ballade_cage ; la cage de Marine (art/cage.txt)
+	/* $f6 */ m_ObjectGfxHeader spr_ballade_vinaigre ; le vinaigre et l'épée rouillée (art/vinaigre.txt), le bouton A (art/bouton.txt)
+	/* $f7 */ m_ObjectGfxHeader spr_ballade_voilier ; le bateau de Zelda (art/voilier.txt)

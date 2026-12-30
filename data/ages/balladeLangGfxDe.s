@@ -1,0 +1,26 @@
+; Généré par tools/make_entetes.py (ne pas modifier à la main) : les images des menus (Deutsch)
+	m_GfxDataSimple gfx_blurb_d1_de
+	m_GfxDataSimple gfx_blurb_d2_de
+	m_GfxDataSimple gfx_blurb_d3_de
+	m_GfxDataSimple gfx_blurb_d4_de
+	m_GfxDataSimple gfx_blurb_d5_de
+	m_GfxDataSimple gfx_blurb_d6_de
+	m_GfxDataSimple gfx_blurb_d7_de
+	m_GfxDataSimple gfx_blurb_d8_de
+	m_GfxDataSimple gfx_blurb_fosse_de
+	m_GfxDataSimple gfx_blurb_terrier_de
+	m_GfxDataSimple gfx_copy_de
+	m_GfxDataSimple gfx_copywhatwhere_de
+	m_GfxDataSimple gfx_done_de
+	m_GfxDataSimple gfx_erase_de
+	m_GfxDataSimple gfx_error_de
+	m_GfxDataSimple gfx_gameover_de
+	m_GfxDataSimple gfx_messagespeed_de
+	m_GfxDataSimple gfx_name_de
+	m_GfxDataSimple gfx_newfilescreen_de
+	m_GfxDataSimple gfx_pickafile_de
+	m_GfxDataSimple gfx_pickafile_2_de
+	m_GfxDataSimple gfx_quit_de
+	m_GfxDataSimple gfx_quit_2_de
+	m_GfxDataSimple gfx_save_de
+	m_GfxDataSimple gfx_savescreen_de

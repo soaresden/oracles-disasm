@@ -175,6 +175,34 @@
 	.db :\1
 .ENDM
 
+; BALLADE: une entrée de la table \1 (un mot par langue) dans hl, selon wActiveLanguage. Change a et hl.
+.macro ldLanguageWord
+	ld a,(wActiveLanguage)
+	ld hl,\1
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+.endm
+
+; BALLADE: une entrée de la table \1 (des Pointer3Byte, un par langue) : l'adresse dans hl, la banque dans c.
+; Change a.
+.macro ldLanguagePointer
+	ld a,(wActiveLanguage)
+	ld c,a
+	add a
+	add c
+	ld hl,\1
+	rst_addAToHl
+	ldi a,(hl)
+	push af
+	ldi a,(hl)
+	ld c,(hl)
+	ld h,a
+	pop af
+	ld l,a
+.endm
+
 ; dwbe = define word big endian
 .MACRO dwbe
 	.REPT NARGS

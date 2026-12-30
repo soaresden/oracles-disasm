@@ -419,7 +419,7 @@ parentItemUpdate:
 	.dw parentItemCode_bombchu		; ITEM_BOMBCHUS
 	.dw parentItemCode_flute		; ITEM_FLUTE
 	.dw parentItemCode_shooter		; ITEM_SHOOTER
-	.dw clearParentItem			; ITEM_10
+	.dw parentItemCode_vinaigre		; ITEM_10 BALLADE: le vinaigre
 	.dw parentItemCode_harp			; ITEM_HARP
 	.dw parentItemCode_ocarina		; ITEM_12 BALLADE: l'Ocarina de Zelda
 	.dw parentItemCode_slingshot		; ITEM_SLINGSHOT

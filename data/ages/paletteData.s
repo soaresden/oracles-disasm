@@ -102,7 +102,7 @@ paletteData4058:
 paletteData4098:
 	; BALLADE: la carte de nos îles (tools/make_minimap.py)
 	m_RGB16 $12 $15 $1d
-	m_RGB16 $0a $0c $11
+	m_RGB16 $0a $0c $10
 	m_RGB16 $08 $09 $0d
 	m_RGB16 $00 $00 $00
 
@@ -131,9 +131,9 @@ paletteData4098:
 	m_RGB16 $0e $10 $17
 	m_RGB16 $0a $0c $10
 
-	m_RGB16 $14 $17 $1f
-	m_RGB16 $12 $14 $1c
-	m_RGB16 $10 $13 $19
+	m_RGB16 $14 $18 $1f
+	m_RGB16 $12 $15 $1c
+	m_RGB16 $10 $13 $1a
 	m_RGB16 $0f $11 $17
 
 	m_RGB16 $16 $19 $1f
@@ -169,19 +169,19 @@ paletteData40d8:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $13 $11 $17
-	m_RGB16 $13 $0d $10
-	m_RGB16 $0f $09 $12
+	m_RGB16 $15 $0e $0f
+	m_RGB16 $0f $09 $11
 	m_RGB16 $0c $05 $05
 
-	m_RGB16 $14 $15 $1c
-	m_RGB16 $16 $0f $15
-	m_RGB16 $1a $0e $0b
+	m_RGB16 $14 $16 $1c
+	m_RGB16 $16 $0f $16
+	m_RGB16 $18 $0e $0e
 	m_RGB16 $16 $0c $0a
 
 	m_RGB16 $15 $19 $1d
 	m_RGB16 $0c $19 $1d
 	m_RGB16 $13 $14 $18
-	m_RGB16 $11 $0e $17
+	m_RGB16 $11 $0f $18
 
 paletteData4118:
 	m_RGB16 $15 $11 $02
@@ -4585,30 +4585,30 @@ paletteDataGivre: ; Songe : paletteData4a60 en bleuté
 	m_RGB16 $0c $0c $0f
 	m_RGB16 $02 $03 $08
 
-	m_RGB16 $14 $14 $16
-	m_RGB16 $14 $15 $16
-	m_RGB16 $0c $0c $0f
-	m_RGB16 $02 $03 $08
+	m_RGB16 $1c $1e $1e
+	m_RGB16 $11 $18 $1e
+	m_RGB16 $08 $0e $18
+	m_RGB16 $02 $03 $09
 
 	m_RGB16 $1a $19 $1c
 	m_RGB16 $14 $14 $16
 	m_RGB16 $0c $0c $10
 	m_RGB16 $02 $03 $08
 
-	m_RGB16 $1c $1c $1e
-	m_RGB16 $15 $16 $19
-	m_RGB16 $0e $0e $12
-	m_RGB16 $05 $05 $0a
+	m_RGB16 $1c $1e $1e
+	m_RGB16 $11 $10 $1c
+	m_RGB16 $09 $08 $14
+	m_RGB16 $02 $03 $09
 
 	m_RGB16 $1c $1e $1e
 	m_RGB16 $11 $11 $17
 	m_RGB16 $0b $0b $11
 	m_RGB16 $02 $03 $08
 
-	m_RGB16 $1c $1c $1d
-	m_RGB16 $15 $14 $18
-	m_RGB16 $0b $09 $0f
-	m_RGB16 $06 $07 $0c
+	m_RGB16 $1c $1e $1e
+	m_RGB16 $1f $1a $09
+	m_RGB16 $08 $0e $18
+	m_RGB16 $02 $03 $09
 
 paletteDataSongeGivre: ; Songe : paletteData4a60 en bleuté
 	m_RGB16 $14 $17 $1e
@@ -4616,30 +4616,30 @@ paletteDataSongeGivre: ; Songe : paletteData4a60 en bleuté
 	m_RGB16 $0a $0c $12
 	m_RGB16 $03 $05 $0a
 
-	m_RGB16 $10 $13 $19
-	m_RGB16 $10 $13 $19
-	m_RGB16 $0a $0c $12
-	m_RGB16 $03 $05 $0a
+	m_RGB16 $16 $1b $1f
+	m_RGB16 $0d $17 $1f
+	m_RGB16 $05 $0d $1c
+	m_RGB16 $02 $03 $0b
 
 	m_RGB16 $14 $17 $1e
 	m_RGB16 $10 $13 $19
 	m_RGB16 $0a $0c $12
 	m_RGB16 $03 $05 $0a
 
-	m_RGB16 $15 $1a $1f
-	m_RGB16 $11 $14 $1b
-	m_RGB16 $0b $0e $14
-	m_RGB16 $05 $06 $0c
+	m_RGB16 $16 $1b $1f
+	m_RGB16 $15 $0f $1f
+	m_RGB16 $0c $06 $19
+	m_RGB16 $02 $03 $0b
 
 	m_RGB16 $16 $1b $1f
 	m_RGB16 $0e $11 $18
 	m_RGB16 $09 $0b $12
 	m_RGB16 $03 $05 $0a
 
-	m_RGB16 $15 $19 $1e
-	m_RGB16 $10 $13 $1a
-	m_RGB16 $09 $0a $11
-	m_RGB16 $06 $08 $0e
+	m_RGB16 $16 $1b $1f
+	m_RGB16 $1f $1c $0a
+	m_RGB16 $05 $0d $1c
+	m_RGB16 $02 $03 $0b
 
 paletteDataPalais: ; Songe : paletteData50c0 en bleuté
 	m_RGB16 $1c $1d $1c
@@ -4787,11 +4787,15 @@ paletteDataTitleSpr: ; écran titre : sprites
 ; BALLADE-TITRE-FIN
 
 ; BALLADE: l'Ombre de Marine (PALH_OMBRE)
-paletteDataOmbre: ; (une ombre gris-noir : elle était violette)
+paletteDataOmbre: ; un contour noir, un corps violet sombre ; puis ses yeux jaunes
 	m_RGB16 $1f $1f $1f
-	m_RGB16 $10 $10 $12
-	m_RGB16 $05 $05 $07
 	m_RGB16 $00 $00 $00
+	m_RGB16 $09 $06 $0f
+	m_RGB16 $13 $10 $18
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1f $1d $04
+	m_RGB16 $1f $12 $00
+	m_RGB16 $1f $1f $1c
 
 ; BALLADE: Givrolin (PALH_GIVROLIN)
 paletteDataFantome: ; les fantômes du 4F de la Tour : blanc bleuté, contour bleu nuit
@@ -4805,37 +4809,6 @@ paletteDataPhoto: ; les photos de Cocolint : le sépia de l'album de LADX
 	m_RGB16 $14 $10 $0b
 	m_RGB16 $0e $0a $06
 	m_RGB16 $09 $05 $02
-
-paletteDataLabyrinthe: ; le Labyrinthe des Lynels : murs, rubis, gemme, gemme qui brille, porte, murs
-	m_RGB16 $00 $00 $00
-	m_RGB16 $03 $04 $14
-	m_RGB16 $08 $0c $1f
-	m_RGB16 $14 $18 $1f
-
-	m_RGB16 $00 $00 $00
-	m_RGB16 $02 $0a $02
-	m_RGB16 $06 $18 $04
-	m_RGB16 $16 $1f $10
-
-	m_RGB16 $00 $00 $00
-	m_RGB16 $0c $00 $02
-	m_RGB16 $1c $04 $06
-	m_RGB16 $1f $16 $14
-
-	m_RGB16 $00 $00 $00
-	m_RGB16 $16 $08 $0c
-	m_RGB16 $1f $14 $16
-	m_RGB16 $1f $1f $1f
-
-	m_RGB16 $00 $00 $00
-	m_RGB16 $10 $08 $10
-	m_RGB16 $1f $10 $18
-	m_RGB16 $1f $18 $1c
-
-	m_RGB16 $00 $00 $00
-	m_RGB16 $03 $04 $14
-	m_RGB16 $08 $0c $1f
-	m_RGB16 $14 $18 $1f
 
 paletteDataZelda: ; Zelda : contour noir, blonde (or), la peau et la robe claires
 	m_RGB16 $1f $1f $1f
@@ -4860,6 +4833,11 @@ paletteDataRexEyesOff:
 	m_RGB16 $07 $04 $0c
 	m_RGB16 $0e $0b $16
 	m_RGB16 $07 $04 $0c
+paletteDataJauge: ; la jauge de rythme de sa danse : noir, rouge, jaune, vert
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $04 $06
+	m_RGB16 $1f $19 $02
+	m_RGB16 $06 $1c $0a
 paletteDataRexHit:
 	m_RGB16 $00 $00 $00
 	m_RGB16 $1f $1f $1f
@@ -4907,6 +4885,18 @@ paletteDataPassTree: ; l'Arbre-Passage : le vert des sprites (la palette 0), mai
 	m_RGB16 $02 $15 $08
 	m_RGB16 $1f $1a $11
 
+paletteDataIle: ; le terrain de la plage de Marine (1:5c) : les deux sables de paletteData4c40, le blanc, le noir
+	m_RGB16 $1d $10 $0b
+	m_RGB16 $18 $0b $07
+	m_RGB16 $1f $1f $18
+	m_RGB16 $00 $00 $00
+
+paletteDataSongeIle: ; le même dans le Songe : les couleurs de paletteDataSongePlage
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0f $0d $10
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $01 $02 $06
+
 paletteDataVolley: ; l'écran du volley (3:2c), les palettes 2 à 7 (tools/make_terrain_volley.py les vérifie)
 	; 2
 	m_RGB16 $0f $18 $1f
@@ -4945,11 +4935,65 @@ paletteDataVolleyBall: ; le ballon de volley : bleu, rouge, blanc
 	m_RGB16 $1f $02 $04
 	m_RGB16 $1f $1f $1f
 
+paletteDataBriques: ; le casse-pierres (3:2d), les palettes 2 à 7 (tools/make_briques.py les vérifie)
+	; 2
+	m_RGB16 $04 $02 $04
+	m_RGB16 $08 $04 $05
+	m_RGB16 $18 $0b $04
+	m_RGB16 $0f $06 $03
+	; 3
+	m_RGB16 $04 $02 $04
+	m_RGB16 $1e $0f $07
+	m_RGB16 $16 $08 $03
+	m_RGB16 $0c $04 $02
+	; 4
+	m_RGB16 $04 $02 $04
+	m_RGB16 $19 $1b $1e
+	m_RGB16 $0e $10 $14
+	m_RGB16 $07 $08 $0c
+	; 5
+	m_RGB16 $04 $02 $04
+	m_RGB16 $1f $1d $0e
+	m_RGB16 $1d $13 $03
+	m_RGB16 $11 $08 $01
+	; 6
+	m_RGB16 $01 $00 $01
+	m_RGB16 $10 $08 $07
+	m_RGB16 $0a $05 $05
+	m_RGB16 $06 $03 $03
+	; 7
+	m_RGB16 $01 $00 $01
+	m_RGB16 $1f $1b $10
+	m_RGB16 $1b $0f $04
+	m_RGB16 $0a $05 $05
+
+paletteDataRoulo: ; Roulo en boule (noir, ocre, crème) ; la poutre (noir, acier, clair)
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $04 $01 $01
+	m_RGB16 $1b $0f $04
+	m_RGB16 $1f $1b $10
+
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $02 $02 $04
+	m_RGB16 $0c $0e $12
+	m_RGB16 $1a $1c $1f
+
 paletteDataTarkin: ; Tarkin, les couleurs de Tarin dans Link's Awakening DX (PAL2 : noir, rouge, peau)
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $00 $00 $00
 	m_RGB16 $1f $01 $05
 	m_RGB16 $1f $17 $11
+
+paletteDataChambre: ; la chambre de Marine : les murs roses, les meubles roses (les palettes 5 et 6)
+	m_RGB16 $1f $1a $1a
+	m_RGB16 $1c $11 $15
+	m_RGB16 $11 $06 $0c
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $1f $1c $1b
+	m_RGB16 $1f $14 $18
+	m_RGB16 $1a $09 $10
+	m_RGB16 $09 $02 $06
 
 paletteDataTerrier: ; la machine possédée : noir, gris acier, la lueur cyan du fantôme
 	m_RGB16 $1f $1f $1f
@@ -4957,19 +5001,19 @@ paletteDataTerrier: ; la machine possédée : noir, gris acier, la lueur cyan du
 	m_RGB16 $0e $0f $11
 	m_RGB16 $12 $1e $1f
 
-paletteDataLabyrintheSpr: ; les Lynels qui ont peur (bleu nuit, traits pâles) ; le Lynel rose
+paletteDataBoue: ; Ganon couvert de boue
 	m_RGB16 $1f $1f $1f
-	m_RGB16 $1f $1a $1a
-	m_RGB16 $04 $06 $1c
-	m_RGB16 $10 $14 $1f
+	m_RGB16 $04 $02 $00
+	m_RGB16 $0d $07 $02
+	m_RGB16 $15 $0e $06
+
+paletteDataGivrolin: ; contour sombre, moyen, clair : la glace ; puis marine, or, et la lueur des yeux
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $03 $04 $0d
+	m_RGB16 $0b $15 $1e
+	m_RGB16 $1c $1f $1f
 
 	m_RGB16 $1f $1f $1f
-	m_RGB16 $00 $00 $00
-	m_RGB16 $1f $0c $16
-	m_RGB16 $1f $1a $11
-
-paletteDataGivrolin:
-	m_RGB16 $1f $1f $1f
-	m_RGB16 $17 $1c $1f
-	m_RGB16 $09 $10 $19
-	m_RGB16 $02 $03 $09
+	m_RGB16 $02 $03 $0e
+	m_RGB16 $1d $13 $02
+	m_RGB16 $1f $1f $17

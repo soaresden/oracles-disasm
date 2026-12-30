@@ -25,19 +25,6 @@ marineBeachScript:
 	writememory wcc50, LINK_ANIM_MODE_COLLAPSED
 	wait 90
 
-	; La langue du jeu (gardée dans la sauvegarde) : 0 = anglais, 1 = français. Link est
-	; allongé sur le sable ; Marine arrive juste après.
-	; (une ROM faite dans une langue : pas de question)
-	jumpifmemoryeq BALLADE_OPT_LANGUE, $01, @english
-	jumpifmemoryeq BALLADE_OPT_LANGUE, $02, @french
-	showtext TX_5a17
-	jumpiftextoptioneq $00, @french
-@english:
-	writememory wActiveLanguage, $00
-	scriptjump @languageChosen
-@french:
-	writememory wActiveLanguage, $01
-@languageChosen:
 	wait 30
 
 	; Elle descend du ciel en diagonale, puis plane jusqu'au sable, à droite de Link
@@ -174,7 +161,13 @@ marineHumanScript:
 @talk:
 	checkabutton
 	setdisabledobjectsto91
+	; Après les photos et son quiz : « Allez, hop hop hop ! »
+	jumpifglobalflagset GLOBALFLAG_BALLADE_PHOTOS, @hop
 	showtext TX_5a2a
+	enableallobjects
+	scriptjump @talk
+@hop:
+	showtext TX_5a50
 	enableallobjects
 	scriptjump @talk
 

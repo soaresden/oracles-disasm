@@ -136,6 +136,12 @@ enemyCheckCollisions:
 	or a
 	jr nz,@doneCheckingItems
 
+.ifdef ROM_AGES
+	; BALLADE: le contre parfait passe avant l'épée elle-même (elle touche l'ennemi avant qu'il touche Link)
+	call @checkCounter
+	ret c
+.endif
+
 	; Check collisions with items
 	ld h,FIRST_ITEM_INDEX
 @checkItem:
@@ -276,6 +282,86 @@ enemyCheckCollisions:
 	call checkObjectsCollidedFromVariables
 	jp c,@handleCollision
 	ret
+
+.ifdef ROM_AGES
+;;
+; BALLADE: le contre parfait, de face : l'épée vient de sortir, et un ennemi qui blesse Link en le touchant
+; est à BALLADE_PARRY_REACH pixels de lui, ou moins
+; @param[out]	cflag	c si le contre a eu lieu
+@checkCounter:
+	call checkCounterReady
+	ret nc
+	cp BALLADE_PARRY_FACE_WINDOW	; (a : les images depuis que l'épée est sortie)
+	ret nc
+	call checkLinkVulnerable
+	ret nc
+	ld l,<w1Link.zh
+	ldh a,(<hFF91)
+	sub (hl)
+	add $07
+	cp $0e
+	ret nc
+
+	; Sa façon de toucher Link : une des quatre qui le blessent ?
+	ld a,(wLinkObjectIndex)
+	ld h,a
+	ld l,<w1Link.collisionType
+	ld a,(hl)
+	and $7f
+	ldh (<hFF90),a
+	push hl
+	ldh a,(<hFF92)
+	ld l,a
+	ldh a,(<hFF93)
+	ld h,a
+	ldh a,(<hFF90)
+	call @checkFlag
+	pop hl
+	ret z			; (« and » : pas de retenue)
+	push hl
+	ld e,Enemy.enemyCollisionMode
+	ld a,(de)
+	add a
+	call multiplyABy16
+	ld hl,objectCollisionTable
+	add hl,bc
+	ldh a,(<hFF90)
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	dec a			; (COLLISIONEFFECT_DAMAGE_LINK_LOW_KNOCKBACK à ..._NO_KNOCKBACK)
+	cp $04
+	ret nc
+
+	; Assez près ?
+	ld l,<w1Link.yh
+	ld b,(hl)
+	ld l,<w1Link.xh
+	ld c,(hl)
+	ld l,<w1Link.collisionRadiusY
+	push hl
+	ld a,(hl)
+	add BALLADE_PARRY_REACH
+	ldi (hl),a
+	ld a,(hl)
+	add BALLADE_PARRY_REACH
+	ldd (hl),a
+	ld e,Enemy.collisionRadiusY
+	call checkObjectsCollidedFromVariables
+	pop hl
+	push af
+	ld a,(hl)
+	sub BALLADE_PARRY_REACH
+	ldi (hl),a
+	ld a,(hl)
+	sub BALLADE_PARRY_REACH
+	ld (hl),a
+	pop af
+	ret nc
+	callab balladeParry.counter
+	scf
+	ret
+.endif
 
 ;;
 ; This appears to behave identically to the checkFlag function in bank 0.
@@ -491,19 +577,7 @@ collisionEffect04:
 .ifdef ROM_AGES
 	; BALLADE: le contre parfait : un ennemi (pas un projectile) qui touche Link juste après que
 	; l'épée est sortie (code/ages/balladeParry.s) ; une fois que Bulle l'a appris à Link (la Fosse)
-	ld a,(wGlobalFlags+(GLOBALFLAG_BALLADE_CONTRE>>3))
-	and 1<<(GLOBALFLAG_BALLADE_CONTRE&7)
-	jr z,@hit
-	ld a,(wcde3+1)
-	or a
-	jr z,@hit
-	ldh a,(<hActiveObjectType)
-	cp Enemy.start
-	jr nz,@hit
-	ld a,(wFrameCounter)
-	ld hl,wcde3
-	sub (hl)
-	cp BALLADE_PARRY_WINDOW
+	call checkCounterReady
 	jr nc,@hit
 	jpab balladeParry.counter
 @hit:
@@ -511,6 +585,29 @@ collisionEffect04:
 	call applyDamageToLink_paramE
 	ld a,ENEMYDMG_1c
 	jp applyDamageToEnemyOrPart
+
+.ifdef ROM_AGES
+;;
+; BALLADE: l'épée est sortie il y a moins de BALLADE_PARRY_WINDOW images, Bulle a appris le contre à Link (la
+; Fosse), et c'est un ennemi (pas un projectile)
+; @param[out]	cflag	c si le contre est possible
+; @param[out]	a	(alors) Le nombre d'images depuis que l'épée est sortie
+checkCounterReady:
+	ld a,(wcde3+1)
+	or a
+	ret z
+	ld a,(wGlobalFlags+(GLOBALFLAG_BALLADE_CONTRE>>3))
+	and 1<<(GLOBALFLAG_BALLADE_CONTRE&7)
+	ret z
+	ldh a,(<hActiveObjectType)
+	xor Enemy.start
+	ret nz
+	ld a,(wFrameCounter)
+	ld hl,wcde3
+	sub (hl)
+	cp BALLADE_PARRY_WINDOW
+	ret
+.endif
 
 ;;
 ; COLLISIONEFFECT_SWORD_LOW_KNOCKBACK

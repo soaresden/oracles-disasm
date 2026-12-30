@@ -397,7 +397,6 @@ group3Map1bObjectData:
 group3Map1cObjectData:
 group3Map1dObjectData:
 group3Map1eObjectData:
-group3Map2dObjectData:
 group3Map2fObjectData:
 group3Map30ObjectData:
 group3Map31ObjectData:
@@ -1403,9 +1402,6 @@ group3Map1fObjectData:
 	obj_Interaction $66 $0a $48 $48
 	obj_End
 
-group3Map2eObjectData:
-	obj_Interaction $66 $0e $38 $88 $04
-	obj_End
 
 group3Map3eObjectData:
 	obj_Interaction $66 $0b $38 $50
@@ -3226,9 +3222,6 @@ group5MapceObjectData:
 
 
 
-group5Mapd7ObjectData:
-	obj_Interaction $2d $00 $48 $78
-	obj_End
 
 group5Mapd8ObjectData:
 	obj_Interaction $ca $00 $98 $b8
@@ -3331,9 +3324,16 @@ group5Mape8ObjectData:
 	obj_Part $09 $80 $45
 	obj_End
 
+group5Mape9ObjectData:
+	obj_Interaction $48 $1d $20 $c8
+	obj_Pointer group5Mape9EnemyObjectData
+	obj_End
 
 
 
+group5MapeeObjectData:
+	obj_Pointer group5MapeeEnemyObjectData
+	obj_End
 
 
 group5Mapf6ObjectData:
@@ -3736,9 +3736,8 @@ group0Mapb1ObjectData:
 	obj_End
 group0Mapb2ObjectData:
 	obj_Part $05 $40 $54
-	obj_Interaction INTERAC_BALLADE_OBJECT $2e $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $08 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $18 ; un buisson : toujours des graines de feu
-	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $88 ; un buisson : toujours des graines de feu
 	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
 	obj_End
 group0Mapb3ObjectData:
@@ -3978,7 +3977,6 @@ group1Map56ObjectData:
 	obj_End
 group1Map57ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
-	obj_Interaction $dc $07 $48 $18 ; un quart de cœur sur l'îlot (drapeau $20 de la salle)
 	obj_End
 group1Map58ObjectData:
 	obj_End
@@ -4119,7 +4117,7 @@ group1MapacObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $00 $08 $08
 	obj_Interaction INTERAC_BALLADE_OBJECT $5f $48 $28 ; la bombe : le démineur
 	obj_Interaction INTERAC_BALLADE_OBJECT $60 $48 $48 ; le monstre : le Mamono
-	obj_Interaction INTERAC_BALLADE_OBJECT $61 $48 $68 ; le Lynel : le Labyrinthe
+	obj_Interaction INTERAC_BALLADE_OBJECT $61 $48 $68 ; le Lynel : le grand huit
 	obj_End
 group1Mapb0ObjectData:
 	obj_End
@@ -4213,6 +4211,7 @@ group3Map23ObjectData:
 group3Map24ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $0f $48 $38
 	obj_Interaction INTERAC_BALLADE_OBJECT $56 $08 $08 ; le bassin : Link y saute, la plongée
+	obj_Interaction INTERAC_MARINE $0c $08 $08 ; Marine : Ganon, la Master Sword (code/ages/balladeBubulle.s)
 	obj_End
 group3Map25ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $19 $48 $38
@@ -4234,17 +4233,25 @@ group3Map29ObjectData:
 group3Map2aObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $08 $68 ; au mur
 	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
-	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18
-	obj_Interaction INTERAC_BALLADE_OBJECT $5b $28 $88
-	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $5b $18 $88
+	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $28
 	obj_End
 group3Map2bObjectData:
-	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $28
+	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18 ; le clin d'œil de la jarre
+	obj_Interaction INTERAC_BALLADE_CREUSE $01 $18 $68 ; sa borne d'arcade : PAC-LINK (code/ages/balladePac.s)
 	obj_End
 group3Map2cObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
 	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $0c ; le score de Link
 	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $94 ; le score de Marine
+	obj_End
+group3Map2dObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $35 $08 $08
+	obj_End
+group3Map2eObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $3a $08 $08 ; la salle, le Lynel (code/ages/balladeLecon.s)
+	obj_Interaction INTERAC_BALLADE_OBJECT $0f $18 $50 ; Bulle regarde
 	obj_End
 group3Map5eObjectData:
 	obj_Interaction $47 $03 $28 $50 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
@@ -4586,7 +4593,7 @@ group4Mapb1ObjectData:
 	obj_BeforeEvent group4Map4aBeforeEventObjectData
 	obj_End
 group4Mapb2ObjectData:
-	obj_Interaction $25 $00 $58 $48
+	obj_Interaction $25 $00 $78 $68
 	obj_Interaction $21 $11 $58 $b8
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_End
@@ -4626,6 +4633,8 @@ group4Mapd0ObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $48
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $a8
 	obj_End
 group4Mapd1ObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
@@ -4636,11 +4645,20 @@ group4Mapd2ObjectData:
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $58
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $98
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $28
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $28
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $48
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $58
 	obj_End
 group4Mapd3ObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $78 $38
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $48 $88
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $c8
 	obj_Part $09 $00 $3a
 	obj_Interaction $20 $00 $28 $c8
 	obj_End
@@ -4665,6 +4683,12 @@ group4Mapd7ObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $48
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $c8
 	obj_End
 group5Map2eObjectData:
 	obj_RandomEnemy $20 ENEMY_BARI $00
@@ -4823,6 +4847,7 @@ group5Mapb1ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 	obj_End
 group5Mapb2ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $34 $58 $78
 	obj_End
 group5Mapc0ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
@@ -4906,21 +4931,22 @@ group5MapccObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $65 $08 $08
 	obj_Interaction INTERAC_BALLADE_RHYTHM $00 $58 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $57 $70 $78 ; l'Insomnis à terre (Marine le frappe : INTERAC_MARINE $09)
+	obj_Interaction INTERAC_MARINE $0e $08 $08 ; de retour avec la Master Sword : Marine se demande ce que fait Ganon
 	obj_End
 group5Mapd0ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
 	obj_End
 group5Mapd1ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $68 $d8
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $68
 	obj_End
 group5Mapd2ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $58 $28
 	obj_End
 group5Mapd3ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $48 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $68
 	obj_End
 group5Mapd4ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
@@ -4930,14 +4956,10 @@ group5Mapd5ObjectData:
 	obj_End
 group5Mapd6ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $35 $98 $88
 	obj_End
-group5Mape9ObjectData:
-	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
-	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
-	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
+group5Mapd7ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $35 $98 $c8
 	obj_End
 group5MapeaObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $02 $08 $08
@@ -4959,13 +4981,6 @@ group5MapedObjectData:
 	obj_Interaction INTERAC_BALLADE_DREAM_FX $02
 	obj_Interaction INTERAC_BALLADE_CREUSE $22 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $11 $48 $98
-	obj_End
-group5MapeeObjectData:
-	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
-	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
-	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
 	obj_End
 group5MapefObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite

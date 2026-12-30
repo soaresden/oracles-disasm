@@ -3,15 +3,15 @@
 ;
 ; Le facteur des bouteilles (la Lagune, 1:35) donne à Link une bouteille sans nom, avec une carte :
 ; une croix entre deux rochers, devant le rocher de la veuve, au large de l'île des Échos (TX_5a79).
-; Là, une petite crique : il faut plonger (B, avec les Palmes) dans le chenal entre les deux rochers
-; (ligne 6, colonnes 4-5) et y rester plus de 10 secondes. Sans les Écailles de Sirène, Link remonte
+; Là, une petite crique : il faut y plonger (B, avec les Palmes), n'importe où (lignes 5-6, colonnes 3-6),
+; et rester plus de 10 secondes. Sans les Écailles de Sirène, Link remonte
 ; au bout de 2 secondes (le moteur d'Ages) ; avec, il respire sous l'eau et ne remonte que quand il
 ; veut. Au bout de 10 secondes : un quart de cœur (drapeau $40 de la salle). S'il remonte avant,
 ; Marine dit qu'il faut rester plus longtemps (TX_5a5f, une fois par visite).
 ; ==================================================================================================
 
-.define TRESOR_ROW	$60	; la ligne du chenal (y $60-$6f)
-.define TRESOR_X	$40	; ses deux cases (x $40-$5f)
+.define TRESOR_Y	$50	; la crique (y $50-$6f)
+.define TRESOR_X	$30	; (x $30-$6f)
 .define TRESOR_SECONDS	10
 
 ;;
@@ -32,18 +32,18 @@ main:
 @watching:
 	cp $01
 	ret nz
-	; Link plonge-t-il dans le chenal ?
+	; Link plonge-t-il dans la crique ?
 	ld a,(wLinkSwimmingState)
 	rlca
 	jr nc,@surfaced
 	ld a,(w1Link.yh)
-	and $f0
-	cp TRESOR_ROW
-	jr nz,@reset
+	sub TRESOR_Y
+	cp $20
+	jr nc,@reset
 	ld a,(w1Link.xh)
-	and $e0
-	cp TRESOR_X
-	jr nz,@reset
+	sub TRESOR_X
+	cp $40
+	jr nc,@reset
 
 	; Avec les Écailles de Sirène, il respire sous l'eau : il ne remonte pas tout seul
 	ld a,TREASURE_MERMAID_SUIT
@@ -82,7 +82,7 @@ main:
 	jp objectCopyPosition_rawAddress
 
 @surfaced:
-	; Remonté trop tôt après une plongée dans le chenal : Marine (une fois)
+	; Remonté trop tôt après une plongée dans la crique : Marine (une fois)
 	ld e,Interaction.counter2
 	ld a,(de)
 	or a

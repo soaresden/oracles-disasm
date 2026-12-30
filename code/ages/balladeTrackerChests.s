@@ -1,9 +1,9 @@
 ; Généré par tools/make_tracker.py (ne pas modifier à la main) : les coffres de la Ballade
-; (groupe, salle), pour l'écran de progression (balladeObjects.progressTracker).
-.define BALLADE_TRACKER_CHESTS 58
+; (groupe, salle), pour l'écran de progression (balladeTracker.count).
+.define BALLADE_TRACKER_CHESTS 57
 
 progressTrackerChests:
-	.db $00, $c1
+	.db $01, $57
 	.db $01, $c1
 	.db $01, $13
 	.db $04, $3f
@@ -52,7 +52,6 @@ progressTrackerChests:
 	.db $05, $7f
 	.db $05, $b0
 	.db $05, $b1
-	.db $05, $b2
 	.db $05, $d1
 	.db $05, $d2
 	.db $05, $d3
@@ -71,7 +70,7 @@ progressTrackerHearts:
 	.dw wGroup5RoomFlags+$ea
 	.db $80 ; le coffre au monstre du forain (le Mamono en Dur sans être blessé)
 	.dw wGroup5RoomFlags+$ee
-	.db $80 ; le coffre au Lynel du forain (le 2e Labyrinthe des Lynels)
+	.db $80 ; le coffre au Lynel du forain (le grand huit des Lynels)
 	.dw wGroup1RoomFlags+$74
 	.db $40 ; la carte au trésor
 	.dw wGroup0RoomFlags+$62
@@ -88,5 +87,5 @@ progressTrackerHearts:
 	.db $40 ; enterré au milieu du motif
 	.dw wGroup1RoomFlags+$3b
 	.db $20 ; la plage noire, derrière les rochers
-	.dw wGroup1RoomFlags+$57
-	.db $20 ; l'îlot du pont de nuages
+	.dw wGroup5RoomFlags+$b2
+	.db $40 ; le casse-pierres des Gorons

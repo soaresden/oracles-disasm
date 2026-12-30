@@ -32,6 +32,26 @@ interactionCodee7:
 	jr nz,+
 	jpab balladePrison.cagedMarine
 +
+	; Sous-type $0b : prise au piège, à l'entrée de la Tour (code/ages/balladePrison.s)
+	cp $0b
+	jr nz,+
+	jpab balladePrison.takenMarine
++
+	; Sous-type $0c : au club de plongée (code/ages/balladeBubulle.s)
+	cp $0c
+	jr nz,+
+	jpab balladeBubulle.main
++
+	; Sous-type $0d : elle emporte Link en haut de la Tour (code/ages/balladePrison.s)
+	cp $0d
+	jr nz,+
+	jpab balladePrison.lift
++
+	; Sous-type $0e : à côté de Ganon, que faisait-il ? (code/ages/balladePrison.s)
+	cp $0e
+	jr nz,+
+	jpab balladePrison.ganonTalk
++
 	call checkInteractionState
 	jr nz,@state1
 

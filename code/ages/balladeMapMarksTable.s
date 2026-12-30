@@ -12,12 +12,12 @@ mapMarks:
 	.db $00, $20, 1
 	.dw wGroup1RoomFlags+$20
 	.db $20 ; Tic et Tac (les cinq cachettes)
+	.db $00, $28, 1
+	.dw wGroup5RoomFlags+$b2
+	.db $40 ; le casse-pierres des Gorons
 	.db $00, $3b, 1
 	.dw wGroup1RoomFlags+$3b
 	.db $20 ; la plage noire, derrière les rochers
-	.db $00, $57, 1
-	.dw wGroup1RoomFlags+$57
-	.db $20 ; l'îlot du pont de nuages
 	.db $00, $62, 1
 	.dw wGroup0RoomFlags+$62
 	.db $20 ; la grand-mère de Noé (le Songe)
@@ -33,7 +33,7 @@ mapMarks:
 	.dw wGroup5RoomFlags+$ea
 	.db $80 ; le coffre au monstre du forain (le Mamono en Dur sans être blessé)
 	.dw wGroup5RoomFlags+$ee
-	.db $80 ; le coffre au Lynel du forain (le 2e Labyrinthe des Lynels)
+	.db $80 ; le coffre au Lynel du forain (le grand huit des Lynels)
 	.db $00, $b3, 1
 	.dw wGroup1RoomFlags+$b3
 	.db $02 ; la chanteuse du Grand Sommeil
@@ -45,7 +45,7 @@ mapMarks:
 	.db 1<<(BALLADE_EASTER_RING&7) ; Marine, sur son île
 	.db $01, $ac, 3
 	.dw wRingsObtained+(POWER_RING_L1>>3)
-	.db 1<<(POWER_RING_L1&7) ; le 2e Labyrinthe des Lynels
+	.db 1<<(POWER_RING_L1&7) ; le grand huit des Lynels
 	.dw wRingsObtained+(CHARGE_RING>>3)
 	.db 1<<(CHARGE_RING&7) ; le Mamono
 	.dw wRingsObtained+(BALLADE_CAMELEON_RING>>3)
@@ -87,9 +87,6 @@ mapMarks:
 	.db $02, $27, 1
 	.dw wGroup5RoomFlags+$b1
 	.db $20 ; le coffre de 5:b1
-	.db $02, $28, 1
-	.dw wGroup5RoomFlags+$b2
-	.db $20 ; le coffre de 5:b2
 	.db $02, $32, 1
 	.dw wGroup5RoomFlags+$b0
 	.db $20 ; le coffre de 5:b0
@@ -138,6 +135,9 @@ mapMarks:
 	.db $20 ; le coffre de 4:47
 	.dw wGroup4RoomFlags+$49
 	.db $20 ; le coffre de 4:49
+	.db $02, $57, 1
+	.dw wGroup1RoomFlags+$57
+	.db $20 ; le coffre de 1:57
 	.db $02, $60, 2
 	.dw wGroup4RoomFlags+$d3
 	.db $20 ; le coffre de 4:d3
@@ -173,9 +173,7 @@ mapMarks:
 	.db $20 ; le coffre de 4:61
 	.dw wGroup4RoomFlags+$5f
 	.db $20 ; le coffre de 4:5f
-	.db $02, $c1, 2
-	.dw wGroup0RoomFlags+$c1
-	.db $20 ; le coffre de 0:c1
+	.db $02, $c1, 1
 	.dw wGroup1RoomFlags+$c1
 	.db $20 ; le coffre de 1:c1
 	.db $02, $c9, 1

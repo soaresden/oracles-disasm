@@ -63,6 +63,8 @@ initializeFile:
 ; In addition to saving, this is called after creating a file, as well as when it's about
 ; to be loaded (for some reason)
 saveFile:
+	callab balladeLangue.load ; BALLADE: la langue est celle du jeu, pas celle du fichier
+
 	; Write $01 here for "ages", $00 for "seasons"
 	ld hl,wWhichGame
 .ifdef ROM_AGES
@@ -97,15 +99,6 @@ saveFile:
 	ld d,b
 	call copyFileFromHlToDe
 
-	; BALLADE: langue du dernier fichier sauvé (SRAM $bff0, après les 6 copies de fichiers) :
-	; l'écran du choix du fichier s'affiche dans cette langue
-	ld a,$0a
-	ld ($1111),a
-	ld a,(wActiveLanguage)
-	ld ($bff0),a
-	xor a
-	ld ($1111),a
-
 	; Redundant?
 	jr verifyFileCopies
 
@@ -126,13 +119,7 @@ loadFile:
 	ld de,wFileStart
 	call copyFileFromHlToDe
 
-	; BALLADE: une ROM faite dans une langue : ses sauvegardes aussi, même d'une autre version du jeu
-	ld a,(BALLADE_OPT_LANGUE)
-	dec a
-	cp $02
-	jr nc,+
-	ld (wActiveLanguage),a
-+
+	callab balladeLangue.load ; BALLADE: la langue est celle du jeu, pas celle du fichier
 	pop af
 	ret
 

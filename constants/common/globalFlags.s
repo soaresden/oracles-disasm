@@ -129,11 +129,25 @@
 	GLOBALFLAG_BALLADE_ZELDA		db ; $66: Zelda, invitée au téléphone, est venue sur l'île de Marine
 	GLOBALFLAG_BALLADE_FORAIN_CREUSE	db ; $67: le démineur gagné en Difficile : le coffre à la bombe du forain s'ouvre
 	GLOBALFLAG_BALLADE_FORAIN_MAMONO	db ; $68: le Mamono gagné en Dur sans une égratignure : le coffre au monstre
-	GLOBALFLAG_BALLADE_FORAIN_LYNELS	db ; $69: le 2e Labyrinthe des Lynels gagné : le coffre au Lynel
+	GLOBALFLAG_BALLADE_FORAIN_LYNELS	db ; $69: le 2e grand huit des Lynels gagné : le coffre au Lynel
 	GLOBALFLAG_BALLADE_PRISON		db ; $6a: la Tour Sans-Nuit, Link prisonnier (objets confisqués, Marine en cage : code/ages/balladePrison.s)
-	GLOBALFLAG_BALLADE_ASSOMME		db ; $6b: Link a été assommé à l'entrée de la tour (une seule fois)
+	GLOBALFLAG_BALLADE_ASSOMME		db ; $6b: Link est tombé au cachot, à l'entrée de la tour (une seule fois)
 	GLOBALFLAG_BALLADE_LECON		db ; $6c: Zelda a déjà donné sa leçon de picross (ensuite, seulement si on la demande)
 	GLOBALFLAG_BALLADE_OCARINA		db ; $6d: Zelda a offert son ocarina (ses 20 picross finis) : la musique qu'on veut, partout
+	GLOBALFLAG_BALLADE_CHANTE		db ; $6e: Marine s'est déjà emportée au Palais Givré : elle demande avant de chanter
+	GLOBALFLAG_BALLADE_EQUIPE		db ; $6f: Sauvegarder et Quitter devant Ganon : Marine a félicité Link au retour
+	GLOBALFLAG_BALLADE_BUBULLE		db ; $70: Marine a demandé à Bulle où est la Master Sword (code/ages/balladeBubulle.s)
+	GLOBALFLAG_BALLADE_RATE			db ; $71: Link remonte de la Fosse à bout de souffle (Marine l'encouragera au club)
+	GLOBALFLAG_BALLADE_COURAGE		db ; $72: elle l'a déjà encouragé une fois, en entier
+	GLOBALFLAG_BALLADE_LEGENDE		db ; $73: Link remonte avec la Master Sword (Marine n'en reviendra pas, au club)
+	GLOBALFLAG_BALLADE_ENVOL		db ; $74: Marine a déjà emporté Link en haut de la tour (ensuite, elle demande)
+	GLOBALFLAG_BALLADE_ATTENTE		db ; $75: au 6F, elle a demandé ce que Ganon a fait en attendant
+	GLOBALFLAG_BALLADE_BOUE			db ; $76: ... il est couvert de boue (jusqu'au début du combat)
+	GLOBALFLAG_BALLADE_PORC			db ; $77: ... Link avait trouvé
+	GLOBALFLAG_BALLADE_TEMPS		db ; $78: contre Ganon, elle a parlé du temps (le Sablier)
+	GLOBALFLAG_BALLADE_PLUS_TARD		db ; $79: Bulle a dit à Link de passer le voir (le tuto du contre parfait)
+	GLOBALFLAG_BALLADE_EGARE		db ; $7a: dans la Fosse, Link a pris le mauvais trou
+	; ($7e et $7f : le choix de la barre d'état, m_BalladeHudBas, constants/common/version.s)
 
 .else; ROM_SEASONS
 

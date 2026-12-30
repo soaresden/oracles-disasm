@@ -281,6 +281,21 @@ nextToPushableBlock:
 	cp l
 	jr nz,@end
 ++
+.ifdef ROM_AGES
+	; BALLADE: le Récif Murmurant (5:3a) : à gauche de l'eau, les statues sont le modèle, elles ne
+	; bougent pas
+	ld a,(wActiveGroup)
+	cp $05
+	jr nz,+
+	ld a,(wActiveRoom)
+	cp $3a
+	jr nz,+
+	ldh a,(<hFF8D)
+	and $0f
+	cp $07
+	jr c,@end
++
+.endif
 	; Check whether there is room on the next tile for it to be pushed there
 	call checkTileAfterNext
 	jr nc,@end

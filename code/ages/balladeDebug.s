@@ -143,15 +143,15 @@ main:
 	ld bc,TX_5af0
 	jp showText
 
-; La langue choisie (0 = Français, 1 = English) ; puis l'île
+; La langue choisie (dans l'ordre de wActiveLanguage) ; puis l'île
 @state1:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
 	call interactionIncState
 	ld a,(wSelectedTextOption)
-	xor $01
-	ld (wActiveLanguage),a
+	ld b,a
+	callab balladeLangue.setB
 	ld bc,TX_5af1
 	jp showText
 

@@ -7,15 +7,15 @@ dispatch:
 	ld a,(de)
 	rst_jumpTable
 	.dw @creuse		; $00 le Creuse-Rubis du forain (code/ages/balladeCreuse.s)
-	.dw @pac		; $01 le Labyrinthe des Lynels (balladePac.s)
+	.dw @pac		; $01 PAC-LINK, la borne de Tarkin (balladePac.s)
 	.dw @mamono		; $02 l'arène du Mamono (balladeMamono.s)
 	.dw @tresor		; $03 la carte au trésor (balladeTresor.s)
 	.dw @box		; $04-$07 la boîte en carton, les gardes de la Tour (balladeGardes.s)
 	.dw @ghostController
 	.dw @gaze
 	.dw @question
-	.dw @unused		; $08-$09 libres
-	.dw @unused
+	.dw @cristal		; $08 l'énigme du Palais Givré, dans le Songe (balladeCristal.s)
+	.dw @cage		; $09 la cage de Marine, dans la Tour (balladePrison.s)
 	.dw @terrier		; $0a-$0f le Terrier des Serpents (balladeTerrier.s)
 	.dw @soul
 	.dw @rex
@@ -31,7 +31,7 @@ dispatch:
 	.dw @volley
 	.dw @volleyBall
 	.dw @volleyMarine
-	.dw @follower		; $19-$1b Marine suit Link, avec son épée (balladeFin.s)
+	.dw @follower		; $19-$1b Marine suit Link, avec son épée (balladeFin.s, balladeEpee.s)
 	.dw @followSpawner
 	.dw @marineSword
 	.dw @songesNest		; $1c-$22 les Songes des Héros (balladeSonges.s)
@@ -41,7 +41,7 @@ dispatch:
 	.dw @songesMasks
 	.dw @songesMask
 	.dw @songesSky
-	.dw @unused		; $23 libre
+	.dw @vinaigre		; $23 le vinaigre dérouille l'épée (balladeVinaigre.s)
 	.dw @zeldaVisit		; $24 Zelda en visite sur l'île de Marine (balladeFin.s)
 	.dw @tarkinNeighbor	; $25 Tarkin, le voisin de Marine (balladeFin.s)
 	.dw @ringGiver		; $26 un anneau gagné, donné quand la voie est libre (balladeFin.s)
@@ -58,11 +58,24 @@ dispatch:
 	.dw @friend
 	.dw @friend
 	.dw @campfire		; $33 son feu de camp
+	.dw @roulo		; $34-$38 le casse-pierres des Gorons : Roulo, la partie, la balle, la poutre, un rubis (balladeBriques.s)
+	.dw @briques
+	.dw @briquesBall
+	.dw @briquesBeam
+	.dw @briquesGem
+	.dw @zeldaBoat		; $39 le bateau de Zelda (balladeFin.s)
+	.dw @issen		; $3a le tuto du contre parfait : la salle, son bouton A (balladeLecon.s)
 
+@zeldaBoat:
+	jpab balladeFin.zeldaBoat
+@issen:
+	jpab balladeLecon.issen
+@cage:
+	jpab balladePrison.cage
 @creuse:
 	jpab balladeCreuse.main
 @pac:
-	jpab balladePac.main
+	jpab balladePac.cabinet
 @mamono:
 	jpab balladeMamono.main
 @tresor:
@@ -77,6 +90,10 @@ dispatch:
 	jpab balladeGardes.question
 @unused:
 	jp interactionDelete
+@cristal:
+	jpab balladeCristal.main
+@vinaigre:
+	jpab balladeVinaigre.main
 @terrier:
 	jpab balladeTerrier.controller
 @soul:
@@ -117,12 +134,22 @@ dispatch:
 	jpab balladeFoule.campfire
 @volleyHeart:
 	jpab balladeFin.volleyHeart
+@roulo:
+	jpab balladeBriques.roulo
+@briques:
+	jpab balladeBriques.game
+@briquesBall:
+	jpab balladeBriques.ball
+@briquesBeam:
+	jpab balladeBriques.beam
+@briquesGem:
+	jpab balladeBriques.gem
 @follower:
 	jpab balladeFin.follower
 @followSpawner:
 	jpab balladeFin.followSpawner
 @marineSword:
-	jpab balladeFin.marineSword
+	jpab balladeEpee.sword
 @songesNest:
 	jpab balladeSonges.nest
 @songesBubble:

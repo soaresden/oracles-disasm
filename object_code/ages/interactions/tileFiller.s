@@ -10,6 +10,12 @@ interactionCode25:
 	.dw @state1
 
 @state0:
+	; BALLADE: le cœur de la Forge (4:b2) déjà réchauffé : plus rien à faire (roomSpecificTileChanges.s le
+	; laisse rouge)
+	call getThisRoomFlags
+	and ROOMFLAG_ITEM
+	jp nz,interactionDelete
+	ld e,Interaction.state
 	ld a,$01
 	ld (de),a
 
@@ -77,5 +83,15 @@ interactionCode25:
 	ld a,TILEINDEX_YELLOW_FLOOR
 	call setTile
 
+	; BALLADE: plus une seule bleue : la dernière rougit aussi, le dessin est entier
+	ld a,TILEINDEX_BLUE_FLOOR
+	call findTileInRoom
+	jr z,+
+	ldh a,(<hFF8B)
+	ld c,a
+	ld a,TILEINDEX_RED_FLOOR
+	call setTile
+	jp interactionDelete
++
 	ld a,SND_GETSEED
 	jp playSound

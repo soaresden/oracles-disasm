@@ -166,7 +166,89 @@ lessonSpriteTiles: ; ses yeux, son joyau, ses boucles, sa bouche
 	.db $e0 $00 $e0 $00 $c0 $00 $c0 $00 $c0 $00 $60 $00 $60 $00 $20 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00
 	.db $80 $00 $80 $00 $80 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00
 	.db $00 $f8 $00 $f8 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00
-lessonHintFr: ; l'aide, sous la grille
+lessonHints: ; l'aide, sous la grille : 1280 octets par langue, dans l'ordre de wActiveLanguage
+; English
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fe $fe
+	.db $ff $ff $ff $ff $ff $ff $9f $9f $6c $6f $6c $6f $6f $6f $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $fe $ff $fe $ff $f8 $ff $fe $ff
+	.db $ff $ff $ff $ff $ff $ff $3a $ff $fa $ff $ea $ff $3a $ff $ea $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fb $ff $fe $ff $fb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $9f $ff $6f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $83 $83 $bd $bd $bd $bd $bd $bd $83 $83
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $3f $ff $3f $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $ef $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e3 $ff $dd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $46 $ff $3d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $38 $ff $d7 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $61 $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $fe $fe $fe $fe $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $f7 $04 $07 $f4 $f7 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $ff $fe $ff $fe $ff $fe $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ea $ff $ea $ff $ea $ff $ea $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $ff $fb $ff $fb $ff $fb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $6f $ff $6f $ff $6f $ff $6f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bd $bd $bd $bd $bd $bd $83 $83 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $3e $ff $3e $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $0f $ff $ef $ff $ef $ff $17 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $df $ff $df $ff $dd $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7d $ff $7d $ff $7d $ff $7e $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $d9 $ff $de $ff $df $ff $30 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $e7 $ff $fb $ff $7d $ff $c3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $f0 $f0 $ef $ef $ef $ef $ef $ef $f0 $f0
+	.db $ff $ff $ff $ff $ff $ff $f7 $f7 $77 $77 $f7 $f7 $c1 $c1 $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $8e $f6 $f6
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $88 $88 $7e $7e
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e1 $ff $dd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fd $ff $77 $ff $75 $ff
+	.db $ff $ff $ff $ff $ff $ff $df $ff $df $ff $df $ff $07 $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $e1 $e1 $de $de $df $df $df $df $e1 $e1
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $c6 $c6 $ba $ba
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c7 $c7 $ba $ba
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $18 $18 $ee $ee
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $d1 $ff $ea $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bb $ff $ba $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fb $ff $0f $ff $fa $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $ef $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ef $ef $f0 $f0 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $77 $77 $77 $77 $77 $77 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $86 $86 $76 $76 $76 $76 $8a $8a $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $fe $fe $fe $fe $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $dd $ff $dd $ff $e1 $ff $fd $ff $fd $ff $ff $ff $ff $ff $ff $ff
+	.db $75 $ff $75 $ff $75 $ff $8d $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $df $ff $df $ff $df $ff $df $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $de $de $e1 $e1 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $82 $82 $be $be $ba $ba $c6 $c6 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $82 $82 $be $be $ba $ba $c7 $c7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $ee $ee $1e $1e $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ea $ff $ea $ff $ea $ff $ea $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $ff $bb $ff $bb $ff $c6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $3a $ff $da $ff $ea $ff $1b $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ef $ff $1f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+; Français
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $fd $fd
 	.db $ff $ff $ff $ff $ff $ff $3f $3f $d9 $df $d9 $df $df $df $ef $ef
@@ -247,24 +329,25 @@ lessonHintFr: ; l'aide, sous la grille
 	.db $d7 $ff $d7 $ff $17 $ff $d8 $ff $df $ff $ff $ff $ff $ff $ff $ff
 	.db $41 $ff $5f $ff $5d $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-lessonHintEn: ; l'aide, sous la grille
+; Português
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fe $fe
 	.db $ff $ff $ff $ff $ff $ff $9f $9f $6c $6f $6c $6f $6f $6f $f7 $f7
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $fe $ff $fe $ff $f8 $ff $fe $ff
-	.db $ff $ff $ff $ff $ff $ff $3a $ff $fa $ff $ea $ff $3a $ff $ea $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fb $ff $fe $ff $fb $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $9f $ff $6f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $f8 $ff $fb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ef $ff $7a $ff $ad $ff
+	.db $ff $ff $ff $ff $ff $ff $fb $ff $fb $ff $fb $ff $60 $ff $bb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c7 $ff $fb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $47 $ff $3f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $c1 $c1 $de $de $de $de $de $de $c1 $c1
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $9f $ff $9f $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $75 $ff $76 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $af $ff
+	.db $ff $ff $ff $ff $ff $ff $bd $ff $bd $ff $db $ff $e7 $ff $e7 $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ff $ff $ff $ff $ff $ff $83 $83 $bd $bd $bd $bd $bd $bd $83 $83
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $3f $ff $3f $ff $ff $ff $ff $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $ef $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e3 $ff $dd $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $46 $ff $3d $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $38 $ff $d7 $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $61 $ff $df $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
@@ -272,19 +355,18 @@ lessonHintEn: ; l'aide, sous la grille
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $fe $fe $fe $fe $fe $fe $fe $fe $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $f7 $f7 $04 $07 $f4 $f7 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $fe $ff $fe $ff $fe $ff $fe $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ea $ff $ea $ff $ea $ff $ea $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $fb $ff $fb $ff $fb $ff $fb $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $6f $ff $6f $ff $6f $ff $6f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $ff $fb $ff $f8 $ff $fb $ff $fb $ff $ff $ff $ff $ff $ff $ff
+	.db $ad $ff $ad $ff $6d $ff $ed $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $ff $bb $ff $bb $ff $bb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $c3 $ff $bb $ff $bb $ff $c5 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $ff $7f $ff $7f $ff $7f $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $de $de $de $de $de $de $c1 $c1 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $9f $ff $9f $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $76 $ff $76 $ff $76 $ff $8e $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $af $ff $af $ff $af $ff $af $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $e7 $ff $db $ff $bd $ff $bd $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $bd $bd $bd $bd $bd $bd $83 $83 $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ff $ff $3e $ff $3e $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $0f $ff $ef $ff $ef $ff $17 $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $df $ff $df $ff $dd $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $7d $ff $7d $ff $7d $ff $7e $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $d9 $ff $de $ff $df $ff $30 $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $e7 $ff $fb $ff $7d $ff $c3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
@@ -294,19 +376,19 @@ lessonHintEn: ; l'aide, sous la grille
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $8e $f6 $f6
 	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $88 $88 $7e $7e
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e1 $ff $dd $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fd $ff $77 $ff $75 $ff
-	.db $ff $ff $ff $ff $ff $ff $df $ff $df $ff $df $ff $07 $ff $df $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ff $ff $ff $ff $ff $ff $e1 $e1 $de $de $df $df $df $df $e1 $e1
-	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $c6 $c6 $ba $ba
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c7 $c7 $ba $ba
-	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $18 $18 $ee $ee
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $d1 $ff $ea $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bb $ff $ba $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fb $ff $0f $ff $fa $ff
-	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $ef $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e1 $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fe $ff $8f $ff $f6 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $a3 $ff $9f $ff
+	.db $ff $ff $ff $ff $ff $ff $f0 $f0 $ef $ef $ef $ef $ef $ef $f0 $f0
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $7f $7f $ff $ff $e3 $e3 $dd $dd
+	.db $ff $ff $ff $ff $ff $ff $7f $7f $7f $7f $7f $7f $63 $63 $5d $5d
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8c $8c $77 $77
+	.db $ff $ff $ff $ff $ff $ff $7f $7f $73 $7f $73 $7f $1f $1f $7f $7f
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e8 $ff $f5 $ff
+	.db $ff $ff $ff $ff $f3 $ff $ef $ff $ff $ff $ff $ff $dd $ff $5d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fd $ff $87 $ff $7d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $ff $77 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $3f $ff $df $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ef $ef $f0 $f0 $ff $ff $ff $ff $ff $ff $ff $ff
@@ -314,17 +396,179 @@ lessonHintEn: ; l'aide, sous la grille
 	.db $86 $86 $76 $76 $76 $76 $8a $8a $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $fe $fe $fe $fe $fe $fe $fe $fe $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $dd $ff $dd $ff $e1 $ff $fd $ff $fd $ff $ff $ff $ff $ff $ff $ff
-	.db $75 $ff $75 $ff $75 $ff $8d $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $df $ff $df $ff $df $ff $df $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $e7 $ff $fb $ff $fd $ff $c3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $86 $ff $76 $ff $76 $ff $8a $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $ff $bf $ff $bf $ff $bf $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ef $ef $f0 $f0 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $41 $41 $5f $5f $5d $5d $e3 $e3 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $41 $41 $5f $5f $5d $5d $63 $63 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $7f $7f $7f $77 $77 $8f $8f $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $7f $73 $7f $73 $7f $7f $7f $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f5 $ff $f5 $ff $f5 $ff $f5 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $5d $ff $5d $ff $5d $ff $63 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $9d $ff $ed $ff $f5 $ff $0d $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7e $ff $7d $ff $75 $ff $8e $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $1f $ff $df $ff $df $ff $2f $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $fe $fe $fe $fe $de $de $e1 $e1 $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $82 $82 $be $be $ba $ba $c6 $c6 $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $82 $82 $be $be $ba $ba $c7 $c7 $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $fe $fe $fe $fe $ee $ee $1e $1e $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ea $ff $ea $ff $ea $ff $ea $ff $ff $ff $ff $ff $ff $ff $ff $ff
+; Deutsch
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $fc $fc $fb $fb $fb $fb $fb $fb $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $67 $7f $67 $7f $7f $7f $bf $bf
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e3 $ff $fd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bb $ff $ba $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $0a $ff $fd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $38 $ff $5f $ff
+	.db $ff $ff $ff $ff $ff $ff $ef $ff $ef $ff $ef $ff $ec $ff $6b $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $69 $ff $b6 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $f8 $f8 $fb $fb $fb $fb $fb $fb $f8 $f8
+	.db $ff $ff $ff $ff $ff $ff $3f $3f $d3 $df $d3 $df $df $df $3f $3f
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $f1 $ff $ee $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bf $ff $e9 $ff $b6 $ff
+	.db $ff $ff $ff $ff $ff $ff $fb $ff $fb $ff $fb $ff $f8 $ff $fb $ff
+	.db $ff $ff $ff $ff $ff $ff $df $ff $bf $ff $7f $ff $f4 $ff $73 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $63 $ff $dd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $74 $ff $77 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $f7 $f0 $f0 $f7 $f7 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $bf $27 $3f $a7 $bf $bf $bf $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $e1 $ff $dd $ff $dd $ff $e2 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $bb $ff $bb $ff $bb $ff $c6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $3a $ff $da $ff $ea $ff $1b $ff $ff $ff $ff $ff $ff $ff $ff $ff
-	.db $ff $ff $ff $ff $ef $ff $1f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $3d $ff $dd $ff $ed $ff $1d $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $58 $ff $57 $ff $57 $ff $58 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $68 $ff $6b $ff $6b $ff $ac $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $36 $ff $f6 $ff $b6 $ff $76 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $fb $fb $fb $fb $fb $f8 $f8 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $df $df $d3 $df $d3 $df $3f $3f $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $e0 $ff $ef $ff $ee $ff $f1 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $b6 $ff $b6 $ff $b6 $ff $b6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $ff $fb $ff $fb $ff $fb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $b7 $ff $d7 $ff $d7 $ff $d7 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $c1 $ff $df $ff $dd $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $77 $ff $77 $ff $76 $ff $8c $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $ff $7f $ff $ff $ff $1f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $87 $87 $7b $7b $7f $7f $7e $7e $87 $87
+	.db $ff $ff $ff $ff $ff $ff $bf $bf $bf $bf $bf $bf $0c $0c $bf $bf
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $74 $74 $b3 $b3
+	.db $ff $ff $ff $ff $ff $ff $f7 $f7 $f7 $f7 $f7 $f7 $41 $41 $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $fe $ff $3e $ff $3e $ff $fe $ff $fe $ff
+	.db $ff $ff $ff $ff $ff $ff $07 $ff $ff $ff $ff $ff $fd $ff $0e $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $38 $ff $d7 $ff
+	.db $ff $ff $ff $ff $ff $ff $7f $ff $7f $ff $7f $ff $63 $ff $5d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $f8 $f8 $f7 $f7 $f7 $f7 $f7 $f7 $f8 $f8
+	.db $ff $ff $ff $ff $ff $ff $7f $7f $bf $bf $ff $ff $f1 $f1 $6e $6e
+	.db $ff $ff $ff $ff $ff $ff $bf $bf $bf $bf $bf $bf $b1 $b1 $ae $ae
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c6 $c6 $bb $bb
+	.db $ff $ff $ff $ff $ff $ff $bf $bf $b9 $bf $b9 $bf $0f $0f $bf $bf
+	.db $ff $ff $ff $ff $ff $ff $f7 $ff $f7 $ff $f3 $ff $f4 $ff $f7 $ff
+	.db $ff $ff $ff $ff $ff $ff $bf $ff $bf $ff $3f $ff $ae $ff $ae $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fe $ff $c3 $ff $be $ff
+	.db $ff $ff $ff $ff $ff $ff $bf $ff $bf $ff $bb $ff $b7 $ff $8f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $fb $fb $fb $7b $7b $87 $87 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bc $bc $bb $bb $bb $bb $bc $bc $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $37 $37 $b7 $b7 $b7 $b7 $57 $57 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $f7 $f7 $f7 $f7 $f7 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $ff $3e $ff $3e $ff $fe $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $ff $fe $ff $fe $ff $06 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $d7 $ff $d7 $ff $d7 $ff $d8 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $41 $ff $5f $ff $5d $ff $63 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $f7 $f7 $f8 $f8 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $a0 $a0 $af $af $ae $ae $71 $71 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $a0 $a0 $af $af $ae $ae $b1 $b1 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $bf $bf $bf $bb $bb $c7 $c7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $bf $b9 $bf $b9 $bf $bf $bf $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $ff $f7 $ff $f7 $ff $f7 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ae $ff $ae $ff $ae $ff $b1 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ce $ff $f6 $ff $fa $ff $86 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $b7 $ff $b7 $ff $bb $ff $bb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+; Español
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $cf $cf $b6 $b7 $b6 $b7 $b7 $b7 $7b $7b
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $7f $ff $7f $ff $fd $ff $fc $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $18 $ff $f7 $ff
+	.db $ff $ff $ff $ff $ff $ff $d7 $ff $d7 $ff $d7 $ff $d6 $ff $55 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $34 $ff $db $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e3 $ff $7d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $a3 $ff $9f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $e0 $e0 $ef $ef $ef $ef $ef $ef $e0 $e0
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $4f $7f $4f $7f $7f $7f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ba $ff $bb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $9c $ff $6f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $7f $ff $bf $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8d $ff $74 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $17 $ff $f7 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $41 $ff $7d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7b $7b $02 $03 $7a $7b $7b $7b $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fd $ff $7d $ff $7d $ff $fd $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f0 $ff $f7 $ff $f7 $ff $f8 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $54 $ff $d5 $ff $55 $ff $d6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $1b $ff $fb $ff $db $ff $3b $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $61 $ff $5d $ff $5d $ff $62 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bf $ff $bf $ff $bf $ff $bf $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ef $ef $ef $ef $ef $ef $e0 $e0 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $7f $4f $7f $4f $7f $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $ff $bb $ff $bb $ff $c7 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $6c $ff $6b $ff $6b $ff $6c $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $3f $ff $bf $ff $bf $ff $5f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7d $ff $7d $ff $75 $ff $8d $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $ff $f7 $ff $f7 $ff $f8 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7b $ff $77 $ff $6f $ff $c1 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $f8 $f8 $f7 $f7 $f7 $f7 $f7 $f7 $f8 $f8
+	.db $ff $ff $ff $ff $ff $ff $7b $7b $bb $bb $fb $fb $e0 $e0 $7b $7b
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c7 $c7 $fb $fb
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $44 $44 $3f $3f
+	.db $ff $ff $ff $ff $ff $ff $7f $7f $73 $7f $73 $7f $1f $1f $7f $7f
+	.db $ff $ff $ff $ff $ff $ff $fc $ff $fb $ff $fb $ff $e0 $ff $fb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bf $ff $e9 $ff $b6 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $c3 $c3 $bd $bd $bf $bf $bf $bf $c3 $c3
+	.db $ff $ff $ff $ff $ff $ff $fd $fd $fd $fd $fd $fd $8d $8d $75 $75
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $8e $75 $75
+	.db $ff $ff $ff $ff $ff $ff $fd $fd $fd $fd $fd $fd $30 $30 $dd $dd
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $cf $ff $cf $ff $7f $7f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $a3 $ff $d5 $ff
+	.db $ff $ff $ff $ff $cf $ff $bf $ff $ff $ff $ff $ff $76 $ff $75 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $f7 $ff $1e $ff $f5 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $38 $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $7f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $f7 $f7 $f8 $f8 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $bb $bb $bb $bb $bb $7b $7b $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $c3 $c3 $bb $bb $bb $bb $c5 $c5 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $7f $7f $7f $7f $7f $7f $7f $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $7f $73 $7f $73 $7f $7f $7f $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $ff $fb $ff $fb $ff $fb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $b6 $ff $b6 $ff $b6 $ff $b6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fd $fd $fd $fd $bd $bd $c3 $c3 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $05 $05 $7d $7d $75 $75 $8d $8d $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $05 $05 $7d $7d $75 $75 $8e $8e $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fd $fd $fd $fd $dd $dd $3d $3d $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $cf $ff $cf $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $d5 $ff $d5 $ff $d5 $ff $d5 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $76 $ff $77 $ff $77 $ff $8c $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $75 $ff $b5 $ff $d5 $ff $36 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f8 $ff $f7 $ff $d7 $ff $38 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $7f $ff $7f $ff $7f $ff $bf $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff

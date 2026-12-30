@@ -3,10 +3,31 @@
 ; avant qu'un ennemi le touche (moins de BALLADE_PARRY_WINDOW images : swordParent.s note le moment
 ; dans wcde3, et wcde3+1 = 1), le coup ne le touche pas : un grand son, l'écran tremble, Link passe
 ; de l'autre coté de l'ennemi (si la case est libre), et l'ennemi meurt d'un coup ; un boss ou un
-; mini-boss perd seulement BALLADE_PARRY_BOSS_DAMAGE points de vie (sans mourir de ce coup).
+; mini-boss perd seulement BALLADE_PARRY_BOSS_DAMAGE points de vie (sans mourir de ce coup), et ceux qui
+; ont peu de vie (la Suie, Grisaille...) un coup normal : bossDamage.
 ;
 ; Appelé par collisionEffects.s à la place des dégâts (d = l'ennemi ; on garde d).
 ; ==================================================================================================
+
+; Ce qu'un contre enlève aux boss et mini-boss $70-$7f (Ramrock et ses mains sont $05 et $07 : les mêmes cases, 8)
+bossDamage:
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $70 le Ghini géant (24 points de vie)
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $71
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $72
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $73
+	.db 2                         ; $74 Smasher (5)
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $75
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $76
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $77
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $78 Jack (24)
+	.db 1                         ; $79 Head Thwomp (4)
+	.db 2                         ; $7a la Suie (10)
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $7b
+	.db 2                         ; $7c Grisaille (6)
+	.db BALLADE_PARRY_BOSS_DAMAGE ; $7d
+	.db 2                         ; $7e Plasmarine (7)
+	.db 2                         ; $7f King Moblin (6)
+
 counter:
 	xor a
 	ld (wcde3+1),a
@@ -32,8 +53,14 @@ counter:
 	sub DARKLINK_PARRY
 	jr @hurt
 @boss:
+	push hl
+	ld hl,bossDamage
+	and $0f
+	rst_addAToHl
+	ld c,(hl)
+	pop hl
 	ld a,(hl)
-	sub BALLADE_PARRY_BOSS_DAMAGE
+	sub c
 @hurt:
 	jr nc,+
 	xor a

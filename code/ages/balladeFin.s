@@ -259,7 +259,7 @@ towerEnding:
 	inc hl
 	ldi a,(hl)
 	cp $fe
-	jp z,interactionIncState
+	jr z,@harp
 	ld b,a
 	ldi a,(hl)
 	ld c,a
@@ -294,6 +294,12 @@ towerEnding:
 	or a
 	ret z
 	jp showText
+
+; Le duo est fini : la harpe seule, tant que le jeu parle
+@harp:
+	ld a,MUS_BALLADE_HARPE
+	call playSound
+	jp interactionIncState
 
 ; Les moments du duo (music/duo.txt, tempo 20 : MARINE 0, PONT 1280, ZELDA 1520, HUMAINE 2480,
 ; ENSEMBLE 3440, la fin 5000) : l'image, ce que devient wBalladeEpilogue ($ff rien, $fe la fin),
@@ -662,18 +668,18 @@ islandMarine:
 	ld a,(wSelectedTextOption)
 	or a
 	jr nz,+
-	; le volley : la partie commence (le terrain, $16)
-	ld a,$01
-	ld (wBalladeVolleyState),a
+	; le volley : il faut un arbitre. Zelda pas encore appelée : « Va l'appeler ! »
 	ld e,Interaction.state
 	ld a,$01
 	ld (de),a
-	; les règles ; Zelda arbitre, si on l'a invitée
 	ld a,GLOBALFLAG_BALLADE_ZELDA
 	call checkGlobalFlag
-	ld bc,TX_5b11
-	jp nz,showText
 	ld bc,TX_5c50
+	jp z,showText
+	; la partie commence (le terrain, $16) : les règles
+	ld a,$01
+	ld (wBalladeVolleyState),a
+	ld bc,TX_5b11
 	jp showText
 +
 	dec a
@@ -741,8 +747,8 @@ islandMarine:
 ; Le téléphone qui appelle Zelda ($15), devant la maison de Marine :
 ; art/braise.txt image 7. « Appeler Zelda ? » ; ça sonne ; une de
 ; ses six répliques au hasard (TX_5c01-06) ; puis, tant qu'elle n'est pas venue, « je peux venir
-; vous voir ? » : Oui -> GLOBALFLAG_BALLADE_ZELDA, elle est sur l'île (zeldaVisit, $24) ; venue :
-; « Retourne-toi ! »
+; vous voir ? » : Oui -> GLOBALFLAG_BALLADE_ZELDA, elle arrive en bateau (zeldaBoat, zeldaLanding) ;
+; venue : « Retourne-toi ! »
 shell:
 	ld e,Interaction.state
 	ld a,(de)
@@ -753,6 +759,8 @@ shell:
 	.dw @ring
 	.dw @invite
 	.dw @answer
+	.dw @boat
+	.dw @landing
 
 @init:
 	ld a,GLOBALFLAG_BALLADE_FIN
@@ -791,7 +799,7 @@ shell:
 	ret nz
 	ld a,(wSelectedTextOption)
 	or a
-	jr nz,@back
+	jp nz,@back
 	call interactionIncState
 	ld e,Interaction.counter1
 	ld a,50
@@ -851,20 +859,234 @@ shell:
 	jr nz,+
 	ld a,GLOBALFLAG_BALLADE_ZELDA
 	call setGlobalFlag
+	call interactionIncState
 	ld bc,TX_5c08
+	jp showText
 +
 	call showText
+	jr @back
+
+; Le voilà, son bateau : Link ne bouge plus, il regarde
+@boat:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	call interactionIncState
+	ld a,DISABLE_ENEMIES|DISABLE_ITEMS|DISABLE_COMPANION
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
+	xor a
+	ld (wcc50),a
+	ld a,LINK_STATE_08
+	ld (wLinkForceState),a
+	ld b,$39
+	ld hl,(ZELDA_BOAT_Y<<8)|((ZELDA_BOAT_X-ZELDA_BOAT_SAIL)&$ff)
+	call createFinObjectAt
+	ld l,Interaction.var03
+	inc (hl)
+	ld b,$24
+	ld hl,(ZELDA_BOAT_Y<<8)|((ZELDA_BOAT_X+ZELDA_BOAT_DECK-ZELDA_BOAT_SAIL)&$ff)
+	call createFinObjectAt
+	ld l,Interaction.var03
+	inc (hl)
+	ret
+
+; Elle est à sa place : la musique de l'île revient (@idle)
+@landing:
+	ld a,(wDisabledObjects)
+	or a
+	ret nz
 @back:
 	ld e,Interaction.state
 	ld a,$01
 	ld (de),a
 	ret
 
+.define ZELDA_BOAT_Y	$70
+.define ZELDA_BOAT_X	$10	; amarré
+.define ZELDA_BOAT_SAIL	$20	; d'où il vient : autant de pixels plus à gauche
+.define ZELDA_BOAT_DECK	$08	; Zelda, à droite du mât
+
+;;
+; Le bateau de Zelda ($39) : il arrive par la gauche (var03 = 1), puis reste amarré tant qu'elle est là
+zeldaBoat:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,@run
+	call finObjectInit
+	call objectSetVisiblec1
+	ld h,d
+	ld l,Interaction.collisionRadiusY
+	ld (hl),$08
+	inc l
+	ld (hl),$0e
+@run:
+	call boatBob
+	ld e,Interaction.var03
+	ld a,(de)
+	or a
+	jp z,objectPreventLinkFromPassing
+	call boatSail
+	cp ZELDA_BOAT_X
+	ret nz
+	xor a
+	ld e,Interaction.var03
+	ld (de),a
+	ld a,SND_SPLASH
+	jp playSound
+
+; Un demi-pixel par image vers la droite ; rend a = son x
+boatSail:
+	ld h,d
+	ld l,Interaction.x
+	ld a,(hl)
+	add $80
+	ldi (hl),a
+	jr nc,+
+	inc (hl)
++
+	ld a,(hl)
+	ret
+
+; Il se balance
+boatBob:
+	ld a,(wFrameCounter)
+	swap a
+	rrca
+	and $01
+	cpl
+	inc a
+	ld e,Interaction.zh
+	ld (de),a
+	ret
+
+;;
+; Zelda débarque (zeldaVisit, var03 = l'étape) : sur le pont, un saut sur la plage, elle passe par le bas de
+; l'écran (Link est au téléphone) et va à sa place ; un mot, et Link est libre
+zeldaLanding:
+	; il la suit des yeux (hors de l'écran, elle est à gauche)
+	ld e,Interaction.xh
+	ld a,(de)
+	cp $c0
+	ld a,DIR_LEFT
+	jr nc,+
+	call objectGetAngleTowardLink
+	xor $10
+	add $04
+	and $18
+	rrca
+	rrca
+	rrca
++
+	ld hl,w1Link.direction
+	cp (hl)
+	jr z,+
+	ld (hl),a
+	ld a,LINK_ANIM_MODE_WALK
+	ld (wcc50),a
++
+	ld e,Interaction.var03
+	ld a,(de)
+	dec a
+	rst_jumpTable
+	.dw @aboard
+	.dw @hop
+	.dw @walk
+	.dw @up
+	.dw @right
+	.dw @hello
+
+@next:
+	ld h,d
+	ld l,Interaction.var03
+	inc (hl)
+	ret
+
+@aboard:
+	call boatBob
+	call boatSail
+	cp ZELDA_BOAT_X+ZELDA_BOAT_DECK
+	ld a,$02
+	jr nz,@faceRight
+	ld bc,-$180
+	call objectSetSpeedZ
+	ld l,Interaction.speed
+	ld (hl),SPEED_c0
+	ld l,Interaction.angle
+	ld (hl),$0a
+	call objectSetVisiblec0
+	ld a,SND_JUMP
+	call playSound
+	jr @next
+
+@hop:
+	call objectApplySpeed
+	ld c,$20
+	call objectUpdateSpeedZ_paramC
+	ld a,$02
+	jr nz,@faceRight
+	call objectSetVisiblec2
+	jr @next
+
+@walk:
+	ld h,d
+	ld l,Interaction.yh
+	ld a,(hl)
+	cp $78
+	jr nc,+
+	inc (hl)
++
+	ld a,$68
+	call volleyWalk
+	jr z,@next
+@stepRight:
+	call volleyWalkPose
+@faceRight:
+	ld b,$01
+	jp humanShow
+
+@up:
+	ld h,d
+	ld l,Interaction.yh
+	dec (hl)
+	ld a,(hl)
+	cp $58
+	jr z,@next
+	ld a,(wFrameCounter)
+	swap a
+	rlca
+	and $01
+	ld b,a
+	ld a,$01
+	jp humanShow
+
+@right:
+	ld a,$78
+	call volleyWalk
+	jr nz,@stepRight
+	xor a
+	ld b,a
+	call humanShow
+	ld bc,TX_5cef
+	call showText
+	jr @next
+
+@hello:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld e,Interaction.var03
+	ld (de),a
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
+	jp objectMarkSolidPosition
+
 ;;
 ; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
 ; téléphone) : immobile, solide ; A : « On fait quoi ? ».
-; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran, et
-; la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut ;
+; Musique : la liste (balladeMusiques.s) ; Picross : le carnet de ses grilles (balladePicross.s), en plein
+; écran, et la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut ;
 ; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d).
 ; Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
 ; Ses 20 picross finis : elle offre son ocarina (TX_5c99),
@@ -880,8 +1102,18 @@ zeldaVisit:
 	jp z,interactionDelete
 	ld a,PALH_ZELDA
 	call loadPaletteHeader
+	ld e,Interaction.var03
+	ld a,(de)
+	or a
+	ld b,$39
+	ld hl,(ZELDA_BOAT_Y<<8)|ZELDA_BOAT_X
+	call z,createFinObjectAt
 	jp npcLikeInit
 @run:
+	ld e,Interaction.var03
+	ld a,(de)
+	or a
+	jp nz,zeldaLanding
 	call objectPreventLinkFromPassing
 	ld e,Interaction.state
 	ld a,(de)
@@ -1146,7 +1378,7 @@ ringGiver:
 ;;
 ; Tarkin, le voisin de Marine ($25, sa maison 3:2b, à côté de celle de Marine) :
 ; son sprite de
-; DX (PALH_TARKIN), de face ; A : une de ses répliques (TX_5c0f-13)
+; DX (PALH_TARKIN), de face ; A : une de ses répliques (TX_5c0f-13, TX_5cd3)
 tarkinNeighbor:
 	ld e,Interaction.state
 	ld a,(de)
@@ -1168,10 +1400,14 @@ tarkinNeighbor:
 	ld (de),a
 	call getRandomNumber
 	and $07
-	cp $05
+	cp $06
 	jr c,+
-	sub $03
+	sub $02
 +
+	; (la 6e : sa borne d'arcade)
+	ld bc,TX_5cd3
+	cp $05
+	jp z,showText
 	add <TX_5c0f
 	ld c,a
 	ld b,>TX_5c0f
@@ -1251,9 +1487,10 @@ createFinPuffAt:
 ;
 ; Link et Marine restent au sol (y = VOLLEY_Y), chacun dans son camp ; le ballon a une hauteur et une
 ; ombre. Il rebondit sur la tête de celui qui est dessous, et part selon l'endroit où il le touche (vers
-; l'arrière de la tête : court, vers l'avant : loin). Le poteau monte jusqu'au milieu de l'écran ;
-; le saut est haut et flotte un peu ; en haut du
-; saut, on smashe : plus vite et plus à plat.
+; l'arrière de la tête : court, vers l'avant : loin) ; il ne sort jamais de l'écran. Le poteau monte
+; jusqu'au milieu de l'écran ; le saut est haut et flotte un peu ; en haut du saut, on smashe : deux fois
+; plus vite, à plat, juste au-dessus du filet. Avec la Cape, le bouton gardé enfoncé, on saute encore plus
+; haut, et le smash est plus rapide encore.
 ; Les règles : une touche par camp ; la
 ; deuxième de suite, ou le ballon dans le sable de son camp : le point est pour l'autre, qui sert.
 ; Premier à VOLLEY_WIN. Link gagne : un double bisou, des cœurs, et sa vie remonte.
@@ -1265,7 +1502,10 @@ createFinPuffAt:
 .define VOLLEY_Y		$68
 .define VOLLEY_NET		$50	; le poteau
 .define VOLLEY_NET_HEIGHT	44
-.define VOLLEY_SMASH		24	; à cette hauteur de saut
+.define VOLLEY_NET_TAPE	28	; à partir de là, il touche le haut du filet, et passe quand même
+.define VOLLEY_SMASH		26	; à cette hauteur de saut
+.define VOLLEY_CAPE_SMASH	44	; à cette hauteur de ballon, la cape ouverte : le smash de la Cape
+.define VOLLEY_REACH		14	; à combien de pixels du ballon on le touche encore
 .define VOLLEY_WIN		5
 .define VOLLEY_LINK_MIN		$0a
 .define VOLLEY_LINK_MAX		$42
@@ -1364,6 +1604,29 @@ volley:
 	callab balladeCreuse.setFeatherLoadout
 	ld a,VOLLEY_Y
 	ld (w1Link.yh),a
+	; il court moitié plus vite qu'ailleurs
+	ld a,(wBalladeVolleyState)
+	cp $04
+	jr nz,@@clamp
+	ld a,(wGameKeysPressed)
+	ld c,a
+	ld hl,w1Link.x
+	ld a,(hl)
+	bit BTN_BIT_RIGHT,c
+	jr z,+
+	add $80
+	ldi (hl),a
+	jr nc,@@clamp
+	inc (hl)
+	jr @@clamp
++
+	bit BTN_BIT_LEFT,c
+	jr z,@@clamp
+	sub $80
+	ldi (hl),a
+	jr nc,@@clamp
+	dec (hl)
+@@clamp:
 	ld hl,w1Link.xh
 	ld a,(hl)
 	cp VOLLEY_LINK_MIN
@@ -1374,8 +1637,9 @@ volley:
 	jr c,+
 	ld (hl),VOLLEY_LINK_MAX
 +
-	; son saut : il part plus vite (-$260, 38 pixels de haut) et retombe plus
-	; doucement ($13 au lieu de $20)
+	; son saut : il part plus vite (-$2e0, 42 pixels de haut) et retombe un peu plus doucement ($1c au
+	; lieu de $20) ; avec la Cape, le bouton gardé enfoncé : elle s'ouvre avant le sommet, et il monte à
+	; 60 pixels (var31 : 1 en l'air, 2 la cape ouverte)
 	ld a,(wLinkInAir)
 	or a
 	ld e,Interaction.var31
@@ -1386,17 +1650,49 @@ volley:
 	jr nz,+
 	inc a
 	ld (de),a
-	ld a,<(-$260)
+	ld a,<(-$2e0)
 	ldi (hl),a
-	ld (hl),>(-$260)
+	ld (hl),>(-$2e0)
 	jr ++
 +
+	dec a
+	jr z,@@noCape
+	; (la cape ouverte : $18 au lieu de $0a)
 	ld a,(hl)
-	sub $0d
+	add $0e
+	ldi (hl),a
+	jr nc,++
+	inc (hl)
+	jr ++
+@@noCape:
+	ld a,(hl)
+	sub $04
 	ldi (hl),a
 	ld a,(hl)
 	sbc $00
 	ld (hl),a
+	inc a			; (il monte encore, à moins d'un pixel par image)
+	jr nz,++
+	ld a,(wFeatherLevel)
+	cp $02
+	jr c,++
+	ld a,(wGameKeysPressed)
+	and BTN_A
+	jr z,++
+	ld (hl),>(-$200)
+	dec l
+	ld (hl),<(-$200)
+	ld a,$02
+	ld (de),a
+	ld hl,wLinkInAir
+	set 5,(hl)
+	push de
+	ld d,>w1Link
+	ld a,LINK_ANIM_MODE_ROCS_CAPE
+	call specialObjectSetAnimation
+	pop de
+	ld a,SND_THROW
+	call playSound
 	jr ++
 @onGround:
 	ld (de),a
@@ -1434,7 +1730,7 @@ volley:
 	ld c,VOLLEY_MARINE_SERVE
 +
 	ld e,Interaction.var30
-	ld a,75
+	ld a,55
 	ld (de),a
 	ld a,$04
 	ld (wBalladeVolleyState),a
@@ -1590,7 +1886,7 @@ volleyBall:
 	ld l,Interaction.var31
 	ld (hl),60
 	ld l,Interaction.var39
-	ld (hl),40
+	ld (hl),28
 	jp @draw
 
 @run:
@@ -1610,6 +1906,7 @@ volleyBall:
 +
 	; la pesanteur ; hauteur += vitesse / 16 (en 8.8 : vitesse x 16)
 	ld l,Interaction.var32
+	dec (hl)
 	dec (hl)
 	ld a,(hl)
 	ld c,a
@@ -1660,6 +1957,23 @@ volleyBall:
 	sbc a
 	cp b
 	jr z,@noNet
+	; le haut du filet : il saute par-dessus (un smash, toujours)
+	ld l,Interaction.var3a
+	ld a,(hl)
+	ld l,Interaction.var31
+	or a
+	jr nz,+
+	ld a,(hl)
+	cp VOLLEY_NET_TAPE
+	jr c,@inNet
++
+	ld (hl),VOLLEY_NET_HEIGHT
+	ld l,Interaction.var32
+	ld (hl),$0e
+	ld a,SND_CLINK
+	call playSound
+	jr @noNet
+@inNet:
 	ld a,b
 	or a
 	ld a,VOLLEY_NET-$0a
@@ -1690,13 +2004,10 @@ volleyBall:
 	ld l,Interaction.var38
 	add (hl)
 	ld (hl),a
-	; une tête dessous ? Il tombe, et la partie est en cours
+	; une tête dessous ? (pendant la partie)
 	ld a,(wBalladeVolleyState)
 	cp $04
 	jr nz,@draw
-	ld l,Interaction.var32
-	bit 7,(hl)
-	jr z,@draw
 	ld a,(w1Link.zh)
 	cpl
 	inc a
@@ -1777,7 +2088,8 @@ volleyBall:
 	jp volleyPoint
 
 ;;
-; Une tête sous le ballon ? a = son x, b = qui (1 Link, 2 Marine), c = la hauteur de son saut
+; Une tête sous le ballon ? a = son x, b = qui (1 Link, 2 Marine), c = la hauteur de son saut. Au sol, il
+; faut qu'il lui tombe dessus ; en l'air, tout le corps compte, même si le ballon monte
 ; @param[out]	cflag	set s'il l'a touché
 @head:
 	ld h,d
@@ -1787,21 +2099,48 @@ volleyBall:
 	sub e
 	ld e,a			; e = de combien le ballon est à droite de sa tête
 	call finAbs
-	cp $0c
+	bit 1,b
+	jr z,+
+	add $02			; (Marine a le bras un peu plus court)
++
+	cp VOLLEY_REACH
 	ret nc			; trop loin
+	; (la cape traîne sous lui)
+	call @capeOpen
 	ld l,Interaction.var31
 	ld a,(hl)
+	jr z,+
+	add $08
++
+	add $04
 	sub c
 	jr c,@noHead
-	cp $10
+	cp $14
+	jr c,+
+	cp $1c
 	ret nc			; trop haut
-	cp $03
+	call @capeOpen
+	scf
+	ccf
+	ret z
++
+	inc c
+	dec c
+	jr nz,+
+	cp $07
 	jr c,@noHead		; à ses pieds
+	ld l,Interaction.var32
+	bit 7,(hl)
+	jr z,@noHead
++
 	ld l,Interaction.var35
 	ld a,(hl)
 	cp b
 	jr nz,@fair
-	; sa deuxième touche de suite : le point est pour l'autre
+	; sa deuxième touche de suite, quand il retombe : le point est pour l'autre
+	ld l,Interaction.var32
+	bit 7,(hl)
+	jr z,@noHead
 	ld l,Interaction.var3b
 	ld a,(hl)
 	or a
@@ -1824,30 +2163,72 @@ volleyBall:
 	ld l,Interaction.var37
 	inc (hl)
 	ld l,Interaction.var3b
-	ld (hl),30
-	; en haut de son saut : un smash
+	ld (hl),20
 	ld a,c
-	cp VOLLEY_SMASH
+	ld l,Interaction.var31
+	ld c,(hl)		; (la hauteur du ballon)
 	ld l,Interaction.var3a
 	ld (hl),$00
-	ld l,Interaction.var32
-	ld (hl),$32
-	ld c,$05
-	ld a,SND_JUMP
-	jr c,+
-	ld (hl),$08
-	ld l,Interaction.var3a
-	ld (hl),$01
-	ld c,$06
-	ld a,SND_STRIKE
+	cp VOLLEY_SMASH
+	jr nc,@@smash
+	; il remonte d'autant moins qu'il est pris haut : toujours à l'écran
+	ld a,c
+	sub $0a
+	jr nc,+
+	xor a
 +
+	srl a
+	cpl
+	add $41			; ($40 - a)
+	ld l,Interaction.var32
+	ld (hl),a
+	ld a,c
+	cp 20
+	ld c,$08
+	jr c,+
+	inc c
++
+	ld a,SND_JUMP
+	jr @@launch
+@@smash:
+	; en haut de son saut : un smash, juste au-dessus du filet
+	inc (hl)
+	call @capeOpen
+	jr z,+
+	ld a,c
+	cp VOLLEY_CAPE_SMASH
+	jr nc,@@cape
++
+	ld a,72
+	sub c
+	cp 20
+	jr nc,+
+	ld a,20
++
+	ld c,$0e
+	jr +++
+@@cape:
+	; pris plus haut encore, grâce à la Cape : il fond droit sur le sable, l'écran tremble
+	ld a,$08
+	ld (wScreenShakeCounterY),a
+	ld a,62
+	sub c
+	jr nc,+
+	xor a
++
+	ld c,$11
++++
+	ld l,Interaction.var32
+	ld (hl),a
+	ld a,SND_STRIKE
+@@launch:
 	call playSound
 	; où il va tomber : Link, selon l'endroit de sa tête ; Marine, au hasard
 	ld a,b
 	dec a
 	jr nz,+
 	ld a,e
-	add $0c
+	add VOLLEY_REACH
 	srl a
 	ld hl,@linkTargets
 	jr ++
@@ -1858,7 +2239,8 @@ volleyBall:
 ++
 	rst_addAToHl
 	ld a,(hl)
-	; la vitesse : la distance x 2,5 (une cloche : 100 images de vol), x 6 (un smash : 43 images)
+	; la vitesse : la distance x 4 (une cloche : 64 images de vol), x 7 (un smash : 37 images), x 8,5
+	; (à la Cape : 30 images)
 	ld h,d
 	ld l,Interaction.xh
 	sub (hl)
@@ -1874,14 +2256,8 @@ volleyBall:
 	dec c
 	jr nz,-
 	pop bc
-	push bc
-	ld a,c
-	cp $05
-	jr nz,+
 	srl h
 	rr l
-+
-	pop bc
 	bit 7,b
 	jr z,+
 	ld a,l
@@ -1914,9 +2290,22 @@ volleyBall:
 	scf
 	ret
 
-; De l'arrière de la tête de Link à l'avant (tout à l'arrière : le filet)
+;;
+; @param	b	Qui (1 Link, 2 Marine)
+; @param[out]	zflag	nz : c'est Link, la cape ouverte (bc, de, hl gardés)
+@capeOpen:
+	bit 1,b
+	jr nz,+
+	ld a,(wLinkInAir)
+	and $20
+	ret
++
+	xor a
+	ret
+
+; De l'arrière de la tête de Link à l'avant
 @linkTargets:
-	.db $50 $5e $62 $66 $6b $70 $75 $7b $81 $87 $8d $92
+	.db $5c $60 $64 $68 $6d $72 $77 $7b $7f $83 $87 $8b $8f $92
 @marineTargets:
 	.db $0f $15 $1b $22 $28 $2e $35 $3e
 
@@ -2042,9 +2431,16 @@ volleyMarine:
 	ld a,(hl)
 	ld l,Interaction.var33
 	ld (hl),a
-	; un smash ? 4 fois sur 16, une de plus par point de Link
+	; (sur un smash, elle garde les pieds au sol)
+	ld h,b
+	ld l,Interaction.var3a
+	ld a,(hl)
+	or a
+	ld h,d
+	jr nz,@move
+	; un smash ? 6 fois sur 16, une de plus par point de Link
 	ld a,(wBalladeVolleyScore)
-	add $04
+	add $06
 	ld c,a
 	call getRandomNumber
 	and $0f
@@ -2126,8 +2522,8 @@ volleyMarine:
 	ld a,(hl)
 	or a
 	jr nz,@inAir
-	; au sol : elle saute quand elle a prévu un smash, qu'elle est en place, et que le ballon commence à
-	; retomber : elle le prend en haut de son saut
+	; au sol : elle saute quand elle a prévu un smash, qu'elle est en place, et que le ballon arrive en haut
+	; de sa cloche : elle le prend en haut de son saut
 	ld l,Interaction.var35
 	ld a,(hl)
 	or a
@@ -2137,8 +2533,8 @@ volleyMarine:
 	ret nz
 	ld l,Interaction.var32
 	ld a,(hl)
-	add 13
-	cp 5			; (de -13 à -9)
+	add 6
+	cp 22			; (de -6 à 15)
 	ld a,$00
 	ret nc
 	ld h,d
@@ -2171,9 +2567,9 @@ volleyMarine:
 	ret
 
 @jumpTable:
-	.db 2 5 7 9 11 13 15 17 18 20 22 23 25 26 27 29 30 31 32 33 34 34
-	.db 35 36 36 37 37 37 38 38 38 38 38 38 38 37 37 37 36 36 35 34 34 33
-	.db 32 31 30 29 27 26 25 23 22 20 18 17 15 13 11 9 7 5 2 $ff
+	.db 2 5 8 10 13 15 17 19 21 23 25 27 28 30 31 32 34 35 35 36
+	.db 37 37 38 38 39 39 39 39 38 38 38 37 37 36 35 34 33 32 31 29
+	.db 28 26 24 23 21 19 16 14 12 9 7 4 1 $ff
 
 ; Elle se trompe un peu : 3 fois sur 16, assez pour rater une cloche
 @errors:
@@ -2419,6 +2815,11 @@ follower:
 	ld a,(wBalladeMarineFollow)
 	or a
 	jp z,interactionDelete
+	; l'écran défile encore : Link n'est pas à sa place (chez elle, elle se retrouvait dans le mur d'en face, sans
+	; son texte)
+	ld a,(wScrollMode)
+	and $01
+	ret z
 	call interactionInitGraphics
 	call interactionIncState
 	ld h,d
@@ -2438,8 +2839,15 @@ follower:
 	xor a
 	ld (wBalladeMarineFollow),a
 	call interactionIncState
-	; elle chantera dans quelques secondes
 	ld h,d
+	; par l'ouverture, depuis chez Tarkin : pas sur Link, dans le mur ; dans la pièce, devant lui
+	ld l,Interaction.xh
+	ld a,(hl)
+	cp $90
+	jr c,+
+	ld (hl),$78
++
+	; elle chantera dans quelques secondes
 	ld l,Interaction.var34
 	ld (hl),$01
 	ld bc,TX_5b25
@@ -2455,8 +2863,7 @@ follower:
 	call @bombThrow
 	ret c
 	call @idle
-	call @walk
-	jp @sword
+	jpab balladeEpee.follow
 
 ; La bombe que Link tenait (Select, balladeMarine.checkBombPower) : elle la prend, la lève au-dessus de sa
 ; tête et la lance, aussi loin que la mouette l'emportait, devant Link (dans son axe à lui : les énigmes
@@ -2777,15 +3184,6 @@ follower:
 @@hop:
 	.db $00 $fd $fb $f9 $f8 $f7 $f7 $f8 $f9 $fb $fd $ff $00
 
-@puffHere:
-	ld e,Interaction.yh
-	ld a,(de)
-	ld h,a
-	ld e,Interaction.xh
-	ld a,(de)
-	ld l,a
-	jp createFinPuffAt
-
 ; Quand Link ne fait rien (10 secondes sans bouger ni toucher un bouton), elle chante ; dès qu'il
 ; bouge, elle s'arrête. var38-var39 : où était Link ; var3a-var3b : depuis combien de temps
 @idle:
@@ -2816,7 +3214,20 @@ follower:
 	ld a,(hl)
 	cp <600
 	ret c
-	jp startSinging
+	; Dans un donjon, sa Ballade couperait la musique : elle se tait ; au Palais Givré, elle chante la mélodie
+	; du palais (code/ages/balladeChante.s)
+	ld a,(wDungeonIndex)
+	inc a
+	jp z,startSinging
+	cp $08
+	ret nz
+	; (et une pause entre deux chansons)
+	ld h,d
+	ld l,Interaction.var3a
+	xor a
+	ldi (hl),a
+	ld (hl),a
+	jpab balladeChante.hum
 @busy:
 	ld h,d
 	ld l,Interaction.var38
@@ -2848,424 +3259,58 @@ follower:
 	call createFinPuffAt
 	jp interactionDelete
 
-; Elle marche derrière Link, comme dans DX :
-; elle vise la case dans le dos de Link, un pixel par image sur chaque axe, sans marcher sur l'eau,
-; un trou ou un mur ; coincée loin de lui 1,5 s : un nuage, elle réapparaît derrière lui.
-; var3c : depuis combien de temps elle est coincée
-@walk:
-	ld a,(w1Link.direction)
-	and $03
-	add a
-	ld hl,@behind
-	rst_addAToHl
-	ld a,(w1Link.yh)
-	add (hl)
-	ld b,a
-	inc hl
-	ld a,(w1Link.xh)
-	add (hl)
-	ld c,a
-	; b, c = l'écart jusqu'à sa place
-	ld h,d
-	ld l,Interaction.yh
-	ld a,b
-	sub (hl)
-	ld b,a
-	ld l,Interaction.xh
-	ld a,c
-	sub (hl)
-	ld c,a
-	ld a,b
-	call finAbs
-	ld e,a
-	ld a,c
-	call finAbs
-	add e
-	cp 4
-	ret c
-	push bc
-	ld e,$00		; les axes où elle a pu avancer
-	; en y
-	ld a,b
-	or a
-	jr z,+
-	ld b,$01
-	bit 7,a
-	jr z,++
-	ld b,$ff
-++
-	ld l,Interaction.yh
-	ld a,(hl)
-	add b
-	add $04			; (ses pieds)
-	ld b,a
-	ld l,Interaction.xh
-	ld c,(hl)
-	call @walkable
-	jr c,+
-	ld h,d
-	ld l,Interaction.yh
-	ld a,b
-	sub $04
-	ld (hl),a
-	inc e
-+
-	pop bc
-	push bc
-	; en x
-	ld a,c
-	or a
-	jr z,+
-	ld c,$01
-	bit 7,a
-	jr z,++
-	ld c,$ff
-++
-	ld h,d
-	ld l,Interaction.xh
-	ld a,(hl)
-	add c
-	ld c,a
-	ld l,Interaction.yh
-	ld a,(hl)
-	add $04
-	ld b,a
-	call @walkable
-	jr c,+
-	ld h,d
-	ld l,Interaction.xh
-	ld (hl),c
-	inc e
-+
-	pop bc
-	; coincée, et loin de Link : elle le rejoint d'un coup (un nuage)
-	ld h,d
-	ld l,Interaction.var3c
-	ld a,e
-	or a
-	jr z,+
-	ld (hl),$00
-	jr @draw
-+
-	push bc
-	ld c,40
-	push hl
-	call objectCheckLinkWithinDistance
-	pop hl
-	pop bc
-	jr c,@draw
-	inc (hl)
-	ld a,(hl)
-	cp 90
-	jr c,@draw
-	ld (hl),$00
-	call @puffHere
-	call followPlace
-	call @puffHere
-	ret
-
-; @param	bc	La position à essayer (ses pieds)
-; @param[out]	cflag	c si elle ne peut pas y aller (un mur, un trou, de l'eau)
-@walkable:
-	push bc
-	push de
-	call checkTileCollisionAt_disallowHoles
-	pop de
-	pop bc
-	ret c
-	push bc
-	push de
-	call checkTileAtPositionIsWater
-	pop de
-	pop bc
-	ret
-
-@behind:
-	.db $10 $00, $00 $f0, $f0 $00, $00 $10	; Link regarde en haut, à droite, en bas, à gauche
-
-@draw:
-	ld h,d
-	; son dessin : face, dos, profil (le plus grand des deux écarts)
-	ld a,b
-	call finAbs
-	ld e,a
-	ld a,c
-	call finAbs
-	cp e
-	jr nc,@sideways
-	bit 7,b
-	ld a,$00		; vers le bas : de face
-	jr z,@setDir
-	ld a,$01		; vers le haut : de dos
-	jr @setDir
-@sideways:
-	bit 7,c
-	ld a,$03		; vers la droite
-	jr z,@setDir
-	ld a,$02		; vers la gauche
-@setDir:
-	ld l,Interaction.var31
-	ld (hl),a
-	; un pas toutes les 8 images, comme dans DX : de face et de dos, l'image retournée ; de profil,
-	; l'image du pas (vers la droite : retournée)
-	ld c,a
-	ld a,(wFrameCounter)
-	and $08
-	rrca
-	rrca
-	rrca
-	ld b,a			; b = le pas (0 ou 1)
-	ld a,c
-	cp $02
-	jp c,humanShow		; a = 0 de face, 1 de dos ; b : retournée au pas
-	sub $02
-	ld c,a			; c = 1 vers la droite
-	ld a,b
-	add $02
-	ld b,c
-	jp humanShow
-
-; Elle frappe toute seule un ennemi tout près :
-; elle se tourne vers lui ; et aussi quand l'épée de Link sort, devant elle
-@sword:
-	ld h,d
-	ld l,Interaction.var30
-	ld a,(hl)
-	or a
-	jr z,+
-	dec (hl)
-	ret
-+
-	call @nearEnemy
-	jr c,+
-	ld a,(w1WeaponItem.enabled)
-	or a
-	ret z
-+
-	ld h,d
-	ld l,Interaction.var30
-	ld (hl),30
-	ld l,Interaction.var31
-	ld a,(hl)
-	add a
-	ld hl,@swordOffsets
-	rst_addAToHl
-	ld b,(hl)
-	inc hl
-	ld c,(hl)
-	ld h,d
-	ld l,Interaction.yh
-	ld a,(hl)
-	add b
-	ld b,a
-	ld l,Interaction.xh
-	ld a,(hl)
-	add c
-	ld c,a
-	ld l,Interaction.var31
-	ld a,(hl)
-	push af
-	ld h,b
-	ld l,c
-	ld b,$1b
-	call createFinObjectAt
-	pop bc			; b = sa direction
-	ret nz
-	ld l,Interaction.var30	; (le coup d'épée : sa direction)
-	ld (hl),b
-	ld a,SND_SWORDSLASH
-	jp playSound
-
-@swordOffsets:
-	.db $0e $00, $f2 $00, $00 $f2, $00 $0e	; bas, haut, gauche, droite
-
-; Un ennemi à moins de 28 pixels (sur chaque axe) : elle se tourne vers lui (var31)
-; @param[out]	cflag	c s'il y en a un
-@nearEnemy:
-	ld h,FIRST_ENEMY_INDEX
--
-	ld l,Enemy.enabled
-	ld a,(hl)
-	or a
-	jr z,@nextEnemy
-	ld l,Enemy.health
-	ld a,(hl)
-	or a
-	jr z,@nextEnemy
-	ld l,Enemy.yh
-	ld b,(hl)
-	ld e,Interaction.yh
-	ld a,(de)
-	sub b
-	cpl
-	inc a
-	ld b,a			; b = y de l'ennemi - le sien
-	ld l,Enemy.xh
-	ld c,(hl)
-	ld e,Interaction.xh
-	ld a,(de)
-	sub c
-	cpl
-	inc a
-	ld c,a			; c = x de l'ennemi - le sien
-	ld a,b
-	call finAbs
-	cp 28
-	jr nc,@nextEnemy
-	ld e,a
-	ld a,c
-	call finAbs
-	cp 28
-	jr nc,@nextEnemy
-	cp e
-	jr nc,@enemySide
-	bit 7,b
-	ld a,$00		; en bas
-	jr z,@enemyDir
-	inc a			; en haut
-	jr @enemyDir
-@enemySide:
-	bit 7,c
-	ld a,$03		; à droite
-	jr z,@enemyDir
-	dec a			; à gauche
-@enemyDir:
-	ld e,Interaction.var31
-	ld (de),a
-	scf
-	ret
-@nextEnemy:
-	inc h
-	ld a,h
-	cp LAST_ENEMY_INDEX+1
-	jr c,-
-	or a
-	ret
-
-;;
-; Le coup d'épée de Marine ($1b) : un instant ; chaque ennemi qu'il touche perd 2 points de vie (une
-; fois par coup : var31-var32, un bit par emplacement) ; les gros ennemis et les boss tiennent
-marineSword:
-	ld e,Interaction.state
-	ld a,(de)
-	or a
-	jr nz,@run
-	inc a
-	ld (de),a
-	call interactionInitGraphics
-	call objectSetVisible81
-	; sa direction (var30) : bas, haut (l'épée verticale, retournée en bas), gauche, droite
-	; (horizontale)
-	ld e,Interaction.var30
-	ld a,(de)
-	ld b,a
-	ld h,d
-	ld l,Interaction.oamTileIndexBase
-	cp $02
-	jr c,+
-	ld a,(hl)
-	add $04
-	ld (hl),a
-+
-	ld l,Interaction.oamFlags
-	ld a,b
-	or a
-	jr nz,+
-	set 6,(hl)		; vers le bas : retournée
-+
-	cp $02
-	jr nz,+
-	; vers la gauche : retournée, ses deux moitiés échangées (l'animation 5 ; le miroir seul
-	; (oamFlags bit 5) retournerait chaque moitié sur place)
-	ld a,$05
-	call interactionSetAnimation
-+
-	ld h,d
-	ld l,Interaction.counter1
-	ld (hl),12
-	ret
-
-@run:
-	; les ennemis tout près tombent
-	ld h,FIRST_ENEMY_INDEX
--
-	ld l,Enemy.enabled
-	ld a,(hl)
-	or a
-	jr z,+
-	ld l,Enemy.yh
-	ld a,(hl)
-	ld e,Interaction.yh
-	ld b,a
-	ld a,(de)
-	sub b
-	call finAbs
-	cp $0e
-	jr nc,+
-	ld l,Enemy.xh
-	ld a,(hl)
-	ld e,Interaction.xh
-	ld b,a
-	ld a,(de)
-	sub b
-	call finAbs
-	cp $0e
-	jr nc,+
-	; déjà touché par ce coup ?
-	push hl
-	ld a,h
-	sub FIRST_ENEMY_INDEX
-	ld b,a
-	srl a
-	srl a
-	srl a
-	add Interaction.var31
-	ld e,a
-	ld a,b
-	and $07
-	ld c,$01
-	jr z,++
---
-	sla c
-	dec a
-	jr nz,--
-++
-	ld a,(de)
-	and c
-	pop hl
-	jr nz,+
-	ld a,(de)
-	or c
-	ld (de),a
-	ld l,Enemy.health
-	ld a,(hl)
-	sub $02
-	jr nc,++
-	xor a
-++
-	ld (hl),a
-	ld a,SND_BOSS_DAMAGE
-	call playSound
-+
-	inc h
-	ld a,h
-	cp LAST_ENEMY_INDEX+1
-	jp c,-
-	call interactionDecCounter1
-	ret nz
-	jp interactionDelete
-
-
 ;;
 ; Marine arrive avec Link dans la salle (appelé au chargement des objets de chaque salle, quand elle
 ; le suit : code/objectLoading.s), juste derrière lui
 followRoomLoad:
+	; (la salle du tuto du contre parfait, 3:2e : elle attend au club)
+	ld a,(wActiveGroup)
+	cp $03
+	jr nz,+
+	ld a,(wActiveRoom)
+	cp $2e
+	ret z
++
 	ld a,(w1Link.yh)
 	ld h,a
 	ld a,(w1Link.xh)
 	ld l,a
 	ld b,$19
 	jp createFinObjectAt
+
+;;
+; Coincée loin de Link : un nuage, elle réapparaît derrière lui
+followTeleport:
+	call @puff
+	call followPlace
+@puff:
+	ld e,Interaction.yh
+	ld a,(de)
+	ld h,a
+	ld e,Interaction.xh
+	ld a,(de)
+	ld l,a
+	jp createFinPuffAt
+
+;;
+; Arrivée derrière Link : elle attend ; pendant qu'elle chante, sa pose (code/ages/balladeChante.s) ; après, de face
+followRest:
+	ld a,(wBalladeChanteVoice)
+	or a
+	jr z,+
+	jpab balladeChante.pose
++
+	ld e,Interaction.var36
+	ld a,(de)
+	or a
+	ret nz
+	ld e,Interaction.var3e
+	ld a,(de)
+	cp 4*4
+	ret c
+	xor a
+	ld b,a
+	jp humanShow
 
 ;;
 ; Marine se place derrière Link (à sa première image dans la salle : au chargement de la salle, Link
@@ -3291,7 +3336,12 @@ followPlace:
 	ld a,(wRoomEdgeX)
 	dec a
 	cp c
-	jr nc,++
+	jr c,+
+	; dans l'eau, un trou ou un mur : sur lui aussi
+	callab balladeEpee.checkPlace
+	ld a,b
+	inc a
+	jr nz,++
 +
 	ld a,(w1Link.yh)
 	ld b,a
@@ -3482,23 +3532,19 @@ singPose:
 	and $07
 	ld hl,@sway
 	rst_addAToHl
-	ld a,(hl)
-	ld b,$00
-	cp $06
-	jr c,+
-	ld a,$04		; (6 : la 4 retournée)
-	inc b
-+
-	jp humanShow
+	ld c,(hl)
+	jpab balladeChante.stance
 
 @sway:
-	.db $04 $04 $04 $05 $06 $06 $06 $05
+	.db $00 $00 $00 $02 $04 $04 $04 $02
 
 ;;
 ; Marine humaine (spr_marine_human, tools/make_marine_dx.py : ses poses de Link's Awakening DX) :
-; montre l'image a (0 de face, 1 de dos, 2-3 de profil vers la gauche, 4-5 elle chante), retournée
+; montre l'image a (humanShowC : c ; 0 de face, 1 de dos, 2-3 de profil vers la gauche, 4-5 elle chante, 7 le bras tendu), retournée
 ; si b = 1 (l'animation 5 d'INTERAC_BALLADE_CREUSE). En relatif : le jeu recale oamTileIndexBase
 ; selon la place des images en mémoire vidéo. var3e l'image montrée (4 x l'image), var3f retournée
+humanShowC:
+	ld a,c
 humanShow:
 	add a
 	add a

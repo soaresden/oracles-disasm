@@ -28,7 +28,9 @@ BLANK = {THIN_SPACE: 1, WIDE_SPACE: 8}
 INVENTORY_GROUPS = (0x09, 0x30)
 # Same tables as parseText.py
 ACCENTS = dict(zip('ÀÂÄÆÇÈÉÊËÎÏÑÖŒÙÛÜàâäæçèéêëîïñöœùûü', list(range(0x80, 0x91)) + list(range(0xa0, 0xb1))))
-LOWER = 'a-zàâäæçèéêëîïñöœùûü'
+# BALLADE: the letters of the other languages (tools/langue.py draws them), in free places of the font
+ACCENTS.update(zip('ÁÃÍÓÔÕÚ¿¡ßáãíóôõú', list(range(0x91, 0x9b)) + list(range(0xb1, 0xb8))))
+LOWER = 'a-zàâäæçèéêëîïñöœùûüßáãíóôõú'
 RAW = range(0xb8, 0xbc)  # A and B buttons, two characters each: not moved, 8 pixels
 
 # \col(n): (attribute byte, color); see @textColorData in textbox.s
@@ -63,9 +65,9 @@ def font(data):
 
 # ---- Texts
 TOKEN = re.compile(r'\\x[0-9a-fA-F]{2}(?:\(\))?|\\[a-zA-Z0-9]+\([^)]*\)|'
-                   r'\\(?:Link|link|Child|child|secret[12]|num[12]|opt|stop|heartpiece|slow|circle|club|diamond|'
-                   r'spade|heart|up|down|left|right|abtn|bbtn|triangle|rectangle|n)(?:\(\))?|\\\\|.', re.S)
-SYMBOLS = {'circle': [0x10], 'club': [0x11], 'diamond': [0x12], 'spade': [0x13], 'heart': [0x14],
+                   r'\\(?:Link|link|Child|child|secret[12]|num[12]|opt|stop|heartpiece|slow|circle|club|pig|'
+                   r'heart|up|down|left|right|abtn|bbtn|triangle|rectangle|n)(?:\(\))?|\\\\|.', re.S)
+SYMBOLS = {'circle': [0x10], 'club': [0x11], 'pig': [0x12, 0x13], 'heart': [0x14],
            'up': [0x15], 'down': [0x16], 'left': [0x17], 'right': [0x18], 'abtn': [0xb8, 0xb9],
            'bbtn': [0xba, 0xbb], 'triangle': [0x7e], 'rectangle': [0x7f]}
 

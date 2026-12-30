@@ -22,8 +22,11 @@ photosHint:
 	ld a,(wDisabledObjects)
 	or b
 	ret nz
+	; (ni pendant la fin d'un chapitre, ni pendant l'épilogue : Marine est humaine, à côté de Link)
 	ld a,(wBalladeEnding)
-	or a
+	ld b,a
+	ld a,(wBalladeEpilogue)
+	or b
 	ret nz
 	ld a,GLOBALFLAG_BALLADE_ISLAND6
 	call checkGlobalFlag
@@ -399,6 +402,10 @@ checkBombPower:
 	ret z
 	cp $09
 	ret z
+	; (prisonnier dans la Tour : elle est en cage)
+	ld a,GLOBALFLAG_BALLADE_PRISON
+	call checkGlobalFlag
+	ret nz
 	ld a,GLOBALFLAG_BALLADE_MARINE_BOMB
 	call checkGlobalFlag
 	ret z
@@ -677,6 +684,15 @@ bombCarrier:
 ; ==================================================================================================
 
 ;;
+; Link vient de tomber dans un trou : Marine le rattrape, ou il tombe à l'étage du dessous (la Tour Sans-Nuit)
+fellInHole:
+	call checkSifflet
+	ld a,(wBalladeCatch)
+	or a
+	ret nz
+	jpab balladePrison.fallThrough
+
+;;
 ; Link vient de tomber : Marine va-t-elle le rattraper ?
 checkSifflet:
 	; (Link prisonnier dans la Tour : Marine est en cage, personne ne le rattrape)
@@ -920,6 +936,8 @@ praise:
 ; plus. Pas pendant un texte, un menu, une scène, ni un jeu du forain (on y garde un seul cœur
 ; exprès). Appelé à chaque image.
 kissCheck:
+	; (Et, au Palais Givré, le refrain qu'elle chante)
+	callab balladeChante.update
 	ld hl,wBalladeBeepIdle
 	; Marine n'est pas là dans le Récif (3) ni dans la Fosse de Bulle (9, où les cœurs sont le
 	; souffle : un bisou le remplirait)
@@ -928,6 +946,12 @@ kissCheck:
 	jr z,@reset
 	cp $09
 	jr z,@reset
+	; (ni quand elle est en cage, dans la Tour)
+	push hl
+	ld a,GLOBALFLAG_BALLADE_PRISON
+	call checkGlobalFlag
+	pop hl
+	jr nz,@reset
 	; Ça bippe ? (4 x (vie - 1) < vie maximum)
 	ld a,(wLinkHealth)
 	dec a
@@ -957,7 +981,7 @@ kissCheck:
 	ld a,(wBalladeLoadout)
 	or b
 	ld b,a
-	ld a,(wBalladePacState)
+	ld a,(wBriquesState)
 	or b
 	jr nz,@reset
 	ld a,(wFrameCounter)
@@ -1013,7 +1037,17 @@ finale:
 	or a
 	jr z,+
 	ld (hl),$04
+	jr ++
 +
+	; Link ne bouge plus : il la regarde faire (jusqu'à @peck)
+	ld a,DISABLE_ENEMIES|DISABLE_ITEMS|DISABLE_COMPANION
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
+	xor a
+	ld (wcc50),a
+	ld a,LINK_STATE_08
+	ld (wLinkForceState),a
+++
 	ld l,Interaction.yh
 	ld a,(w1Link.yh)
 	ld (hl),a
@@ -1037,6 +1071,7 @@ finale:
 ; Au-dessus de l'Insomnis, elle chante
 @hover:
 	call interactionAnimate
+	call @linkLooks
 	call @findInsomnis
 	ld a,b
 	sub $14
@@ -1091,6 +1126,7 @@ finale:
 ; Elle le picore (elle sautille) jusqu'à ce qu'il meure
 @peck:
 	call interactionAnimate
+	call @linkLooks
 	ld h,d
 	ld l,Interaction.counter1
 	inc (hl)
@@ -1109,7 +1145,10 @@ finale:
 	ld a,h
 	or a
 	ret nz
-	; Il n'est plus là : elle rejoint Link
+	; Il n'est plus là : elle rejoint Link, qui bouge de nouveau
+	xor a
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
 	call interactionIncState
 	ld a,SND_BALLADE_GULL
 	jp playSound
@@ -1184,6 +1223,19 @@ finale:
 	ld a,$04
 	ld (wBalladeEpilogue),a
 	jp interactionDelete
+
+;;
+; Link se tourne vers elle
+@linkLooks:
+	call objectGetAngleTowardLink
+	xor $10
+	add $04
+	and $18
+	rrca
+	rrca
+	rrca
+	ld (w1Link.direction),a
+	ret
 
 ;;
 ; @param[out]	hl	L'Insomnis (h = 0 s'il n'est pas là)

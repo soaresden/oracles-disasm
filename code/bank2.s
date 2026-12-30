@@ -214,36 +214,13 @@ getFileDisplayVariableAddress_paramE:
 	ret
 
 ;;
-; BALLADE: avant de choisir un fichier, la langue n'est pas connue : les menus prennent celle du
-; dernier fichier sauvé (écrite par saveFile en SRAM $bff0). 1 = français, sinon anglais.
-; (une ROM faite dans une langue : toujours celle-là, BALLADE_OPT_LANGUE)
-balladeMenuLanguage:
-	ld a,(BALLADE_OPT_LANGUE)
-	dec a
-	cp $02
-	jr c,+
-	ld a,$0a
-	ld ($1111),a
-	ld a,($bff0)
-	ld b,a
-	xor a
-	ld ($1111),a
-	ld a,b
-	cp $01
-	jr z,+
-	xor a
-+
-	ld (wActiveLanguage),a
-	ret
-
-;;
 ; Initialization of file select screen
 fileSelectMode0:
 	ld hl,wFileSelect.mode
 	ld b,$10
 	call clearMemory
 	call disableLcd
-	call balladeMenuLanguage
+	callab balladeLangue.load ; BALLADE: les menus, dans la langue du jeu
 	ld a,GFXH_FILE_MENU_GFX
 	call loadGfxHeader
 	ld a,MUS_FILE_SELECT
@@ -3057,20 +3034,6 @@ b2_updateMenus:
 
 	call playHeartBeepAtInterval
 .ifdef ROM_AGES
-	; BALLADE: la progression demandée dans le menu (3e page, B : wcbab = $53) : Marine compte, une
-	; fois le menu fermé (les objets du jeu sont remis en place à la fermeture : créé dans le menu,
-	; il serait effacé)
-	ld a,(wcbaa+1)
-	cp $53
-	jr nz,+
-	xor a
-	ld (wcbaa+1),a
-	call getFreeInteractionSlot
-	jr nz,+
-	ld (hl),INTERAC_BALLADE_OBJECT
-	inc l
-	ld (hl),$53
-+
 	; BALLADE: après le chapitre 5, Marine demande à revenir à l'auberge (les photos ; une fois)
 	callab balladeMarine.photosHint
 	; BALLADE: Start = inventaire (Start + Select = sauvegarde), comme avant. Select : un appui
@@ -3172,8 +3135,9 @@ menuSpecificCode:
 	.dw runSecretListMenu
 	.dw @balladeProgress
 	.dw @balladeVoyage
+	.dw @balladeProgress
 
-; BALLADE: l'écran de la progression (code/ages/cutscenes/generique.s)
+; BALLADE: l'écran de la progression (code/ages/cutscenes/generique.s), et la page des options
 @balladeProgress:
 	jpab balladeGenerique.progress
 
@@ -3282,9 +3246,6 @@ reloadGraphicsOnExitMenu_body:
 	ld b,$a0
 	call copyMemory
 	call copyW4PaletteDataToW2TilesetBgPalettes_body
-.ifdef ROM_AGES
-	call balladeTunicOnExitMenu ; BALLADE
-.endif
 	ld hl,wGfxRegs4
 	ld de,wGfxRegs1
 	ld b,GfxRegsStruct.size*2
@@ -3295,6 +3256,7 @@ reloadGraphicsOnExitMenu_body:
 	call loadTilesetGraphics
 .ifdef ROM_AGES
 	callab balladeDark.eyesOnExitMenu ; BALLADE: la tuile des yeux (l'etage noir de la Tour)
+	callab balladeTunique.onExitMenu ; BALLADE: la couleur de la tunique, dès le fondu
 .endif
 	call reloadTileMap
 	call fastFadeinFromWhiteToRoom
@@ -4625,6 +4587,15 @@ inventoryMenuState1:
 	jp nz,closeMenu
 
 	bit BTN_BIT_SELECT,a
+.ifdef ROM_AGES
+	; BALLADE: après la 3e page, la 4e : la progression (balladeGenerique.progress)
+	jr z,+
+	ld a,(wInventorySubmenu)
+	cp $02
+	jp z,@toProgress
+	or $01
++
+.endif
 	ld a,$03
 	jr nz,@func_02_5606
 
@@ -4832,19 +4803,25 @@ inventoryMenuState1:
 	ld a,SND_SELECTITEM
 	jp playSound
 
+.ifdef ROM_AGES
+; BALLADE: la 4e page
+@toProgress:
+	ld a,MENU_BALLADE_PROGRESS
+	ld (wOpenedMenuType),a
+	xor a
+	ld (wMenuActiveState),a
+	ld a,SND_OPENMENU
+	jp playSound
+.endif
+
 ;;
 ; Main code for last item screen (essences, heart pieces, s&q option)
 @subscreen2:
 .ifdef ROM_AGES
-	; BALLADE: B : la progression vers le 100 % (balladeObjects.progressTracker : Marine compte,
-	; une fois le menu fermé : la demande attend dans wcbab, voir b2_updateMenus)
+	; BALLADE: B, comme Select : la progression
 	ld a,(wKeysJustPressed)
 	bit BTN_BIT_B,a
-	jr z,+
-	ld a,$53
-	ld (wcbaa+1),a
-	jp closeMenu
-+
+	jr nz,@toProgress
 .endif
 	ld a,(wKeysJustPressed)
 	and BTN_A
@@ -11424,12 +11401,13 @@ runFakeReset:
 ; BALLADE: l'Anneau Caméléon. En le mettant (A
 ; sur lui, 2e page du menu), on règle la couleur de la tunique : haut / bas choisit le rouge, le vert
 ; ou le bleu (une case de leur couleur devant), gauche / droite la valeur (0-31), un grand carré
-; montre la couleur en direct ; A ou B : c'est bon. Elle s'applique à la tunique en sortant du menu
-; (balladeTunicOnExitMenu, et bank0.balladeTunicPalette à chaque chargement de palettes).
+; montre la couleur en direct ; A ou B : c'est bon. code/ages/balladeTunique.s la donne à la tunique.
 ;
 ; Dans la zone blanche de la page (lignes 3-10 du tilemap) : le carré (tuile pleine $02, palette 6),
-; les cases rouge / vert / bleu (palettes 0, 3, 5 : la zone blanche ne les utilise pas), la flèche
-; (tuile $04) et les deux chiffres ($10+). Les palettes du menu sont rechargées à la fin (PALH_0a).
+; les cases rouge / vert (tuiles pleines $01 et $02, palette 5) et bleu ($01, palette 6), la flèche
+; (tuile $04) et les deux chiffres ($10+). Rien d'autre sur la page ni dans la barre n'utilise les
+; palettes 5 et 6. À la fin : la page est redessinée, et ces palettes ne sont remises qu'à l'image d'après
+; (wBalladeTunicEdit = $80) ; dans la même, elles arriveraient trop tard à l'écran.
 ; ==================================================================================================
 
 .define TUNIC_EDIT_SQUARE	w4TileMap+$83	; ligne 4, colonne 3 (5 x 5)
@@ -11463,32 +11441,32 @@ balladeTunicEditorStart:
 	call fillRectangleInTilemap
 	; les cases rouge, vert, bleu (une ligne sur deux)
 	ld hl,TUNIC_EDIT_ROWS
-	ld de,$0200
-	call @swatch
-	ld de,$0203
+	ld de,$0105
 	call @swatch
 	ld de,$0205
 	call @swatch
+	ld de,$0106
+	call @swatch
 
-	; leurs couleurs (la couleur 3 des palettes 0, 3, 5)
+	; leurs couleurs (les couleurs 1 et 3 de la palette 5, la couleur 1 de la palette 6)
 	ld a,$02
 	ld ($ff00+R_SVBK),a
-	ld hl,w2TilesetBgPalettes+0*8+6
+	ld hl,w2TilesetBgPalettes+5*8+2
 	ld (hl),$1f
 	inc l
 	ld (hl),$00
-	ld l,<(w2TilesetBgPalettes+3*8+6)
+	ld l,<(w2TilesetBgPalettes+5*8+6)
 	ld (hl),$e0
 	inc l
 	ld (hl),$03
-	ld l,<(w2TilesetBgPalettes+5*8+6)
+	ld l,<(w2TilesetBgPalettes+6*8+2)
 	ld (hl),$00
 	inc l
 	ld (hl),$7c
 	ld a,$04
 	ld ($ff00+R_SVBK),a
 	ldh a,(<hDirtyBgPalettes)
-	or $29
+	or $20
 	ldh (<hDirtyBgPalettes),a
 
 	jr balladeTunicEditorRedraw
@@ -11558,6 +11536,8 @@ balladeTunicEditorRedraw:
 ;;
 ; Chaque image, pendant le réglage
 balladeTunicEditor:
+	add a
+	jp c,@restoreColors
 	; ce qu'il faut faire, en bas (une fois)
 	ld a,(wInventory.activeText)
 	cp $fe
@@ -11630,48 +11610,24 @@ balladeTunicEditor:
 	jp balladeTunicEditorRedraw
 
 @done:
-	xor a
+	ld a,$80
 	ld (wBalladeTunicEdit),a
 	ld a,SND_SELECTITEM
 	call playSound
-	ld a,PALH_0a
-	call loadPaletteHeader
 	ld a,$ff
 	ld (wInventory.activeText),a
 	jp func_02_55b2
 
-;;
-; En sortant du menu (les palettes de la salle remises) : la tunique prend la couleur du Caméléon
-; s'il est porté, sinon elle redevient verte (si c'était celle du Caméléon)
-balladeTunicOnExitMenu:
-	ld a,($ff00+R_SVBK)
-	push af
-	ld a,$02
-	ld ($ff00+R_SVBK),a
-	ld a,(wActiveRing)
-	cp BALLADE_CAMELEON_RING
-	jr nz,+
-	call balladeTunicPalette
-	jr @end
-+
-	call balladeTunicColor
-	ld hl,w2TilesetSprPalettes+4
-	ld a,(hl)
-	cp c
-	jr nz,@end
-	inc l
-	ld a,(hl)
-	cp b
-	jr nz,@end
-	ld (hl),>BALLADE_TUNIC_GREEN
-	dec l
-	ld (hl),<BALLADE_TUNIC_GREEN
-	ldh a,(<hDirtySprPalettes)
-	or $01
+; L'image d'après : les palettes 5 et 6 du menu, rien d'autre à envoyer
+@restoreColors:
+	xor a
+	ld (wBalladeTunicEdit),a
+	ld a,PALH_0a
+	call loadPaletteHeader
+	xor a
 	ldh (<hDirtySprPalettes),a
-@end:
-	pop af
-	ld ($ff00+R_SVBK),a
+	ld a,$60
+	ldh (<hDirtyBgPalettes),a
 	ret
 .endif
 

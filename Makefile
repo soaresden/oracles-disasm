@@ -203,10 +203,14 @@ $(BUILD_DIR)/$(GAME).o: rooms/$(GAME)/*.bin
 $(BUILD_DIR)/audio.o: $(AUDIO_FILES)
 $(BUILD_DIR)/*.o: $(COMMON_INCLUDE_FILES) Makefile
 
+# BALLADE: the texts of the other languages (English is in textData.s)
+TEXT_LANG_FILES := $(foreach lang, FR PT DE ES, $(BUILD_DIR)/textData$(lang).s)
+TEXT_LANG_FILES += $(foreach lang, Fr Pt De Es, $(BUILD_DIR)/textDefines$(lang).s)
+
 # HACK-BASE: $(GAME).o depends on new expanded tileset layout files.
 $(BUILD_DIR)/$(GAME).o: tileset_layouts_expanded/$(GAME)/*.bin
 
-$(BUILD_DIR)/$(GAME).o: $(GAME).s $(BUILD_DIR)/textData.s $(BUILD_DIR)/textDefines.s $(BUILD_DIR)/textDataFR.s $(BUILD_DIR)/textDefinesFr.s Makefile | $(BUILD_DIR)
+$(BUILD_DIR)/$(GAME).o: $(GAME).s $(BUILD_DIR)/textData.s $(BUILD_DIR)/textDefines.s $(TEXT_LANG_FILES) Makefile | $(BUILD_DIR)
 	$(CC) -o $@ $(CFLAGS) $<
 
 $(BUILD_DIR)/%.o: code/%.s | $(BUILD_DIR)
@@ -314,7 +318,7 @@ $(BUILD_DIR)/rooms/room06%.cmp: rooms/$(GAME)/large/room06%.bin | $(BUILD_DIR)/r
 	@cat $< >> $@
 
 # Parse & compress text
-# BALLADE: a second language (French) in banks $71+
+# BALLADE: the other languages in their own banks (French: $71+, then $a0+)
 # BALLADE: tight letters (tools/build/tightText.py): font, widths, then the texts with other line breaks
 $(BUILD_DIR)/tightFont.bin: $(BUILD_DIR)/gfx/gfx_font.bin tools/build/tightText.py | $(BUILD_DIR)
 	@$(PYTHON) tools/build/tightText.py font $< $@ $(BUILD_DIR)/tightWidths.bin $(BUILD_DIR)/tightShifts.bin
@@ -329,11 +333,18 @@ $(BUILD_DIR)/textData.s: $(BUILD_DIR)/text.yaml text/$(GAME)/dict.yaml tools/bui
 
 $(BUILD_DIR)/textDefines.s: $(BUILD_DIR)/textData.s
 
-$(BUILD_DIR)/textDataFR.s: $(BUILD_DIR)/text_fr.yaml text/$(GAME)/dict.yaml tools/build/parseText.py tools/build/parseTextLang.py $(BUILD_DIR)/textData.s | $(BUILD_DIR)
-	@echo "Compressing French text..."
-	@$(PYTHON) tools/build/parseTextLang.py text/$(GAME)/dict.yaml $< $@ $$((0x1c4000)) FR --tight
+# $(1), $(2), $(4): the name of the language, $(3): its first bank (12 banks at most: parseTextLang.py)
+define TEXT_LANG
+$(BUILD_DIR)/textData$(1).s: $(BUILD_DIR)/text_$(2).yaml text/$(GAME)/dict.yaml tools/build/parseText.py tools/build/parseTextLang.py $(BUILD_DIR)/textData.s | $(BUILD_DIR)
+	@echo "Compressing text ($(2))..."
+	@$(PYTHON) tools/build/parseTextLang.py text/$(GAME)/dict.yaml $$< $$@ $$$$(($(3) * 0x4000)) $(1) --tight
 
-$(BUILD_DIR)/textDefinesFr.s: $(BUILD_DIR)/textDataFR.s
+$(BUILD_DIR)/textDefines$(4).s: $(BUILD_DIR)/textData$(1).s
+endef
+$(eval $(call TEXT_LANG,FR,fr,0x71,Fr))
+$(eval $(call TEXT_LANG,PT,pt,0xa0,Pt))
+$(eval $(call TEXT_LANG,DE,de,0xac,De))
+$(eval $(call TEXT_LANG,ES,es,0xb8,Es))
 
 endif
 

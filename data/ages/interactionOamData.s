@@ -309,6 +309,32 @@ interactionOamData5020e:
 	.db $08 $00 $00 $00
 	.db $08 $08 $02 $00
 
+; BALLADE: Marine tend son épée (spr_marine_human) : de face, sa moitié droite change (l'image 6, à gauche) ; de dos, sa
+; moitié gauche (l'image 6, à droite)
+interactionOamDataBalladeEpeeFace:
+	.db $02
+	.db $08 $00 $00 $00
+	.db $08 $08 $18 $00
+
+interactionOamDataBalladeEpeeDos:
+	.db $02
+	.db $08 $00 $1a $00
+	.db $08 $08 $06 $00
+
+; BALLADE: Marine chante, la bouche ouverte (spr_marine_human ; la bouche : l'autre moitié de l'image 5) : penchée (l'image 4),
+; penchée de l'autre côté ; et droite : ages.s, Ballade_Chante_Oam (code/ages/balladeChante.s showPose)
+interactionOamDataBalladeChante1:
+	.db $03
+	.db $08 $05 $06 $00
+	.db $08 $00 $00 $00
+	.db $08 $08 $02 $00
+
+interactionOamDataBalladeChante2:
+	.db $03
+	.db $08 $09 $06 $00
+	.db $08 $00 $02 $20
+	.db $08 $08 $00 $20
+
 ; BALLADE: un seul sprite (un point du regard d'un garde)
 interactionOamDataBalladeTurn:
 	.db $02

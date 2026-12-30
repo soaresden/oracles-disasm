@@ -20039,297 +20039,335 @@ musBalladePalaisChannel0:
 	env $0 $00
 	duty $02
 	cmdfd $00
-	vol $3
-	duty $01
+	vol $4
+	duty $02
 	vibrato $00
+	env $0 $05
 	cmdfd $00
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
+	note g5   $0d
+	note gs5  $0d
+	note c5   $0d
+	note g5   $1a
+	note gs5  $27
+	note g5   $0d
+	note gs5  $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note as4  $0d
+	note f5   $0d
+	note g5   $0d
+	note as4  $0d
+	note f5   $1a
+	note g5   $1a
+	note as4  $0d
+	note ds5  $34
+	note cs5  $34
+	note g5   $0d
+	note gs5  $0d
+	note c5   $0d
+	note g5   $1a
+	note gs5  $27
+	note gs5  $0d
+	note g5   $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note as4  $0d
+	note f5   $0d
+	note g5   $0d
+	note as4  $0d
+	note f5   $1a
+	note g5   $1a
+	note as4  $0d
+	note ds5  $34
+	note d5   $34
 musBalladePalaisChannel0Loop:
-	vol $3
-	duty $01
+	vol $4
+	duty $02
 	vibrato $00
 	cmdfd $00
-	vol $2
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note g4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note e4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note g4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note e4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	vol $2
-	note gs4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note gs5  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f5   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f4   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note f5   $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note cs5  $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note gs5  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g4   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note g5   $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note as4  $04
-	rest $06
-	note ds5  $04
-	rest $06
-	note f4   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note f5   $04
-	rest $06
-	note c5   $04
-	rest $06
-	note gs4  $04
-	rest $06
-	note c5   $04
-	rest $06
-	note cs5  $04
-	rest $10
-	note gs5  $04
-	rest $10
-	note f5   $04
-	rest $10
-	note c6   $04
-	rest $10
+	env $0 $05
+	vol $3
+	duty $02
+	env $0 $05
+	note g5   $0d
+	note gs5  $0d
+	note c5   $0d
+	note g5   $1a
+	note gs5  $27
+	note gs5  $0d
+	note g5   $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note as4  $0d
+	note f5   $0d
+	note g5   $0d
+	note as4  $0d
+	note f5   $1a
+	note g5   $1a
+	note as4  $0d
+	note ds5  $1a
+	note as4  $1a
+	note cs5  $1a
+	note as4  $1a
+	note g5   $0d
+	note gs5  $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note c5   $0d
+	note gs5  $0d
+	note g5   $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note as4  $0d
+	note f5   $0d
+	note g5   $0d
+	note as4  $0d
+	note f5   $1a
+	note ds5  $27
+	note ds5  $34
+	note d5   $34
+	note gs5  $0d
+	note c5   $0d
+	note c5   $0d
+	note g5   $1a
+	note gs5  $27
+	note gs5  $0d
+	note g5   $0d
+	note c5   $0d
+	note gs5  $1a
+	note g5   $1a
+	note as4  $0d
+	note f5   $0d
+	note g5   $0d
+	note as4  $0d
+	note f5   $1a
+	note g5   $1a
+	note ds5  $0d
+	note ds5  $1a
+	note as4  $1a
+	note cs5  $1a
+	note as4  $1a
+	note gs5  $5b
+	note g5   $75
+	note f5   $1a
+	note as4  $1a
+	note f5   $1a
+	note as4  $1a
+	note as5  $1a
+	note as4  $1a
+	note as5  $1a
+	note as4  $0d
+	note ds5  $07
+	note f5   $06
+	vol $3
+	env $0 $04
+	note g4   $1a
+	note as3  $0d
+	note as3  $1a
+	note ds4  $1a
+	note ds4  $1a
+	note as3  $1a
+	note as3  $1a
+	note f4   $1a
+	note gs3  $07
+	note cs4  $06
+	note f4   $0d
+	note gs3  $1a
+	note gs3  $1a
+	note f4   $1a
+	note ds4  $0d
+	note f4   $0d
+	note g4   $1a
+	note gs4  $1a
+	note g4   $1a
+	note as3  $07
+	note ds4  $06
+	note g4   $0d
+	note as3  $1a
+	note as3  $1a
+	note ds4  $1a
+	note ds4  $1a
+	note as3  $1a
+	note as3  $1a
+	note f4   $1a
+	note gs3  $07
+	note cs4  $06
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+musBalladePalaisChannel0Depart:
+	vol $4
+	duty $01
+	env $0 $04
+	note cs4  $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note cs4  $0d
+	note gs3  $0d
+	note f4   $0d
+	note gs3  $0d
+	note cs5  $0d
+	note gs4  $0d
+	note f4   $0d
+	note gs4  $0d
+	note cs5  $1a
+	rest $1a
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note gs4  $0d
+	note ds4  $0d
+	note c5   $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note g4   $0d
+	note ds4  $0d
+	note as4  $0d
+	note ds4  $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note c5   $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note gs4  $0d
+	note f4   $0d
+	note cs5  $0d
+	note f4   $0d
+	note ds4  $0d
+	note g3   $0d
+	note g4   $0d
+	note g3   $0d
+	note ds4  $0d
+	note g3   $0d
+	note g4   $0d
+	note g3   $0d
+	note ds4  $0d
+	note fs3  $0d
+	note fs4  $0d
+	note fs3  $0d
+	note ds4  $0d
+	note fs3  $0d
+	note fs4  $0d
+	note fs3  $0d
+	vol $3
+	duty $02
+	env $0 $05
+	note gs4  $1a
+	rest $75
+	note gs4  $0d
+	note gs5  $0d
+	note gs4  $0d
+	note gs5  $0d
+	note gs5  $0d
+	rest $0d
+	note gs4  $0d
+	note gs4  $0d
+	note gs4  $0d
+	note gs5  $0d
+	note ds5  $0d
+	note gs5  $0d
+	note as5  $1a
+	note ds5  $0d
+	note as4  $0d
+	note ds5  $0d
+	note as5  $0d
+	note gs5  $0d
+	note g5   $0d
+	note gs5  $0d
 	goto musBalladePalaisChannel0Loop
 	cmdff
 
@@ -20342,81 +20380,315 @@ musBalladePalaisChannel1:
 	duty $02
 	vibrato $41
 	cmdfd $00
-	rest $a0
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $36
+	note f4   $0c
+	rest $01
 musBalladePalaisChannel1Loop:
 	vol $0
 	duty $02
 	vibrato $41
 	cmdfd $00
-	vol $4
+	vol $5
 	duty $02
 	vibrato $41
-	note c5   $1a
-	rest $04
-	note c5   $08
+	note c5   $18
 	rest $02
-	note gs4  $11
-	rest $03
-	note g4   $11
-	rest $03
-	note f4   $33
-	rest $1d
-	note ds4  $11
-	rest $03
-	note f4   $11
-	rest $03
-	note g4   $11
-	rest $03
-	note gs4  $11
-	rest $03
-	note g4   $44
-	rest $0c
-	note c5   $1a
-	rest $04
-	note c5   $08
+	note c5   $18
 	rest $02
-	note cs5  $11
+	note c5   $18
+	rest $02
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note as4  $0c
+	rest $01
+	note gs4  $0c
+	rest $01
+	note gs4  $24
 	rest $03
-	note c5   $11
+	note gs4  $0c
+	rest $01
+	note gs4  $0c
+	rest $01
+	note as4  $0c
+	rest $01
+	note as4  $30
+	rest $04
+	note gs4  $0c
+	rest $01
+	note g4   $0c
+	rest $01
+	note f4   $3c
+	rest $2c
+	note f4   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note c5   $24
 	rest $03
-	note gs4  $33
-	rest $1d
-	note as4  $11
+	note ds5  $0c
+	rest $01
+	note ds5  $18
+	rest $02
+	note c5   $30
+	rest $11
+	note gs4  $0c
+	rest $01
+	note gs4  $0c
+	rest $01
+	note as4  $0c
+	rest $01
+	note c5   $30
+	rest $04
+	note as4  $0c
+	rest $01
+	note gs4  $0c
+	rest $01
+	note as4  $54
+	rest $3b
+	note c5   $0c
+	rest $01
+	note c5   $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note f5   $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note c5   $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note cs5  $18
+	rest $02
+	note c5   $18
+	rest $02
+	note cs5  $0c
+	rest $01
+	note c5   $48
+	rest $3a
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note as4  $0c
+	rest $01
+	note gs4  $18
+	rest $02
+	note as4  $18
+	rest $0f
+	note c5   $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note as4  $18
+	rest $02
+	note gs4  $24
 	rest $03
-	note gs4  $11
-	rest $03
-	note g4   $11
-	rest $03
-	note ds4  $11
-	rest $03
-	note f4   $44
-	rest $0c
+	note f4   $54
+	rest $6f
 	vol $6
+	rest $1a
+	note as4  $0c
+	rest $01
+	note as4  $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note ds5  $24
+	rest $03
+	note as4  $0c
+	rest $01
+	note as4  $18
+	rest $02
+	note f5   $18
+	rest $02
+	note f5   $24
+	rest $03
+	note f5   $0c
+	rest $01
+	note ds5  $0c
+	rest $01
+	note f5   $0c
+	rest $01
+	note f5   $18
+	rest $02
+	note ds5  $0c
+	rest $01
+	note f5   $0c
+	rest $01
+	note g5   $18
+	rest $02
+	note gs5  $18
+	rest $02
+	note g5   $18
+	rest $02
+	note g5   $18
+	rest $0f
+	note as4  $0c
+	rest $01
+	note as4  $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note ds5  $18
+	rest $02
+	note as4  $18
+	rest $02
+	note as4  $18
+	rest $02
+	note f5   $24
+	rest $03
+	note f5   $90
+	rest $26
+	note ds5  $0c
+	rest $01
+	note f5   $0c
+	rest $01
+musBalladePalaisChannel1Depart:
+	vol $7
 	vibrato $42
-	note ds5  $39
-	rest $03
-	note c5   $13
+	note f5   $0c
 	rest $01
-	note as4  $4c
+	note g5   $25
+	rest $02
+	note gs5  $63
+	rest $12
+musBalladePalaisRepereChant:
+	note f5   $0c
+	rest $01
+	note g5   $0c
+	rest $01
+	note gs5  $4a
 	rest $04
-	note c5   $26
-	rest $02
-	note ds5  $26
-	rest $02
-	note f5   $4c
+	note ds5  $0c
+	rest $01
+	note ds5  $0c
+	rest $01
+	note as5  $56
+	rest $05
+	note gs5  $19
+	rest $01
+	note f5   $0c
+	rest $01
+	note f5   $0c
+	rest $01
+	note f5   $19
+	rest $01
+	note f5   $0c
+	rest $01
+	note g5   $19
+	rest $01
+	note gs5  $3e
+	rest $10
+	note f5   $0c
+	rest $01
+	note g5   $0c
+	rest $01
+	note gs5  $4a
 	rest $04
-	note ds5  $39
-	rest $03
-	note f5   $13
+	note ds5  $0c
 	rest $01
-	note g5   $26
+	note c6   $0c
+	rest $01
+	note as5  $3e
+	rest $10
+musBalladePalaisRepereDecide:
+	note gs5  $0c
+	rest $01
+	note as5  $0c
+	rest $01
+	note c6   $19
+	rest $01
+	note c6   $19
+	rest $01
+	note cs6  $19
+	rest $01
+	note c6   $0c
+	rest $01
+	note as5  $0c
+	rest $01
+	note gs5  $0c
+	rest $01
+	note as5  $0c
+	rest $01
+	note gs5  $31
+	rest $10
+musBalladePalaisRepereVoila:
+	note gs5  $06
+	note as5  $07
+	note c6   $07
+	note cs6  $06
+	note ds6  $25
 	rest $02
-	note f5   $13
+	note c6   $25
+	rest $02
+	note as5  $4a
+	rest $04
+	note gs5  $19
 	rest $01
-	note ds5  $13
+	note gs5  $19
 	rest $01
-	note c5   $4c
-	rest $54
+	note ds6  $0c
+	rest $01
+	note ds6  $19
+	rest $01
+	note c6   $25
+	rest $02
+	note as5  $0c
+	rest $01
+	note gs5  $3e
+	rest $1d
+	note gs5  $0c
+	rest $01
+	note gs5  $0c
+	rest $01
+	note g5   $25
+	rest $02
+	note ds5  $25
+	rest $02
+	note ds5  $63
+	rest $12
+	note gs4  $0c
+	rest $01
+musBalladePalaisRepereExcuse:
+	vol $5
+	vibrato $41
+	note cs5  $18
+	rest $02
+	note cs5  $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note cs5  $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note cs5  $0c
+	rest $01
+	note cs5  $0c
+	rest $01
+	note c5   $0c
+	rest $01
+	note gs4  $24
+	rest $fa
+	note f4   $0c
+	rest $01
 	goto musBalladePalaisChannel1Loop
 	cmdff
 
@@ -20425,91 +20697,4899 @@ musBalladePalaisChannel4:
 	cmdfd $00
 	duty $0e
 	vibrato $00
-	note f1   $50
-	note cs2  $50
+	note f3   $68
+	note cs3  $68
+	note ds3  $68
+	note as2  $68
+	note f3   $68
+	note cs3  $68
+	note ds3  $68
+	rest $1a
+	note f2   $34
+	note f2   $1a
 musBalladePalaisChannel4Loop:
 	duty $0e
 	vibrato $00
-	note f1   $50
-	note cs2  $50
-	note ds2  $50
-	note c2   $50
-	note f1   $50
-	note cs2  $50
-	note ds2  $50
-	note c2   $50
-	note gs1  $50
-	note ds2  $50
-	note f1   $50
-	note cs2  $50
-	note gs1  $50
-	note ds2  $50
-	note f1   $50
-	note cs2  $50
+	note f2   $34
+	note f3   $34
+	note cs2  $34
+	note gs2  $1a
+	note cs2  $1a
+	note ds2  $34
+	note ds3  $34
+	note as2  $5b
+	note c3   $0d
+	note f2   $34
+	note f3   $1a
+	note f2   $1a
+	note cs2  $34
+	note cs3  $27
+	note ds2  $07
+	note as2  $06
+	note ds2  $34
+	note ds3  $27
+	note as2  $0d
+	note as2  $5b
+	note as2  $07
+	note ds3  $06
+	note f2   $34
+	note f3   $1a
+	note f2   $1a
+	note cs2  $34
+	note gs2  $1a
+	note cs2  $1a
+	note ds2  $34
+	note as2  $1a
+	note ds2  $1a
+	note as2  $5b
+	note c3   $0d
+	note f2   $5b
+	note ds2  $75
+	note as1  $d0
+	note ds2  $68
+	note ds2  $68
+	note cs2  $68
+	note cs2  $68
+	note ds2  $68
+	note ds2  $68
+	note cs2  $68
+	note cs2  $68
+musBalladePalaisChannel4Depart:
+	note cs2  $34
+	note cs2  $1a
+	note cs2  $1a
+	note cs2  $34
+	note cs2  $1a
+	note cs2  $1a
+	note gs2  $34
+	note gs2  $1a
+	note gs2  $1a
+	note ds2  $34
+	note ds2  $1a
+	note ds2  $1a
+	note f2   $34
+	note f2   $1a
+	note f2   $1a
+	note cs2  $34
+	note cs2  $1a
+	note cs2  $1a
+	note gs2  $34
+	note gs2  $1a
+	note gs2  $1a
+	note ds2  $34
+	note ds2  $1a
+	note ds2  $1a
+	note f2   $34
+	note f2   $1a
+	note f2   $1a
+	note cs2  $34
+	note cs2  $1a
+	note cs2  $1a
+	note gs2  $34
+	note gs2  $1a
+	note gs2  $1a
+	note ds2  $34
+	note ds2  $1a
+	note ds2  $1a
+	note f2   $34
+	note f2   $1a
+	note f2   $1a
+	note cs2  $34
+	note cs2  $1a
+	note cs2  $1a
+	note c2   $34
+	note c2   $1a
+	note c2   $1a
+	note b1   $34
+	note b1   $1a
+	note b1   $1a
+	note cs2  $d0
+	note gs2  $1a
+	note gs2  $1a
+	note gs2  $1a
+	note gs2  $1a
+	note g2   $1a
+	note g2   $1a
+	note g2   $1a
+	note g2   $1a
 	goto musBalladePalaisChannel4Loop
 	cmdff
 
 musBalladePalaisChannel6:
-	rest $a0
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $43
 musBalladePalaisChannel6Loop:
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $86
 	vol $1
-	note $2a  $0a
-	rest $96
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $96
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $96
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $96
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
-	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
-	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
-	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
-	vol $1
-	note $2a  $0a
-	rest $1e
-	note $2a  $0a
-	rest $1e
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
+	note $2a  $0d
 	vol $2
-	note $2a  $0a
-	rest $0a
-	note $2a  $0a
-	rest $0a
-	note $2a  $0a
-	note $2a  $0a
-	note $2a  $0a
-	note $2a  $0a
+	note $2e  $0d
+	note $2a  $0d
+	note $2e  $0d
+	note $2a  $0d
+	note $2e  $0d
+	note $2e  $0d
+	note $2e  $0d
+	note $2e  $0d
+musBalladePalaisChannel6Depart:
+	rest $d0
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2a  $0d
+	vol $1
+	note $2a  $0d
+	vol $2
+	note $2e  $0d
+	vol $1
+	note $2a  $0d
+	vol $1
+	note $2a  $68
+	note $2a  $68
+	rest $ff
+	rest $a1
 	goto musBalladePalaisChannel6Loop
 	cmdff
+
+musBalladePalaisRefrainStart:
+
+musBalladePalaisRefrainChannel0:
+	vibrato $00
+	cmdfd $00
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $04
+	goto musBalladePalaisChannel0Depart
+	cmdff
+
+musBalladePalaisRefrainChannel1:
+	vibrato $00
+	cmdfd $00
+	vol $6
+	duty $02
+	vibrato $41
+	cmdfd $00
+	goto musBalladePalaisChannel1Depart
+	cmdff
+
+musBalladePalaisRefrainChannel4:
+	vibrato $00
+	cmdfd $00
+	duty $0e
+	vibrato $00
+	goto musBalladePalaisChannel4Depart
+	cmdff
+
+musBalladePalaisRefrainChannel6:
+	vibrato $00
+	cmdfd $00
+	vol $2
+	goto musBalladePalaisChannel6Depart
+	cmdff
+
+musBalladePalaisMouetteStart:
+musBalladePalaisMouetteChannel1:
+	vibrato $00
+	cmdfd $00
+	vol $6
+	duty $02
+	vibrato $41
+	cmdfd $00
+	vol $7
+	vibrato $42
+	note f5   $0c
+	rest $01
+	note g5   $25
+	rest $02
+	note gs5  $63
+	rest $12
+musBalladePalaisMouetteRepereChant:
+	vol $a
+	duty $00
+	vibrato $00
+	cmdfd $00
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $6
+	note g5   $01
+	cmdfd $04
+	vol $8
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $04
+	cmdfd $fd
+	vol $8
+	note g5   $01
+	cmdfd $fa
+	vol $5
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $41
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $04
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $04
+	cmdfd $fc
+	vol $8
+	note ds5  $01
+	cmdfd $f8
+	vol $5
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $04
+	cmdfd $fc
+	vol $8
+	note ds5  $01
+	cmdfd $f8
+	vol $5
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $4d
+	cmdfd $fe
+	vol $8
+	note as5  $01
+	cmdfd $fc
+	vol $6
+	note as5  $01
+	cmdfd $fa
+	vol $4
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $05
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $10
+	cmdfd $fe
+	vol $8
+	note f5   $01
+	cmdfd $fb
+	vol $6
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $6
+	note g5   $01
+	cmdfd $04
+	vol $8
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $10
+	cmdfd $fe
+	vol $8
+	note g5   $01
+	cmdfd $fc
+	vol $6
+	note g5   $01
+	cmdfd $f9
+	vol $4
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $35
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $10
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $6
+	note g5   $01
+	cmdfd $04
+	vol $8
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $04
+	cmdfd $fd
+	vol $8
+	note g5   $01
+	cmdfd $fa
+	vol $5
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $41
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $04
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $04
+	cmdfd $fc
+	vol $8
+	note ds5  $01
+	cmdfd $f8
+	vol $5
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $04
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fb
+	vol $5
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $35
+	cmdfd $fe
+	vol $8
+	note as5  $01
+	cmdfd $fc
+	vol $6
+	note as5  $01
+	cmdfd $fa
+	vol $4
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $10
+musBalladePalaisMouetteRepereDecide:
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $10
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $10
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0d
+	vol $2
+	note cs6  $01
+	cmdfd $0a
+	vol $4
+	note cs6  $01
+	cmdfd $06
+	vol $6
+	note cs6  $01
+	cmdfd $03
+	vol $8
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $10
+	cmdfd $fe
+	vol $8
+	note cs6  $01
+	cmdfd $fc
+	vol $6
+	note cs6  $01
+	cmdfd $fb
+	vol $4
+	note cs6  $01
+	cmdfd $f9
+	vol $2
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $04
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fb
+	vol $5
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $28
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $10
+musBalladePalaisMouetteRepereVoila:
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $f8
+	vol $5
+	note as5  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $f9
+	vol $5
+	note c6   $01
+	cmdfd $00
+	vol $a
+	cmdfd $0d
+	vol $2
+	note cs6  $01
+	cmdfd $0a
+	vol $4
+	note cs6  $01
+	cmdfd $06
+	vol $6
+	note cs6  $01
+	cmdfd $03
+	vol $8
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0b
+	vol $2
+	note ds6  $01
+	cmdfd $08
+	vol $4
+	note ds6  $01
+	cmdfd $06
+	vol $6
+	note ds6  $01
+	cmdfd $03
+	vol $8
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $1c
+	cmdfd $fe
+	vol $8
+	note ds6  $01
+	cmdfd $fd
+	vol $6
+	note ds6  $01
+	cmdfd $fc
+	vol $4
+	note ds6  $01
+	cmdfd $fa
+	vol $2
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $1c
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $41
+	cmdfd $fe
+	vol $8
+	note as5  $01
+	cmdfd $fc
+	vol $6
+	note as5  $01
+	cmdfd $fa
+	vol $4
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $04
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0b
+	vol $2
+	note ds6  $01
+	cmdfd $08
+	vol $4
+	note ds6  $01
+	cmdfd $06
+	vol $6
+	note ds6  $01
+	cmdfd $03
+	vol $8
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $04
+	cmdfd $fe
+	vol $8
+	note ds6  $01
+	cmdfd $fc
+	vol $5
+	note ds6  $01
+	cmdfd $fa
+	vol $2
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0b
+	vol $2
+	note ds6  $01
+	cmdfd $08
+	vol $4
+	note ds6  $01
+	cmdfd $06
+	vol $6
+	note ds6  $01
+	cmdfd $03
+	vol $8
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $10
+	cmdfd $fe
+	vol $8
+	note ds6  $01
+	cmdfd $fd
+	vol $6
+	note ds6  $01
+	cmdfd $fc
+	vol $4
+	note ds6  $01
+	cmdfd $fa
+	vol $2
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $1c
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $35
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $1d
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $6
+	note g5   $01
+	cmdfd $04
+	vol $8
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $1c
+	cmdfd $fe
+	vol $8
+	note g5   $01
+	cmdfd $fc
+	vol $6
+	note g5   $01
+	cmdfd $f9
+	vol $4
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $1c
+	cmdfd $fd
+	vol $8
+	note ds5  $01
+	cmdfd $fa
+	vol $6
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $5a
+	cmdfd $fd
+	vol $8
+	note ds5  $01
+	cmdfd $fa
+	vol $6
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $12
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $4
+	note gs4  $01
+	cmdfd $11
+	vol $6
+	note gs4  $01
+	cmdfd $08
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $a
+	note gs4  $01
+	cmdfd $00
+	vol $a
+	note gs4  $04
+	cmdfd $fa
+	vol $8
+	note gs4  $01
+	cmdfd $f4
+	vol $5
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $a
+	rest $01
+musBalladePalaisMouetteRepereExcuse:
+	vol $8
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $0f
+	cmdfd $fd
+	vol $6
+	note cs5  $01
+	cmdfd $fa
+	vol $5
+	note cs5  $01
+	cmdfd $f6
+	vol $3
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $04
+	cmdfd $fc
+	vol $6
+	note cs5  $01
+	cmdfd $f7
+	vol $4
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $04
+	cmdfd $fc
+	vol $6
+	note cs5  $01
+	cmdfd $f7
+	vol $4
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $04
+	cmdfd $fc
+	vol $6
+	note cs5  $01
+	cmdfd $f7
+	vol $4
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $04
+	cmdfd $fc
+	vol $6
+	note cs5  $01
+	cmdfd $f7
+	vol $4
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $1b
+	cmdfd $fc
+	vol $6
+	note gs4  $01
+	cmdfd $f7
+	vol $5
+	note gs4  $01
+	cmdfd $f2
+	vol $3
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $fa
+	cmdfd $29
+	vol $2
+	note f4   $01
+	cmdfd $1f
+	vol $3
+	note f4   $01
+	cmdfd $14
+	vol $5
+	note f4   $01
+	cmdfd $0a
+	vol $6
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $04
+	cmdfd $f9
+	vol $6
+	note f4   $01
+	cmdfd $f2
+	vol $4
+	note f4   $01
+	cmdfd $eb
+	vol $2
+	note f4   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	vol $8
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $04
+	cmdfd $fb
+	vol $6
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $1b
+	cmdfd $fc
+	vol $6
+	note gs4  $01
+	cmdfd $f7
+	vol $5
+	note gs4  $01
+	cmdfd $f2
+	vol $3
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $03
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $04
+	cmdfd $fb
+	vol $6
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $27
+	cmdfd $fc
+	vol $6
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $3
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $04
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $24
+	vol $2
+	note g4   $01
+	cmdfd $1b
+	vol $3
+	note g4   $01
+	cmdfd $12
+	vol $5
+	note g4   $01
+	cmdfd $09
+	vol $6
+	note g4   $01
+	cmdfd $00
+	vol $8
+	note g4   $01
+	cmdfd $00
+	vol $8
+	note g4   $04
+	cmdfd $fa
+	vol $6
+	note g4   $01
+	cmdfd $f3
+	vol $4
+	note g4   $01
+	cmdfd $ed
+	vol $2
+	note g4   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $29
+	vol $2
+	note f4   $01
+	cmdfd $1f
+	vol $3
+	note f4   $01
+	cmdfd $14
+	vol $5
+	note f4   $01
+	cmdfd $0a
+	vol $6
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $33
+	cmdfd $fb
+	vol $6
+	note f4   $01
+	cmdfd $f6
+	vol $5
+	note f4   $01
+	cmdfd $f0
+	vol $3
+	note f4   $01
+	cmdfd $eb
+	vol $2
+	note f4   $01
+	cmdfd $00
+	vol $8
+	rest $2c
+	cmdfd $29
+	vol $2
+	note f4   $01
+	cmdfd $1f
+	vol $3
+	note f4   $01
+	cmdfd $14
+	vol $5
+	note f4   $01
+	cmdfd $0a
+	vol $6
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $04
+	cmdfd $f9
+	vol $6
+	note f4   $01
+	cmdfd $f2
+	vol $4
+	note f4   $01
+	cmdfd $eb
+	vol $2
+	note f4   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $1b
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $03
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $04
+	cmdfd $fc
+	vol $6
+	note ds5  $01
+	cmdfd $f8
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $27
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $11
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $04
+	cmdfd $fb
+	vol $6
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $27
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $04
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $04
+	cmdfd $fb
+	vol $6
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $04
+	cmdfd $fa
+	vol $6
+	note gs4  $01
+	cmdfd $f4
+	vol $4
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $4b
+	cmdfd $fc
+	vol $6
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $3
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $3b
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $3
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $6
+	note f5   $01
+	cmdfd $00
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $8
+	note f5   $0f
+	cmdfd $fe
+	vol $6
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $3
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $3
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $6
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	note ds5  $0f
+	cmdfd $fd
+	vol $6
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $3
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $0f
+	cmdfd $fd
+	vol $6
+	note cs5  $01
+	cmdfd $fa
+	vol $5
+	note cs5  $01
+	cmdfd $f6
+	vol $3
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $0f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1a
+	vol $2
+	note cs5  $01
+	cmdfd $14
+	vol $3
+	note cs5  $01
+	cmdfd $0d
+	vol $5
+	note cs5  $01
+	cmdfd $06
+	vol $6
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	note cs5  $04
+	cmdfd $fc
+	vol $6
+	note cs5  $01
+	cmdfd $f7
+	vol $4
+	note cs5  $01
+	cmdfd $f3
+	vol $2
+	note cs5  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $3f
+	cmdfd $fc
+	vol $6
+	note c5   $01
+	cmdfd $f9
+	vol $5
+	note c5   $01
+	cmdfd $f6
+	vol $3
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $3a
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $04
+	cmdfd $fb
+	vol $6
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $0f
+	cmdfd $fc
+	vol $6
+	note gs4  $01
+	cmdfd $f7
+	vol $5
+	note gs4  $01
+	cmdfd $f2
+	vol $3
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $0f
+	cmdfd $fc
+	vol $6
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $3
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $0f
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1b
+	vol $2
+	note c5   $01
+	cmdfd $14
+	vol $3
+	note c5   $01
+	cmdfd $0e
+	vol $5
+	note c5   $01
+	cmdfd $07
+	vol $6
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $01
+	cmdfd $00
+	vol $8
+	note c5   $04
+	cmdfd $fb
+	vol $6
+	note c5   $01
+	cmdfd $f7
+	vol $4
+	note c5   $01
+	cmdfd $f2
+	vol $2
+	note c5   $01
+	cmdfd $00
+	vol $8
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $3
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $6
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $01
+	cmdfd $00
+	vol $8
+	note as4  $0f
+	cmdfd $fc
+	vol $6
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $3
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $8
+	rest $02
+	cmdfd $22
+	vol $2
+	note gs4  $01
+	cmdfd $1a
+	vol $3
+	note gs4  $01
+	cmdfd $11
+	vol $5
+	note gs4  $01
+	cmdfd $08
+	vol $6
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	note gs4  $1b
+	cmdfd $fc
+	vol $6
+	note gs4  $01
+	cmdfd $f7
+	vol $5
+	note gs4  $01
+	cmdfd $f2
+	vol $3
+	note gs4  $01
+	cmdfd $ee
+	vol $2
+	note gs4  $01
+	cmdfd $00
+	vol $8
+	rest $03
+	cmdfd $29
+	vol $2
+	note f4   $01
+	cmdfd $1f
+	vol $3
+	note f4   $01
+	cmdfd $14
+	vol $5
+	note f4   $01
+	cmdfd $0a
+	vol $6
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $01
+	cmdfd $00
+	vol $8
+	note f4   $4b
+	cmdfd $fb
+	vol $6
+	note f4   $01
+	cmdfd $f6
+	vol $5
+	note f4   $01
+	cmdfd $f0
+	vol $3
+	note f4   $01
+	cmdfd $eb
+	vol $2
+	note f4   $01
+	cmdfd $00
+	vol $8
+	rest $6f
+	vol $9
+	rest $1a
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $04
+	cmdfd $fb
+	vol $7
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $0f
+	cmdfd $fc
+	vol $7
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $0f
+	cmdfd $fd
+	vol $7
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $1b
+	cmdfd $fd
+	vol $7
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $03
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $04
+	cmdfd $fb
+	vol $7
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $0f
+	cmdfd $fc
+	vol $7
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $0f
+	cmdfd $fe
+	vol $7
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $1b
+	cmdfd $fe
+	vol $7
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $03
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $04
+	cmdfd $fd
+	vol $7
+	note f5   $01
+	cmdfd $f9
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $04
+	cmdfd $fc
+	vol $7
+	note ds5  $01
+	cmdfd $f8
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $04
+	cmdfd $fd
+	vol $7
+	note f5   $01
+	cmdfd $f9
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $0f
+	cmdfd $fe
+	vol $7
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $04
+	cmdfd $fc
+	vol $7
+	note ds5  $01
+	cmdfd $f8
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $04
+	cmdfd $fd
+	vol $7
+	note f5   $01
+	cmdfd $f9
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $5
+	note g5   $01
+	cmdfd $04
+	vol $7
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $0f
+	cmdfd $fe
+	vol $7
+	note g5   $01
+	cmdfd $fc
+	vol $5
+	note g5   $01
+	cmdfd $f9
+	vol $4
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $5
+	note gs5  $01
+	cmdfd $04
+	vol $7
+	note gs5  $01
+	cmdfd $00
+	vol $9
+	note gs5  $01
+	cmdfd $00
+	vol $9
+	note gs5  $0f
+	cmdfd $fe
+	vol $7
+	note gs5  $01
+	cmdfd $fc
+	vol $5
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $5
+	note g5   $01
+	cmdfd $04
+	vol $7
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $0f
+	cmdfd $fe
+	vol $7
+	note g5   $01
+	cmdfd $fc
+	vol $5
+	note g5   $01
+	cmdfd $f9
+	vol $4
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $5
+	note g5   $01
+	cmdfd $04
+	vol $7
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $01
+	cmdfd $00
+	vol $9
+	note g5   $0f
+	cmdfd $fe
+	vol $7
+	note g5   $01
+	cmdfd $fc
+	vol $5
+	note g5   $01
+	cmdfd $f9
+	vol $4
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $9
+	rest $0f
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $04
+	cmdfd $fb
+	vol $7
+	note as4  $01
+	cmdfd $f5
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $0f
+	cmdfd $fc
+	vol $7
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $0f
+	cmdfd $fd
+	vol $7
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $0f
+	cmdfd $fd
+	vol $7
+	note ds5  $01
+	cmdfd $fa
+	vol $5
+	note ds5  $01
+	cmdfd $f7
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $0f
+	cmdfd $fc
+	vol $7
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $1f
+	vol $2
+	note as4  $01
+	cmdfd $17
+	vol $4
+	note as4  $01
+	cmdfd $10
+	vol $5
+	note as4  $01
+	cmdfd $08
+	vol $7
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $01
+	cmdfd $00
+	vol $9
+	note as4  $0f
+	cmdfd $fc
+	vol $7
+	note as4  $01
+	cmdfd $f8
+	vol $5
+	note as4  $01
+	cmdfd $f4
+	vol $4
+	note as4  $01
+	cmdfd $f0
+	vol $2
+	note as4  $01
+	cmdfd $00
+	vol $9
+	rest $02
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $1b
+	cmdfd $fe
+	vol $7
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $03
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $87
+	cmdfd $fe
+	vol $7
+	note f5   $01
+	cmdfd $fb
+	vol $5
+	note f5   $01
+	cmdfd $f8
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $26
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $5
+	note ds5  $01
+	cmdfd $06
+	vol $7
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	note ds5  $04
+	cmdfd $fc
+	vol $7
+	note ds5  $01
+	cmdfd $f8
+	vol $4
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $9
+	rest $01
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $5
+	note f5   $01
+	cmdfd $05
+	vol $7
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $01
+	cmdfd $00
+	vol $9
+	note f5   $04
+	cmdfd $fd
+	vol $7
+	note f5   $01
+	cmdfd $f9
+	vol $4
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $9
+	rest $01
+	vol $6
+	duty $02
+	vibrato $41
+	cmdfd $00
+	goto musBalladePalaisChannel1Depart
+	cmdff
+
+musBalladePalaisLit:
+	dec bc
+	ld a,(bc)
+	ld l,a
+	dec bc
+	ld a,(bc)
+	ld c,a
+	ld b,l
+	ret
 
 .ends
 
@@ -30945,6 +36025,7 @@ musBalladeDuoChannel0:
 	env $0 $00
 	duty $02
 	cmdfd $00
+musBalladeDuoChannel0Loop:
 	vol $2
 	duty $02
 	vibrato $00
@@ -31726,13 +36807,7 @@ musBalladeDuoChannel0:
 	note a4   $72
 	rest $06
 	note g5   $72
-	rest $06
-musBalladeDuoChannel0Loop:
-	vol $5
-	duty $02
-	vibrato $32
-	cmdfd $01
-	rest $f0
+	rest $f6
 	goto musBalladeDuoChannel0Loop
 	cmdff
 
@@ -31741,6 +36816,7 @@ musBalladeDuoChannel1:
 	env $0 $00
 	duty $02
 	cmdfd $00
+musBalladeDuoChannel1Loop:
 	vol $7
 	duty $00
 	vibrato $42
@@ -32464,19 +37540,14 @@ musBalladeDuoChannel1:
 	note a4   $72
 	rest $06
 	note g5   $72
-	rest $06
-musBalladeDuoChannel1Loop:
-	vol $5
-	duty $01
-	vibrato $32
-	cmdfd $00
-	rest $f0
+	rest $f6
 	goto musBalladeDuoChannel1Loop
 	cmdff
 
 musBalladeDuoChannel4:
 	vibrato $00
 	cmdfd $00
+musBalladeDuoChannel4Loop:
 	duty $08
 	vibrato $00
 	note b1   $90
@@ -32672,9 +37743,6 @@ musBalladeDuoChannel4:
 	rest $02
 	note g3   $72
 	rest $06
-musBalladeDuoChannel4Loop:
-	duty $08
-	vibrato $00
 	note g2   $12
 	rest $02
 	note d3   $12
@@ -32691,29 +37759,82 @@ musBalladeDuoChannel4Loop:
 	cmdff
 
 musBalladeDuoChannel6:
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $ff
-	rest $9b
 musBalladeDuoChannel6Loop:
-	rest $f0
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $8c
 	goto musBalladeDuoChannel6Loop
+	cmdff
+
+.ends
+
+m_section_superfree Ballade_musBalladeHarpe
+
+musBalladeHarpeStart:
+
+musBalladeHarpeChannel0:
+	vibrato $00
+	env $0 $00
+	duty $02
+	cmdfd $00
+musBalladeHarpeChannel0Loop:
+	rest $f0
+	goto musBalladeHarpeChannel0Loop
+	cmdff
+
+musBalladeHarpeChannel1:
+	vibrato $00
+	env $0 $00
+	duty $02
+	cmdfd $00
+musBalladeHarpeChannel1Loop:
+	rest $f0
+	goto musBalladeHarpeChannel1Loop
+	cmdff
+
+musBalladeHarpeChannel4:
+	vibrato $00
+	cmdfd $00
+musBalladeHarpeChannel4Loop:
+	duty $08
+	vibrato $00
+	note g2   $12
+	rest $02
+	note d3   $12
+	rest $02
+	note b3   $48
+	rest $08
+	note g2   $12
+	rest $02
+	note d3   $12
+	rest $02
+	note b3   $48
+	rest $08
+	goto musBalladeHarpeChannel4Loop
+	cmdff
+
+musBalladeHarpeChannel6:
+musBalladeHarpeChannel6Loop:
+	rest $f0
+	goto musBalladeHarpeChannel6Loop
 	cmdff
 
 .ends
@@ -35286,6 +40407,2149 @@ musBalladeCoronsChannel6Loop:
 
 .ends
 
+m_section_superfree Ballade_musBalladeMedley
+
+musBalladeMedley1Start:
+musBalladeMedley2Start:
+musBalladeMedley3Start:
+musBalladeMedley4Start:
+musBalladeMedley5Start:
+
+musBalladeMedley1Channel0:
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note c3   $13
+	rest $01
+	note g3   $13
+	rest $01
+	note e4   $4c
+	rest $04
+	note c3   $13
+	rest $01
+	note a3   $13
+	rest $01
+	note fs4  $4c
+	rest $04
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note c3   $13
+	rest $01
+	note g3   $13
+	rest $01
+	note e4   $4c
+	rest $04
+	note c3   $13
+	rest $01
+	note a3   $13
+	rest $01
+	note fs4  $4c
+	rest $04
+	note c3   $13
+	rest $01
+	note g3   $13
+	rest $01
+	note e4   $4c
+	rest $04
+	note c3   $13
+	rest $01
+	note a3   $13
+	rest $01
+	note fs4  $4c
+	rest $04
+	note b2   $13
+	rest $01
+	note d4   $13
+	rest $01
+	note g4   $4c
+	rest $04
+	note as2  $13
+	rest $01
+	note cs4  $13
+	rest $01
+	note g4   $4c
+	rest $04
+	note a2   $13
+	rest $01
+	note c4   $13
+	rest $01
+	note g4   $4c
+	rest $04
+	note d3   $13
+	rest $01
+	note c4   $13
+	rest $01
+	note fs4  $4c
+	rest $04
+musBalladeMedley2Channel0:
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note d3   $11
+	rest $01
+	note c4   $11
+	rest $01
+	note fs4  $44
+	rest $04
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note d3   $11
+	rest $01
+	note c4   $11
+	rest $01
+	note fs4  $44
+	rest $04
+	note a2   $11
+	rest $01
+	note c4   $11
+	rest $01
+	note g4   $44
+	rest $04
+	note as2  $11
+	rest $01
+	note cs4  $11
+	rest $01
+	note g4   $44
+	rest $04
+	note b2   $11
+	rest $01
+	note d4   $11
+	rest $01
+	note g4   $44
+	rest $04
+	note c3   $11
+	rest $01
+	note a3   $11
+	rest $01
+	note fs4  $44
+	rest $04
+	note c3   $11
+	rest $01
+	note g3   $11
+	rest $01
+	note e4   $44
+	rest $04
+	note c3   $11
+	rest $01
+	note a3   $11
+	rest $01
+	note fs4  $44
+	rest $04
+	note c3   $11
+	rest $01
+	note g3   $11
+	rest $01
+	note e4   $44
+	rest $04
+musBalladeMedley3Channel0:
+	vol $5
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	vol $4
+	duty $02
+	vibrato $00
+	note a3   $0a
+	rest $02
+	note cs4  $0a
+	rest $02
+	note e4   $0a
+	rest $02
+	note g4   $0a
+	rest $02
+	note a4   $0a
+	rest $02
+	note cs5  $0a
+	rest $02
+	note e5   $0a
+	rest $02
+	note cs5  $0a
+	rest $02
+	note e5   $0a
+	rest $02
+	note g5   $0a
+	rest $02
+	note a5   $0a
+	rest $02
+	note cs6  $0a
+	rest $02
+	vol $2
+	duty $00
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	rest $18
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note d4   $0e
+	rest $0a
+	note d4   $0e
+	rest $22
+	note cs4  $0e
+	rest $0a
+	note cs4  $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note e4   $0e
+	rest $0a
+	note e4   $0e
+	rest $22
+	note f4   $0e
+	rest $0a
+	note f4   $0e
+	rest $22
+	note a4   $0e
+	rest $0a
+	note a4   $0e
+	rest $0a
+musBalladeMedley4Channel0:
+	vol $3
+	duty $00
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $06
+	rest $16
+	vol $2
+	duty $00
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note fs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note cs5  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note cs5  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note d3   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note d4   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d3   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note d4   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note e3   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note b4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note e4   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e3   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note b4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note e4   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note fs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note cs5  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note cs5  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note d3   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note d4   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d3   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note d4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note a4   $03
+	rest $04
+	note fs4  $03
+	rest $04
+	note d4   $03
+	rest $04
+	note a3   $03
+	rest $04
+	note e3   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note b4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note e4   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e3   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note e4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note b4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note e4   $03
+	rest $04
+	note b3   $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs3  $03
+	rest $04
+	note gs3  $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note gs4  $03
+	rest $04
+	note f4   $03
+	rest $04
+	note cs4  $03
+	rest $04
+	note gs3  $03
+	rest $04
+musBalladeMedley5Channel0:
+	vol $2
+	duty $00
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note a4   $05
+	rest $19
+	note b4   $05
+	rest $19
+	note c5   $05
+	rest $19
+	note e5   $05
+	rest $19
+	note a4   $05
+	rest $19
+	note b4   $05
+	rest $19
+	note c5   $05
+	rest $19
+	note e5   $05
+	rest $19
+	vol $2
+	duty $00
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note g4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note e4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	note a4   $05
+	rest $05
+	vol $5
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	vol $5
+	duty $02
+	vibrato $00
+	note e5   $09
+	rest $0b
+	note e5   $09
+	rest $0b
+	note e5   $09
+	rest $0b
+	note c5   $36
+	rest $06
+musBalladeMedleySilence0:
+	rest $f0
+	goto musBalladeMedleySilence0
+	cmdff
+
+musBalladeMedley1Channel1:
+	vol $5
+	duty $02
+	vibrato $32
+	cmdfd $00
+	env $0 $00
+	rest $f0
+	vol $5
+	duty $02
+	vibrato $32
+	cmdfd $00
+	env $0 $00
+	note b4   $4c
+	rest $04
+	note d5   $26
+	rest $02
+	note a4   $4c
+	rest $04
+	note g4   $13
+	rest $01
+	note a4   $13
+	rest $01
+	note b4   $4c
+	rest $04
+	note d5   $26
+	rest $02
+	note a4   $72
+	rest $06
+	note b4   $4c
+	rest $04
+	note d5   $26
+	rest $02
+	note a5   $4c
+	rest $04
+	note g5   $26
+	rest $02
+	note d5   $4c
+	rest $04
+	note c5   $13
+	rest $01
+	note b4   $13
+	rest $01
+	note a4   $72
+	rest $06
+musBalladeMedley2Channel1:
+	vol $5
+	duty $02
+	vibrato $32
+	cmdfd $00
+	env $0 $00
+	rest $6c
+	vol $5
+	duty $02
+	vibrato $32
+	cmdfd $00
+	env $0 $00
+	note a4   $67
+	rest $05
+	note b4   $11
+	rest $01
+	note c5   $11
+	rest $01
+	note d5   $44
+	rest $04
+	note g5   $22
+	rest $02
+	note a5   $44
+	rest $04
+	note d5   $22
+	rest $02
+	note b4   $44
+	rest $04
+	note a4   $67
+	rest $05
+	note d5   $22
+	rest $02
+	note b4   $44
+	rest $04
+	note a4   $11
+	rest $01
+	note g4   $11
+	rest $01
+	note a4   $44
+	rest $04
+	note d5   $22
+	rest $02
+	note b4   $44
+	rest $04
+musBalladeMedley3Channel1:
+	vol $5
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	vol $5
+	duty $02
+	vibrato $42
+	rest $90
+	vol $5
+	duty $02
+	vibrato $42
+	cmdfd $00
+	env $0 $00
+	note d5   $0b
+	rest $01
+	note f5   $0b
+	rest $01
+	note d6   $2b
+	rest $05
+	note d5   $0b
+	rest $01
+	note f5   $0b
+	rest $01
+	note d6   $2b
+	rest $05
+	note e6   $20
+	rest $04
+	note f6   $0b
+	rest $01
+	note e6   $0b
+	rest $01
+	note f6   $0b
+	rest $01
+	note e6   $0b
+	rest $01
+	note c6   $0b
+	rest $01
+	note a5   $2b
+	rest $05
+	note a5   $16
+	rest $02
+	note d5   $16
+	rest $02
+	note f5   $0b
+	rest $01
+	note g5   $0b
+	rest $01
+	note a5   $41
+	rest $07
+	note a5   $16
+	rest $02
+	note d5   $16
+	rest $02
+	note f5   $0b
+	rest $01
+	note g5   $0b
+	rest $01
+	note e5   $41
+	rest $07
+	note d5   $0b
+	rest $01
+	note f5   $0b
+	rest $01
+	note d6   $2b
+	rest $05
+	note d5   $0b
+	rest $01
+	note f5   $0b
+	rest $01
+	note d6   $2b
+	rest $05
+	note e6   $20
+	rest $04
+	note f6   $0b
+	rest $01
+	note e6   $0b
+	rest $01
+	note f6   $0b
+	rest $01
+	note e6   $0b
+	rest $01
+	note c6   $0b
+	rest $01
+	note a5   $2b
+	rest $05
+	note a5   $16
+	rest $02
+	note d5   $16
+	rest $02
+	note f5   $0b
+	rest $01
+	note g5   $0b
+	rest $01
+	note a5   $2b
+	rest $05
+	note a5   $16
+	rest $02
+	note d5   $41
+	rest $4f
+musBalladeMedley4Channel1:
+	vol $2
+	duty $01
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note cs3  $02
+	rest $36
+	vol $2
+	duty $01
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	note fs3  $02
+	rest $13
+	note fs3  $02
+	rest $13
+	note cs4  $02
+	rest $0c
+	note fs3  $02
+	rest $13
+	note fs3  $02
+	rest $13
+	note cs4  $02
+	rest $0c
+	note d3   $02
+	rest $13
+	note d3   $02
+	rest $13
+	note a3   $02
+	rest $0c
+	note d3   $02
+	rest $13
+	note d3   $02
+	rest $13
+	note a3   $02
+	rest $0c
+	note e3   $02
+	rest $13
+	note e3   $02
+	rest $13
+	note b3   $02
+	rest $0c
+	note e3   $02
+	rest $13
+	note e3   $02
+	rest $13
+	note b3   $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note fs3  $02
+	rest $13
+	note fs3  $02
+	rest $13
+	note cs4  $02
+	rest $0c
+	note fs3  $02
+	rest $13
+	note fs3  $02
+	rest $13
+	note cs4  $02
+	rest $0c
+	note d3   $02
+	rest $13
+	note d3   $02
+	rest $13
+	note a3   $02
+	rest $0c
+	note d3   $02
+	rest $13
+	note d3   $02
+	rest $13
+	note a3   $02
+	rest $0c
+	note e3   $02
+	rest $13
+	note e3   $02
+	rest $13
+	note b3   $02
+	rest $0c
+	note e3   $02
+	rest $13
+	note e3   $02
+	rest $13
+	note b3   $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+	note cs3  $02
+	rest $13
+	note cs3  $02
+	rest $13
+	note gs3  $02
+	rest $0c
+musBalladeMedley5Channel1:
+	vol $6
+	duty $02
+	vibrato $22
+	cmdfd $00
+	env $0 $00
+	rest $d2
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	vol $6
+	duty $02
+	vibrato $22
+	cmdfd $00
+	env $0 $00
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note g5   $1b
+	rest $03
+	note fs5  $1b
+	rest $03
+	note d5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note e5   $09
+	rest $01
+	note f5   $1b
+	rest $03
+	note f5   $09
+	rest $01
+	note e5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note b4   $12
+	rest $02
+	note c5   $09
+	rest $01
+	note d5   $12
+	rest $02
+	note f5   $09
+	rest $01
+	note e5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note g5   $1b
+	rest $03
+	note fs5  $1b
+	rest $03
+	note d5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note e5   $09
+	rest $01
+	note f5   $1b
+	rest $03
+	note f5   $09
+	rest $01
+	note e5   $09
+	rest $01
+	note d5   $09
+	rest $01
+	note e5   $1b
+	rest $03
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note c5   $09
+	rest $01
+	note b4   $1b
+	rest $03
+	note gs4  $09
+	rest $01
+	note a4   $09
+	rest $01
+	note b4   $09
+	rest $01
+	note a4   $1b
+	rest $21
+	vol $5
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $00
+	vol $7
+	duty $02
+	vibrato $32
+	note a5   $09
+	rest $0b
+	note a5   $09
+	rest $0b
+	note a5   $09
+	rest $0b
+	note a5   $36
+	rest $06
+musBalladeMedleySilence1:
+	rest $f0
+	goto musBalladeMedleySilence1
+	cmdff
+
+musBalladeMedley1Channel4:
+	duty $08
+	vibrato $00
+	cmdfd $00
+	note c2   $72
+	rest $06
+	note c2   $72
+	rest $06
+	duty $08
+	vibrato $00
+	cmdfd $00
+	note c2   $72
+	rest $06
+	note c2   $72
+	rest $06
+	note c2   $72
+	rest $06
+	note c2   $72
+	rest $06
+	note b1   $72
+	rest $06
+	note as1  $72
+	rest $06
+	note a1   $72
+	rest $06
+	note d2   $72
+	rest $06
+musBalladeMedley2Channel4:
+	duty $08
+	vibrato $00
+	cmdfd $00
+	note d2   $67
+	rest $05
+	duty $08
+	vibrato $00
+	cmdfd $00
+	note d2   $67
+	rest $05
+	note a1   $67
+	rest $05
+	note as1  $67
+	rest $05
+	note b1   $67
+	rest $05
+	note c2   $67
+	rest $05
+	note c2   $67
+	rest $05
+	note c2   $67
+	rest $05
+	note c2   $67
+	rest $05
+musBalladeMedley3Channel4:
+	duty $08
+	vibrato $00
+	cmdfd $00
+	duty $0e
+	vibrato $00
+	note a1   $16
+	rest $0e
+	note a1   $16
+	rest $0e
+	note a1   $0e
+	rest $0a
+	note a1   $0e
+	rest $0a
+	note a1   $0e
+	rest $0a
+	duty $0e
+	vibrato $00
+	cmdfd $00
+	note d2   $24
+	rest $24
+	note d2   $24
+	rest $24
+	note c2   $24
+	rest $24
+	note a1   $24
+	rest $24
+	note as1  $24
+	rest $24
+	note a1   $24
+	rest $24
+	note g1   $24
+	rest $24
+	note a1   $24
+	rest $24
+	note d2   $24
+	rest $24
+	note d2   $24
+	rest $24
+	note c2   $24
+	rest $24
+	note a1   $24
+	rest $24
+	note as1  $24
+	rest $24
+	note a1   $24
+	rest $24
+	note d2   $24
+	rest $24
+	note d2   $24
+	rest $24
+musBalladeMedley4Channel4:
+	duty $2f
+	vibrato $32
+	cmdfd $00
+	rest $e0
+	duty $2f
+	vibrato $32
+	cmdfd $00
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $14
+	rest $01
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $2f
+	rest $02
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $14
+	rest $01
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $2f
+	rest $02
+	note b3   $07
+	note e4   $07
+	note fs4  $07
+	note gs4  $14
+	rest $01
+	note b3   $07
+	note e4   $07
+	note fs4  $07
+	note gs4  $2f
+	rest $02
+	note fs4  $07
+	note gs4  $07
+	note fs4  $07
+	note f4   $21
+	rest $02
+	note fs4  $07
+	note gs4  $07
+	note fs4  $07
+	note gs4  $07
+	note fs4  $0d
+	rest $01
+	note gs4  $07
+	note fs4  $07
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $14
+	rest $01
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $2f
+	rest $02
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $14
+	rest $01
+	note cs4  $07
+	note fs4  $07
+	note gs4  $07
+	note a4   $2f
+	rest $02
+	note b3   $07
+	note e4   $07
+	note fs4  $07
+	note gs4  $14
+	rest $01
+	note b3   $07
+	note e4   $07
+	note fs4  $07
+	note gs4  $2f
+	rest $02
+	note fs4  $07
+	note f4   $07
+	note cs4  $07
+	note d4   $07
+	note cs4  $07
+	note f4   $07
+	note gs4  $07
+	note d5   $07
+	note cs5  $07
+	note f5   $07
+	note gs5  $07
+	note d6   $07
+	note cs6  $07
+	note b5   $07
+	note a5   $07
+	note gs5  $07
+musBalladeMedley5Channel4:
+	duty $0e
+	vibrato $00
+	cmdfd $00
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	duty $0e
+	vibrato $00
+	cmdfd $00
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note d2   $12
+	rest $0c
+	note d2   $12
+	rest $0c
+	note f1   $12
+	rest $0c
+	note f1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note g1   $12
+	rest $0c
+	note g1   $12
+	rest $0c
+	note e1   $12
+	rest $0c
+	note e1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note d2   $12
+	rest $0c
+	note d2   $12
+	rest $0c
+	note f1   $12
+	rest $0c
+	note f1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note e1   $12
+	rest $0c
+	note e1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	note a1   $12
+	rest $0c
+	duty $08
+	vibrato $00
+	cmdfd $00
+	duty $0e
+	vibrato $00
+	note a1   $09
+	rest $0b
+	note a1   $09
+	rest $0b
+	note a1   $09
+	rest $0b
+	note a1   $36
+	rest $06
+musBalladeMedleySilence4:
+	rest $f0
+	goto musBalladeMedleySilence4
+	cmdff
+
+musBalladeMedley1Channel6:
+	vol $2
+	rest $f0
+	vol $2
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $c3
+musBalladeMedley2Channel6:
+	vol $2
+	rest $6c
+	vol $2
+	note $2e  $12
+	rest $c6
+	vol $2
+	note $2e  $12
+	rest $c6
+	vol $2
+	note $2e  $12
+	rest $c6
+	vol $2
+	note $2e  $12
+	rest $c6
+	vol $2
+	vol $2
+	vol $2
+	vol $2
+musBalladeMedley3Channel6:
+	vol $2
+	vol $1
+	note $2e  $18
+	note $2e  $18
+	note $2e  $18
+	vol $2
+	note $2e  $0c
+	note $2e  $0c
+	note $2e  $0c
+	vol $3
+	note $2e  $0c
+	note $2e  $0c
+	note $2e  $0c
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+	vol $1
+	note $2a  $18
+	rest $30
+musBalladeMedley4Channel6:
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $3
+	note $2e  $0e
+	note $2e  $0e
+	note $2e  $07
+	note $2e  $07
+	note $2e  $0e
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+	note $2a  $07
+	vol $2
+	note $2e  $07
+	vol $1
+	note $2a  $07
+musBalladeMedley5Channel6:
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+	vol $3
+	note $2e  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	vol $2
+	vol $4
+	note $2e  $14
+	note $2e  $14
+	note $2e  $14
+	note $2e  $0a
+	vol $2
+	note $2a  $0a
+	note $2a  $0a
+	vol $1
+	note $2a  $0a
+	note $2a  $0a
+	note $2a  $0a
+musBalladeMedleySilence6:
+	rest $f0
+	goto musBalladeMedleySilence6
+	cmdff
+
+.ends
+
 m_section_superfree Ballade_sndGull
 
 sndBalladeGullStart:
@@ -35388,6 +42652,842 @@ sndBalladeGullChannel2:
 	.db $07 $9d $01
 	vol $0
 	.db $00 $00 $01
+	cmdff
+
+.ends
+
+m_section_superfree Ballade_sndWaka
+
+sndBalladeWakaStart:
+
+sndBalladeWakaChannel2:
+	cmdf0 $40 ; carré 25 %, fréquences brutes
+	vol $5
+	.db $05 $90 $01
+	.db $05 $f8 $01
+	.db $06 $40 $01
+	.db $06 $78 $01
+	.db $06 $a4 $01
+	vol $0
+	.db $00 $00 $01
+	cmdff
+
+sndBalladeWaka2Start:
+
+sndBalladeWaka2Channel2:
+	cmdf0 $40 ; carré 25 %, fréquences brutes
+	vol $5
+	.db $06 $a4 $01
+	.db $06 $78 $01
+	.db $06 $40 $01
+	.db $05 $f8 $01
+	.db $05 $90 $01
+	vol $0
+	.db $00 $00 $01
+	cmdff
+
+.ends
+
+m_section_superfree Ballade_sndChante
+
+sndBalladeChanteStart:
+
+sndBalladeChanteChannel3:
+	rest $05
+	vol $a
+	duty $00
+	vibrato $00
+	cmdfd $00
+	cmdfd $14
+	vol $2
+	note f5   $01
+	cmdfd $0f
+	vol $4
+	note f5   $01
+	cmdfd $0a
+	vol $6
+	note f5   $01
+	cmdfd $05
+	vol $8
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $01
+	cmdfd $00
+	vol $a
+	note f5   $04
+	cmdfd $fd
+	vol $8
+	note f5   $01
+	cmdfd $f9
+	vol $5
+	note f5   $01
+	cmdfd $f6
+	vol $2
+	note f5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $12
+	vol $2
+	note g5   $01
+	cmdfd $0e
+	vol $4
+	note g5   $01
+	cmdfd $09
+	vol $6
+	note g5   $01
+	cmdfd $04
+	vol $8
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $01
+	cmdfd $00
+	vol $a
+	note g5   $04
+	cmdfd $fd
+	vol $8
+	note g5   $01
+	cmdfd $fa
+	vol $5
+	note g5   $01
+	cmdfd $f7
+	vol $2
+	note g5   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $41
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $04
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $04
+	cmdfd $fc
+	vol $8
+	note ds5  $01
+	cmdfd $f8
+	vol $5
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $17
+	vol $2
+	note ds5  $01
+	cmdfd $11
+	vol $4
+	note ds5  $01
+	cmdfd $0c
+	vol $6
+	note ds5  $01
+	cmdfd $06
+	vol $8
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	note ds5  $04
+	cmdfd $fc
+	vol $8
+	note ds5  $01
+	cmdfd $f8
+	vol $5
+	note ds5  $01
+	cmdfd $f4
+	vol $2
+	note ds5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $4d
+	cmdfd $fe
+	vol $8
+	note as5  $01
+	cmdfd $fc
+	vol $6
+	note as5  $01
+	cmdfd $fa
+	vol $4
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $05
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	cmdff
+
+sndBalladeChante2Start:
+
+sndBalladeChante2Channel3:
+	rest $05
+	vol $a
+	duty $00
+	vibrato $00
+	cmdfd $00
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $10
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $10
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0d
+	vol $2
+	note cs6  $01
+	cmdfd $0a
+	vol $4
+	note cs6  $01
+	cmdfd $06
+	vol $6
+	note cs6  $01
+	cmdfd $03
+	vol $8
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $10
+	cmdfd $fe
+	vol $8
+	note cs6  $01
+	cmdfd $fc
+	vol $6
+	note cs6  $01
+	cmdfd $fb
+	vol $4
+	note cs6  $01
+	cmdfd $f9
+	vol $2
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $04
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fb
+	vol $5
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $04
+	cmdfd $fd
+	vol $8
+	note gs5  $01
+	cmdfd $fa
+	vol $5
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $04
+	cmdfd $fd
+	vol $8
+	note as5  $01
+	cmdfd $fb
+	vol $5
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $28
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $10
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $f8
+	vol $5
+	note as5  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $f9
+	vol $5
+	note c6   $01
+	cmdfd $00
+	vol $a
+	cmdfd $0d
+	vol $2
+	note cs6  $01
+	cmdfd $0a
+	vol $4
+	note cs6  $01
+	cmdfd $06
+	vol $6
+	note cs6  $01
+	cmdfd $03
+	vol $8
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	note cs6  $01
+	cmdfd $00
+	vol $a
+	cmdfd $0b
+	vol $2
+	note ds6  $01
+	cmdfd $08
+	vol $4
+	note ds6  $01
+	cmdfd $06
+	vol $6
+	note ds6  $01
+	cmdfd $03
+	vol $8
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	note ds6  $1c
+	cmdfd $fe
+	vol $8
+	note ds6  $01
+	cmdfd $fd
+	vol $6
+	note ds6  $01
+	cmdfd $fc
+	vol $4
+	note ds6  $01
+	cmdfd $fa
+	vol $2
+	note ds6  $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $0e
+	vol $2
+	note c6   $01
+	cmdfd $0a
+	vol $4
+	note c6   $01
+	cmdfd $07
+	vol $6
+	note c6   $01
+	cmdfd $04
+	vol $8
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $01
+	cmdfd $00
+	vol $a
+	note c6   $1c
+	cmdfd $fe
+	vol $8
+	note c6   $01
+	cmdfd $fc
+	vol $6
+	note c6   $01
+	cmdfd $fb
+	vol $4
+	note c6   $01
+	cmdfd $f9
+	vol $2
+	note c6   $01
+	cmdfd $00
+	vol $a
+	rest $02
+	cmdfd $0f
+	vol $2
+	note as5  $01
+	cmdfd $0b
+	vol $4
+	note as5  $01
+	cmdfd $08
+	vol $6
+	note as5  $01
+	cmdfd $04
+	vol $8
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $01
+	cmdfd $00
+	vol $a
+	note as5  $41
+	cmdfd $fe
+	vol $8
+	note as5  $01
+	cmdfd $fc
+	vol $6
+	note as5  $01
+	cmdfd $fa
+	vol $4
+	note as5  $01
+	cmdfd $f8
+	vol $2
+	note as5  $01
+	cmdfd $00
+	vol $a
+	rest $04
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	rest $01
+	cmdfd $11
+	vol $2
+	note gs5  $01
+	cmdfd $0d
+	vol $4
+	note gs5  $01
+	cmdfd $08
+	vol $6
+	note gs5  $01
+	cmdfd $04
+	vol $8
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $01
+	cmdfd $00
+	vol $a
+	note gs5  $10
+	cmdfd $fe
+	vol $8
+	note gs5  $01
+	cmdfd $fc
+	vol $6
+	note gs5  $01
+	cmdfd $f9
+	vol $4
+	note gs5  $01
+	cmdfd $f7
+	vol $2
+	note gs5  $01
+	cmdfd $00
+	vol $a
 	cmdff
 
 .ends

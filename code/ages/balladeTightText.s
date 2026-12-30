@@ -346,4 +346,134 @@ tightClearBuffer:
 	jr nz,-
 	ret
 
+; --------------------------------------------------------------------------------------------------
+; Une ligne de tout l'écran (le générique et la progression, code/ages/cutscenes/generique.s) : 160 x 16 pixels
+; dans w7TightLine, une colonne de 8 pixels après l'autre, deux tuiles chacune (la banque 7 de la WRAM est ouverte).
+; On efface (tightLineClear), on écrit un ou plusieurs textes, on finit (tightLineFinish). Un texte : ses lettres,
+; puis 0, dans la page de w7TightLineText.
+
+;;
+tightLineClear:
+	ld hl,w7TightLine
+	ld a,$ff
+	ld b,640/16
+-
+	.rept 16
+		ldi (hl),a
+	.endr
+	dec b
+	jr nz,-
+	ret
+
+;;
+; Écrit un texte ; son encre est à 0 dans le premier plan, jusqu'à tightLineFinish
+; @param	b	Où, en pixels
+; @param	c	Le texte (l'octet bas de son adresse)
+; @param[out]	b	Où il finit
+; @param[out]	c	Ce qui suit son 0
+tightLineWrite:
+	ld h,>w7TightLineText
+	ld l,c
+	ldi a,(hl)
+	ld c,l
+	or a
+	ret z
+	push bc
+	ld e,a
+	ld hl,tightWidths
+	rst_addAToHl
+	ld a,(hl)
+	ldh (<hFF8C),a
+
+	; de = la lettre
+	ld a,e
+	swap a
+	ld d,a
+	and $f0
+	ld e,a
+	ld a,d
+	and $0f
+	add >tightFont
+	ld d,a
+
+	; h = la table de cette position dans la colonne
+	ld a,b
+	and $07
+	ldh (<hFF8D),a
+	add a
+	add >tightShifts
+	ld h,a
+
+	; bc = la colonne
+	ld a,b
+	and $f8
+	ld b,$00
+	add a
+	rl b
+	add a
+	rl b
+	ld c,a
+	ld a,b
+	add >w7TightLine
+	ld b,a
+	call tightDrawLetter@drawBitplane
+
+	; Ce qui dépasse, dans la colonne suivante
+	ldh a,(<hFF8D)
+	ld l,a
+	ldh a,(<hFF8C)
+	add l
+	cp $09
+	jr c,@next
+	inc h
+	ld a,c
+	add $20
+	ld c,a
+	jr nc,+
+	inc b
++
+	call tightDrawLetter@drawBitplane
+@next:
+	pop bc
+	ldh a,(<hFF8C)
+	add b
+	ld b,a
+	jr tightLineWrite
+
+;;
+; @param	c	Un texte (l'octet bas de son adresse)
+; @param[out]	b	Sa largeur, en pixels (avec le blanc après la dernière lettre)
+tightLineWidth:
+	ld h,>w7TightLineText
+	ld l,c
+	ld b,$00
+-
+	ldi a,(hl)
+	or a
+	ret z
+	push hl
+	ld hl,tightWidths
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	add b
+	ld b,a
+	jr -
+
+;;
+; La ligne est écrite : l'encre dans les deux plans (la couleur 3 ; le fond : la 0)
+tightLineFinish:
+	ld hl,w7TightLine
+	ld b,640/32
+-
+	.rept 16
+		ld a,(hl)
+		cpl
+		ldi (hl),a
+		ldi (hl),a
+	.endr
+	dec b
+	jr nz,-
+	ret
+
 .ends

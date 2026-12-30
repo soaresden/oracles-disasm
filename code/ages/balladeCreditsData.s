@@ -1,111 +1,27 @@
 ; Généré par tools/make_credits.py depuis story/generique.txt (ne pas modifier à la main) :
 ; le générique qui défile (code/ages/cutscenes/generique.s).
-.define CREDITS_TILES 103
 .define CREDITS_PICTURE_FRAME 4590 ; le fondu vers la dernière image
-.define CREDITS_SCROLL_END_FR 1936 ; la dernière ligne au milieu de l'écran (en pixels)
-.define CREDITS_STEP_FR $70 ; la vitesse, en 1/256 de pixel par image
-.define CREDITS_SCROLL_END_EN 1936 ; la dernière ligne au milieu de l'écran (en pixels)
-.define CREDITS_STEP_EN $70 ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_BLANK $fe ; une ligne vide
+.define CREDITS_END $ff ; la fin du texte
+.define CREDITS_LINE_SIZE 48 ; les octets d'une ligne, au plus
+.define CREDITS_SCROLL_END_FR 2000 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_FR $73 ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_EN 2000 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_EN $73 ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_PT 2000 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_PT $73 ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_DE 2000 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_DE $73 ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_ES 2000 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_ES $73 ; la vitesse, en 1/256 de pixel par image
 .define CREDITS_SCROLL_END_FR2 1568 ; la dernière ligne au milieu de l'écran (en pixels)
 .define CREDITS_STEP_FR2 $5a ; la vitesse, en 1/256 de pixel par image
 .define CREDITS_SCROLL_END_EN2 1568 ; la dernière ligne au milieu de l'écran (en pixels)
 .define CREDITS_STEP_EN2 $5a ; la vitesse, en 1/256 de pixel par image
-.define PROGRESS_FIRST_ROW 3 ; la progression : la 1re ligne (couplets), puis une toutes les 2 rangées
-.define PROGRESS_TOTAL_ROW 16 ; le total
-.define PROGRESS_SLASH_COL 16 ; le « / » (le nombre avant, son maximum après)
-
-; La progression : les chiffres 0-9 (la tuile du haut, celle du bas)
-progressDigits:
-	.db $89 $8f $dc $dd $89 $de $89 $df $e0 $e1 $85 $b3 $89 $e2 $e3 $e4 $89 $e5 $89 $e6
-
-; La progression (fr) : 18 rangées de 20 tuiles, puis la palette de chaque rangée
-progressMapFr:
-	.db $80 $80 $80 $80 $8d $8d $89 $89 $8d $85 $89 $89 $b9 $89 $8b $80 $80 $80 $80 $80
-	.db $80 $80 $80 $80 $a8 $b2 $8f $8a $b2 $86 $a1 $a1 $ba $8f $8c $80 $80 $80 $80 $80
-	.db $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $89 $80 $80 $80 $96 $80 $96 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $a7 $98 $95 $a9 $82 $9c $9a $97 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $89 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $a7 $d9 $95 $a3 $97 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $89 $80 $80 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $bb $95 $a2 $a3 $9a $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $89 $aa $80 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $8f $bf $d1 $9c $9a $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $93 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $94 $9d $9d $9c $a2 $95 $bd $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $89 $80 $99 $99 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $a7 $98 $9a $9a $a3 $9c $97 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $81 $80 $96 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $da $80 $80
-	.db $80 $80 $82 $98 $9a $a2 $82 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $db $80 $80
-progressPalettesFr:
-	.db 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1
-
-; La progression (en) : 18 rangées de 20 tuiles, puis la palette de chaque rangée
-progressMapEn:
-	.db $80 $80 $80 $80 $80 $80 $8d $8d $89 $89 $8d $85 $89 $89 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $80 $80 $80 $80 $a8 $b2 $8f $8a $b2 $86 $a1 $a1 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $c5 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $c6 $9c $a3 $97 $9c $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $83 $80 $80 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $84 $9c $a2 $a3 $9a $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $8d $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $a8 $9b $9c $b0 $9c $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $b9 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $ba $9a $9c $a6 $97 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $8d $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $b2 $9b $9d $a5 $97 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $89 $aa $80 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $d7 $80 $80 $80
-	.db $80 $80 $a7 $b1 $9c $97 $9a $97 $80 $80 $80 $80 $80 $80 $80 $80 $d8 $80 $80 $80
-	.db $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80
-	.db $80 $80 $81 $80 $96 $80 $96 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $da $80 $80
-	.db $80 $80 $82 $98 $9a $a2 $82 $80 $80 $80 $80 $80 $80 $80 $80 $80 $80 $db $80 $80
-progressPalettesEn:
-	.db 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1
-
-; La palette de chaque rangée (fr)
-creditsPalettesFr:
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0
-	.db 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-
-; La palette de chaque rangée (en)
-creditsPalettesEn:
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0
-	.db 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-
-; La palette de chaque rangée (fr2)
-creditsPalettesFr2:
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 1 1
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0
-
-; La palette de chaque rangée (en2)
-creditsPalettesEn2:
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 1 1 1 1
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-	.db 0 0 0 0 0 0
+.define CREDITS_SCROLL_END_PT2 1568 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_PT2 $5a ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_DE2 1568 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_DE2 $5a ; la vitesse, en 1/256 de pixel par image
+.define CREDITS_SCROLL_END_ES2 1568 ; la dernière ligne au milieu de l'écran (en pixels)
+.define CREDITS_STEP_ES2 $5a ; la vitesse, en 1/256 de pixel par image
+.define PROGRESS_SLASH_X 114 ; la progression : le « / », en pixels

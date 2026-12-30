@@ -42,6 +42,15 @@ interactionCode84:
 @initSubid09:
 	inc e
 	ld a,(de)
+	cp $02
+	jr c,+
+	; BALLADE: var03 = 2 à 7 : la lumière de la Master Sword (code/ages/balladeBubulle.s) : var03 est sa palette, et
+	; elle vit moins longtemps (subid 0 : animée deux fois plus vite ; subid $0a : counter1 images)
+	ld h,d
+	ld l,Interaction.oamFlagsBackup
+	ldi (hl),a
+	ld (hl),a
++
 	or a
 	jp nz,objectSetVisible81
 
@@ -100,6 +109,8 @@ interactionCode84:
 @runSubid00:
 @runSubid01:
 @runSubid09:
+	call @checkSwordLight
+	call nc,interactionAnimate
 	ld e,Interaction.animParameter
 	ld a,(de)
 	cp $ff
@@ -158,11 +169,25 @@ interactionCode84:
 
 
 @runSubid0a:
+	call @checkSwordLight
+	jr c,+
+	call interactionDecCounter1
+	jp z,interactionDelete
++
 	call objectApplySpeed
 	call objectCheckWithinScreenBoundary
 	jp c,interactionAnimate
 	jp interactionDelete
 
+
+;;
+; BALLADE
+; @param[out]	cflag	nc : une étincelle de la Master Sword
+@checkSwordLight:
+	ld e,Interaction.var03
+	ld a,(de)
+	cp $02
+	ret
 
 @runSubid0c:
 	ld a,Object.id

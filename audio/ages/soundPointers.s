@@ -6,7 +6,7 @@ soundPointers:
 	/* 0x02 */ m_soundPointer musMinigame
 	/* 0x03 */ m_soundPointer musOverworld
 	/* 0x04 */ m_soundPointer musOverworldPast
-	/* 0x05 */ m_soundPointer musCrescent
+	/* 0x05 */ m_soundPointer musBalladeMedley1 ; BALLADE: le mégamedley du Terrier, sa chanson 1
 	/* 0x06 */ m_soundPointer musEssence
 	/* 0x07 */ m_soundPointer musAmbiPalace
 	/* 0x08 */ m_soundPointer musBalladePicross ; BALLADE: la berceuse de Zelda, toute douce, son picross (au lieu de Nayru)
@@ -36,7 +36,7 @@ soundPointers:
 	/* 0x20 */ m_soundPointer musTriumphant
 	/* 0x21 */ m_soundPointer musDisaster
 	/* 0x22 */ m_soundPointer musUnderwater
-	/* 0x23 */ m_soundPointer musPirates
+	/* 0x23 */ m_soundPointer musBalladeMedley2 ; BALLADE: le mégamedley du Terrier, sa chanson 2
 	/* 0x24 */ m_soundPointer musBalladeFete ; BALLADE: la fête, dans la salle secrète (au lieu de Symétrie, présent)
 	/* 0x25 */ m_soundPointer musBalladeLagune ; BALLADE: la Lagune des Serments (au lieu de Symétrie, passé)
 	/* 0x26 */ m_soundPointer musBalladeBraise ; BALLADE: Mont-Braise (au lieu de la maison des Tokays)
@@ -49,8 +49,8 @@ soundPointers:
 	/* 0x2d */ m_soundPointer musBalladeMiniboss ; BALLADE: (au lieu de musMiniboss)
 	/* 0x2e */ m_soundPointer musBalladeTheme ; BALLADE: le thème du jeu contre les boss (au lieu de musBoss)
 	/* 0x2f */ m_soundPointer musLadxSideview
-	/* 0x30 */ m_soundPointer musFairyForest
-	/* 0x31 */ m_soundPointer musCrazyDance
+	/* 0x30 */ m_soundPointer musBalladeMedley3 ; BALLADE: le mégamedley du Terrier, sa chanson 3
+	/* 0x31 */ m_soundPointer musBalladeMedley4 ; BALLADE: le mégamedley du Terrier, sa chanson 4
 	/* 0x32 */ m_soundPointer musFinalBoss
 	/* 0x33 */ m_soundPointer musBalladeLorule ; BALLADE: Lorule Castle, la 5e manche du boss en rythme du Terrier (au lieu de Twinrova, qu'on ne combat plus)
 	/* 0x34 */ m_soundPointer musGanon
@@ -71,7 +71,7 @@ soundPointers:
 	/* 0x43 */ m_soundPointer musBalladeAuberge ; BALLADE: l'auberge
 	/* 0x44 */ m_soundPointer musBalladeTheme ; BALLADE: le thème du jeu
 	/* 0x45 */ m_soundPointer musBalladeBoss ; BALLADE: le Veilleur Creux (pour un autre boss)
-	/* 0x46 */ m_soundPointer musBlackTowerEntrance
+	/* 0x46 */ m_soundPointer musBalladePalaisRefrain ; BALLADE: le Palais Givré, à partir du refrain
 	/* 0x47 */ m_soundPointer musBalladeRythme ; BALLADE: le boss de fin en rythme (prototype)
 	/* 0x48 */ m_soundPointer musBalladeRythmeFin ; BALLADE: sa fin, Marine chante
 	/* 0x49 */ m_soundPointer musBalladeRythme2 ; BALLADE: boss en rythme, niveau 2
@@ -136,7 +136,7 @@ soundPointers:
 	/* 0x83 */ m_soundPointer sndMagicPowder
 	/* 0x84 */ m_soundPointer sndMenuMove
 	/* 0x85 */ m_soundPointer sndScentSeed
-	/* 0x86 */ m_soundPointer snd86
+	/* 0x86 */ m_soundPointer musMapleTheme ; BALLADE: le thème de Maple
 	/* 0x87 */ m_soundPointer sndSplash
 	/* 0x88 */ m_soundPointer sndLinkSwim
 	/* 0x89 */ m_soundPointer sndText2
@@ -148,9 +148,9 @@ soundPointers:
 	/* 0x8f */ m_soundPointer sndEnemyJump
 	/* 0x90 */ m_soundPointer sndGaleSeed
 	/* 0x91 */ m_soundPointer sndFairyCutscene
-	/* 0x92 */ m_soundPointer snd92
-	/* 0x93 */ m_soundPointer snd93
-	/* 0x94 */ m_soundPointer snd94
+	/* 0x92 */ m_soundPointer sndBalladeWaka ; BALLADE: PAC-LINK, un rubis avalé
+	/* 0x93 */ m_soundPointer sndBalladeWaka2
+	/* 0x94 */ m_soundPointer sndBalladeChante ; BALLADE: Marine chante dans le Palais Givré
 	/* 0x95 */ m_soundPointer sndWarpStart
 	/* 0x96 */ m_soundPointer sndGhost
 	/* 0x97 */ m_soundPointer sndBalladeBravo ; BALLADE: les bravos de la salle secrète
@@ -185,13 +185,13 @@ soundPointers:
 	/* 0xb4 */ m_soundPointer sndFadeout
 	/* 0xb5 */ m_soundPointer sndTingle
 	/* 0xb6 */ m_soundPointer sndTokay
-	/* 0xb7 */ m_soundPointer sndb7
+	/* 0xb7 */ m_soundPointer musBalladeMedley5 ; BALLADE: le mégamedley du Terrier, sa chanson 5
 	/* 0xb8 */ m_soundPointer sndRumble2
 	/* 0xb9 */ m_soundPointer sndEndless
 	/* 0xba */ m_soundPointer sndBeam1
 	/* 0xbb */ m_soundPointer sndBeam2
 	/* 0xbc */ m_soundPointer sndBigExplosion2
-	/* 0xbd */ m_soundPointer sndbd
+	/* 0xbd */ m_soundPointer musBalladeHarpe ; BALLADE: la harpe seule, après le duo (au lieu de SND_bd, vide)
 	/* 0xbe */ m_soundPointer sndVeranProjectile
 	/* 0xbf */ m_soundPointer sndBlueStalfosCharge
 	/* 0xc0 */ m_soundPointer sndTransform
@@ -209,13 +209,13 @@ soundPointers:
 	/* 0xcc */ m_soundPointer sndWhistle
 	/* 0xcd */ m_soundPointer sndGoronDanceB
 	/* 0xce */ m_soundPointer sndMakuTreePast
-	/* 0xcf */ m_soundPointer sndcf
+	/* 0xcf */ m_soundPointer sndBalladeChante2 ; BALLADE: la suite de sa chanson
 	/* 0xd0 */ m_soundPointer sndPirateBell
 	/* 0xd1 */ m_soundPointer sndTimewarpInitiated
 	/* 0xd2 */ m_soundPointer sndLightning
 	/* 0xd3 */ m_soundPointer sndWind
 	/* 0xd4 */ m_soundPointer sndTimewarpCompleted
-	/* 0xd5 */ m_soundPointer sndd5
+	/* 0xd5 */ m_soundPointer musBalladePalaisMouette ; BALLADE: le Palais Givré à partir du refrain, chanté par la mouette
 	/* 0xd6 */ m_soundPointer sndBalladeGull ; BALLADE: cri de mouette
 	/* 0xd7 */ m_soundPointer sndd7
 	/* 0xd8 */ m_soundPointer sndd8

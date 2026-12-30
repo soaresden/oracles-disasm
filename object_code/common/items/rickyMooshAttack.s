@@ -2,6 +2,13 @@
 ; ITEM_28 (ricky/moosh attack?)
 ;
 itemCode28:
+.ifdef ROM_AGES
+	; BALLADE: le coup d'épée de Marine (code/ages/balladeEpee.s) : il reste où il est, avec la force de l'épée de Link
+	ld e,Item.subid
+	ld a,(de)
+	or a
+	jr nz,@marine
+.endif
 	ld e,Item.state
 	ld a,(de)
 	or a
@@ -19,6 +26,31 @@ itemCode28:
 	call itemDecCounter1
 	ret nz
 	jp itemDelete
+
+.ifdef ROM_AGES
+@marine:
+	ld e,Item.state
+	ld a,(de)
+	or a
+	jr z,+
+	call itemDecCounter1
+	ret nz
+	jp itemDelete
++
+	call itemIncState
+	ld l,Item.counter1
+	ld (hl),$0b
+	call itemLoadAttributesAndGraphics
+	ld a,(wSwordLevel)
+	ld hl,@marineDamage-1
+	rst_addAToHl
+	ld a,(hl)
+	ld e,Item.damage
+	ld (de),a
+	ret
+@marineDamage:
+	.db $fe $fd $fb
+.endif
 
 @calculatePosition:
 	ld a,(w1Companion.id)

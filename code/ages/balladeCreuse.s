@@ -15,9 +15,9 @@
 ;
 ; Le forain (INTERAC_BALLADE_NPC $08) propose ses trois jeux (TX_5a43 : Creuse, Mamono, Lynels,
 ; Non) ; ce contrôleur voit ce texte se fermer et lit le choix (wSelectedTextOption), propose le
-; niveau (TX_5a4b), fait payer et prépare le champ. Le Mamono se joue dans l'arène du forain (5:ea,
-; code/ages/balladeMamono.s) et le Labyrinthe des Lynels en 5:e9 (code/ages/balladePac.s) : ce
-; contrôleur y envoie Link. Pendant la partie, la Lanterne ne marche pas
+; niveau ou le tuto (TX_5a4b), fait payer et prépare le champ. Le Mamono se joue dans l'arène du forain (5:ea,
+; code/ages/balladeMamono.s) : ce contrôleur y envoie Link ; le grand huit des Lynels, en plein écran
+; (code/ages/balladeChariot.s). Pendant la partie, la Lanterne ne marche pas
 ; (wInstrumentsDisabledCounter).
 ; ==================================================================================================
 
@@ -30,11 +30,12 @@
 .define CREUSE_FIRST_COL	1
 
 ; wBalladeCreuseState : 0 rien, 1 en jeu
-; Interaction.var30 : 1 pendant que le texte du forain (TX_5a43) est affiché
+; Interaction.var30 : ce qu'on attend : 1 le choix du jeu (TX_5a43), 2 du niveau, 3 le grand huit (TX_5a4c), 4 la fin du
+; tuto, 5 la fin du grand huit, 6 le 2e circuit va partir, 7 l'Anneau de Force
 
 ;;
 ; Pendant les jeux du forain : rien que la Pelle (sur A ; le Creuse-Rubis, le Mamono : A
-; creuse) ou rien que l'épée (sur B, à son niveau ; les Lynels). Les objets d'avant sont gardés
+; creuse). Les objets d'avant sont gardés
 ; (wBalladeLoadoutA/B) et reviennent la partie finie, ou en changeant de salle (objectLoading.s) ;
 ; pas d'inventaire pendant ce temps (bank2.s) et la Pelle ne sert pas (parentItemUsage.s). Appelés
 ; à chaque image du jeu ; d est gardé.
@@ -42,15 +43,23 @@ setShovelLoadout:
 	ld b,$01
 	jr setLoadout
 
+; Le tuto du contre parfait (balladeLecon.s) : l'épée sur A, rien sur B
+setSwordLoadout:
+	ld b,$02
+	jr setLoadout
+
 ; Le volley de l'île de Marine (balladeFin.volley) : la plume sur A, rien sur B
 setFeatherLoadout:
 	ld b,$03
 	jr setLoadout
 
-setSwordLoadout:
-	ld b,$02
+; Le casse-pierres des Gorons (balladeBriques.game) : rien
+setNothingLoadout:
+	ld b,$04
+	jr setLoadout
+
 ;;
-; b : 1 la Pelle, 2 l'épée, 3 la plume
+; b : 1 la Pelle, 2 l'épée, 3 la plume, 4 rien
 setLoadout:
 	; On ne quitte pas la partie (on pouvait s'en aller avec la Pelle)
 	ld a,$01
@@ -68,35 +77,20 @@ setLoadout:
 	ld (wBalladeLoadoutB),a
 +
 	ld (hl),b
-	dec b
-	jr nz,@sword
-	ld a,ITEM_SHOVEL
+	ld a,b
+	ld hl,@items-1
+	rst_addAToHl
+	ld a,(hl)
 	ld (wInventoryA),a
 	xor a
 	ld (wInventoryB),a
-	jr @refresh
-@sword:
-	dec b
-	jr z,+
-	ld a,ITEM_FEATHER
-	ld (wInventoryA),a
-	xor a
-	ld (wInventoryB),a
-	jr @refresh
-+
-	xor a
-	ld (wInventoryA),a
-	ld a,TREASURE_SWORD
-	call checkTreasureObtained
-	ld a,ITEM_SWORD
-	jr c,+
-	xor a
-+
-	ld (wInventoryB),a
-@refresh:
 	ld a,$ff
 	ld (wStatusBarNeedsRefresh),a
 	ret
+
+; Ce que Link a sur A
+@items:
+	.db ITEM_SHOVEL ITEM_SWORD ITEM_FEATHER $00
 
 ;;
 ; Les objets d'avant reviennent (s'il y a lieu)
@@ -146,30 +140,44 @@ main:
 	ld e,Interaction.var30
 	ld a,(de)
 	or a
-	jr nz,@playing
+	jp nz,@playing
 	ld a,(wTextIndexH)
 	cp >(TX_5a43 + $400)
-	jr nz,@playing
+	jp nz,@playing
 	ld a,(wTextIndexL)
 	cp <TX_5a43
-	jr nz,@playing
+	jp nz,@playing
 	ld a,$01
 	ld (de),a
-	jr @playing
+	jp @playing
 @textClosed:
 	ld e,Interaction.var30
 	ld a,(de)
 	or a
-	jr z,@playing
+	jp z,@playing
 	ld b,a
 	xor a
 	ld (de),a
 	dec b
-	jr z,@gameChosen
+	jp z,@gameChosen
 	dec b
 	jp z,@offer		; le niveau vient d'être choisi
-	; Le Labyrinthe des Lynels (TX_5a4c) : « J'y vais » -> la salle 5:e9 (code/ages/balladePac.s) ; 10
-	; rubis, comme le niveau facile des deux autres jeux
+	dec b
+	jr z,@chariotChosen
+	dec b
+	jr z,@afterTuto
+	dec b
+	jr z,@afterChariot
+	ld a,$01
+	dec b
+	jr z,@openChariot
+	; Le grand circuit gagné, la première fois : l'Anneau de Force
+	ld a,POWER_RING_L1
+	ld bc,TREASURE_OBJECT_RING_29
+	jp balladeRingReward
+
+; Le grand huit des Lynels (TX_5a4c) : « J'y vais » : 10 rubis, comme le niveau facile des deux autres jeux
+@chariotChosen:
 	ld a,(wSelectedTextOption)
 	or a
 	ret nz
@@ -181,26 +189,69 @@ main:
 +
 	ld a,RUPEEVAL_010
 	call removeRupeeValue
-	ld a,$85
-	ld (wWarpDestGroup),a
-	ld a,$e9
-	ld (wWarpDestRoom),a
-	ld a,$77
-	ld (wWarpDestPos),a
 	xor a
-	ld (wWarpTransition),a
-	ld a,$03 ; fondu
-	ld (wWarpTransition2),a
-	ld a,SND_ENTERCAVE
-	jp playSound
+; @param	a	Le circuit (0, 1)
+@openChariot:
+	ld (wChariot),a
+	ld e,Interaction.var30
+	ld a,$05
+	ld (de),a
+	jp @openScreen
+
+; De retour du grand huit
+@afterChariot:
+	xor a
+	ld (wDisabledObjects),a
+	ld hl,wChariot
+	ld b,(hl)
+	ld (hl),a
+	bit CHARIOT_LOST_BIT,b
+	ld a,b
+	ld bc,TX_5a4f
+	jp nz,showText
+	bit CHARIOT_WON_BIT,a
+	ret z
+	rrca
+	jr c,+
+	; le 1er circuit : le 2e suit
+	ld e,Interaction.var30
+	ld a,$06
+	ld (de),a
+	ld bc,TX_5b40
+	jp showText
++
+	; le grand circuit : 20 rubis ; la première fois, le coffre au Lynel, puis l'Anneau de Force
+	ld e,Interaction.var30
+	ld a,$07
+	ld (de),a
+	push de
+	ld a,TREASURE_RUPEES
+	ld c,RUPEEVAL_020
+	call giveTreasure
+	pop de
+	ld a,GLOBALFLAG_BALLADE_FORAIN_LYNELS
+	call checkGlobalFlag
+	ld bc,TX_5a4e
+	jp nz,showText
+	ld a,GLOBALFLAG_BALLADE_FORAIN_LYNELS
+	call setGlobalFlag
+	ld bc,TX_5c33
+	jp showText
+
+; Le tuto est fini : le niveau, de nouveau
+@afterTuto:
+	xor a
+	ld (wDisabledObjects),a
+	jr @askLevel
 
 @gameChosen:
-	; Le jeu : 0 le Creuse-Rubis, 1 le Mamono, 2 le Labyrinthe des Lynels, 3 non
+	; Le jeu : 0 le Creuse-Rubis, 1 le Mamono, 2 le grand huit des Lynels, 3 non
 	ld a,(wSelectedTextOption)
 	cp $02
 	jr z,@lynels
 	ret nc
 	ld (wBalladeCreuseMode),a
+@askLevel:
 	ld bc,TX_5a4b
 	call showText
 	ld e,Interaction.var30
@@ -510,15 +561,28 @@ main:
 	jp showText
 
 ;;
-; Le forain vient de proposer une partie : le choix (0 Facile, 1 Difficile, 2 Non)
+; Le forain vient de proposer une partie : le choix (0 Facile, 1 le tuto, 2 Difficile, 3 Non)
 @offer:
-	ld a,(wSelectedTextOption)
-	cp $02
-	ret nc			; « Non » : rien ne change
-	push af
 	xor a
 	ld (wBalladeCreuseState),a
-	pop af
+	ld a,(wSelectedTextOption)
+	cp $03
+	ret nc			; « Non » : rien ne change
+	cp $01
+	jr nz,+
+	; Le tuto (balladeTuto.s) : gratuit, en plein écran ; on revient à ce menu
+	ld e,Interaction.var30
+	ld a,$04
+	ld (de),a
+@openScreen:
+	ld a,$91
+	ld (wDisabledObjects),a
+	ld a,d
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_VOYAGE
+	jp openMenu
++
+	srl a
 	ld (wBalladeCreuseLevel),a
 	ld hl,@prices
 	rst_addAToHl

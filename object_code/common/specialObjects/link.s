@@ -1472,8 +1472,12 @@ linkState02:
 ; elle vient le rattraper (code/ages/balladeMarine.s)
 @fellInHole:
 	push de
-	callab balladeMarine.checkSifflet
+	callab balladeMarine.fellInHole
 	pop de
+	; (la Tour : il tombe à l'étage du dessous)
+	ld a,(wWarpTransition2)
+	or a
+	ret nz
 .endif
 @respawn:
 	call specialObjectSetCoordinatesToRespawnYX
@@ -2803,6 +2807,11 @@ linkState10:
 	; a sign, or opened an overworld keyhole?
 	call interactWithTileBeforeLink
 	ret c
+.ifdef ROM_AGES
+	; BALLADE: le lit : avant les objets, comme une pancarte (l'épée sur A avalait le bouton)
+	call checkLinkAtBed
+	ret c
+.endif
 ++
 	xor a
 	ld (wForceLinkPushAnimation),a
@@ -2849,8 +2858,8 @@ linkState10:
 	or c
 	jr nz,++
 
-	call checkLinkPushingAgainstBed
 .ifdef ROM_SEASONS
+	call checkLinkPushingAgainstBed
 	call checkLinkPushingAgainstTreeStump
 .endif
 	call checkLinkJumpingOffCliff
@@ -5134,96 +5143,102 @@ linkPullIntoHole:
 	ld (wLinkForceState),a
 	ret
 
+.ifdef ROM_AGES
+;;
+; BALLADE: Link contre le lit de l'auberge (3:9e), ou celui de la maison de Lila quand elle dort (3:21) : à sa
+; gauche, tourné vers lui, ou en dessous. Avec A, ou en poussant une demi-seconde : « Dormir un peu ? »
+; (INTERAC_MARINE $03, qui endort Link)
+; @param[out]	cflag	c si la question se pose
+checkLinkAtBed:
+	ld a,(wActiveGroup)
+	xor $03
+	ret nz
+	ld a,(wActiveRoom)
+	cp <ROOM_AGES_39e
+	jr z,+
+	xor $21
+	ret nz
+	ld a,GLOBALFLAG_BALLADE_LILA_ASLEEP
+	call checkGlobalFlag
+	jr z,@no
++
+	ld a,(wTextIsActive)
+	ld b,a
+	ld a,(wLinkGrabState)
+	or b
+	jr nz,@no
+
+	; Le lit : $80-$8f, $10-$2f
+	ld h,d
+	ld l,SpecialObject.yh
+	ld b,(hl)
+	ld l,SpecialObject.xh
+	ld c,(hl)
+	ld l,SpecialObject.direction
+	ld a,(hl)
+	or a			; DIR_UP
+	jr z,@below
+	dec a			; DIR_RIGHT
+	jr nz,@no
+	ld a,b
+	cp $30
+	jr nc,@no
+	ld a,c
+	cp $76
+	jr c,@no
+	jr @near
+@below:
+	ld a,c
+	cp $80
+	jr c,@no
+	ld a,b
+	cp $39
+	jr nc,@no
+@near:
+	ld a,(wGameKeysJustPressed)
+	and BTN_A
+	jr nz,@ask
+	call checkLinkPushingAgainstWall
+	jr z,@no
+	ld hl,wLinkPushingAgainstBedCounter
+	inc (hl)
+	ld a,(hl)
+	cp 30
+	ccf
+	ret nc
+@ask:
+	call getFreeInteractionSlot
+	jr nz,@no
+	ld (hl),INTERAC_MARINE
+	inc l
+	ld (hl),$03
+	xor a
+	ld (wLinkPushingAgainstBedCounter),a
+	scf
+	ret
+@no:
+	xor a
+	ld (wLinkPushingAgainstBedCounter),a
+	ret
+.endif
+
+.ifdef ROM_SEASONS
 ;;
 ; Checks if Link is pushing against the bed in Nayru's house. If so, set Link's state to
 ; LINK_STATE_SLEEPING.
 ; The only bed that this works for is the one in Nayru's house.
 checkLinkPushingAgainstBed:
-.ifndef ROM_AGES
 	ld hl,wInformativeTextsShown
 	bit 1,(hl)
 	ret nz
-.endif
 
 	ld a,(wActiveGroup)
 	cp $03
 	ret nz
 
-.ifdef ROM_AGES
-	; BALLADE: A tout contre le lit (à gauche de ses deux cases, ou juste en dessous) :
-	; « Dormir un peu ? » (INTERAC_MARINE $03, qui endort Link)
-	ld a,(wActiveRoom)
-	cp <ROOM_AGES_39e
-	jr z,+
-	; la maison de Lila (3:21, même disposition), quand elle dort : on rejoint son rêve
-	cp $21
-	jr nz,@notA
-	ld a,GLOBALFLAG_BALLADE_LILA_ASLEEP
-	call checkGlobalFlag
-	jr z,@notA
-+
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld a,(wActiveTilePos)
-	ld b,a
-	ld e,SpecialObject.direction
-	ld a,(de)
-	ld c,a
-	ld hl,@bedSpots
-@nextSpot:
-	ldi a,(hl)
-	or a
-	jr z,@notA
-	cp b
-	ldi a,(hl)
-	jr nz,@nextSpot
-	cp c
-	jr nz,@nextSpot
-	ld a,(wGameKeysJustPressed)
-	and BTN_A
-	jr nz,@askSleep
-	; Chez Lila : aussi en poussant contre le lit une demi-seconde (on n'y arrivait pas avec
-	; A : l'épée sur A). L'auberge : le lit d'Ages, plus bas (90 images)
-	ld a,(wActiveRoom)
-	cp $21
-	jr nz,@notA
-	call checkLinkPushingAgainstWall
-	ld hl,wLinkPushingAgainstBedCounter
-	jr nz,+
-	ld (hl),$00
-	ret
-+
-	inc (hl)
-	ld a,(hl)
-	cp 30
-	ret c
-	ld (hl),$00
-@askSleep:
-	call getFreeInteractionSlot
-	ret nz
-	ld (hl),INTERAC_MARINE
-	inc l
-	ld (hl),$03
-	ret
-
-; Case de Link, et la direction où il regarde
-@bedSpots:
-	.db $17, DIR_RIGHT
-	.db $27, DIR_RIGHT
-	.db $38, DIR_UP
-	.db $00
-
-@notA:
-.endif
 	; Check link is in the room with the bed, and is next to it
-.ifdef ROM_AGES
-	ldbc <ROOM_AGES_39e, $17
-	ld l,DIR_RIGHT
-.else
 	ldbc <ROOM_SEASONS_382, $14
 	ld l,DIR_LEFT
-.endif
 	ld a,(wActiveRoom)
 	cp b
 	ret nz
@@ -5252,6 +5267,8 @@ checkLinkPushingAgainstBed:
 	set 1,(hl)
 	ld a,LINK_STATE_SLEEPING
 	jp linkSetState
+
+.endif
 
 .ifdef ROM_SEASONS
 ;;

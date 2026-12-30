@@ -1,7 +1,7 @@
 ; Généré par tools/make_image_merci.py (ne pas modifier à la main) : les couleurs, les sprites et ce qui
 ; bouge dans l'image du second générique (inclus par code/ages/cutscenes/generique.s : drawMerci)
 .define IMAGE_MERCI_SPRITE_BLOCKS 16 ; les tuiles des sprites (blocs de 16 octets)
-.define IMAGE_MERCI_LETTER_BLOCKS 92 ; celles des mots, dans l'autre banque
+.define IMAGE_MERCI_LETTER_BLOCKS 60 ; celles des mots, dans l'autre banque
 .define IMAGE_MERCI_SIGN 6 ; la signature s'écrit en tant de fois
 
 ; Les 8 palettes du décor, puis celles des sprites (la couleur 0 : transparente)
@@ -140,99 +140,180 @@ imageMerci_burst23:
 	.db $10 $08 $0e $66
 	.db $10 $10 $0c $66
 
-imageMerci_finFr:
-	.db 8
-	.db $0e $4d $00 $0d
-	.db $0e $55 $02 $0d
-	.db $0e $5d $04 $0d
-	.db $1e $45 $06 $0b
-	.db $1e $4d $08 $0b
-	.db $1e $55 $0a $0b
-	.db $1e $5d $0c $0b
-	.db $1e $65 $0e $0b
-
-imageMerci_merciFr:
-	.db 11
-	.db $93 $73 $10 $0b
-	.db $93 $7b $10 $2b
-	.db $93 $9b $12 $0b
-	.db $93 $a3 $12 $2b
-	.db $a3 $73 $14 $0b
-	.db $a3 $7b $14 $2b
-	.db $a3 $83 $16 $0b
-	.db $a3 $8b $18 $0b
-	.db $a3 $93 $1a $0b
-	.db $a3 $9b $1c $0b
-	.db $a3 $a3 $1e $0b
-
 imageMerci_finEn:
 	.db 12
-	.db $0e $3f $20 $0d
-	.db $0e $47 $22 $0d
-	.db $0e $4f $24 $0d
-	.db $0e $57 $26 $0d
-	.db $0e $5f $28 $0d
-	.db $0e $67 $2a $0d
-	.db $0e $6f $2c $0d
-	.db $1e $45 $2e $0b
-	.db $1e $4d $30 $0b
-	.db $1e $55 $32 $0b
-	.db $1e $5d $34 $0b
-	.db $1e $65 $36 $0b
+	.db $0e $3f $0c $0d
+	.db $0e $47 $0e $0d
+	.db $0e $4f $10 $0d
+	.db $0e $57 $12 $0d
+	.db $0e $5f $14 $0d
+	.db $0e $67 $16 $0d
+	.db $0e $6f $18 $0d
+	.db $1e $45 $1a $0b
+	.db $1e $4d $1c $0b
+	.db $1e $55 $1e $0b
+	.db $1e $5d $20 $0b
+	.db $1e $65 $22 $0b
 
 imageMerci_merciEn:
 	.db 12
-	.db $93 $65 $38 $0b
-	.db $93 $6d $3a $0b
-	.db $93 $8d $3c $0b
-	.db $93 $9d $3e $0b
-	.db $a3 $65 $40 $0b
-	.db $a3 $6d $42 $0b
-	.db $a3 $75 $44 $0b
-	.db $a3 $7d $46 $0b
-	.db $a3 $85 $48 $0b
-	.db $a3 $8d $4a $0b
-	.db $a3 $95 $4c $0b
-	.db $a3 $9d $4e $0b
+	.db $93 $65 $24 $0b
+	.db $93 $6d $26 $0b
+	.db $93 $8d $28 $0b
+	.db $93 $9d $2a $0b
+	.db $a3 $65 $2c $0b
+	.db $a3 $6d $2e $0b
+	.db $a3 $75 $30 $0b
+	.db $a3 $7d $32 $0b
+	.db $a3 $85 $34 $0b
+	.db $a3 $8d $36 $0b
+	.db $a3 $95 $38 $0b
+	.db $a3 $9d $3a $0b
+
+imageMerci_finFr:
+	.db 8
+	.db $0e $4d $0c $0d
+	.db $0e $55 $0e $0d
+	.db $0e $5d $10 $0d
+	.db $1e $45 $12 $0b
+	.db $1e $4d $14 $0b
+	.db $1e $55 $16 $0b
+	.db $1e $5d $18 $0b
+	.db $1e $65 $1a $0b
+
+imageMerci_merciFr:
+	.db 11
+	.db $93 $73 $1c $0b
+	.db $93 $7b $1c $2b
+	.db $93 $9b $1e $0b
+	.db $93 $a3 $1e $2b
+	.db $a3 $73 $20 $0b
+	.db $a3 $7b $20 $2b
+	.db $a3 $83 $22 $0b
+	.db $a3 $8b $24 $0b
+	.db $a3 $93 $26 $0b
+	.db $a3 $9b $28 $0b
+	.db $a3 $a3 $2a $0b
+
+imageMerci_finPt:
+	.db 8
+	.db $0e $4d $0c $0d
+	.db $0e $55 $0e $0d
+	.db $0e $5d $10 $0d
+	.db $1e $45 $12 $0b
+	.db $1e $4d $14 $0b
+	.db $1e $55 $16 $0b
+	.db $1e $5d $18 $0b
+	.db $1e $65 $1a $0b
+
+imageMerci_merciPt:
+	.db 13
+	.db $93 $73 $1c $0b
+	.db $93 $7b $1c $0b
+	.db $93 $83 $1e $0b
+	.db $93 $8b $1e $2b
+	.db $93 $9b $1e $0b
+	.db $93 $a3 $1e $2b
+	.db $a3 $73 $20 $0b
+	.db $a3 $7b $22 $0b
+	.db $a3 $83 $24 $0b
+	.db $a3 $8b $26 $0b
+	.db $a3 $93 $28 $0b
+	.db $a3 $9b $2a $0b
+	.db $a3 $a3 $2c $0b
+
+imageMerci_finDe:
+	.db 9
+	.db $0e $48 $0c $0d
+	.db $0e $50 $0e $0d
+	.db $0e $58 $10 $0d
+	.db $0e $60 $12 $0d
+	.db $1e $46 $14 $0b
+	.db $1e $4e $16 $0b
+	.db $1e $56 $18 $0b
+	.db $1e $5e $1a $0b
+	.db $1e $66 $1c $0b
+
+imageMerci_merciDe:
+	.db 12
+	.db $93 $6f $1e $0b
+	.db $93 $77 $20 $0b
+	.db $93 $87 $22 $0b
+	.db $93 $8f $22 $2b
+	.db $93 $9f $24 $0b
+	.db $a3 $6f $26 $0b
+	.db $a3 $77 $28 $0b
+	.db $a3 $7f $2a $0b
+	.db $a3 $87 $2c $0b
+	.db $a3 $8f $2e $0b
+	.db $a3 $97 $30 $0b
+	.db $a3 $9f $32 $0b
+
+imageMerci_finEs:
+	.db 8
+	.db $0e $4c $0c $0d
+	.db $0e $54 $0e $0d
+	.db $0e $5c $10 $0d
+	.db $1e $45 $12 $0b
+	.db $1e $4d $14 $0b
+	.db $1e $55 $16 $0b
+	.db $1e $5d $18 $0b
+	.db $1e $65 $1a $0b
+
+imageMerci_merciEs:
+	.db 13
+	.db $93 $63 $1c $0b
+	.db $93 $6b $1e $0b
+	.db $93 $9b $20 $0b
+	.db $93 $a3 $20 $2b
+	.db $a3 $63 $22 $0b
+	.db $a3 $6b $24 $0b
+	.db $a3 $73 $26 $0b
+	.db $a3 $7b $28 $0b
+	.db $a3 $83 $2a $0b
+	.db $a3 $8b $2c $0b
+	.db $a3 $93 $2e $0b
+	.db $a3 $9b $30 $0b
+	.db $a3 $a3 $32 $0b
 
 imageMerci_signe1:
 	.db 1
-	.db $b3 $79 $50 $0b
+	.db $b3 $79 $00 $0b
 
 imageMerci_signe2:
 	.db 2
-	.db $b3 $79 $50 $0b
-	.db $b3 $81 $52 $0b
+	.db $b3 $79 $00 $0b
+	.db $b3 $81 $02 $0b
 
 imageMerci_signe3:
 	.db 3
-	.db $b3 $79 $50 $0b
-	.db $b3 $81 $52 $0b
-	.db $b3 $89 $54 $0b
+	.db $b3 $79 $00 $0b
+	.db $b3 $81 $02 $0b
+	.db $b3 $89 $04 $0b
 
 imageMerci_signe4:
 	.db 4
-	.db $b3 $79 $50 $0b
-	.db $b3 $81 $52 $0b
-	.db $b3 $89 $54 $0b
-	.db $b3 $91 $56 $0b
+	.db $b3 $79 $00 $0b
+	.db $b3 $81 $02 $0b
+	.db $b3 $89 $04 $0b
+	.db $b3 $91 $06 $0b
 
 imageMerci_signe5:
 	.db 5
-	.db $b3 $79 $50 $0b
-	.db $b3 $81 $52 $0b
-	.db $b3 $89 $54 $0b
-	.db $b3 $91 $56 $0b
-	.db $b3 $99 $58 $0b
+	.db $b3 $79 $00 $0b
+	.db $b3 $81 $02 $0b
+	.db $b3 $89 $04 $0b
+	.db $b3 $91 $06 $0b
+	.db $b3 $99 $08 $0b
 
 imageMerci_signe6:
 	.db 6
-	.db $b3 $79 $50 $0b
-	.db $b3 $81 $52 $0b
-	.db $b3 $89 $54 $0b
-	.db $b3 $91 $56 $0b
-	.db $b3 $99 $58 $0b
-	.db $b3 $a1 $5a $0b
+	.db $b3 $79 $00 $0b
+	.db $b3 $81 $02 $0b
+	.db $b3 $89 $04 $0b
+	.db $b3 $91 $06 $0b
+	.db $b3 $99 $08 $0b
+	.db $b3 $a1 $0a $0b
 
 ; Ce qui bouge : le dessin, le chemin, sa longueur (en images)
 imageMerciMoves:

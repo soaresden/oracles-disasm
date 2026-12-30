@@ -1,9 +1,9 @@
 #!/usr/bin/python3
-# BALLADE: compiles the text of a second language (Gulls of Life: French), placed in its own banks.
+# BALLADE: compiles the text of another language (Gulls of Life: FR, PT, DE, ES), placed in its own banks.
 #
 # Runs parseText.py in a temporary folder, then renames its labels so that they don't clash with the
 # first language (textTableENG -> textTable<LANG>, TEXT_OFFSET_1 -> TEXT_OFFSET_1_<LANG>, ...).
-# The text indices (TX_xxxx) must be the same in both languages: this is checked here.
+# The text indices (TX_xxxx) must be the same in all the languages: this is checked here.
 #
 # Writes <out> (the text data) and textDefines<Lang>.s next to it (TEXT_OFFSET_SPLIT_INDEX_<LANG>).
 #
@@ -25,6 +25,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     os.path.join(tmp, 'textData.s'), startAddress] + extra, check=True)
     data = open(os.path.join(tmp, 'textData.s')).read()
     defines = open(os.path.join(tmp, 'textDefines.s')).read()
+
+# The banks of the next language start 12 banks later (Makefile)
+last = int(re.search(r'\.DEFINE TEXT_END_BANK \$(\w+)', data).group(1), 16)
+if last - int(startAddress) // 0x4000 >= 12:
+    sys.exit('parseTextLang.py: this text is too long for its 12 banks')
 
 # Same text indices as the first language
 split = re.search(r'\.define TEXT_OFFSET_SPLIT_INDEX (\S+)', defines).group(1)

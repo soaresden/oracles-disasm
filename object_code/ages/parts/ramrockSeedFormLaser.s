@@ -13,6 +13,17 @@ partCode34:
 	ld e,Part.xh
 	ld (de),a
 +
+	; BALLADE: un morceau du rayon sur deux regarde ce qu'il touche, tour à tour (les sept à chaque image :
+	; le jeu ralentissait)
+	ld h,d
+	ld l,Part.collisionType
+	set 7,(hl)
+	ld a,(wFrameCounter)
+	xor d
+	rrca
+	jr c,+
+	res 7,(hl)
++
 	ld e,Part.counter2
 	ld a,(de)
 	dec a

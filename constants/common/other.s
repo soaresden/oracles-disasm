@@ -111,4 +111,5 @@
 	MENU_FARORES_SECRETS	db ; $0a
 	MENU_BALLADE_PROGRESS	db ; $0b BALLADE: l'écran de la progression
 	MENU_BALLADE_VOYAGE	db ; $0c BALLADE: le menu de voyage (code/ages/balladeVoyage.s)
+	MENU_BALLADE_REGLAGES	db ; $0d BALLADE: la page des options (code/ages/balladeReglages.s)
 .ende

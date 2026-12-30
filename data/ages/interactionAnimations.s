@@ -807,7 +807,7 @@ interaction4bAnimations:
 	.dw interactionAnimation5a3e9
 interaction4cAnimations:
 interactione3Animations:
-interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite, 2 une grande image (32 x 32), 3-4 le boss du Terrier qui marche (avec, sans blindage), 5 une image retournée (Marine humaine vers la droite), 6 les quatre cibles du boss en rythme, 7 une image la tête en bas (le ballon de volley)
+interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite, 2 une grande image (32 x 32), 3-4 le boss du Terrier qui marche (avec, sans blindage), 5 une image retournée (Marine humaine vers la droite), 6 les quatre cibles du boss en rythme, 7 une image la tête en bas (le ballon de volley), 8 deux images côte à côte (la poutre des Gorons), 9 une image et son reflet, tour à tour (un Goron), $0a-$0b Marine tend son épée, de face, de dos
 	.dw interactionAnimationBalladeTwo
 	.dw interactionAnimationBalladeOne
 	.dw interactionAnimationBalladeBig
@@ -816,6 +816,27 @@ interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite
 	.dw interactionAnimationBalladeMirror
 	.dw interactionAnimationBalladeDanseCibles
 	.dw interactionAnimationBalladeTurn
+	.dw interactionAnimationBalladeWide
+	.dw interactionAnimationBalladeGoron
+	.dw interactionAnimationBalladeEpeeFace
+	.dw interactionAnimationBalladeEpeeDos
+
+interactionAnimationBalladeEpeeFace:
+	.db $7f $16 $00
+	m_AnimationLoop interactionAnimationBalladeEpeeFace
+
+interactionAnimationBalladeEpeeDos:
+	.db $7f $18 $00
+	m_AnimationLoop interactionAnimationBalladeEpeeDos
+
+interactionAnimationBalladeWide:
+	.db $7f $14 $00
+	m_AnimationLoop interactionAnimationBalladeWide
+
+interactionAnimationBalladeGoron:
+	.db $10 $00 $00
+	.db $10 $0e $00
+	m_AnimationLoop interactionAnimationBalladeGoron
 
 interactionAnimationBalladeTwo:
 	.db $7f $00 $00
@@ -2392,14 +2413,7 @@ interactionAnimation5a7deLoop:
 	.db $32 $0e $00
 	m_AnimationLoop interactionAnimation5a7deLoop
 
-interactionAnimation5a7ef: ; Unused
-	.db $32 $10 $00
-	.db $0a $12 $00
-	.db $0a $10 $00
-	.db $0a $12 $00
-	.db $0a $10 $00
-	.db $1e $12 $00
-	m_AnimationLoop interactionAnimation5a7ef
+; BALLADE: interactionAnimation5a7ef, que rien n'utilise, est enlevée (20 octets : la banque est pleine)
 
 interactionAnimation5a803: ; Unused
 	.db $10 $18 $00
@@ -3621,6 +3635,9 @@ interactionebOamDataPointers: ; BALLADE: les gardes de la Tour, le Terrier des S
 	.dw interactionOamData502a7 ; (une image retournée)
 	.dw interactionOamDataBalladeDanseCibles
 	.dw interactionOamDataBalladeTurn
+	.dw interactionOamDataBalladeInsomnisA ; (32 x 16)
+	.dw interactionOamDataBalladeEpeeFace
+	.dw interactionOamDataBalladeEpeeDos
 
 interactione7OamDataPointers: ; BALLADE
 	.dw interactionOamData5020e

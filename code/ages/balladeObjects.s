@@ -45,14 +45,14 @@
 ; @subid_2b{Le père, endormi (3:28)}
 ; @subid_2c{Le roi dans le Songe (0:d2) : il dit où frapper le cristal}
 ; @subid_2d{Invisible : la porte gelée du Palais Givré (1:b2)}
-; @subid_2e{Invisible : le cristal du Songe (0:b2) : frappé, il dégèle la porte du Réel}
+; @subid_2e{Libre}
 ; @subid_2f{Un garde endormi debout (le Palais Givré) : la Clochette d'Aube le réveille, il s'en va}
 ; @subid_30{Invisible : la porte de la Tour Sans-Nuit (1:c9) : Marine chante les sept couplets}
 ; @subid_31{Invisible : la Lune qui tombe (5:c1) : quatre torches allumées peu de temps ; l'escalier}
 ; @subid_32{Invisible : l'escalier d'un étage de la tour, quand l'étage est vaincu (plus d'ennemis)}
 ; @subid_33{Invisible : le Sablier retourné (le temps arrêté, puis les coups en crescendo)}
 ; @subid_34{Invisible : le souffle, dans la Fosse de Bulle (les cœurs se vident ; la profondeur permise)}
-; @subid_35{La Master Sword, au fond de la Fosse de Bulle (5:d6, 7 m)}
+; @subid_35{La Master Sword, au fond de la Fosse de Bulle (5:d7, 8 m)}
 ; @subid_36{Invisible : Ganon (5:c7) ne craint que la Master Sword}
 ; @subid_37{Invisible, à l'auberge du Songe (2:9e) : après le chapitre 5, Marine fouille les poches de Link, les photos}
 ; @subid_38{Invisible, le 4F de la Tour (5:c8) : les Veilleurs en fantômes ; vu : « LIIINK! »}
@@ -74,7 +74,7 @@
 ; @subid_50{Invisible, la Spirale Céleste : une bombe qui explose contre un cristal le frappe}
 ; @subid_51{Invisible : devant Ganon sans la Master Sword (Select), Marine casse le 4e mur}
 ; @subid_52{Invisible : la même, au premier coup sur Ganon (TX_5ae5 : Sauvegarder et Quitter)}
-; @subid_53{Invisible : la progression vers le 100 % (le menu, 3e page, B)}
+; @subid_53{(libre)}
 ; @subid_55{Un trésor flottant de la Fosse de Bulle (rubis à 2 m et 4 m, quart de cœur à 3 m)}
 ; @subid_56{Invisible : le bassin de Bulle (3:24) ; Link y saute : la plongée dans la Fosse}
 ; @subid_57{L'Insomnis à terre, agonisant (5:cc) : Marine le frappe, il meurt}
@@ -83,7 +83,7 @@
 ; @subid_5d{Un moulin à vent du Nid des Vents (1:66, 32 x 32) : ses ailes tournent après le chapitre 6}
 ; @subid_5e{Invisible : Marine (Select) fait une vanne, puis donne un indice selon la progression}
 ; @subid_5f{Les coffres du forain, sur sa plage : $5f la bombe (le démineur), $60 le monstre (le Mamono),
-;          $61 le Lynel (le Labyrinthe)}
+;          $61 le Lynel (le grand huit)}
 ; @subid_62{Invisible, l'entrée de la Tour (5:c0) : Link assommé, Marine emportée ; la herse ; l'escalier du 6F}
 ; @subid_63{Invisible, le cachot (5:a0) : le réveil ; le passage vers l'étage où Link a été pris}
 ; @subid_64{Invisible, sur un coffre des objets confisqués (la Tour) : il rend son groupe d'objets}
@@ -141,7 +141,7 @@ main:
 	.dw sleeper
 	.dw villager
 	.dw frozenGate
-	.dw dreamCrystal
+	.dw interactionDelete ; $2e libre
 	.dw standingSleeper
 	.dw towerDoor
 	.dw moonTorches
@@ -178,7 +178,7 @@ main:
 	.dw bombCrystal
 	.dw ganonEscape
 	.dw ganonEscape
-	.dw progressTracker
+	.dw interactionDelete
 	.dw inviteDream
 	.dw fosseTreasure
 	.dw fossePool
@@ -264,10 +264,17 @@ waitRoomReady:
 ; drapeau $40 de la salle ; elle peut aussi apprendre quelque chose (un drapeau global).
 ; ==================================================================================================
 arrivalTalk:
-	; (Link prisonnier dans la Tour : Marine est en cage, elle ne parle pas)
+	; Link prisonnier dans la Tour : Marine est en cage, elle ne parle pas ; ni plus tard, quand il repasse dans une
+	; salle qu'il a finie sans elle
 	ld a,GLOBALFLAG_BALLADE_PRISON
 	call checkGlobalFlag
-	jp nz,interactionDelete
+	jr z,+
+	call @talkFlag
+	call getThisRoomFlags
+	or b
+	ld (hl),a
+	jp interactionDelete
++
 	ld e,Interaction.state
 	ld a,(de)
 	or a
@@ -389,7 +396,7 @@ arrivalTalk:
 	.db $05, $b0, <TX_5a56, GLOBALFLAG_BALLADE_MARINE_BOMB ; la grotte : Marine porte les bombes
 	.db $04, $34, <TX_5a62, $ff ; le Coffre à Jouets : encore un grelot
 	.db $04, $3b, <TX_5b76, $fe ; le Coffre à Jouets : le cube qui roule
-	.db $04, $b2, <TX_5b77, $fe ; la Forge : les dalles froides, d'un seul trait
+	.db $04, $b2, <TX_5b77, $fe ; la Forge : le cœur gelé, d'un seul trait
 	.db $05, $7c, <TX_5b7d, $fe ; la Cathédrale : le bouton et le diamant
 	.db $04, $2b, <TX_5a63, $ff ; Pantin-Sans-Fil menace, Marine répond
 	.db $01, $24, <TX_5a70, $ff ; la Lagune des Serments, le ponton
@@ -573,7 +580,8 @@ raft:
 	jr nz,+
 	ld hl,trees
 	ld c,SND_TELEPORT
-	ld a,$01
+	ld a,(wBalladeTreeArrival)
+	or $01
 	ld (wBalladeTreeArrival),a
 +
 	ld a,b
@@ -719,13 +727,13 @@ passTree:
 	pop af
 	cp $01
 	jp nz,raft
-	ld a,(wBalladeTreeArrival)
-	or a
+	ld hl,wBalladeTreeArrival
+	bit 0,(hl)
 	jp z,raft
 	call waitRoomReady
 	ret nz
-	xor a
-	ld (wBalladeTreeArrival),a
+	ld hl,wBalladeTreeArrival
+	res 0,(hl)
 	call findCurrentIsland
 	add <TX_5b41
 	ld c,a
@@ -1918,13 +1926,68 @@ villager:
 	.dw npcInit
 	.dw @idle
 	.dw npcWaitText
+	.dw @secondText
+
+; Marée : le deuxième texte (var30-31), quand le premier est lu
+@secondText:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld e,Interaction.var30
+	ld a,(de)
+	ld c,a
+	inc e
+	ld a,(de)
+	ld b,a
+	ld a,$02
+	jp npcSay
 
 @idle:
 	call interactionAnimateAsNpc
 villagerTalk:
 	call npcCheckTalk
 	ret z
-	; La ligne de l'habitant dans @texts
+	call villagerText
+	ld e,Interaction.subid
+	ld a,(de)
+	cp $1c
+	ld a,$02
+	jp nz,npcSay
+
+	; La veuve Marée : son cœur est au fond de la crique (balladeTresor.s : drapeau $40 de la salle). Tant qu'il y
+	; est, elle en parle après son texte ; remonté, elle remercie d'abord, une fois (drapeau $80)
+	call getThisRoomFlags
+	bit 6,(hl)
+	jr nz,+
+	ld de,TX_5ca4
+	jr @say
++
+	bit 7,(hl)
+	ld a,$02
+	jp nz,npcSay
+	set 7,(hl)
+	ld d,b
+	ld e,c
+	ld bc,TX_5ca5
+@say:
+	; bc : le premier texte ; de : le deuxième
+	ld h,d
+	ld l,e
+	ldh a,(<hActiveObject)
+	ld d,a
+	ld e,Interaction.var30
+	ld a,l
+	ld (de),a
+	inc e
+	ld a,h
+	ld (de),a
+	ld a,$03
+	jp npcSay
+
+;;
+; La ligne de l'habitant dans villagerTexts
+; @param[out]	bc	son texte
+villagerText:
 	ld e,Interaction.subid
 	ld a,(de)
 	ld c,a
@@ -1968,8 +2031,7 @@ villagerTalk:
 	ld c,a
 	ld b,>TX_5b00
 ++
-	ld a,$02
-	jp npcSay
+	ret
 
 ; Après la fin : sous-type, texte (groupe 5b)
 villagerFinTexts:
@@ -2368,7 +2430,7 @@ echoShells:
 ; ==================================================================================================
 ; Brasia, la forgeronne goron de Mont-Braise (subid $14, le village 1:2a). Elle forge 412 épées
 ; identiques et cherche une idée ; le tableau de la mer de Pinceau (l'objet d'échange 2) lui en
-; donne une : elle donne le Bracelet de force.
+; donne une : elle donne le Bracelet de force. Ensuite, son vinaigre, contre la rouille de l'épée de Link.
 ; ==================================================================================================
 brasia:
 	ld e,Interaction.state
@@ -2378,6 +2440,7 @@ brasia:
 	.dw @idle
 	.dw npcWaitText
 	.dw @gift
+	.dw @vinegar
 
 @idle:
 	call interactionAnimateAsNpc
@@ -2385,8 +2448,7 @@ brasia:
 	ret z
 	ld a,TREASURE_BRACELET
 	call checkTreasureObtained
-	ld bc,TX_5a83
-	jr c,@say
+	jr c,@sword
 	ld a,$02
 	call hasTradeItem
 	ld bc,TX_5a81
@@ -2398,6 +2460,27 @@ brasia:
 	ld a,$02
 	jp npcSay
 
+; Le Bracelet donné : l'épée de Link est rouillée, elle lui donne son vinaigre (balladeVinaigre.s)
+@sword:
+	ld a,(wSwordLevel)
+	cp $02
+	ld bc,TX_5a83
+	jr nc,@say
+	ld a,TREASURE_10
+	call checkTreasureObtained
+	ld bc,TX_5cc9
+	jr c,@say
+	ld a,$04
+	ld bc,TX_5cc8
+	jp npcSay
+
+@vinegar:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ldbc TREASURE_10, $00
+	jr @give
+
 ; Elle prend le tableau ; le Bracelet de force apparaît au-dessus de la tête de Link
 @gift:
 	ld a,(wTextIsActive)
@@ -2406,6 +2489,7 @@ brasia:
 	ld a,TREASURE_TRADEITEM
 	call loseTreasure
 	ldbc TREASURE_BRACELET, $00
+@give:
 	call giveTreasureAtLink
 	xor a
 	ld (wDisabledObjects),a
@@ -3003,6 +3087,9 @@ watchman:
 	call giveTreasure
 	ld a,$20
 	ld (wNumEmberSeeds),a
+	; (un seul air de trouvaille, celui du Lance-Graines : pas celui de la sacoche en plus)
+	ld a,SNDCTRL_STOPSFX
+	call playSound
 	ldbc TREASURE_SHOOTER, $00
 	call giveTreasureAtLink
 	xor a
@@ -3091,9 +3178,9 @@ singer:
 
 
 ; ==================================================================================================
-; La porte gelée du Palais Givré (subid $2d, sur la porte, 1:b2) : elle reste un mur (f6) tant que
-; le cristal du Songe n'a pas été frappé (drapeau $80 de la salle) ; A devant : « prise dans la
-; glace ». Ouverte : la porte (de -> le Palais Givré).
+; La porte gelée du Palais Givré (subid $2d, sur la porte, 1:b2) : elle reste un mur tant que l'énigme
+; du Songe n'est pas résolue (drapeau $80 de la salle ; balladeCristal.s) ; A devant : « prise dans la
+; glace ». Ouverte : la porte (dd -> le Palais Givré).
 ; ==================================================================================================
 frozenGate:
 	ld e,Interaction.state
@@ -3103,13 +3190,10 @@ frozenGate:
 	call waitRoomReady
 	ret nz
 	call interactionIncState
+	; Dégelée : la salle s'ouvre avec la porte ouverte (data/ages/singleTileChanges.s)
 	call getThisRoomFlags
 	bit 7,a
 	ret z
-	call objectGetShortPosition
-	ld c,a
-	ld a,$de
-	call setTile
 	jp interactionDelete
 
 @idle:
@@ -3139,27 +3223,6 @@ frozenGate:
 	ret nz
 	ld bc,TX_5acb
 	jp showText
-
-
-; ==================================================================================================
-; Le cristal du Songe (subid $2e, 0:b2) : le cristal (PART_SWITCH, bit 6 de wSwitchState) est sur un
-; îlot de l'étang, qui n'est pas gelé dans le rêve. Frappé (une graine en biais), il dégèle la
-; porte du Réel : drapeau $80 de 1:b2, une fois ; Marine le remarque.
-; ==================================================================================================
-dreamCrystal:
-	ld a,(wGroup1RoomFlags+$b2)
-	bit 7,a
-	jp nz,interactionDelete
-	ld a,(wSwitchState)
-	and $40
-	ret z
-	ld hl,wGroup1RoomFlags+$b2
-	set 7,(hl)
-	ld a,SND_SOLVEPUZZLE
-	call playSound
-	ld bc,TX_5acc
-	call showText
-	jp interactionDelete
 
 
 ; ==================================================================================================
@@ -3483,39 +3546,88 @@ surfInstructor:
 	ld e,Interaction.state
 	ld a,(de)
 	rst_jumpTable
-	.dw npcInit
+	.dw @init
 	.dw @idle
 	.dw npcWaitText
 	.dw @gift
 	.dw @answer
 	.dw @done
+	.dw @lesson
+	.dw @answerTuto
+	.dw @learned
+
+@init:
+	call npcInit
+	jpab balladeLecon.arrive
+
+	; Le tuto du contre parfait : la salle d'entraînement (3:2e)
+@lesson:
+	jpab balladeLecon.main
+
+	; ... et Link en revient, la première fois
+@learned:
+	jpab balladeLecon.learned
 
 @idle:
+	; (dans la salle d'entraînement, elle regarde)
+	ld a,(wActiveRoom)
+	cp $2e
+	jp z,interactionAnimateAsNpc
 	ld a,(wEssencesObtained)
 	and $04
-	jr z,@villager
+	jp z,@villager
 	call interactionAnimateAsNpc
-	; Link remonte de la 3e profondeur (ou plus bas) : Bulle lui apprend le contre parfait
+	; Link remonte de la 3e profondeur (ou plus bas) : Bulle lui montre le contre parfait (le tuto). S'il cherche la Master
+	; Sword, ou s'il la rapporte, Bulle lui dit de passer plus tard, une fois ; le tuto commence quand on lui parle
 	ld a,GLOBALFLAG_BALLADE_CONTRE
 	call checkGlobalFlag
 	jr nz,++
 	ld a,GLOBALFLAG_BALLADE_CONTRE_PRET
 	call checkGlobalFlag
 	jr z,++
+	callab balladeBubulle.quest
+	ld a,b
+	or a
+	jr z,@startTuto
+	ld a,GLOBALFLAG_BALLADE_PLUS_TARD
+	call checkGlobalFlag
+	jr nz,++
+	ld a,GLOBALFLAG_BALLADE_SYNCOPE
+	call checkGlobalFlag
+	jr nz,++
+	; (Marine parle d'abord : balladeBubulle.s)
+	ld hl,wTextIsActive
+	ld a,(wDisabledObjects)
+	or (hl)
+	ret nz
 	ld a,(wScrollMode)
 	and $01
 	ret z
-	ld a,GLOBALFLAG_BALLADE_CONTRE
+	ld a,GLOBALFLAG_BALLADE_LEGENDE
+	call checkGlobalFlag
+	ret nz
+	ld a,GLOBALFLAG_BALLADE_RATE
+	call checkGlobalFlag
+	ret nz
+	ld a,GLOBALFLAG_BALLADE_PLUS_TARD
 	call setGlobalFlag
 	ld a,$91
 	ld (wDisabledObjects),a
-	ld a,SND_GETITEM
-	call playSound
-	ld bc,TX_5b34
+	ld bc,TX_5cf3
 	ld a,$02
 	jp npcSay
+
+@startTuto:
+	ld a,(wScrollMode)
+	and $01
+	ret z
+	ld a,$91
+	ld (wDisabledObjects),a
+	ld bc,TX_5b34
+	ld a,$06
+	jp npcSay
 ++
-	; Link est remonté d'une syncope (trop bas dans la Fosse) : Bulle se moque de lui
+	; Link est remonté d'une syncope (trop bas dans la Fosse, ou le mauvais trou) : Bulle se moque de lui
 	ld a,GLOBALFLAG_BALLADE_SYNCOPE
 	call checkGlobalFlag
 	jr z,@noSyncope
@@ -3526,12 +3638,25 @@ surfInstructor:
 	call unsetGlobalFlag
 	ld a,$91
 	ld (wDisabledObjects),a
+	ld a,GLOBALFLAG_BALLADE_EGARE
+	call checkGlobalFlag
 	ld bc,TX_5be6
+	jr z,+
+	ld bc,TX_5cf4
++
 	ld a,$02
 	jp npcSay
 @noSyncope:
 	call npcCheckTalk
 	ret z
+	; « Passe me voir plus tard » : le tuto
+	ld a,GLOBALFLAG_BALLADE_PLUS_TARD
+	call checkGlobalFlag
+	jr z,+
+	ld a,GLOBALFLAG_BALLADE_CONTRE
+	call checkGlobalFlag
+	jr z,@startTuto
++
 	ld a,GLOBALFLAG_BALLADE_SURF
 	call checkGlobalFlag
 	jr nz,@offer
@@ -3546,6 +3671,12 @@ surfInstructor:
 	; La Fosse : une plongée ? (une fois la Master Sword trouvée, une offre plus courte ; tant que
 	; le quart de cœur de 3 m est là, Marine le signale : TX_5be5, on l'avait trouvé mal indiqué)
 @offer:
+	; le contre parfait appris : « On plonge ? », ou le tuto
+	ld a,GLOBALFLAG_BALLADE_CONTRE
+	call checkGlobalFlag
+	ld bc,TX_5cff
+	ld a,$07
+	jp nz,npcSay
 	ld bc,TX_5ae1
 	ld a,(wSwordLevel)
 	cp $03
@@ -3561,6 +3692,33 @@ surfInstructor:
 	ld a,$04
 	jp npcSay
 
+	; Oui, Tuto, Non
+@answerTuto:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld a,(wSelectedTextOption)
+	or a
+	jr z,@diveOrHeart
+	dec a
+	jr nz,@no
+	ld e,Interaction.state
+	ld a,$06
+	ld (de),a
+	ret
+
+	; On plonge ; le quart de cœur de 3 m encore là : Marine le signale d'abord
+@diveOrHeart:
+	ld a,(wSwordLevel)
+	cp $03
+	jr nc,@dive
+	ld a,(wGroup5RoomFlags+$d2)
+	and ROOMFLAG_ITEM
+	jr nz,@dive
+	ld bc,TX_5be5
+	ld a,$04
+	jp npcSay
+
 @answer:
 	ld a,(wTextIsActive)
 	or a
@@ -3568,6 +3726,7 @@ surfInstructor:
 	ld a,(wSelectedTextOption)
 	or a
 	jr z,@dive
+@no:
 	ld bc,TX_5ae3
 	ld a,$02
 	jp npcSay
@@ -3598,7 +3757,9 @@ surfInstructor:
 ; Le bassin de Bulle (subid $56, 3:24) :
 ; 2 x 2 cases d'eau profonde à côté d'elle (story/salles/lagune_interieurs.txt).
 ; Une fois la planche de surf donnée (la plongée permise), Link y saute : la Fosse (comme « Oui » à
-; « On plonge ? »). Avant, c'est un bassin comme un autre.
+; « On plonge ? »), ou une fois que Bulle a parlé de la Master Sword (balladeBubulle.s). Avant, c'est un bassin comme un
+; autre.
+; Au club, Link reprend son souffle : un cœur par seconde, même pendant qu'on lui parle.
 ; ==================================================================================================
 fossePool:
 	; Au retour d'une syncope (fosseAir), l'écran était noir : il se rallume doucement
@@ -3608,13 +3769,35 @@ fossePool:
 	jr nz,+
 	inc a
 	ld (de),a
+	call interactionSetAlwaysUpdateBit
+	ld l,Interaction.counter1
+	ld (hl),60
 	ld a,GLOBALFLAG_BALLADE_SYNCOPE
 	call checkGlobalFlag
 	call nz,fadeinFromBlack
 +
+	call interactionDecCounter1
+	jr nz,+
+	ld (hl),60
+	ld hl,wLinkMaxHealth
+	ld a,(wLinkHealth)
+	add $04
+	cp (hl)
+	jr c,++
+	ld a,(hl)
+++
+	ld (wLinkHealth),a
++
+	ld a,(wDisabledObjects)
+	or a
+	ret nz
 	ld a,GLOBALFLAG_BALLADE_SURF
 	call checkGlobalFlag
+	jr nz,+
+	ld a,GLOBALFLAG_BALLADE_BUBULLE
+	call checkGlobalFlag
 	ret z
++
 	ld a,(wTextIsActive)
 	or a
 	ret nz
@@ -3714,11 +3897,8 @@ insomnis:
 	ret
 
 ;;
-; La plongée : 5:d0 (1 m), le souffle plein, en fondu, avec un plouf
+; La plongée : 5:d0 (1 m), avec le souffle que Link a repris, en fondu, avec un plouf
 fosseDive:
-	; (on part le souffle plein)
-	ld a,(wLinkMaxHealth)
-	ld (wLinkHealth),a
 	ld a,$85
 	ld (wWarpDestGroup),a
 	ld a,$d0
@@ -4101,21 +4281,25 @@ sablierHold:
 
 
 ; ==================================================================================================
-; La Fosse de Bulle (5:d0-d6, story/salles/fosse.txt). Vue de côté, comme
-; les salles sous l'eau de Link's Awakening DX : une salle par mètre (5:d0 = 1 m ... 5:d6 = 7 m ; la
-; barre d'état le montre, balladeMarine.drawNoctambuleTimer). Bulle y emmène Link le souffle plein
+; La Fosse de Bulle (5:d0-d7, story/salles/fosse.txt). Vue de côté, comme
+; les salles sous l'eau de Link's Awakening DX : une salle par mètre (5:d0 = 1 m ... 5:d7 = 8 m ; la
+; barre d'état le montre, balladeMarine.drawNoctambuleTimer). Bulle y emmène Link
 ; (surfInstructor). Sous l'eau, les cœurs sont le souffle : le souffle (subid $34, dans chaque
 ; salle) en retire un quart toutes les FOSSE_FRAMES images ; à une demi-coeur, Bulle tire sur la
-; corde (TX_5ae2) : retour au club (3:24), les cœurs pleins. Link peut aussi remonter par la surface
+; corde (TX_5ae2) : retour au club (3:24), où les cœurs reviennent. Link peut aussi remonter par la surface
 ; de 1 m. Il descend aussi bas qu'il a de couplets de Marine (essences, 7 m au plus) : un mètre
 ; plus bas, « l'eau est noire » (TX_5ae7),
 ; l'écran devient noir et Bulle remonte Link ; au club, elle se moque de lui (« t'es pas un vrai
 ; Bubulle », TX_5be6 ; GLOBALFLAG_BALLADE_SYNCOPE). La Master Sword (subid $35) est au fond, à
-; 7 m : il faut sept couplets.
+; 8 m : il faut huit couplets.
+; Un labyrinthe : chaque salle a deux trous, à gauche et à droite ; un seul est le bon (FOSSE_WAY). Par le mauvais, la même
+; syncope, mais Bulle parle du chemin (TX_5cf4 ; GLOBALFLAG_BALLADE_EGARE).
 ; ==================================================================================================
 .define FOSSE_FRAMES 90 ; (un quart de cœur toutes les 1,5 s)
 .define FOSSE_FIRST_ROOM $d0
-.define FOSSE_MAX_DEPTH 7
+.define FOSSE_MAX_DEPTH 8
+; Le bon trou de chaque mètre, du bit 0 (1 m) au bit 6 (7 m) ; 1 : à droite
+.define FOSSE_WAY %01000110
 
 ;;
 ; @param[out]	a	Profondeur de la salle, en mètres (1 = 5:d0)
@@ -4125,13 +4309,44 @@ fosseDepth:
 	ret
 
 ;;
-; @param[out]	a	Profondeur permise : le nombre de couplets (essences), 7 au plus
+; @param[out]	a	Profondeur permise : le nombre de couplets (essences) ; Dark Link battu, le huitième compte toujours
 fosseMaxDepth:
+	ld a,(wGroup5RoomFlags+$c4)
+	and $80
+	ld b,a
 	ld a,(wEssencesObtained)
-	call getNumSetBits
-	cp FOSSE_MAX_DEPTH
-	ret c
-	ld a,FOSSE_MAX_DEPTH
+	or b
+	jp getNumSetBits
+
+;;
+; Link arrive-t-il d'au-dessus par le mauvais trou ?
+; @param[out]	zflag	nz : oui
+fosseWrongWay:
+	ld a,(wScreenTransitionDirection)
+	cp DIR_DOWN
+	jr nz,@no
+	call fosseDepth
+	dec a
+	ret z
+	ld b,a
+	ld a,FOSSE_WAY
+-
+	rrca
+	dec b
+	jr nz,-
+	; (le bit du mètre d'au-dessus est dans cflag, et dans le bit 7 de a)
+	and $80
+	ld b,a
+	ld a,(w1Link.xh)
+	cp LARGE_ROOM_WIDTH<<3
+	ld a,$00
+	jr c,+
+	ld a,$80
++
+	xor b
+	ret
+@no:
+	xor a
 	ret
 
 fosseAir:
@@ -4155,9 +4370,19 @@ fosseAir:
 	call fosseDepth
 	dec a
 	cp b
-	jr c,+
-	ld l,Interaction.state
-	ld (hl),$03
+	ld a,GLOBALFLAG_BALLADE_EGARE
+	jr nc,@lost
+	call fosseWrongWay
+	jr z,+
+	ld a,GLOBALFLAG_BALLADE_EGARE
+	call setGlobalFlag
+	jr ++
+@lost:
+	call unsetGlobalFlag
+++
+	ld e,Interaction.state
+	ld a,$03
+	ld (de),a
 	ret
 +
 	; À la 3e profondeur (5:d2), Link a trouvé le calme : Bulle lui apprendra le contre parfait
@@ -4206,6 +4431,8 @@ fosseAir:
 	ret
 +
 	; À bout de souffle
+	ld a,GLOBALFLAG_BALLADE_RATE
+	call setGlobalFlag
 	call interactionIncState
 	ld bc,TX_5ae2
 	jp showText
@@ -4237,14 +4464,16 @@ fosseAir:
 	ret nz
 	ld a,GLOBALFLAG_BALLADE_SYNCOPE
 	call setGlobalFlag
+	ld a,GLOBALFLAG_BALLADE_RATE
+	call setGlobalFlag
 	ld e,Interaction.state
 	ld a,$02
 	ld (de),a
 	ret
 
 ;;
-; Attendre la fin du texte, puis Bulle remonte Link : le club de plongée (3:24), devant elle, les
-; cœurs pleins
+; Attendre la fin du texte, puis Bulle remonte Link : le club de plongée (3:24), devant elle ; il y reprend son souffle
+; (fossePool)
 fosseSurface:
 	ld a,(wTextIsActive)
 	or a
@@ -4256,13 +4485,17 @@ fosseSurface:
 	jr z,+
 	ld b,$01 ; d'un coup
 +
-	ld a,(wLinkMaxHealth)
-	ld (wLinkHealth),a
 	ld a,$83
 	ld (wWarpDestGroup),a
 	ld a,$24
 	ld (wWarpDestRoom),a
+	; avec la Master Sword : au milieu de la pièce, pas sous Bulle (la lame levée la cacherait)
+	ld a,(wSwordLevel)
+	cp $03
 	ld a,$53
+	jr nz,+
+	ld a,$65
++
 	ld (wWarpDestPos),a
 	xor a
 	ld (wWarpTransition),a
@@ -4276,9 +4509,9 @@ fosseSurface:
 
 
 ; ==================================================================================================
-; La Master Sword (subid $35), plantée dans le sable au fond de la Fosse (5:d6, 7 m) : Link la
+; La Master Sword (subid $35), plantée dans le sable au fond de la Fosse (5:d7, 8 m) : Link la
 ; touche (ou A) -> elle passe au-dessus de sa tête (TREASURE_SWORD, niveau 3, TX_001e), puis Bulle le
-; remonte (TX_5ae4). Partie si Link l'a déjà. Pour descendre à 7 m, il faut sept couplets (fosseAir).
+; remonte (TX_5ae4). Partie si Link l'a déjà. Pour descendre à 8 m, il faut huit couplets (fosseAir).
 ; ==================================================================================================
 masterSword:
 	ld e,Interaction.state
@@ -4344,6 +4577,8 @@ masterSword:
 	call interactionDecCounter1
 	ret nz
 	call interactionIncState
+	ld a,GLOBALFLAG_BALLADE_LEGENDE
+	call setGlobalFlag
 	ld bc,TX_5ae4
 	jp showText
 
@@ -4424,30 +4659,97 @@ fosseTreasure:
 ; son mode de collision devient celui d'un ennemi invincible (ENEMYCOLLISION_PODOBOO : l'épée
 ; rebondit, « bump », au lieu de le faire souffrir pour rien) ; sa vie revient quand même
 ; s'il en perdait. Au premier coup, Marine parle de la Fosse (TX_5ae5) et propose de sortir ($52) ;
-; la tour garde le souvenir de l'essai (bit 5 de la salle 5:c7). Revenu avec l'épée : Marine lui
-; lance « Maintenant, tu n'as aucune chance ! » (TX_5b17).
-; var30 : sa vie de départ ; var31 : Marine a parlé.
+; la tour garde le souvenir de l'essai (bit 5 de la salle 5:c7), effacé quand Link revient avec l'épée
+; (Ganon est alors couvert de boue : balladePrison.ganonTalk, ganonMud).
+; Il est bien trop fort : au premier coup reçu, il ne reste qu'un demi-cœur, et Marine crie qu'il faut partir (TX_5cf1),
+; puis TX_5ae5 ; le deuxième achève Link.
+; Avec l'épée, au premier coup reçu, une fois : le temps est avec Link (TX_5cf0, le Sablier).
+; var30 : sa vie de départ ; var31 : Marine a parlé de la Fosse ; var32 : les cœurs de Link à l'image d'avant ;
+; var33 : les coups reçus ; var34 : 2 quand Link a eu son répit (@respite).
 ; ==================================================================================================
 ganonGuard:
 	ld a,(wSwordLevel)
 	cp $03
 	jr c,@noSword
-	; L'épée : la réplique, une fois, si Link est déjà venu sans (quand tout est calme : pas de texte,
-	; Link libre)
 	ld hl,wGroup5RoomFlags+$c7
 	bit 5,(hl)
-	jp z,interactionDelete
+	jr z,@sword
 	ld a,(wTextIsActive)
 	ld b,a
 	ld a,(wDisabledObjects)
 	or b
 	ret nz
 	res 5,(hl)
-	call interactionDelete
-	ld bc,TX_5b17
+	ret
+
+; Avec la Master Sword : le conseil de Marine, au premier coup reçu
+@sword:
+	ld a,GLOBALFLAG_BALLADE_TEMPS
+	call checkGlobalFlag
+	jp nz,interactionDelete
+	ld a,TREASURE_14
+	call checkTreasureObtained
+	jp nc,interactionDelete
+	call @linkHurt
+	ret nc
+	ld a,(wLinkHealth)
+	or a
+	ret z
+	ld a,GLOBALFLAG_BALLADE_TEMPS
+	call setGlobalFlag
+	ld bc,TX_5cf0
 	jp showText
 
+; Link vient-il de perdre des cœurs ?
+; @param[out]	b	les cœurs d'avant
+; @param[out]	cflag	c : oui
+@linkHurt:
+	ld e,Interaction.var32
+	ld a,(de)
+	ld b,a
+	ld a,(wLinkHealth)
+	ld (de),a
+	cp b
+	ret
+
 @noSword:
+	call @linkHurt
+	jr nc,@guard
+	ld hl,wLinkHealth
+	ld e,Interaction.var33
+	ld a,(de)
+	inc a
+	ld (de),a
+	dec a
+	jr z,+
+	; le deuxième coup : c'est fini ; au retour, Marine le console (balladePrison.kidnap)
+	ld (hl),$00
+	ld hl,wBalladeTreeArrival
+	set 6,(hl)
+	ret
++
+	; le premier : un demi-cœur
+	ld a,$02
+	ld (hl),a
+	ld e,Interaction.var32
+	ld (de),a
+	ld a,SND_BALLADE_GULL
+	call playSound
+	ld bc,TX_5cf1
+	jp showText
+
+@guard:
+	; (le cri de Marine lu : la Fosse, si elle n'en a pas encore parlé)
+	ld e,Interaction.var33
+	ld a,(de)
+	or a
+	jr z,+
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	call @hit
+	call @respite
++
 	ld h,FIRST_ENEMY_INDEX
 -
 	ld l,Enemy.enabled
@@ -4463,6 +4765,21 @@ ganonGuard:
 	ld a,h
 	cp LAST_ENEMY_INDEX+1
 	jr c,-
+	ret
+
+; Après le premier coup reçu, les textes de Marine lus : Link clignote deux secondes, invincible (le temps
+; de s'écarter de Ganon, ou d'ouvrir le menu). À la première image, le texte de la Fosse va s'ouvrir
+@respite:
+	ld h,d
+	ld l,Interaction.var34
+	ld a,(hl)
+	cp $02
+	ret z
+	inc (hl)
+	or a
+	ret z
+	ld a,120
+	ld (w1Link.invincibilityCounter),a
 	ret
 
 @found:
@@ -4556,6 +4873,11 @@ ganonEscape:
 	or a
 	jr nz,+
 	call interactionIncState
+	ld hl,wGroup5RoomFlags+$c7
+	set 5,(hl)
+	; (au prochain chargement de la partie, elle félicitera Link : balladePrison.kidnap)
+	ld hl,wBalladeTreeArrival
+	set 7,(hl)
 	ld bc,TX_5ae5
 	jp showText
 +
@@ -4563,13 +4885,6 @@ ganonEscape:
 	or a
 	ret nz
 	jp interactionDelete
-
-
-; ==================================================================================================
-; La progression vers le 100 % (subid $53) : code/ages/balladeTracker.s (sa propre section)
-; ==================================================================================================
-progressTracker:
-	jpab balladeTracker.main
 
 
 ; ==================================================================================================
@@ -5645,8 +5960,8 @@ forgeHearth:
 	jr @say
 
 ;;
-; La pierre de lave ($47), sur l'îlot de la coulée du belvédère (1:2c). L'îlot est entouré de lave
-; (solide) : on y arrive par le Songe (la lave y dort), puis la Lanterne. A devant -> le rouge.
+; La pierre de lave ($47), sur l'îlot de la coulée du belvédère (1:2c). L'îlot est entouré de lave :
+; on y arrive par le Songe (la lave y dort), puis la Lanterne. A devant -> le rouge.
 lavaStone:
 	ld e,Interaction.state
 	ld a,(de)
@@ -5843,7 +6158,13 @@ easterMirror:
 	ld (hl),$06
 	inc l
 	ld (hl),$06
-	ld a,PALH_TERRIER
+	; (la palette 7 : la 6 est celle de Tarkin, dans la pièce d'à côté)
+	ld l,Interaction.oamFlagsBackup
+	ld a,(hl)
+	xor $01
+	ldi (hl),a
+	ld (hl),a
+	ld a,PALH_TERRIER_SNAKES
 	call loadPaletteHeader
 	jp objectSetVisible82
 
@@ -6056,6 +6377,22 @@ marineChat:
 
 @joke:
 	call interactionIncState
+	; Une fois sur deux, tant que l'épée est rouillée et que Brasia a encore son vinaigre
+	; (le bit 7 du hasard : le bit 0 ne change pas à chaque tirage)
+	call getRandomNumber
+	rlca
+	jr c,+
+	ld a,(wSwordLevel)
+	dec a
+	jr nz,+
+	ld a,TREASURE_BRACELET
+	call checkTreasureObtained
+	jr nc,+
+	ld a,TREASURE_10
+	call checkTreasureObtained
+	ld bc,TX_5ccf
+	jp nc,showText
++
 	call getRandomNumber
 	and $0f
 	cp 10
@@ -6072,20 +6409,7 @@ marineChat:
 	or a
 	ret nz
 	call interactionIncState
-	ld a,GLOBALFLAG_BALLADE_FIN
-	call checkGlobalFlag
-	ld a,$08
-	jr nz,+
-	ld a,(wEssencesObtained)
-	call getNumSetBits
-	cp $08
-	jr c,+
-	ld a,$07
-+
-	add <TX_5bf5
-	ld c,a
-	ld b,>TX_5bf5
-	jp showText
+	jpab balladeChante.hint
 
 @end:
 	ld a,(wTextIsActive)
@@ -6193,7 +6517,7 @@ forainChest:
 @heartFlags:
 	.dw wGroup1RoomFlags+$ac	; le démineur (le quart du Creuse-Rubis, en Difficile)
 	.dw wGroup5RoomFlags+$ea	; le Mamono (l'arène)
-	.dw wGroup5RoomFlags+$ee	; le 2e Labyrinthe des Lynels
+	.dw wGroup5RoomFlags+$ee	; le grand huit des Lynels
 
 ;;
 ; Un moulin à vent ($5d, le Nid des Vents 1:66 et son Songe) :

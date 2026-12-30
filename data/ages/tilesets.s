@@ -669,30 +669,30 @@ tilesetData:
 	.db $16, $01, $10
 
 	; 0x64
-	.db $1f, $04
+	.db $1f, $04 ; BALLADE: le casse-pierres des Gorons (3:2d, tools/make_briques.py), sans animation
 	.db UNIQUE_GFXH_NONE
-	.db GFXH_TILESET_CAVE
-	.db PALH_TILESET_ROLLING_RIDGE_CAVE_PRESENT
-	.db $16, $03, $10
+	.db GFXH_TILESET_INDOORS
+	.db PALH_BALLADE_BRIQUES
+	.db $15, $03, $ff
 
 	; 0x65
-	.db $2e, $18
-	.db UNIQUE_GFXH_NONE
-	.db GFXH_TILESET_CAVE
-	.db PALH_TILESET_ROLLING_RIDGE_CAVE_PRESENT
-	.db $16, $05, $10
+	.db $0f, $81 ; BALLADE: la plage de l'île 1 (le $18, sur la planche du village : tools/make_village.py)
+	.db UNIQUE_GFXH_CRESCENT_ISLAND
+	.db GFXH_TILESET_OVERWORLD_PAST
+	.db PALH_TILESET_CRESCENT_ISLAND_PAST
+	.db $04, $02, $01
 
 	; 0x66
-	.db $1f, $04
-	.db UNIQUE_GFXH_NONE
-	.db GFXH_TILESET_GORON_CAVE
-	.db PALH_TILESET_CAVE
-	.db $16, $02, $10
+	.db $0f, $01 ; BALLADE: la même, dans le Songe (le $7e)
+	.db UNIQUE_GFXH_CRESCENT_ISLAND
+	.db GFXH_TILESET_OVERWORLD_PAST
+	.db PALH_SONGE_PLAGE
+	.db $04, $00, $01
 
 	; HACK-BASE: Stub tilesets for expanded tilesets patch
 	.db $39, $a8, UNIQUE_GFXH_NONE, GFXH_TILESET_SIDESCROLL, PALH_TILESET_SIDESCROLL_MERMAIDS_CAVE_PAST, $32, $05, $12 ; Tileset 0x67 BALLADE: Réel
 	.db $0f, $81, UNIQUE_GFXH_CRESCENT_ISLAND, GFXH_TILESET_OVERWORLD_PAST, PALH_TILESET_CRESCENT_ISLAND_PAST, $04, $02, $01 ; Tileset 0x68 BALLADE: Réel
-	.db $2f, $10, UNIQUE_GFXH_NONE, GFXH_TILESET_CAVE, PALH_LABYRINTHE, $16, $05, $ff ; Tileset 0x69 BALLADE: Réel
+	.db $1f, $04, UNIQUE_GFXH_NONE, GFXH_TILESET_INDOORS, PALH_TILESET_INDOORS_PRESENT, $15, $03, $10 ; Tileset 0x69 BALLADE: Réel
 	.db $0f, $90, UNIQUE_GFXH_CRESCENT_ISLAND, GFXH_TILESET_OVERWORLD_PAST, PALH_TILESET_CRESCENT_ISLAND_PAST, $04, $05, $ff ; Tileset 0x6a BALLADE: Réel
 	.db $2b, $08, UNIQUE_GFXH_NONE, GFXH_TILESET_MAKU_PATH, PALH_TILESET_MAKU_PATH_PRESENT, $20, $04, $10 ; Tileset 0x6b BALLADE: Réel
 	.db $0f, $81, UNIQUE_GFXH_LYNNA_CITY_2, GFXH_TILESET_OVERWORLD_PAST, PALH_TILESET_LYNNA_VILLAGE, $0f, $02, $00 ; Tileset 0x6c BALLADE: Réel
@@ -703,12 +703,12 @@ tilesetData:
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x71
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x72
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x73
-	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x74
-	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x75
+	.db $0f, $81, UNIQUE_GFXH_CRESCENT_ISLAND, GFXH_TILESET_OVERWORLD_PAST, PALH_BALLADE_ILE, $04, $02, $01 ; Tileset 0x74 BALLADE: l'île de Marine (tools/make_terrain_plage.py)
+	.db $0f, $01, UNIQUE_GFXH_CRESCENT_ISLAND, GFXH_TILESET_OVERWORLD_PAST, PALH_SONGE_ILE, $04, $00, $01 ; Tileset 0x75 BALLADE: l'île de Marine, son Songe
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x76
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x77
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x78
-	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x79
+	.db $1f, $04, UNIQUE_GFXH_NONE, GFXH_TILESET_INDOORS, PALH_BALLADE_CHAMBRE, $15, $03, $10 ; Tileset 0x79 BALLADE: la maison de l'île de Marine (tools/make_chambre.py)
 	.db $1f, $04, UNIQUE_GFXH_NONE, GFXH_TILESET_INDOORS, PALH_BALLADE_FOULE, $15, $03, $ff ; Tileset 0x7a BALLADE: la salle secrète et sa foule (tools/make_foule.py)
 	.db $0f, $81, UNIQUE_GFXH_LYNNA_CITY_1, GFXH_TILESET_OVERWORLD_PRESENT, PALH_TILESET_LYNNA_CITY, $00, $02, $00 ; Tileset 0x7b BALLADE: Réel
 	.db $0f, $01, UNIQUE_GFXH_LYNNA_CITY_1, GFXH_TILESET_OVERWORLD_PRESENT, PALH_SONGE_GRELOT, $00, $00, $00 ; Tileset 0x7c BALLADE: Songe

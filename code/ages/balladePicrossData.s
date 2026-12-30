@@ -7,6 +7,24 @@
 .define PICROSS_NUMBER $91
 .define PICROSS_SLASH $a6
 .define PICROSS_HEARTS_ADDRESS $8400
+.define PICROSS_HEART_BLOCKS 10
+.define ALBUM_NEXT 20 ; le carnet : après les noms, ce qui est écrit sous la prochaine grille
+.define ALBUM_LOCKED 21 ; ... sous une grille fermée
+.define ALBUM_TITLE 22 ; ... le titre
+.define ALBUM_HELP 23 ; ... les boutons
+.define ALBUM_TITLE_TILE $80 ; sa 1re tuile ; sa banque et sa palette ; où la copier (+ la banque)
+.define ALBUM_TITLE_FLAGS $00
+.define ALBUM_TITLE_ADDRESS $8800
+.define ALBUM_NAME_TILE $a8 ; sa 1re tuile ; sa banque et sa palette ; où la copier (+ la banque)
+.define ALBUM_NAME_FLAGS $01
+.define ALBUM_NAME_ADDRESS $8a80
+.define ALBUM_HELP_TILE $30 ; sa 1re tuile ; sa banque et sa palette ; où la copier (+ la banque)
+.define ALBUM_HELP_FLAGS $08
+.define ALBUM_HELP_ADDRESS $9301
+.define ALBUM_CARD $80 ; (banque 1) le milieu des cartes, six tuiles chacune
+.define ALBUM_SIDE $00 ; ... leurs côtés, trois tuiles chacun
+.define ALBUM_LOCKED_FLAGS $09 ; la banque et la palette des cartes fermées, de la prochaine
+.define ALBUM_NEXT_FLAGS $0e
 
 ; (de la 1 à la 4) les chiffres, ceux d'une ligne juste, les mêmes sur la ligne du curseur ; les autres : tools/make_lecon.py
 picrossBgPalettes:
@@ -31,6 +49,35 @@ picrossHeartLostSprite:
 picrossAngerSprite:
 	.db 1
 	.db $10 $08 $44 $03
+albumCursorSprites0:
+	.db 4
+	.db $10 $08 $46 $00
+	.db $10 $20 $46 $20
+	.db $18 $08 $46 $40
+	.db $18 $20 $46 $60
+albumCursorSprites1:
+	.db 4
+	.db $0f $07 $46 $00
+	.db $0f $21 $46 $20
+	.db $19 $07 $46 $40
+	.db $19 $21 $46 $60
+albumPencilSprite:
+	.db 1
+	.db $1c $1d $48 $03
+
+albumPalettes:
+	.dw $452f $235f $6a99 $77ff
+	.dw $77ff $7b9d $6233 $30a6
+	.dw $77ff $0000 $143f $475f
+	.dw $77ff $0000 $05ff $475f
+	.dw $77ff $0000 $22a2 $475f
+	.dw $77ff $0000 $7e03 $475f
+	.dw $77ff $0000 $133f $535f
+	.dw $77ff $6525 $1cdd $7fff
+albumColors: ; la banque et la palette du sprite de chaque grille
+	.db $0a $0a $0d $0b $0b $0c $0b $0c $0a $0b $0b $0b $0d $0d $0b $0f $0c $0a $0b $0e
+picrossKept: ; où chaque grille commencée est gardée
+	.dw w5BalladePicrossKept+0 w5BalladePicrossKept+21 w5BalladePicrossKept+54 w5BalladePicrossKept+82 w5BalladePicrossKept+118 w5BalladePicrossKept+167 w5BalladePicrossKept+202 w5BalladePicrossKept+233 w5BalladePicrossKept+285 w5BalladePicrossKept+337 w5BalladePicrossKept+393 w5BalladePicrossKept+445 w5BalladePicrossKept+483 w5BalladePicrossKept+528 w5BalladePicrossKept+577 w5BalladePicrossKept+629 w5BalladePicrossKept+681 w5BalladePicrossKept+726 w5BalladePicrossKept+765 w5BalladePicrossKept+817
 
 picrossLevels:
 	.dw picross1

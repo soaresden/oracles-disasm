@@ -160,7 +160,7 @@ Below is a list of these commands.
   Used only once, in Seasons.
 
 The following symbols are also understood:
-  \circle, \club, \diamond, \spade, \heart, \triangle, \rectangle,
+  \circle, \club, \pig, \heart, \triangle, \rectangle,
   \up, \down, \left, \right, \abtn, \bbtn
 
 You can also use "\n" as a newline. Useful when you have no null terminator

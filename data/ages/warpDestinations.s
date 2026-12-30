@@ -197,7 +197,8 @@ group1WarpDestTable:
 	m_WarpDest $b2 $35 $0 $1 ; $5c : devant la porte du Palais Givré
 	m_WarpDest $c9 $54 $0 $1 ; $5d : devant la porte de la Tour Sans-Nuit (l'Œil de l'Insomnis)
 	m_WarpDest $60 $47 $0 $1 ; $5e : sous l'escalier du Terrier des Serpents (la tombe poussée ; l'île des Échos)
-	m_WarpDest $5b $45 $0 $1 ; $5f : devant la maison de Marine (son île)
+	m_WarpDest $5b $44 $0 $1 ; $5f : devant la porte de Marine (son île)
+	m_WarpDest $5b $47 $0 $1 ; $60 : devant celle de Tarkin
 
 group2WarpDestTable:
 	m_WarpDest $90 $45 $0 $e
@@ -364,7 +365,8 @@ group3WarpDestTable:
 	m_WarpDest $28 $ff $9 $3 ; $4b : la maison de la famille, par le bas
 	m_WarpDest $29 $ff $9 $3 ; $4c : la maison de la chanteuse, par le bas
 	; BALLADE: l'île de Marine
-	m_WarpDest $2a $ff $9 $3 ; $4d : la maison de Marine, par le bas
+	m_WarpDest $2a $ff $9 $3 ; $4d : la chambre de Marine, par le bas
+	m_WarpDest $2b $ff $9 $3 ; $4e : chez Tarkin, par le bas
 
 group4WarpDestTable:
 	m_WarpDest $04 $ff $9 $3
@@ -579,6 +581,7 @@ group5WarpDestTable:
 	m_WarpDest $cb $87 $0 $4 ; $77 : 5F, l'arrivée
 	m_WarpDest $c0 $27 $0 $4 ; $78 : 1F, l'entrée, en haut (l'escalier du sous-sol)
 	m_WarpDest $cc $87 $0 $4 ; $79 : 6F, l'Insomnis (puis Ganon, à l'ouest)
+	m_WarpDest $a0 $22 $0 $4 ; $7a : B1, le cachot (l'escalier de l'entrée)
 
 group6WarpDestTable:
 	m_WarpDest $05 $02 $f $3

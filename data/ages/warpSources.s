@@ -157,6 +157,12 @@ warpSource76de:
 	m_PositionWarp $27 $11 $3 $4
 	m_WarpListEndWithDefault
 
+; BALLADE: la maison de l'île de Marine : à gauche chez Marine (3:2a), à droite chez Tarkin (3:2b)
+warpSourceMaisonIle:
+	m_PositionWarp $34 $4d $3 $4
+	m_PositionWarp $37 $4e $3 $4
+	m_WarpListEndWithDefault
+
 warpSource76e6:
 	m_PositionWarp $25 $3c $5 $4
 	m_PositionWarp $26 $3c $5 $4
@@ -231,7 +237,7 @@ group1WarpSources:
 	; BALLADE: l'île des Échos (1:40-74) : la cabane du fossoyeur
 	m_StandardWarp $0 $61 $48 $3 $4 ; BALLADE: porte de la cabane du fossoyeur -> 3:25
 	m_StandardWarp $0 $60 $51 $4 $4 ; BALLADE: l'escalier sous la tombe -> le Terrier des Serpents (4:d0)
-	m_StandardWarp $0 $5b $4d $3 $4 ; BALLADE: la porte de la maison de Marine (son île) -> 3:2a
+	m_PointerWarp     $5b warpSourceMaisonIle ; BALLADE: les deux portes de la maison, sur l'île de Marine
 	m_StandardWarp $0 $42 $71 $5 $4 ; BALLADE: la grille ouverte -> la Cathédrale des Échos (5:aa)
 	m_StandardWarp $0 $48 $4f $4 $4 ; BALLADE: l'entrée du Nid -> la Spirale Céleste (4:3c)
 	; BALLADE: l'île du Grand Sommeil (1:a0-d4) : le veilleur, la famille, la chanteuse, le palais
@@ -441,8 +447,8 @@ group3WarpSources:
 	m_PointerWarp     $1e warpSource7aae
 	m_StandardWarp $4 $1f $16 $1 $3
 	m_StandardWarp $0 $1f $4a $5 $2
-	m_StandardWarp $4 $2e $16 $0 $3
-	m_StandardWarp $0 $2e $4f $5 $2
+	;m_StandardWarp $4 $2e $16 $0 $3 ; BALLADE: plus de sortie, la salle du Tuto
+	;m_StandardWarp $0 $2e $4f $5 $2 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $4 $2f $10 $1 $3
 	m_StandardWarp $0 $2f $4d $5 $2
 	m_StandardWarp $4 $3f $1b $0 $3
@@ -479,6 +485,8 @@ group3WarpSources:
 	; BALLADE: l'île de Marine : sortie de sa maison
 	m_StandardWarp $4 $2a $5f $1 $3
 	m_StandardWarp $8 $2a $5f $1 $3
+	m_StandardWarp $4 $2b $60 $1 $3 ; (et de celle de Tarkin)
+	m_StandardWarp $8 $2b $60 $1 $3
 	; BALLADE: l'île du Grand Sommeil : sorties des maisons du veilleur, de la famille, de la chanteuse
 	m_StandardWarp $4 $27 $59 $1 $3
 	m_StandardWarp $8 $27 $59 $1 $3
@@ -769,7 +777,7 @@ group5WarpSources:
 	m_StandardWarp $0 $fb $07 $7 $2
 	; BALLADE: la Tour Sans-Nuit : la sortie (l'arche), les escaliers d'un étage à l'autre
 	m_StandardWarp $4 $c0 $5d $1 $3 ; BALLADE: sortie de la tour -> le parvis (1:c9)
-	m_StandardWarp $0 $c0 $79 $5 $4 ; BALLADE: 1F, l'escalier direct (Ganon vu sans l'épée) -> 6F
+	m_StandardWarp $0 $c0 $7a $5 $4 ; BALLADE: 1F, l'escalier du milieu (Marine libre) -> le cachot, B1
 	m_StandardWarp $0 $a1 $78 $5 $4 ; BALLADE: B1 -> 1F
 	m_StandardWarp $0 $c1 $74 $5 $4 ; BALLADE: 1F -> 2F
 	m_StandardWarp $0 $a2 $75 $5 $4 ; BALLADE: 2F -> 3F

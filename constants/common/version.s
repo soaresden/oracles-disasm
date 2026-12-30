@@ -73,8 +73,24 @@
 ; après la signature « GULLSOPT » ($3fe0) ; tools/options.py les change dans une ROM ou un patch.
 ; 0 = comme d'habitude.
 .define BALLADE_OPTIONS_ADDR		$3fe0
-.define BALLADE_OPT_HUD_BAS		$3ff0 ; 1 = la barre d'état en bas de l'écran
-.define BALLADE_OPT_LANGUE		$3ff1 ; 0 = demandée sur la plage, 1 = l'anglais, 2 = l'autre langue de la ROM
+.define BALLADE_OPT_HUD_BAS		$3ff0 ; 1 = la barre d'état en bas de l'écran, tant que la partie n'a rien choisi
+.define BALLADE_OPT_LANGUE		$3ff1 ; 0 = choisie au début du jeu (code/ages/balladeLangue.s), sinon la langue + 1 (toujours celle-là)
+
+; La barre d'état choisie dans la partie (la page « Options », code/ages/balladeReglages.s) : dans le dernier octet
+; des drapeaux globaux, le bit 6 : choisie, le bit 7 : en bas
+.define wBalladeHudChoice wGlobalFlags+$0f
+; @param[out]	zflag	La barre est en haut
+.macro m_BalladeHudBas
+	ld a,(wBalladeHudChoice)
+	bit 6,a
+	jr z,+
+	and $80
+	jr ++
++
+	ld a,(BALLADE_OPT_HUD_BAS)
+	or a
+++
+.endm
 
 ; BALLADE: la barre d'état en bas (code/ages/balladeHudBas.s) : prochain événement de l'interruption
 ; d'affichage (wBalladeHudPhase)
@@ -112,6 +128,8 @@
 ; le contre parfait (code/ages/balladeParry.s) : l'épée sortie moins de ce nombre d'images avant
 ; qu'un ennemi touche Link (6 = un dixième de seconde : difficile, comme l'Issen d'Onimusha) ; un
 ; boss perd ce nombre de points de vie
+.define BALLADE_PARRY_REACH 3 ; de face, l'épée touche l'ennemi avant : le contre part s'il est à 3 pixels de Link, ou moins...
+.define BALLADE_PARRY_FACE_WINDOW 4 ; ... dans les 4 images après que l'épée est sortie
 .define BALLADE_PARRY_WINDOW 6
 .define BALLADE_PARRY_BOSS_DAMAGE 8
 

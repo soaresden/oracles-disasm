@@ -85,7 +85,7 @@ treasureDisplayData_standard:
 	.db TREASURE_BOMBCHUS,           $a0, $05, $00, $00, $01, <TX_0929 ; TREASURE_BOMBCHUS (0x0d)
 	.db $00,                         $07, $00, $07, $00, $ff, <TX_0900 ; X TREASURE_FLUTE (0x0e)
 	.db $00,                         $88, $00, $00, $00, $ff, <TX_0940 ; X TREASURE_SHOOTER (0x0f)
-	.db $00,                         $00, $00, $00, $00, $ff, <TX_0900 ; TREASURE_10 (0x10)
+	.db $00,                         $a1, $03, $a2, $03, $ff, <TX_0928 ; TREASURE_10 (0x10) BALLADE: le vinaigre
 	.db TREASURE_HARP,               $00, $00, $00, $00, $05, <TX_0941 ; X TREASURE_HARP (0x11)
 	.db $00,                         $a3, $05, $a4, $05, $ff, <TX_0942 ; TREASURE_12 (0x12) BALLADE: l'Ocarina de Zelda
 	.db $00,                         $07, $00, $07, $00, $ff, <TX_0900 ; TREASURE_SLINGSHOT (0x13)

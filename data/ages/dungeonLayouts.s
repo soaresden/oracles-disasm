@@ -260,9 +260,8 @@ dungeon0aLayout:
 
 ; HACK-BASE: This used to point to the same data as "dungeon00Layout". To avoid problems in
 ; LynnaLab, a fresh copy of the data has been created.
-; BALLADE: la Fosse de Bulle (story/salles/fosse.txt) : de la surface (5:d0, 1 m) au fond (5:d6, 7 m)
+; BALLADE: la Fosse de Bulle (story/salles/fosse.txt) : de la surface (5:d0, 1 m) au fond (5:d7, 8 m)
 dungeon09Layout:
-	.db $00 $00 $00 $00 $00 $00 $00 $00
 	.db $00 $00 $00 $d0 $00 $00 $00 $00
 	.db $00 $00 $00 $d1 $00 $00 $00 $00
 	.db $00 $00 $00 $d2 $00 $00 $00 $00
@@ -270,6 +269,7 @@ dungeon09Layout:
 	.db $00 $00 $00 $d4 $00 $00 $00 $00
 	.db $00 $00 $00 $d5 $00 $00 $00 $00
 	.db $00 $00 $00 $d6 $00 $00 $00 $00
+	.db $00 $00 $00 $d7 $00 $00 $00 $00
 
 ; BALLADE: le Phare Éteint (donjon 1), un seul étage, tout en hauteur comme un phare.
 ; (Voir story/salles/phare.txt dans le dépôt ZeldaGullsOfLife.)

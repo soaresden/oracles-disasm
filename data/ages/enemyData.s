@@ -13,7 +13,7 @@ enemyData:
 	/* 0x02 */ m_EnemyData $d7 $ea $30 $60
 	/* 0x03 */ m_EnemyData $33 $8a $33 $00
 	/* 0x04 */ m_EnemyData $16 $8b $35 $10
-	/* 0x05 */ m_EnemyData $cf $8c $02 $60
+	/* 0x05 */ m_EnemyData $cf $8c $02 $20
 	/* 0x06 */ m_EnemyData $d4 $8d $2f $10
 	/* 0x07 */ m_EnemyData $ce $8e $2b $60
 	/* 0x08 */ m_EnemyData $8f $0f $0c $2d
@@ -172,12 +172,6 @@ enemy0dSubidData:
 	m_EnemySubidData $17 $20
 	m_EnemySubidData $1b $10
 	m_EnemySubidData $3f $30
-	; BALLADE: les Lynels du Labyrinthe (code/ages/balladePac.s) : rouge, rose (palette 7 des
-	; sprites, PALH_LABYRINTHE), bleu, orange
-	m_EnemySubidData $17 $20
-	m_EnemySubidData $17 $70
-	m_EnemySubidData $17 $10
-	m_EnemySubidData $17 $30
 	m_EnemySubidDataEnd
 
 enemy0eSubidData:
@@ -306,7 +300,7 @@ extraEnemyData:
 	.db $08 $08 $fa $12 ; 0x23
 	.db $06 $0c $fc $18 ; 0x24 ; BALLADE: Jack (Pumpkin Head) : 24 points de vie (8 dans Ages)
 	.db $12 $0f $fc $04 ; 0x25
-	.db $09 $09 $fa $08 ; 0x26 ; BALLADE: la Suie (Shadow Hag), mini-boss : 8 points de vie (12 dans Ages), 4 flammes
+	.db $09 $09 $fa $0a ; 0x26 ; BALLADE: la Suie (Shadow Hag), mini-boss : 10 points de vie (12 dans Ages), 5 flammes
 	.db $06 $06 $f8 $14 ; 0x27
 	.db $0a $0a $fc $06 ; 0x28
 	.db $06 $06 $fa $14 ; 0x29

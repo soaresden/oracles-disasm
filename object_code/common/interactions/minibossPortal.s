@@ -26,7 +26,21 @@ interactionCode7e:
 	ld a,(wDungeonIndex)
 	ld hl,@dungeonRoomTable
 	rst_addDoubleIndex
+.ifdef ROM_AGES
+	; BALLADE: seulement dans les deux salles de ce tableau. Nos mini-boss sont souvent dans une autre
+	; salle : le portail y apparaissait sur leur coffre, et menait n'importe où
+	ldi a,(hl)
+	ld c,a
+	ld b,(hl)
+	ld a,(wActiveRoom)
+	cp c
+	jr z,+
+	cp b
+	jp nz,interactionDelete
++
+.else
 	ld c,(hl)
+.endif
 	ld a,(wActiveGroup)
 	ld hl,flagLocationGroupTable
 	rst_addAToHl

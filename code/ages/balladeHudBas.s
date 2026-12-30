@@ -28,8 +28,7 @@ vblankBody:
 	push bc
 	ld hl,wBalladeHudBas
 	ld (hl),$00
-	ld a,(BALLADE_OPT_HUD_BAS)
-	or a
+	m_BalladeHudBas
 	jr z,@end
 	ld a,(wGfxRegsFinal.LYC)
 	cp $18

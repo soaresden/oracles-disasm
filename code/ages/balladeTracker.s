@@ -1,29 +1,51 @@
 ; ==================================================================================================
-; BALLADE: la progression (INTERAC_BALLADE_OBJECT $53, balladeObjects.progressTracker).
-; Dans le menu, 3e page, B : le menu se ferme et l'écran de la progression
-; s'ouvre (MENU_BALLADE_PROGRESS).
+; BALLADE: les nombres de l'écran de la progression (MENU_BALLADE_PROGRESS, cutscenes/generique.s :
+; la 4e page du menu).
 ; - les couplets (les essences, 7, + le 8e, chanté à Zelda à la fin : GLOBALFLAG_BALLADE_FIN) ;
 ; - les cœurs (12 au plus : 3 + 6 réceptacles + 12 quarts) et les quarts trouvés, sur les 12 du jeu
 ;   (progressTrackerHearts) ;
 ; - les objets (@items, 15, et 3 améliorations : la Cape, la Master Sword, le Bracelet des Âmes) ;
 ; - les anneaux (les 5 de la Ballade) ;
 ; - les coffres (balladeTrackerChests.s, tools/make_tracker.py : le drapeau $20 de leur salle).
-; Le pour cent : 20 points par sorte, au prorata (les cœurs : les quarts gagnés depuis les 3 du
+; - la chanson que Marine chante au Palais Givré (GLOBALFLAG_BALLADE_CHANTE, code/ages/balladeChante.s).
+; Le pour cent : 20 points par sorte, au prorata (la chanson compte avec les couplets, sur 9 ; les cœurs : les quarts gagnés depuis les 3 du
 ; départ, sur 36 : 6 réceptacles et 12 quarts). Une salle de boss doit
 ; porter le mot « boss » dans son plan : sinon il revient après la fin et redonne son réceptacle.
-; var30-36 : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent.
+; var30-37 : couplets, cœurs, quarts, objets, anneaux, coffres, chanson, pour cent.
 ; ==================================================================================================
 .include "code/ages/balladeTrackerChests.s"
 
-main:
-	ld e,Interaction.state
+
+;;
+; @param[out]	wTmpcbb3	Les huit nombres (dans le menu, les objets du jeu attendent : on compte dans les
+;				var30-37 du dernier, qu'on remet en place)
+count:
+	push de
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld d,LAST_INTERACTION_INDEX
+	call @swap
+	call @count
+	call @swap
+	pop de
+	ret
+
+@swap:
+	ld e,Interaction.var30
+	ld hl,wTmpcbb3
+	ld b,$08
+-
 	ld a,(de)
-	rst_jumpTable
-	.dw @count
-	.dw @second
+	ld c,(hl)
+	ldi (hl),a
+	ld a,c
+	ld (de),a
+	inc e
+	dec b
+	jr nz,-
+	ret
 
 @count:
-	call interactionIncState
 	; Les couplets
 	ld a,(wEssencesObtained)
 	ld c,$00
@@ -154,14 +176,25 @@ main:
 	ld e,Interaction.var35
 	ld a,c
 	ld (de),a
+	; La chanson du Palais Givré
+	ld a,GLOBALFLAG_BALLADE_CHANTE
+	call checkGlobalFlag
+	ld a,$00
+	jr z,+
+	inc a
++
+	ld e,Interaction.var36
+	ld (de),a
 
-	; Le pour cent (20 points par sorte, au prorata)
+	; Le pour cent (20 points par sorte, au prorata ; la chanson, avec les couplets)
+	ld b,a
 	ld e,Interaction.var30
 	ld a,(de)
+	add b
 	ld b,a
-	ld c,8
+	ld c,9
 	call @points
-	ld e,Interaction.var36
+	ld e,Interaction.var37
 	ld (de),a
 	ld a,(wLinkMaxHealth)
 	ld b,a
@@ -192,18 +225,7 @@ main:
 	ld b,a
 	ld c,BALLADE_TRACKER_CHESTS
 	call @points
-	call @addPoints
-
-	; L'écran de la progression (MENU_BALLADE_PROGRESS, cutscenes/generique.s) :
-	; il lit les nombres ici, var30-36
-	ld a,d
-	ld (wcbaa+1),a
-	ld a,MENU_BALLADE_PROGRESS
-	jp openMenu
-
-; Le menu est refermé
-@second:
-	jp interactionDelete
+	jp @addPoints
 
 ; a = b * 20 / c (arrondi en dessous)
 @points:
@@ -237,7 +259,7 @@ main:
 	ret
 
 @addPoints:
-	ld e,Interaction.var36
+	ld e,Interaction.var37
 	ld h,a
 	ld a,(de)
 	add h

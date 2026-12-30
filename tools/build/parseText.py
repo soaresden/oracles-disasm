@@ -277,6 +277,9 @@ US_available = "ÀÂÄÆÇÈÉÊËÎÏÑÖŒÙÛÜàâäæçèéêëîïñöœù
 US_values = [0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d,
         0x8e, 0x8f, 0x90, 0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab,
         0xac, 0xad, 0xae, 0xaf, 0xb0]
+# BALLADE: the letters of our other languages, in free places of the font (see also tightText.py)
+US_available += "ÁÃÍÓÔÕÚ¿¡ßáãíóôõú"
+US_values += list(range(0x91, 0x9b)) + list(range(0xb1, 0xb8))
 
 EU_additional = "ß¡¿´Ô°ÁÍÓÚÌÒÅôªáíóúìòå"
 EU_values = [0x91, 0x98, 0x99, 0xb1, 0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 0xc8, 0xd0,
@@ -483,16 +486,11 @@ def parseTextFile(textFile, isDictionary):
                             c = 0x11
                             textStruct.data.append(c)
                             addWidth(state, characterSpacing[c])
-                        elif textEq('diamond'):
+                        elif textEq('pig'): # BALLADE: a pig's face, 2 characters (instead of the diamond and the spade)
                             validToken = True
-                            c = 0x12
-                            textStruct.data.append(c)
-                            addWidth(state, characterSpacing[c])
-                        elif textEq('spade'):
-                            validToken = True
-                            c = 0x13
-                            textStruct.data.append(c)
-                            addWidth(state, characterSpacing[c])
+                            textStruct.data.append(0x12)
+                            textStruct.data.append(0x13)
+                            addWidth(state, characterSpacing[0x12]+characterSpacing[0x13])
                         elif textEq('heart'):
                             validToken = True
                             c = 0x14

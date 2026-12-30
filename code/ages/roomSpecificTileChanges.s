@@ -20,7 +20,7 @@ applyRoomSpecificTileChanges:
 	.dw tileReplacement_group4Map4e ; $04
 	.dw tileReplacement_group4Map59 ; $05
 	.dw tileReplacement_group4Map60 ; $06
-	.dw tileReplacement_group4Map52 ; $07
+	.dw tileReplacement_group4Mapb2 ; $07
 	.dw tileReplacement_group0Map38 ; $08
 	.dw tileReplacement_group1Map38 ; $09
 	.dw tileReplacement_group5Map38 ; $0a
@@ -69,6 +69,7 @@ applyRoomSpecificTileChanges:
 	.dw tileReplacement_group0Map98 ; $35
 	.dw tileReplacement_group0Map76 ; $36
 	.dw tileReplacement_group0Mapa5 ; $37
+	.dw tileReplacement_group5Mapc0 ; $38 BALLADE: l'entrée de la Tour Sans-Nuit
 
 roomTileChangerCodeGroupTable:
 	.dw roomTileChangerCodeGroup0Data
@@ -139,12 +140,14 @@ roomTileChangerCodeGroup4Data:
 	;.db $59 $05 ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $60 $06 ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $52 $07 ; BALLADE: la Spirale Céleste (sans le changement de cases d'Ages)
+	.db $b2 $07 ; BALLADE: le cœur de la Forge Endormie
 	.db $c7 $2d
 	.db $c9 $2e
 	.db $ea $33
 	.db $00
 roomTileChangerCodeGroup5Data:
 	.db $f5 $00
+	.db $c0 $38 ; BALLADE: le trou, la herse, l'escalier (balladePrison.s)
 	; BALLADE: 5:38 est l'antichambre du Récif Murmurant (sans le pont de la Grotte des Sirènes)
 	;.db $38 $0a
 	.db $25 $0b
@@ -334,6 +337,28 @@ tileReplacement_group4Map4e:
 	ld l,$6c
 	ld (hl),a
 	ret
+
+;;
+; BALLADE: la Forge Endormie, le cœur de dalles (tileFiller.s) : réchauffé (la carte est prise), il reste rouge
+tileReplacement_group4Mapb2:
+	call getThisRoomFlags
+	and ROOMFLAG_ITEM
+	ret z
+	ld hl,wRoomLayout+LARGE_ROOM_HEIGHT*$10
+-
+	ld a,(hl)
+	cp TILEINDEX_BLUE_FLOOR
+	jr nz,+
+	ld (hl),TILEINDEX_RED_FLOOR
++
+	dec l
+	jr nz,-
+	ret
+
+;;
+; BALLADE: l'entrée de la Tour Sans-Nuit
+tileReplacement_group5Mapc0:
+	jpab balladePrison.entranceTiles
 
 ;;
 ; D3, right of seed shooter room: set torch lit

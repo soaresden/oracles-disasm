@@ -42,7 +42,7 @@ treasureObjectData:
 	/* $0d */ m_TreasurePointer treasureObjectData0d
 	/* $0e */ m_TreasurePointer treasureObjectData0e
 	/* $0f */ m_TreasureSubid   $38, $01, $2e, $21, TREASURE_OBJECT_SHOOTER_00
-	/* $10 */ m_TreasureSubid   $00, $00, $ff, $00, TREASURE_OBJECT_10_00
+	/* $10 */ m_TreasureSubid   $02, $00, $6f, $6c, TREASURE_OBJECT_10_00 ; BALLADE: le vinaigre
 	/* $11 */ m_TreasurePointer treasureObjectData11
 	/* $12 */ m_TreasureSubid   $0a, $00, $72, $69, TREASURE_OBJECT_12_00 ; BALLADE: l'Ocarina de Zelda
 	/* $13 */ m_TreasurePointer treasureObjectData13

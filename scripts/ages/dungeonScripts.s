@@ -100,10 +100,9 @@ wingDungeonScript_bossDeath:
 	orroomflag $80
 
 	; Create staircase tiles
+	; BALLADE: seulement celle de gauche. Celle de droite n'était plus là en revenant dans la salle :
+	; Link remontait dans le mur
 	setcoords $a8, $48
-	createpuff
-	settilehere $19
-	setcoords $a8, $a8
 	createpuff
 	settilehere $19
 

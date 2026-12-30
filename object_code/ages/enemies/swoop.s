@@ -11,6 +11,7 @@ enemyCode71:
 	sub ENEMYSTATUS_NO_HEALTH
 	ret c
 	jp nz,@normalStatus
+	callab balladeOmbre.fillHole ; BALLADE: le sol se rebouche
 	jp enemyBoss_dead
 
 @normalStatus:
@@ -33,7 +34,7 @@ enemyCode71:
 
 swoop_state_uninitialized:
 	ld a,ENEMY_SWOOP
-	ld b,PALH_OMBRE ; BALLADE: l'Ombre de Marine (palette 6, violet presque noir)
+	ld b,PALH_OMBRE ; BALLADE: l'Ombre de Marine (palette 6 : violet sombre ; 7 : ses yeux)
 	call enemyBoss_initializeRoom
 	call ecom_setSpeedAndState8
 	ld b,$01
@@ -424,28 +425,9 @@ swoop_hitGround:
 	ld a,SND_DOORCLOSE
 	call playSound
 
-	; Replace tile at this position if it's of the appropriate type, and not solid.
-	ld bc,$0500
-	call objectGetRelativeTile
-	ld c,l
-	ld h,>wRoomCollisions
-	ld a,(hl)
-	cp $0f
-	ret z
-
-	ld h,>wRoomLayout
-	ld a,(hl)
-	cp $a2
-	ret z
-	cp $48
-	ret z
-
-	ld a,$48
-	call setTile
-
-	ld b,INTERAC_ROCKDEBRIS
-	jp objectCreateInteractionWithSubid00
-
+	; BALLADE: le trou (code/ages/balladeOmbre.s)
+	callab balladeOmbre.breakFloor
+	ret
 
 ;;
 ; @param[out]	de	animParameter (if nonzero, just flapped wings)

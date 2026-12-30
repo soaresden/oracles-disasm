@@ -27,6 +27,10 @@ initTextbox:
 ;;
 ; Called every frame while a textbox is being shown.
 updateTextbox:
+.ifdef ROM_AGES
+	; BALLADE: pendant la bulle de sa chanson, Marine bouge
+	callab balladeChante.duringText
+.endif
 	ld a,$07
 	ld ($ff00+R_SVBK),a
 	ld d,>w7TextDisplayState
@@ -360,6 +364,10 @@ updateTextbox:
 
 	dec (hl)
 	jr z,@@end
+	; BALLADE: Marine chante (code/ages/balladeChante.s) : la bulle ne se ferme que toute seule
+	ld a,(wBalladeChanteWait)
+	inc a
+	ret z
 +
 	ld a,(wKeysJustPressed)
 	or a
@@ -802,18 +810,6 @@ initTextboxStuff:
 	ld a,(wTextDisplayMode)
 	sub $02
 	ld (w7TightText),a
-	ld a,(wActiveLanguage)
-	ld b,a
-	add a
-	add b
-	ld hl,textTableTable
-	rst_addAToHl
-	ldi a,(hl)
-	ld (w7TextTableAddr),a
-	ldi a,(hl)
-	ld (w7TextTableAddr+1),a
-	ld a,(hl)
-	ld (w7TextTableBank),a
 	call checkInitialTextCommands
 
 	ld hl,w7TextSound
@@ -981,97 +977,13 @@ initTextboxStuff:
 ; @param[out] hl		Address of text
 ; @param[out] w7ActiveBank	Bank of text
 getTextAddress:
+	; BALLADE: chaque langue a sa table et son découpage (code/ages/balladeLangue.s)
 	push de
-	ld a,(w7TextTableAddr)
-	ld l,a
-	ld a,(w7TextTableAddr+1)
-	ld h,a
-	push hl
-	ld a,(wTextIndexH)
-	rst_addDoubleIndex
-	call readByteFromW7TextTableBank
-	ld c,a
-	call readByteFromW7TextTableBank
-	ld b,a
-	pop hl
-	add hl,bc
-	ld a,(wTextIndexL)
-	rst_addDoubleIndex
-	call readByteFromW7TextTableBank
-	ld c,a
-	call readByteFromW7TextTableBank
-	ld b,a
-
-; BALLADE: chaque langue a son propre découpage (TEXT_OFFSET_1, 2 et 3 : tools/build/parseText.py), et
-; les tables n'ont plus que nos deux langues (0 = anglais, 1 = français)
-	ld a,(wActiveLanguage)
-	or a
-	ld de,(TEXT_OFFSET_SPLIT_INDEX<<8)|TEXT_OFFSET_SPLIT_INDEX2
-	jr z,+
-	ld de,(TEXT_OFFSET_SPLIT_INDEX_FR<<8)|TEXT_OFFSET_SPLIT_INDEX2_FR
-+
-	ld a,(wTextIndexH)
-	ld hl,textOffset1Table
-	cp d
-	jr c,+
-	ld hl,textOffset2Table
-	cp e
-	jr c,+
-	ld hl,textOffset3Table
-+
-	ld a,(wActiveLanguage)
-	add a
-	rst_addDoubleIndex
-	ldi a,(hl)
-	ld e,a
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-	ld a,e
-	add $04
-	add hl,bc
-	jr c,++
-
-	ld a,h
-	and $c0
-	rlca
-	rlca
-	add e
-++
-	ld (w7ActiveBank),a
-	res 7,h
-	set 6,h
+	callab balladeLangue.getTextAddress
+	ld h,b
+	ld l,c
 	pop de
 	ret
-
-
-textOffset1Table:
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1_FR
-	.dw TEXT_OFFSET_1_FR&$3fff
-	.db 0
-
-textOffset2Table:
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_2&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2_FR
-	.dw TEXT_OFFSET_2_FR&$3fff
-	.db 0
-
-textOffset3Table:
-	.db :TEXT_OFFSET_3
-	.dw TEXT_OFFSET_3&$3fff
-	.db 0
-	.db :TEXT_OFFSET_3_FR
-	.dw TEXT_OFFSET_3_FR&$3fff
-	.db 0
-
-textTableTable:
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableFR
 
 ;;
 ; This peeks at the text to check if the next command is something particular.
@@ -3047,6 +2959,7 @@ handleTextControlCode:
 	.dw textControlCodeC_5
 	.dw textControlCodeC_6
 	.dw textControlCodeC_7
+	.dw textControlCodeC_8
 
 ;;
 ; Gets the number of frames each character is displayed for, based on
@@ -3086,6 +2999,16 @@ textSpeedData:
 	.db $02 $03 $04 $05 $06 $08 $08 $0a ; 3
 	.db $02 $02 $03 $03 $04 $06 $06 $08 ; 4
 	.db $01 $01 $02 $02 $03 $03 $04 $05 ; 5
+;;
+; BALLADE: \cmdc(0x40) à \cmdc(0x43) : 4, 7, 10 ou 13 images par case, quelle que soit la vitesse choisie ;
+; A et B ne pressent pas le texte pendant deux secondes (Marine chante : code/ages/balladeChante.s)
+textControlCodeC_8:
+	ld a,c
+	add a
+	add c
+	add $04
+	ld (w7CharacterDisplayLength),a
+
 ;;
 ; Slow down the text. Used for essences.
 textControlCodeC_7:

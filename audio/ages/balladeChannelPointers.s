@@ -286,6 +286,28 @@ musBalladePalais:
 	.dw musBalladePalaisChannel6
 	.db $ff
 
+musBalladePalaisRefrain:
+	.db $00
+	.dw musBalladePalaisRefrainChannel0
+	.db $01
+	.dw musBalladePalaisRefrainChannel1
+	.db $04
+	.dw musBalladePalaisRefrainChannel4
+	.db $06
+	.dw musBalladePalaisRefrainChannel6
+	.db $ff
+
+musBalladePalaisMouette:
+	.db $00
+	.dw musBalladePalaisRefrainChannel0
+	.db $01
+	.dw musBalladePalaisMouetteChannel1
+	.db $04
+	.dw musBalladePalaisRefrainChannel4
+	.db $06
+	.dw musBalladePalaisRefrainChannel6
+	.db $ff
+
 musBalladeTempetes:
 	.db $00
 	.dw musBalladeTempetesChannel0
@@ -396,6 +418,17 @@ musBalladeDuo:
 	.dw musBalladeDuoChannel6
 	.db $ff
 
+musBalladeHarpe:
+	.db $00
+	.dw musBalladeHarpeChannel0
+	.db $01
+	.dw musBalladeHarpeChannel1
+	.db $04
+	.dw musBalladeHarpeChannel4
+	.db $06
+	.dw musBalladeHarpeChannel6
+	.db $ff
+
 musBalladeDeesse:
 	.db $00
 	.dw musBalladeDeesseChannel0
@@ -440,9 +473,84 @@ musBalladeCorons:
 	.dw musBalladeCoronsChannel6
 	.db $ff
 
+musBalladeMedley1:
+	.db $00
+	.dw musBalladeMedley1Channel0
+	.db $01
+	.dw musBalladeMedley1Channel1
+	.db $04
+	.dw musBalladeMedley1Channel4
+	.db $06
+	.dw musBalladeMedley1Channel6
+	.db $ff
+
+musBalladeMedley2:
+	.db $00
+	.dw musBalladeMedley2Channel0
+	.db $01
+	.dw musBalladeMedley2Channel1
+	.db $04
+	.dw musBalladeMedley2Channel4
+	.db $06
+	.dw musBalladeMedley2Channel6
+	.db $ff
+
+musBalladeMedley3:
+	.db $00
+	.dw musBalladeMedley3Channel0
+	.db $01
+	.dw musBalladeMedley3Channel1
+	.db $04
+	.dw musBalladeMedley3Channel4
+	.db $06
+	.dw musBalladeMedley3Channel6
+	.db $ff
+
+musBalladeMedley4:
+	.db $00
+	.dw musBalladeMedley4Channel0
+	.db $01
+	.dw musBalladeMedley4Channel1
+	.db $04
+	.dw musBalladeMedley4Channel4
+	.db $06
+	.dw musBalladeMedley4Channel6
+	.db $ff
+
+musBalladeMedley5:
+	.db $00
+	.dw musBalladeMedley5Channel0
+	.db $01
+	.dw musBalladeMedley5Channel1
+	.db $04
+	.dw musBalladeMedley5Channel4
+	.db $06
+	.dw musBalladeMedley5Channel6
+	.db $ff
+
 sndBalladeGull:
 	.db $02
 	.dw sndBalladeGullChannel2
+	.db $ff
+
+sndBalladeWaka:
+	.db $02
+	.dw sndBalladeWakaChannel2
+	.db $ff
+
+sndBalladeWaka2:
+	.db $02
+	.dw sndBalladeWaka2Channel2
+	.db $ff
+
+sndBalladeChante:
+	.db $d3
+	.dw sndBalladeChanteChannel3
+	.db $ff
+
+sndBalladeChante2:
+	.db $d3
+	.dw sndBalladeChante2Channel3
 	.db $ff
 
 sndBalladeBravo:

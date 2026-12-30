@@ -156,7 +156,7 @@ interactionCodee9:
 	ld a,(wTilesetIndex)
 	and $7f
 	; Ni sur la lave froide du Songe de Mont-Braise (décor $06, brique $9f) : dans le Réel, c'est
-	; de la lave (solide)
+	; de la lave (brique $e4)
 	cp $06
 	jr nz,+
 	ld a,(wActiveTilePos)

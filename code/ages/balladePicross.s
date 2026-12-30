@@ -6,8 +6,14 @@
 ;
 ; Croix : la case ; A : noircir (ou effacer) ; B : une croix (ou l'effacer) ; bouton tenu, en marchant :
 ; on continue la même chose sur les cases qui étaient pareilles. Une ligne juste : ses chiffres
-; pâlissent. Start : retour sur l'île, la grille est gardée (tant que la console est allumée).
-; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : la suivante.
+; pâlissent, et un chiffre seul dès que son bloc est fini, une croix ou le bord de chaque côté. Start : le
+; carnet, la grille est gardée (tant que la console est allumée).
+; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : le carnet.
+;
+; Le carnet : ses 20 grilles en 5 x 4 cartes. Finie : son sprite (on peut la refaire, elle ne compte plus) ;
+; la prochaine : son numéro ; les autres : « ? », fermées. Un crayon : elle est commencée. A : on y joue ; B :
+; retour sur l'île. Chaque grille commencée est gardée à part (w5BalladePicrossKept) ; celle où l'on joue est
+; dans w5BalladePicross.
 ;
 ; Trois cœurs :
 ; noircir une case qui doit rester blanche en coûte un ; une
@@ -23,11 +29,11 @@
 ; La leçon : la première fois, et chaque fois qu'on la
 ; demande (var38 de Zelda : 2). Une petite grille à part (w5BalladeLecon) ; Zelda, en grand à droite, explique
 ; une idée, montre des cases en jaune, et attend qu'on les remplisse ; ailleurs, elle râle. À la fin, la
-; Triforce devient d'or, et on passe à la vraie grille. Les étapes, ses visages : tools/make_lecon.py ; ses
+; Triforce devient d'or, et on passe au carnet. Les étapes, ses visages : tools/make_lecon.py ; ses
 ; phrases : TX_5c59, TX_5c8d-5c96. Les palettes : 0 la boîte de texte, 1-4 les chiffres (et les cases que
 ; Zelda montre), 5 les cases, 6 et 7 le fond et Zelda ; la 7 devient celle du sprite, une fois trouvé.
 ; ==================================================================================================
-.define picrossLevel wMenuUnionStart	; la grille (0-19)
+.define picrossLevel wMenuUnionStart	; la grille (0-19) ; dans le carnet : la carte choisie
 .define picrossCursor wMenuUnionStart+1	; la case choisie : y*16 + x
 .define picrossW wMenuUnionStart+2	; (six octets copiés de la grille) sa largeur
 .define picrossH wMenuUnionStart+3	; sa hauteur
@@ -37,10 +43,11 @@
 .define picrossTop wMenuUnionStart+7	; les rangées de chiffres, en haut
 .define picrossData wMenuUnionStart+8	; (2 octets) son adresse
 .define picrossPaint wMenuUnionStart+10	; ce qu'on pose tant que le bouton est tenu ; $ff : rien
-.define picrossFrom wMenuUnionStart+11	; ... sur les cases qui sont comme ça
+.define picrossFrom wMenuUnionStart+11	; ... sur les cases qui sont comme ça ; une fois juste : 1, les 20 sont finies
 .define picrossMode wMenuUnionStart+12	; 0 on joue, 1 juste !, 2 le dessin se déroule, 3 il est là, 4 la suivante ;
 					; la leçon : 5 une étape, 6 Zelda parle, 7 à Link, 8 bien !, 9 raté, 10 fini ;
-					; 11 un coup, 12 perdu, 13 on recommence, 14 vers les musiques
+					; 11 un coup, 12 perdu, 13 on recommence, 14 vers les musiques ;
+					; 15 le carnet, 16 vers la grille choisie, 17 de la grille au carnet
 .define picrossTimer wMenuUnionStart+13
 .define picrossLesson wMenuUnionStart+14	; la leçon : son étape (1...) ; 0 : une vraie grille
 .define picrossFace wMenuUnionStart+15	; ... le visage de Zelda
@@ -78,7 +85,7 @@ main:
 	ld l,Interaction.var38
 	ld a,(hl)
 	bit 6,a
-	jr nz,@backFromMusic
+	jp nz,@backFromMusic
 	dec a
 	ld (picrossLesson),a
 	; la musique : la berceuse, ou celle qu'on a choisie la dernière fois
@@ -99,8 +106,11 @@ main:
 ++
 	ld a,b
 	call @playMusic
+	ld a,(picrossLesson)
+	or a
+	jp z,@firstAlbum
 
-; Une grille neuve, ou la première étape de la leçon
+; La grille choisie, ou la première étape de la leçon
 @fresh:
 	xor a
 	ld (picrossFrom),a
@@ -118,20 +128,14 @@ main:
 	call queueDmaTransfer
 	ld hl,picrossHeartTiles
 	ld de,PICROSS_HEARTS_ADDRESS
-	ldbc $05, :picrossHeartTiles
+	ldbc PICROSS_HEART_BLOCKS-1, :picrossHeartTiles
 	call queueDmaTransfer
 	call @loadLevel
 	ld a,(picrossFrom)
 	or a
 	call nz,@findPlace
 	call @drawAll
-	ld a,$15
-	call loadGfxRegisterStateIndex
-	xor a
-	ldh (<hCameraX),a
-	ldh (<hCameraY),a
-	ld (wScreenOffsetX),a
-	ld (wScreenOffsetY),a
+	call @screenOn
 	ld a,(picrossLesson)
 	or a
 	jr nz,+
@@ -142,6 +146,16 @@ main:
 	call @lessonSprites
 ++
 	jp fastFadeinFromWhite
+
+@screenOn:
+	ld a,$15
+	call loadGfxRegisterStateIndex
+	xor a
+	ldh (<hCameraX),a
+	ldh (<hCameraY),a
+	ld (wScreenOffsetX),a
+	ld (wScreenOffsetY),a
+	ret
 
 ; De retour de la liste des musiques : la chanson qui joue est la nôtre, on reprend où on en était
 @backFromMusic:
@@ -154,6 +168,9 @@ main:
 	ldi (hl),a
 	cpl
 	ld (hl),a
+	ld a,(w5BalladePicross+PICROSS_SAVED)
+	dec a
+	ld (picrossLevel),a
 	ld a,(w5BalladePicross+PICROSS_BACK+1)
 	ld (picrossLesson),a
 	ld a,$01
@@ -200,6 +217,9 @@ main:
 	.dw @lost
 	.dw @again
 	.dw @toMusic
+	.dw @album
+	.dw @albumPlay
+	.dw @toAlbum
 
 ;;
 ; On joue
@@ -215,7 +235,7 @@ main:
 	ld a,(wKeysJustPressed)
 	ld c,a
 	bit BTN_BIT_START,c
-	jp nz,@close
+	jp nz,@askAlbum
 	bit BTN_BIT_SELECT,c
 	jp nz,@askMusic
 	ld b,$01
@@ -386,13 +406,20 @@ main:
 	ld ($ff00+R_SVBK),a
 	xor a
 	ld (w5BalladePicross+PICROSS_SAVED),a
+	; (une grille refaite ne compte pas)
+	ld b,$00
 	ld hl,wBalladePicross
+	ld a,(picrossLevel)
+	cp (hl)
+	jr nz,+
 	inc (hl)
 	ld a,(hl)
-	cp PICROSS_COUNT*2
-	jr c,+
-	ld (hl),PICROSS_COUNT
+	cp PICROSS_COUNT
+	jr nz,+
+	inc b
 +
+	ld a,b
+	ld (picrossFrom),a
 	ld hl,picrossMode
 	inc (hl)
 	inc hl
@@ -857,17 +884,14 @@ main:
 	jp @copyMap
 
 ;;
-; A : la grille suivante ; B, Start ou Select, ou la 20e : retour sur l'île
+; Un bouton : le carnet ; les 20 viennent d'être finies : retour sur l'île, Zelda a quelque chose à dire
 @shown:
 	ld a,(wKeysJustPressed)
-	ld c,a
-	and BTN_B | BTN_START | BTN_SELECT
-	jr nz,@close
-	bit BTN_BIT_A,c
+	and BTN_A | BTN_B | BTN_START | BTN_SELECT
 	ret z
-	ld a,(picrossLevel)
-	cp PICROSS_COUNT-1
-	jr z,@close
+	ld a,(picrossFrom)
+	or a
+	jr nz,@close
 	ld hl,picrossMode
 	inc (hl)
 	ld a,SND_SELECTITEM
@@ -878,7 +902,16 @@ main:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
-	jp @fresh
+	; (la dernière grille finie : sur la prochaine)
+	ld a,(picrossLevel)
+	inc a
+	ld hl,wBalladePicross
+	cp (hl)
+	jp nz,@openAlbum
+	cp PICROSS_COUNT
+	jp nc,@openAlbum
+	ld (picrossLevel),a
+	jp @openAlbum
 
 @close:
 	xor a
@@ -893,18 +926,13 @@ main:
 	jp fastFadeoutToWhite
 
 ;;
-; La grille du moment : ses nombres, son nom, ses couleurs, ce qu'on y avait déjà fait
+; La grille choisie (picrossLevel) : ses nombres, son nom, ses couleurs, ce qu'on y avait déjà fait
 @loadLevel:
 	ld a,(picrossLesson)
 	or a
 	ld a,PICROSS_COUNT	; (la dernière de la table : celle de la leçon)
 	jr nz,+
-	ld a,(wBalladePicross)
--
-	cp PICROSS_COUNT
-	jr c,+
-	sub PICROSS_COUNT
-	jr -
+	ld a,(picrossLevel)
 +
 	ld (picrossLevel),a
 	push af
@@ -926,42 +954,22 @@ main:
 	ld (picrossPaint),a
 	call @loadZelda
 
-	; le nom : 640 octets chacun
 	pop af
 	cp PICROSS_COUNT
 	jp z,@lessonLoad
-	ld b,a
-	ld h,a
-	ld l,$00
-	srl h
-	rr l
-	add a
-	add h
-	ld h,a
-	ld de,picrossNamesFr
-	ld c,:picrossNamesFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld de,picrossNamesEn
-	ld c,:picrossNamesEn
-+
-	add hl,de
-	push bc
+	push af
 	ld de,LESSON_HINT_ADDRESS+1
-	ld b,39
-	call queueDmaTransfer
+	call @loadName
 
-	; la grille gardée, ou une neuve
+	; encore là (on revient de la liste des musiques), gardée, ou une neuve
 	pop bc
 	inc b
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	ld hl,w5BalladePicross+PICROSS_SAVED
-	ld a,(hl)
+	ldi a,(hl)
 	cp b
 	jr nz,+
-	inc l
 	cpl
 	cp (hl)
 	ret z
@@ -970,12 +978,581 @@ main:
 	ld a,b
 	ldi (hl),a
 	cpl
-	ld (hl),a
-	ld l,PICROSS_LIVES
+	ldi (hl),a
 	ld (hl),$03
 	ld l,$00
 	ld b,PICROSS_SAVED
-	jp clearMemory
+	call clearMemory
+	jp @takeGrid
+
+;;
+; @param	a	Un nom de grille (0-19), ou une ligne du carnet (ALBUM_NEXT...)
+; @param	de	Où copier ses 40 tuiles (+ la banque)
+@loadName:
+	; (640 octets chacun)
+	ld b,a
+	ld h,a
+	ld l,$00
+	srl h
+	rr l
+	add a
+	add h
+	ld h,a
+	push de
+	push hl
+	ldLanguagePointer @names
+	pop de
+	add hl,de
+	pop de
+	ld b,39
+	jp queueDmaTransfer
+@names:
+	Pointer3Byte picrossNamesEn
+	Pointer3Byte picrossNamesFr
+	Pointer3Byte picrossNamesPt
+	Pointer3Byte picrossNamesDe
+	Pointer3Byte picrossNamesEs
+
+; --- Les grilles commencées
+
+;;
+; @param	a	Une grille (1-20)
+; @param[out]	hl	Où elle est gardée : son numéro, le contraire, ses cœurs, quatre cases par octet
+; @param[out]	b,c	Sa hauteur, sa largeur
+; @param[out]	zflag	z : elle est commencée
+@keptPlace:
+	push de
+	ld d,a
+	ld hl,picrossLevels-2
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	ldi a,(hl)
+	ld c,a
+	ld b,(hl)
+	ld a,d
+	ld hl,picrossKept-2
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	ld a,:w5BalladePicrossKept
+	ld ($ff00+R_SVBK),a
+	ldi a,(hl)
+	cp d
+	jr nz,+
+	cpl
+	cp (hl)
++
+	dec hl
+	pop de
+	ret
+
+;;
+; La grille où l'on jouait, à sa place ; rien si on n'y a encore rien fait
+@keepGrid:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_SAVED
+	ldi a,(hl)
+	ld e,a
+	dec a
+	cp PICROSS_COUNT
+	ret nc
+	ld a,e
+	cpl
+	cp (hl)
+	ret nz
+	dec l
+	ld (hl),$00
+	; une case, ou un cœur en moins ?
+	ld l,PICROSS_LIVES
+	ld a,(hl)
+	ld d,a
+	xor $03
+	ld l,PICROSS_SAVED
+-
+	dec l
+	or (hl)
+	inc l
+	dec l
+	jr nz,-
+	or a
+	ret z
+	ld a,e
+	call @keptPlace
+	ld a,e
+	ldi (hl),a
+	cpl
+	ldi (hl),a
+	ld a,d
+	ldi (hl),a
+	ld d,h
+	ld e,l
+	ld hl,w5BalladePicross
+	; hFF8C : les cases de l'octet en cours, après un 1 ; il est plein quand ce 1 sort
+	ld a,$01
+	ldh (<hFF8C),a
+--
+	push bc
+	push hl
+-
+	ldh a,(<hFF8C)
+	add a
+	add a
+	jr c,+
+	or (hl)
+	jr ++
++
+	or (hl)
+	ld (de),a
+	inc de
+	ld a,$01
+++
+	ldh (<hFF8C),a
+	inc l
+	dec c
+	jr nz,-
+	pop hl
+	ld a,$10
+	add l
+	ld l,a
+	pop bc
+	dec b
+	jr nz,--
+	; le dernier octet
+	ldh a,(<hFF8C)
+	cp $01
+	ret z
+-
+	add a
+	add a
+	jr nc,-
+	ld (de),a
+	ret
+
+;;
+; Une grille commencée : à nous (elle n'est plus gardée)
+; @param	(picrossLevel)
+@takeGrid:
+	ld a,(picrossLevel)
+	inc a
+	call @keptPlace
+	ret nz
+	ld (hl),$00
+	inc hl
+	inc hl
+	ldi a,(hl)
+	ld (w5BalladePicross+PICROSS_LIVES),a
+	ld d,h
+	ld e,l
+	ld hl,w5BalladePicross
+	; hFF8C : les cases qui restent dans l'octet hFF8D
+	xor a
+	ldh (<hFF8C),a
+--
+	push bc
+	push hl
+-
+	ldh a,(<hFF8C)
+	or a
+	jr nz,+
+	ld a,(de)
+	inc de
+	ldh (<hFF8D),a
+	ld a,$04
++
+	dec a
+	ldh (<hFF8C),a
+	ldh a,(<hFF8D)
+	rlca
+	rlca
+	ldh (<hFF8D),a
+	and $03
+	ldi (hl),a
+	dec c
+	jr nz,-
+	pop hl
+	ld a,$10
+	add l
+	ld l,a
+	pop bc
+	dec b
+	jr nz,--
+	ret
+
+; --- Le carnet
+
+; On l'ouvre : sur la prochaine grille
+@firstAlbum:
+	ld a,(wBalladePicross)
+	cp PICROSS_COUNT
+	jr c,+
+	xor a
++
+	ld (picrossLevel),a
+
+; ... sur la carte picrossLevel
+@openAlbum:
+	call disableLcd
+	call @keepGrid
+	ld a,$0f
+	ld (picrossMode),a
+	ld hl,picrossCursorTiles
+	ld de,$8000
+	ldbc $03, :picrossCursorTiles
+	call queueDmaTransfer
+	ld hl,picrossHeartTiles
+	ld de,PICROSS_HEARTS_ADDRESS
+	ldbc PICROSS_HEART_BLOCKS-1, :picrossHeartTiles
+	call queueDmaTransfer
+	ld hl,albumSides
+	ld de,$9000+ALBUM_SIDE*16+1
+	ldbc $08, :albumSides
+	call queueDmaTransfer
+	ld a,ALBUM_TITLE
+	ld de,ALBUM_TITLE_ADDRESS
+	call @loadName
+	ld a,ALBUM_HELP
+	ld de,ALBUM_HELP_ADDRESS
+	call @loadName
+	call @albumName
+
+	; les trois lignes
+	ld hl,w4TileMap
+	ldbc ALBUM_TITLE_FLAGS, ALBUM_TITLE_TILE
+	call @albumLine
+	ld hl,w4TileMap+14*$20
+	ldbc ALBUM_NAME_FLAGS, ALBUM_NAME_TILE
+	call @albumLine
+	ld hl,w4TileMap+16*$20
+	ldbc ALBUM_HELP_FLAGS, ALBUM_HELP_TILE
+	call @albumLine
+	; les cartes
+	ld e,PICROSS_COUNT
+-
+	dec e
+	push de
+	call @albumCard
+	pop de
+	ld a,e
+	or a
+	jr nz,-
+	call @copyMap
+
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,albumPalettes
+	ld de,w2TilesetBgPalettes
+	ld b,$40
+	call copyMemory
+	call @loadSpritePalettes
+	call @screenOn
+	call @albumSprites
+	jp fastFadeinFromWhite
+
+;;
+; Une ligne de texte : deux rangées de 20 tuiles
+; @param	b,c	Sa banque et sa palette, sa première tuile
+; @param	hl	Où, dans la carte
+@albumLine:
+	ld a,:w4TileMap
+	ld ($ff00+R_SVBK),a
+	call @@row
+	ld a,$0c
+	rst_addAToHl
+@@row:
+	ld d,20
+-
+	set 2,h
+	ld (hl),b
+	res 2,h
+	ld (hl),c
+	inc l
+	inc c
+	dec d
+	jr nz,-
+	ret
+
+;;
+; Ce qui est écrit sous les cartes : le nom d'une grille finie, ou « à résoudre », ou « fermée »
+@albumName:
+	ld a,(picrossLevel)
+	call @cardState
+	jr z,+
+	ld a,ALBUM_NEXT-1
+	add b
+	jr ++
++
+	ld a,(picrossLevel)
+++
+	ld de,ALBUM_NAME_ADDRESS
+	jp @loadName
+
+;;
+; @param	a	Une grille (0-19)
+; @param[out]	b	0 : finie (zflag) ; 1 : la prochaine ; 2 : fermée (a, c, de gardés)
+@cardState:
+	ld hl,wBalladePicross
+	ld b,$00
+	cp (hl)
+	jr c,+
+	ld b,$01
+	jr z,+
+	inc b
++
+	inc b
+	dec b
+	ret
+
+;;
+; @param	a	Une grille (0-19)
+; @param[out]	b,c	Où est sa carte à l'écran, en tuiles (y, x)
+@cardPlace:
+	ld b,$02
+-
+	cp $05
+	jr c,+
+	sub $05
+	inc b
+	inc b
+	inc b
+	jr -
++
+	add a
+	add a
+	ld c,a
+	ret
+
+;;
+; Une carte : son milieu (six tuiles) dans la mémoire vidéo, puis ses 4 x 3 tuiles dans la carte
+; @param	e	La grille (0-19)
+@albumCard:
+	ld a,e
+	call @cardState
+	push bc
+	; de : 96 octets par grille
+	ld h,$00
+	ld l,e
+	ld b,h
+	ld c,l
+	add hl,hl
+	add hl,bc
+	add hl,hl
+	add hl,hl
+	add hl,hl
+	add hl,hl
+	add hl,hl
+	pop bc
+	push bc
+	push de
+	ld d,h
+	ld e,l
+	ld hl,albumPictures
+	ld a,b
+	or a
+	jr z,+
+	ld hl,albumNumbers
+	dec a
+	jr z,+
+	ld hl,albumMark
+	jr ++
++
+	add hl,de
+++
+	push hl
+	ld hl,$8000+ALBUM_CARD*16+1
+	add hl,de
+	ld d,h
+	ld e,l
+	pop hl
+	ldbc $05, :albumPictures
+	call queueDmaTransfer
+	pop de
+	pop bc
+
+	; b : son état -> c : sa banque et sa palette, d : la tuile de ses côtés
+	ld a,b
+	add a
+	add b
+	add ALBUM_SIDE
+	ld d,a
+	dec b
+	ld c,ALBUM_NEXT_FLAGS
+	jr z,+
+	dec b
+	ld c,ALBUM_LOCKED_FLAGS
+	jr z,+
+	ld a,e
+	ld hl,albumColors
+	rst_addAToHl
+	ld c,(hl)
++
+	push bc
+	ld a,e
+	call @cardPlace
+	call @mapAddress
+	pop bc
+	; b : la tuile de son milieu
+	ld a,e
+	add a
+	add e
+	add a
+	add ALBUM_CARD
+	ld b,a
+	ld e,$03
+-
+	ld a,d
+	call @@tile
+	call @@middle
+	call @@middle
+	set 5,c
+	ld a,d
+	call @@tile
+	res 5,c
+	inc d
+	ld a,$1c
+	rst_addAToHl
+	dec e
+	jr nz,-
+	ret
+@@middle:
+	ld a,b
+	inc b
+@@tile:
+	ld (hl),a
+	set 2,h
+	ld (hl),c
+	res 2,h
+	inc l
+	ret
+
+;;
+; Le cadre rouge autour de la carte choisie, les crayons des grilles commencées
+@albumSprites:
+	ld a,(picrossLevel)
+	ld hl,albumCursorSprites0
+	ld e,a
+	ld a,(wFrameCounter)
+	and $10
+	ld a,e
+	jr z,+
+	ld hl,albumCursorSprites1
++
+	call @@sprites
+	ld e,PICROSS_COUNT
+-
+	ld a,e
+	call @keptPlace
+	jr nz,+
+	ld a,e
+	dec a
+	ld hl,albumPencilSprite
+	call @@sprites
++
+	dec e
+	jr nz,-
+	ret
+
+; @param	a	La carte (0-19 ; de gardés)
+; @param	hl	Des sprites
+@@sprites:
+	push de
+	call @cardPlace
+	ld a,b
+	add a
+	add a
+	add a
+	ld b,a
+	ld a,c
+	add a
+	add a
+	add a
+	ld c,a
+	call addSpritesToOam_withOffset
+	pop de
+	ret
+
+;;
+; Le carnet : on choisit
+@album:
+	call @albumSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	call getInputWithAutofire
+	ld c,a
+	ld a,(wKeysJustPressed)
+	ld b,a
+	and BTN_B | BTN_START
+	jp nz,@close
+	bit BTN_BIT_A,b
+	jr nz,@@open
+	; Gauche, Droite : la carte d'avant, d'après ; Haut, Bas : la rangée ; le carnet fait le tour
+	ld b,$01
+	bit BTN_BIT_RIGHT,c
+	jr nz,+
+	ld b,PICROSS_COUNT-1
+	bit BTN_BIT_LEFT,c
+	jr nz,+
+	ld b,$05
+	bit BTN_BIT_DOWN,c
+	jr nz,+
+	ld b,PICROSS_COUNT-5
+	bit BTN_BIT_UP,c
+	ret z
++
+	ld hl,picrossLevel
+	ld a,(hl)
+	add b
+	cp PICROSS_COUNT
+	jr c,+
+	sub PICROSS_COUNT
++
+	ld (hl),a
+	ld a,SND_MENU_MOVE
+	call playSound
+	jp @albumName
+
+@@open:
+	ld a,(picrossLevel)
+	call @cardState
+	dec b
+	dec b
+	ld a,SND_ERROR
+	jp z,playSound
+	ld hl,picrossMode
+	inc (hl)
+	ld a,SND_SELECTITEM
+	call playSound
+	jp fastFadeoutToWhite
+
+@albumPlay:
+	call @albumSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	jp @fresh
+
+; Start, dans une grille : le carnet (dans la leçon : l'île)
+@askAlbum:
+	ld a,(picrossLesson)
+	or a
+	jp nz,@close
+	ld a,$11
+	ld (picrossMode),a
+	ld a,SND_CLOSEMENU
+	call playSound
+	jp fastFadeoutToWhite
+
+@toAlbum:
+	call @drawCursor
+	call @drawHearts
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	jp @openAlbum
 
 ;;
 ; Zelda (elle explique, ou elle râle) : ses tuiles ; et toutes les couleurs, dans les palettes « de base »
@@ -1009,6 +1586,8 @@ main:
 	ld hl,lessonPalettes
 	ld b,$18
 	call copyMemory
+
+@loadSpritePalettes:
 	ld hl,picrossSpritePalette
 	ld de,w2TilesetSprPalettes
 	ld b,$08
@@ -1299,8 +1878,8 @@ main:
 	ret
 
 ;;
-; Les couleurs des chiffres de la rangée et de la colonne d'une case : pâles si la ligne est juste, sur
-; fond jaune pour celles du curseur
+; Les couleurs des chiffres de la rangée et de la colonne d'une case : pâle, un chiffre dont le bloc est
+; fini et fermé (@finishedRuns), et tous si la ligne est juste ; sur fond jaune pour celles du curseur
 ; @param	e	La case
 @drawClues:
 	push de
@@ -1308,33 +1887,30 @@ main:
 	swap a
 	and $0f
 	ld d,a
+	; b : un bit par chiffre, le dernier dans le bit 0
 	call @rowRight
-	ld c,$01
-	jr nz,+
-	inc c
-+
+	ld b,$ff
+	call nz,@rowRuns
 	ld a,(picrossCursor)
 	xor e
 	and $f0
+	ld e,$01
 	jr nz,+
-	inc c
-	inc c
+	ld e,$03
 +
-	ld e,c
+	push bc
 	ld a,(picrossGy)
 	add d
 	ld b,a
-	ld a,(picrossLeft)
-	ld d,a
 	ld a,(picrossGx)
-	sub d
+	dec a
 	ld c,a
 	call @attributeAddress
-	ld a,e
--
-	ldi (hl),a
-	dec d
-	jr nz,-
+	pop af
+	ld bc,$ffff
+	ld d,a
+	ld a,(picrossLeft)
+	call @clueColors
 
 	pop de
 	push de
@@ -1342,34 +1918,161 @@ main:
 	and $0f
 	ld d,a
 	call @columnRight
-	ld c,$01
-	jr nz,+
-	inc c
-+
+	ld b,$ff
+	call nz,@columnRuns
 	ld a,(picrossCursor)
 	xor e
 	and $0f
+	ld e,$01
 	jr nz,+
-	inc c
-	inc c
+	ld e,$03
 +
-	ld e,c
+	push bc
 	ld a,(picrossGx)
 	add d
 	ld c,a
-	ld a,(picrossTop)
-	ld d,a
 	ld a,(picrossGy)
-	sub d
+	dec a
 	ld b,a
 	call @attributeAddress
-	ld bc,$0020
+	pop af
+	ld bc,$ffe0
+	ld d,a
+	ld a,(picrossTop)
+	call @clueColors
+	pop de
+	ret
+
+;;
+; Les chiffres d'une ligne, du plus près de la grille au plus loin
+; @param	a	Combien de tuiles
+; @param	bc	De l'une à l'autre
+; @param	d	Ceux qui sont pâles (@finishedRuns)
+; @param	e	La palette des autres (les pâles : + 1)
+; @param	hl	Où est la palette du dernier
+@clueColors:
 -
-	ld (hl),e
+	push af
+	ld a,e
+	rrc d
+	adc $00
+	ld (hl),a
 	add hl,bc
+	pop af
+	dec a
+	jr nz,-
+	ret
+
+;;
+; @param	d	Une rangée, ou une colonne
+; @param[out]	b	Ses blocs finis (@finishedRuns ; de gardés)
+@rowRuns:
+	push de
+	ld a,d
+	add a
+	add PICROSS_SOLUTION
+	call @data
+	ldi a,(hl)
+	ld b,(hl)
+	ld c,a
+	ld a,d
+	swap a
+	ld l,a
+	ld a,(picrossW)
+	ld d,a
+	ld e,$01
+	jr @finishedRuns
+@columnRuns:
+	push de
+	; bc : sa solution (le bit d du mot de chaque rangée, en partant du bas)
+	ld a,(picrossH)
+	ld e,a
+	add a
+	add PICROSS_SOLUTION-2
+	call @data
+	ld bc,$0000
+-
+	push de
+	push hl
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	inc d
+--
+	srl h
+	rr l
+	dec d
+	jr nz,--
+	rl c
+	rl b
+	pop hl
+	pop de
+	dec hl
+	dec hl
+	dec e
+	jr nz,-
+	ld l,d
+	ld a,(picrossH)
+	ld d,a
+	ld e,$10
+
+;;
+; Les blocs finis d'une ligne : toutes leurs cases noircies, une croix ou le bord de chaque côté
+; (sur la pile : de, à rendre)
+; @param	bc	Sa solution, la première case dans le bit 0
+; @param	d	Combien de cases
+; @param	e	De l'une à l'autre ($01 ou $10)
+; @param	l	La première
+; @param[out]	b	Un bit par bloc, le dernier dans le bit 0
+@finishedRuns:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	call @page
+	ld a,e
+	ldh (<hFF8D),a
+	xor a
+	ldh (<hFF8C),a
+	; e : bit 0, le bloc est bon jusqu'ici (avant lui : une croix, ou le bord) ; bit 7 : on est dedans
+	ld e,$01
+-
+	srl b
+	rr c
+	ld a,(hl)
+	jr c,@@black
+	; blanche : a = 1 s'il y a une croix
+	srl a
+	call @@endRun
+	ld e,a
+	jr +
+@@black:
+	set 7,e
+	dec a
+	jr z,+
+	res 0,e
++
+	ldh a,(<hFF8D)
+	add l
+	ld l,a
 	dec d
 	jr nz,-
+	ld a,$01
+	call @@endRun
+	ldh a,(<hFF8C)
+	ld b,a
 	pop de
+	ret
+
+; @param	a	1 : ce qui suit le bloc le ferme ; 0 : non (gardé)
+@@endRun:
+	bit 7,e
+	ret z
+	push af
+	and e
+	rrca
+	ldh a,(<hFF8C)
+	rla
+	ldh (<hFF8C),a
+	pop af
 	ret
 
 ;;
@@ -1565,14 +2268,18 @@ main:
 @lessonLoad:
 	ld a,$05
 	ld (picrossMode),a
+	; (5 pages par langue)
 	ld a,(wActiveLanguage)
-	or a
-	ld hl,lessonHintFr
-	jr nz,+
-	ld hl,lessonHintEn
-+
+	ld b,a
+	add a
+	add a
+	add b
+	ld b,a
+	ld c,$00
+	ld hl,lessonHints
+	add hl,bc
 	ld de,LESSON_HINT_ADDRESS+1
-	ldbc 79, :lessonHintFr
+	ldbc 79, :lessonHints
 	call queueDmaTransfer
 	ld a,(picrossFrom)
 	or a
@@ -1967,7 +2674,7 @@ main:
 	or a
 	ret nz
 	ld (picrossLesson),a
-	jp @fresh
+	jp @firstAlbum
 
 .include "code/ages/balladePicrossData.s"
 .include "code/ages/balladeLeconData.s"

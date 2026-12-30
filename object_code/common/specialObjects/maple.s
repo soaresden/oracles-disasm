@@ -146,7 +146,7 @@ mapleState1:
 	or a
 	jp nz,mapleDeleteSelf
 
-	ld a,MUS_MAPLE_THEME
+	ld a,MUS_BALLADE_MAPLE
 	ld (wActiveMusic),a
 	jp playSound
 
@@ -684,9 +684,9 @@ mapleState6:
 	call retIfTextIsActive
 
 	ld a,(wActiveMusic)
-	cp MUS_MAPLE_GAME
+	cp MUS_BALLADE_MAPLE
 	jr z,++
-	ld a,MUS_MAPLE_GAME
+	ld a,MUS_BALLADE_MAPLE
 	ld (wActiveMusic),a
 	call playSound
 ++

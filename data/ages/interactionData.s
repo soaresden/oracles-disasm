@@ -364,7 +364,7 @@ interactiond7SubidData:
 	m_InteractionSubidData $7e $06 $53 ; BALLADE: l'Ocarina de Zelda (palette 5)
 	m_InteractionSubidData $7e $0e $33 ; BALLADE: le Sablier (palette 3)
 	m_InteractionSubidData $7e $16 $13
-	m_InteractionSubidData $00 $00 $00
+	m_InteractionSubidData $7e $02 $33 ; $6c BALLADE: le vinaigre (palette 3)
 	m_InteractionSubidData $00 $00 $00
 	m_InteractionSubidData $00 $00 $00
 	m_InteractionSubidData $00 $00 $00
@@ -848,8 +848,8 @@ interactiond2SubidData:
 interactione8SubidData:
 	m_InteractionSubidData $ee $10 $12 ; l'aubergiste (l'homme du Jeu Branché de DX)
 	m_InteractionSubidData $5b $00 $32 ; le vieux pêcheur (casquette)
-	m_InteractionSubidData $ec $00 $12 ; un garçon (un enfant de Mabe, DX) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
-	m_InteractionSubidData $ec $10 $12 ; un autre enfant (un enfant de Mabe, DX) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
+	m_InteractionSubidData $ec $00 $12 ; un garçon (un enfant de Mabe, DX)
+	m_InteractionSubidData $ec $10 $12 ; un autre enfant (un enfant de Mabe, DX)
 	m_InteractionSubidData $ee $00 $22 ; la dame insomniaque (Madame Miaou-Miaou, DX)
 	m_InteractionSubidData $42 $00 $32 ; le vieux qui compte les moutons
 	m_InteractionSubidData $ec $10 $12 ; l'ado (un enfant de Mabe, DX)
@@ -861,7 +861,7 @@ interactione8SubidData:
 ; spr_ballade_gardes ($e4), image n = tuiles 4n à 4n+3 ; animation 0 = deux sprites, 1 = un seul
 interactionebSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $00 le Creuse-Rubis (invisible)
-	m_InteractionSubidData $00 $00 $00 ; $01 le Labyrinthe des Lynels (invisible)
+	m_InteractionSubidData $00 $00 $00 ; $01 (libre)
 	m_InteractionSubidData $00 $00 $00 ; $02 l'arène du Mamono (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $03 la carte au trésor (invisible)
 	m_InteractionSubidData $e4 $04 $30 ; $04 la boîte en carton (palette 3)
@@ -869,7 +869,7 @@ interactionebSubidData:
 	m_InteractionSubidData $e4 $0c $21 ; $06 le regard d'un garde (un point rouge)
 	m_InteractionSubidData $e4 $08 $30 ; $07 « ? »
 	m_InteractionSubidData $00 $00 $00 ; $08 (libre)
-	m_InteractionSubidData $00 $00 $00 ; $09 (libre)
+	m_InteractionSubidData $f5 $00 $32 ; $09 la cage de Marine (32 x 32, palette 3)
 	; le Terrier des Serpents (code/ages/balladeTerrier.s) : spr_ballade_terrier ($e5), le boss
 	; spr_ballade_rex ($e6, animation 2 : 32 x 32)
 	m_InteractionSubidData $00 $00 $00 ; $0a le contrôleur d'une salle (invisible)
@@ -890,7 +890,7 @@ interactionebSubidData:
 	m_InteractionSubidData $e2 $00 $30 ; $18 Marine sur le terrain de volley
 	m_InteractionSubidData $e2 $00 $30 ; $19 Marine qui suit Link (son île)
 	m_InteractionSubidData $00 $00 $00 ; $1a elle arrive avec Link dans la salle (invisible)
-	m_InteractionSubidData $e7 $00 $30 ; $1b son coup d'épée (spr_ballade_ile)
+	m_InteractionSubidData $64 $00 $00 ; $1b son coup d'épée (spr_swords, l'épée de Link)
 	; les Songes des Héros (code/ages/balladeSonges.s) : spr_ballade_ile ($e7), images 2 à 7
 	m_InteractionSubidData $00 $00 $00 ; $1c au Nid, dans le Songe : Marine explique (invisible)
 	m_InteractionSubidData $e7 $08 $10 ; $1d une bulle de rêve (image 2, palette 1)
@@ -899,7 +899,7 @@ interactionebSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $20 2e rêve : la clairière des masques (invisible)
 	m_InteractionSubidData $e7 $14 $30 ; $21 un masque (images 5-7, palette 3 ; les Eaux : 1)
 	m_InteractionSubidData $00 $00 $00 ; $22 3e rêve : Célesbourg (invisible)
-	m_InteractionSubidData $00 $00 $00 ; $23 (libre)
+	m_InteractionSubidData $f6 $00 $30 ; $23 le vinaigre, puis l'épée qu'on frotte (spr_ballade_vinaigre, palette 3)
 	m_InteractionSubidData $11 $00 $70 ; $24 Zelda en visite sur l'île (son dessin d'Ages ; palette 7, PALH_ZELDA)
 	m_InteractionSubidData $eb $00 $60 ; $25 Tarkin, le voisin (spr_ballade_tarkin, de face ; palette 6, PALH_TARKIN)
 	m_InteractionSubidData $00 $00 $00 ; $26 un anneau gagné, donné quand la voie est libre (invisible)
@@ -918,6 +918,14 @@ interactionebSubidData:
 	m_InteractionSubidData $11 $00 $70 ; $31 Zelda (palette 7, PALH_ZELDA)
 	m_InteractionSubidData $eb $00 $20 ; $32 Tarkin (la palette rouge : la 6 est celle de la porte)
 	m_InteractionSubidData $ea $1c $30 ; $33 le feu de camp (spr_ballade_miroir, image 7, palette 3)
+	; le casse-pierres des Gorons (code/ages/balladeBriques.s) ; palettes 6 et 7 : PALH_BALLADE_ROULO
+	m_InteractionSubidData $2a $00 $39 ; $34 Roulo, dans la mine (spr_goron, palette 3)
+	m_InteractionSubidData $00 $00 $00 ; $35 la partie (invisible)
+	m_InteractionSubidData $f3 $00 $60 ; $36 Roulo en boule (spr_ballade_briques)
+	m_InteractionSubidData $f3 $10 $78 ; $37 la poutre (32 de large)
+	m_InteractionSubidData $f3 $18 $21 ; $38 le rubis d'une pierre dorée (un sprite, palette 2)
+	m_InteractionSubidData $f7 $00 $32 ; $39 le bateau de Zelda (32 x 32, palette 3)
+	m_InteractionSubidData $f6 $10 $20 ; $3a le tuto du contre parfait : la salle, et son bouton A (spr_ballade_vinaigre, images 4-5, palette 2)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =
@@ -934,13 +942,13 @@ interactionedSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $08 l'essence du donjon 2 apparaît après le boss (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $09 l'entrée d'un donjon : son nom (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $0a la fin d'un chapitre (invisible)
-	m_InteractionSubidData $ec $00 $12 ; $0b un enfant de la place du Grelot (un enfant de Mabe, DX) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
+	m_InteractionSubidData $ec $00 $12 ; $0b un enfant de la place du Grelot (un enfant de Mabe, DX)
 	m_InteractionSubidData $ec $10 $32 ; $0c un autre enfant (un enfant de Mabe, DX)
 	m_InteractionSubidData $ee $00 $12 ; $0d Mme Bonnet, la maîtresse (Madame Miaou-Miaou de DX, en bleu)
 	m_InteractionSubidData $ef $00 $32 ; $0e Héloïse (Grand-mère Ulrira de DX)
 	m_InteractionSubidData $44 $00 $1e ; $0f Bulle, la monitrice (la Zora d'Ages ; animation $0e : ses 3 sprites, la tête entière)
 	m_InteractionSubidData $41 $00 $22 ; $10 le facteur des bouteilles (le facteur d'Ages)
-	m_InteractionSubidData $42 $00 $12 ; $11 Gaspard (le vieux monsieur) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
+	m_InteractionSubidData $42 $00 $12 ; $11 Gaspard (le vieux monsieur)
 	m_InteractionSubidData $e3 $0c $32 ; $12 la bouteille à la mer (palette 3)
 	m_InteractionSubidData $00 $00 $00 ; $13 les coquillages-échos (invisible)
 	m_InteractionSubidData $2a $00 $22 ; $14 Brasia, la forgeronne goron
@@ -948,7 +956,7 @@ interactionedSubidData:
 	m_InteractionSubidData $5b $00 $22 ; $16 Pinceau dans le Songe
 	m_InteractionSubidData $2a $00 $32 ; $17 un musicien des Cuivres
 	m_InteractionSubidData $42 $00 $22 ; $18 le marchand de copies
-	m_InteractionSubidData $41 $10 $12 ; $19 Bêche, le fossoyeur (le vieil homme d'Ages) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
+	m_InteractionSubidData $41 $10 $12 ; $19 Bêche, le fossoyeur (le vieil homme d'Ages)
 	m_InteractionSubidData $ec $00 $12 ; $1a Noé (un enfant de Mabe, DX)
 	m_InteractionSubidData $ef $00 $12 ; $1b la grand-mère de Noé (dans le Songe ; Grand-mère Ulrira de DX)
 	m_InteractionSubidData $ee $00 $32 ; $1c la veuve Marée (Madame Miaou-Miaou de DX)
@@ -956,11 +964,11 @@ interactionedSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $1e la clé enterrée (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $1f la grille de la cathédrale (invisible)
 	m_InteractionSubidData $eb $04 $62 ; $20 Tarkin, le père de Marine (son sprite de DX : spr_ballade_tarkin, de dos ; PALH_TARKIN)
-	m_InteractionSubidData $3e $10 $12 ; $21 le Rito égaré (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
-	m_InteractionSubidData $ec $00 $22 ; $22 Zéphyr (un enfant de Mabe, DX)
-	m_InteractionSubidData $ec $00 $22 ; $23 Zéphyr dans le Songe
+	m_InteractionSubidData $f4 $00 $12 ; $21 le Rito égaré (art/ritos.txt)
+	m_InteractionSubidData $f4 $04 $22 ; $22 Zéphyr, un petit du peuple des plumes
+	m_InteractionSubidData $f4 $04 $22 ; $23 Zéphyr dans le Songe
 	m_InteractionSubidData $ee $10 $32 ; $24 un meunier (l'homme du Jeu Branché de DX)
-	m_InteractionSubidData $ef $00 $22 ; $25 Mère Plume (Grand-mère Ulrira de DX)
+	m_InteractionSubidData $f4 $08 $32 ; $25 Mère Plume
 	m_InteractionSubidData $ef $10 $12 ; $26 le roi d'une nuit (endormi ; Richard, le prince de DX)
 	m_InteractionSubidData $41 $00 $12 ; $27 le veilleur
 	m_InteractionSubidData $ec $10 $12 ; $28 la petite sœur (un enfant de Mabe, DX)
@@ -1022,7 +1030,7 @@ interactionedSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $5e Marine : une vanne, puis un indice (invisible)
 	m_InteractionSubidData $f1 $00 $30 ; $5f le coffre du forain à la bombe (le démineur ; son icône : spr_ballade_forain, palette 3 ; animations $12-$14 posées par le code)
 	m_InteractionSubidData $f1 $00 $20 ; $60 le coffre au monstre (le Mamono ; le vrai Moblin masqué, palette 2)
-	m_InteractionSubidData $f1 $00 $20 ; $61 le coffre au Lynel (le Labyrinthe ; le vrai Lynel, palette 2)
+	m_InteractionSubidData $f1 $00 $20 ; $61 le coffre au Lynel (le grand huit ; le vrai Lynel, palette 2)
 	m_InteractionSubidDataEnd
 
 interactiond4SubidData:

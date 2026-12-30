@@ -107,7 +107,12 @@ ganon_state_uninitialized:
 	ld (hl),OBJ_GFXH_16
 	inc l
 	ldi (hl),a
+.ifdef ROM_AGES
+	; BALLADE: Ganon est déjà là quand Link entre : pas de Twinrova ni de résurrection avant lui
+	ld (hl),OBJ_GFXH_17
+.else
 	ld (hl),OBJ_GFXH_18
+.endif
 	inc l
 	ldi (hl),a
 	ld (hl),OBJ_GFXH_19
@@ -128,7 +133,11 @@ ganon_state_uninitialized:
 	ldi (hl),a
 
 	; Shadow as relatedObj2
+.ifdef ROM_AGES
+	ld bc,$0212 ; BALLADE: (son ombre, de sa taille)
+.else
 	ld bc,$0012
+.endif
 	call enemyBoss_spawnShadow
 	ld e,Enemy.relatedObj2
 	ld a,Part.start
@@ -157,15 +166,32 @@ ganon_state_uninitialized:
 .endif
 
 .ifdef ROM_AGES
+	; BALLADE: couvert de boue (code/ages/balladePrison.s, ganonMud)
+	ld a,GLOBALFLAG_BALLADE_BOUE
+	call checkGlobalFlag
 	ld a,PALH_8b
+	jr z,+
+	ld a,PALH_BALLADE_BOUE
++
 .else
 	ld a,PALH_SEASONS_8b
 .endif
 	call loadPaletteHeader
 .ifdef ROM_AGES
-	; BALLADE: dans la salle de la Tour, telle quelle (pas d'écran de résurrection)
+	; BALLADE: dans la salle de la Tour, telle quelle (pas d'écran de résurrection). Il est debout, couvert de boue
+	; s'il le faut ; Link entré, un instant, puis il rugit (état 5)
 	ldh a,(<hActiveObject)
 	ld d,a
+	callab balladePrison.ganonDirty
+	ld h,d
+	ld l,Enemy.zh
+	ld (hl),$00
+	ld l,Enemy.state
+	ld (hl),$05
+	ld l,Enemy.counter1
+	ld (hl),45
+	ld a,$02
+	call enemySetAnimation
 	jp objectSetVisible83
 .else
 	ld a,PALH_SEASONS_b1
@@ -271,6 +297,10 @@ ganon_state4:
 
 	ldh a,(<hActiveObject)
 	ld d,a
+.ifdef ROM_AGES
+	; BALLADE: couvert de boue
+	callab balladePrison.ganonDirty
+.endif
 	ld a,$02
 	jp enemySetAnimation
 
@@ -301,6 +331,14 @@ ganon_state5:
 
 ; "Roaring" as fight is about to begin
 ganon_state6:
+.ifdef ROM_AGES
+	; BALLADE: d'abord, il se secoue s'il est couvert de boue
+	callab balladePrison.ganonMud
+	ld a,b
+	or a
+	ret nz
+	ld e,Enemy.state
+.endif
 	call ecom_decCounter1
 	jp nz,enemyAnimate
 
@@ -327,7 +365,19 @@ ganon_state6:
 
 ; Fight begins
 ganon_state7:
+.ifdef ROM_AGES
+	; BALLADE: « ALLEZ, GO! »
+	callab balladePrison.ganonGo
+	ld a,b
+	or a
+	ret nz
+	ld e,Enemy.state
+.endif
+.ifdef ROM_AGES
+	ld a,MUS_BOSS ; BALLADE: le thème de Gulls of Life (music/theme.txt)
+.else
 	ld a,MUS_GANON
+.endif
 	ld (wActiveMusic),a
 	call playSound
 	jp ganon_decideNextMove

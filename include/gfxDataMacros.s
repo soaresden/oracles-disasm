@@ -82,7 +82,8 @@
 	.if m_GfxHeaderMode == GFX_HEADER_MODE_FORCE
 		.db (:\1) | ((\4)<<6)
 	.else
-		.db (:\1) | (cmp_mode<<6)
+		; BALLADE: a bank from $c0 to $ff: its low 6 bits here, and bit 3 of the destination bank (see below)
+		.db ((:\1)&$3f) | (cmp_mode<<6)
 	.endif
 
 	; Bytes 2-3: Source address
@@ -96,9 +97,9 @@
 	; If arg 2 (destination) isn't a label, we'll just assume that the bank number is already
 	; baked into the parameter being passed.
 	.if \?2 == ARG_LABEL || \?2 == ARG_PENDING_CALCULATION
-		dwbe (\2)|(:\2)
+		dwbe (\2)|(:\2)|(((:\1)>>4)&$08)
 	.else
-		dwbe \2
+		dwbe (\2)|(((:\1)>>4)&$08)
 	.endif
 
 	; If size parameter is not passed, infer it from the file

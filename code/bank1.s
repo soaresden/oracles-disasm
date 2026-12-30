@@ -220,6 +220,10 @@ screenTransitionState2:
 	cp (hl)
 	jr c,@transitionDown
 --
+	; BALLADE: @transition ne garde plus h (blockedCrossing) : sans ce rappel, un x lu ailleurs lançait un défilement à
+	; gauche par-dessus celui du haut ou du bas
+	ld a,(wLinkObjectIndex)
+	ld h,a
 	ld l,<w1Link.xh
 	ld a,$05
 	cp (hl)

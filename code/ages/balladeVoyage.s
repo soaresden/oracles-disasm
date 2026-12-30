@@ -30,6 +30,14 @@ main:
 	ld a,(hl)
 	cp INTERAC_BALLADE_CREUSE
 	jr nz,+
+	; (le forain, sous-type 0 : son tuto, son grand huit)
+	inc l
+	ld a,(hl)
+	or a
+	jr z,@tuto
+	; (la borne de Tarkin, sous-type 1)
+	dec a
+	jr z,@pac
 	ld l,Interaction.var38
 	ld a,(hl)
 	or a
@@ -37,6 +45,17 @@ main:
 	rlca
 	jr c,@music
 	jpab balladePicross.main
+@tuto:
+	; (var30 = 5 : le grand huit des Lynels)
+	ld l,Interaction.var30
+	ld a,(hl)
+	cp $05
+	jr z,@chariot
+	jpab balladeTuto.main
+@chariot:
+	jpab balladeChariot.main
+@pac:
+	jpab balladePac.main
 @music:
 	jpab balladeMusiques.main
 +
@@ -63,21 +82,17 @@ main:
 	ld de,$8000
 	ldbc VOYAGE_SPRITE_BLOCKS-1, :voyageSprites
 	call queueDmaTransfer
-	ld hl,voyageTilesFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld hl,voyageTilesEn
-+
+	ldLanguagePointer @tiles
 	ld de,$8801
-	ldbc $7f, :voyageTilesFr
+	ld b,$7f
 	push hl
+	push bc
 	call queueDmaTransfer
+	pop bc
 	pop hl
-	ld bc,$0800
-	add hl,bc
+	ld de,$0800
+	add hl,de
 	ld de,$9001
-	ldbc $7f, :voyageTilesFr
 	call queueDmaTransfer
 	call @drawList
 	call @loadPalettes
@@ -194,7 +209,7 @@ main:
 	jp @drawAttributes
 
 ;;
-; La carte (w4TileMap) : le titre, puis les îles ; les noms sont dans voyageMapFr / En
+; La carte (w4TileMap) : le titre, puis les îles ; les noms sont dans voyageMapFr, voyageMapEn...
 @drawMap:
 	ld a,:w4TileMap
 	ld ($ff00+R_SVBK),a
@@ -228,12 +243,9 @@ main:
 	add hl,hl
 	add hl,hl
 	add hl,de
-	ld de,voyageMapFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld de,voyageMapEn
-+
+	push hl
+	ldLanguageWord @maps
+	pop de
 	add hl,de
 	pop de
 	ld c,$02
@@ -254,6 +266,16 @@ main:
 	cp $09
 	jr c,@@line
 	ret
+
+; Dans chaque langue : les tuiles des noms, la carte
+@tiles:
+	Pointer3Byte voyageTilesEn
+	Pointer3Byte voyageTilesFr
+	Pointer3Byte voyageTilesPt
+	Pointer3Byte voyageTilesDe
+	Pointer3Byte voyageTilesEs
+@maps:
+	.dw voyageMapEn voyageMapFr voyageMapPt voyageMapDe voyageMapEs
 
 ;;
 ; Les palettes des lignes (w4AttributeMap), puis la carte et elles vont à l'écran

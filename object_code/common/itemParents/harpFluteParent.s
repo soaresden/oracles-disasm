@@ -278,3 +278,9 @@ parentItemCode_ocarina:
 parentItemCode_sablier:
 	callab balladeObjects.useSablier
 	jp clearParentItem
+
+;;
+; BALLADE: ITEM_10, le vinaigre : il dérouille l'épée (code/ages/balladeVinaigre.s)
+parentItemCode_vinaigre:
+	callab balladeVinaigre.use
+	jp clearParentItem

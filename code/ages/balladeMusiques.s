@@ -17,7 +17,7 @@
 ; Les 34 noms ne tiennent pas ensemble en mémoire vidéo : huit places de 32 tuiles (banque 1), l'air n
 ; va dans la place n modulo 8. Une seule chose par image : la carte, ou deux noms (1 Ko). Un nom pas
 ; encore copié est une ligne vide : jamais une place à l'écran pendant qu'on la remplit.
-; Les images, les numéros : tools/make_musiques.py (balladeMusiques{Data,Gfx,Fr,En}.s).
+; Les images, les numéros : tools/make_musiques.py (balladeMusiques{Data,Gfx}.s, et les noms : Fr, En, Pt, De, Es).
 ; ==================================================================================================
 .define musicCursor wMenuUnionStart	; l'air choisi (0-33)
 .define musicScroll wMenuUnionStart+1	; le premier air à l'écran (0-26)
@@ -77,14 +77,9 @@ main:
 	ld de,$8000
 	ldbc MUSIC_SPRITE_BLOCKS-1, :musicSprites
 	call queueDmaTransfer
-	ld hl,musicTitleFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld hl,musicTitleEn
-+
+	ldLanguageWord @titles
 	ld de,$8800
-	ldbc MUSIC_TITLE_BLOCKS-1, :musicTitleFr
+	ldbc MUSIC_TITLE_BLOCKS-1, :musicTitleEn
 	call queueDmaTransfer
 -
 	call @loadName
@@ -308,24 +303,14 @@ main:
 	jr nc,@@more
 	add a
 	ld b,a
-	ld a,(wActiveLanguage)
-	or a
-	ld hl,musicNamesFr
-	ld c,:musicNamesFr
-	jr nz,@@copy
-	ld hl,musicNamesEn
-	ld c,:musicNamesEn
+	ldLanguagePointer @names
 	jr @@copy
 @@more:
 	and $1f
 	add a
 	ld b,a
-	ld a,(wActiveLanguage)
-	or a
-	ld hl,musicNamesFr2
-	ld c,:musicNamesFr2
-	jr nz,@@copy
-	ld hl,musicNamesEn2
+	ldLanguageWord @moreNames
+	ld c,:musicNamesEn2
 @@copy:
 	ld a,h
 	add b
@@ -335,17 +320,26 @@ main:
 	or d
 	ret
 
+; Dans chaque langue (wActiveLanguage) : le titre et sa carte, les noms, ceux qui ne tiennent pas dans sa banque
+@titles:
+	.dw musicTitleEn musicTitleFr musicTitlePt musicTitleDe musicTitleEs
+@titleMaps:
+	.dw musicTitleMapEn musicTitleMapFr musicTitleMapPt musicTitleMapDe musicTitleMapEs
+@names:
+	Pointer3Byte musicNamesEn
+	Pointer3Byte musicNamesFr
+	Pointer3Byte musicNamesPt
+	Pointer3Byte musicNamesDe
+	Pointer3Byte musicNamesEs
+@moreNames:
+	.dw musicNamesEn2 musicNamesFr2 musicNamesPt2 musicNamesDe2 musicNamesEs2
+
 ;;
 ; La carte (w4TileMap) et les palettes (w4AttributeMap), puis à l'écran
 @drawMap:
 	ld a,:w4TileMap
 	ld ($ff00+R_SVBK),a
-	ld hl,musicTitleMapFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld hl,musicTitleMapEn
-+
+	ldLanguageWord @titleMaps
 	ld de,w4TileMap
 	ld b,20
 	call copyMemory

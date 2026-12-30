@@ -1,208 +1,258 @@
-; Généré par tools/make_music.py (DANCE_ROUNDS) : ne pas éditer à la main.
+; Généré par tools/make_music.py depuis music/medley.txt : ne pas éditer à la main.
 
-; .db la musique, sa voix (NR51) ; .dw ses flèches
-balladeDanseRounds:
-	.db MUS_BALLADE_BERCEUSE, $22
+; .db la musique, la voix du thème (NR51) ; .dw le début ; .dw la première flèche ; .db son titre (l'air de
+; balladeMusiques, 512 octets chacun, sur 256), 0
+balladeDanseSongs:
+	.db MUS_BALLADE_MEDLEY_1, $22
+	.dw $0000
 	.dw balladeDanseChart1
-	.db MUS_BALLADE_DEESSE, $22
+	.db $36, $00
+	.db MUS_BALLADE_MEDLEY_2, $22
+	.dw $04b0
 	.dw balladeDanseChart2
-	.db MUS_BALLADE_TEMPETES, $22
+	.db $38, $00
+	.db MUS_BALLADE_MEDLEY_3, $22
+	.dw $087c
 	.dw balladeDanseChart3
-	.db MUS_BALLADE_GERUDO, $44
+	.db $24, $00
+	.db MUS_BALLADE_MEDLEY_4, $44
+	.dw $0d8c
 	.dw balladeDanseChart4
-	.db MUS_BALLADE_LORULE, $22
+	.db $30, $00
+	.db MUS_BALLADE_MEDLEY_5, $22
+	.dw $11ec
 	.dw balladeDanseChart5
+	.db $3a, $00
+	.db $00, $00
+	.dw $169c ; le bouquet : la machine explose
 
-; manche 1 : music/berceuse.txt (melodie, 8 mesures)
+; chanson 1 : berceuse (melodie)
 balladeDanseChart1:
-	.dw $01e1
-	.db 1, $50 ; b4 bas
-	.dw $0231
-	.db 2, $28 ; d5 haut
-	.dw $0259
-	.db 0, $50 ; a4 gauche
-	.dw $02a9
-	.db 0, $14 ; g4 gauche
-	.dw $02bd
-	.db 0, $14 ; a4 gauche
-	.dw $02d1
-	.db 1, $50 ; b4 bas
-	.dw $0321
-	.db 2, $28 ; d5 haut
-	.dw $0349
-	.db 0, $78 ; a4 gauche
-	.dw $03c1
-	.db 1, $50 ; b4 bas
-	.dw $0411
-	.db 2, $28 ; d5 haut
-	.dw $0439
-	.db 3, $50 ; a5 droite
-	.dw $0489
-	.db 2, $28 ; g5 haut
-	.dw $04b1
-	.db 2, $50 ; d5 haut
-	.dw $0501
-	.db 1, $14 ; c5 bas
-	.dw $0515
-	.db 1, $14 ; b4 bas
-	.dw $0529
-	.db 0, $78 ; a4 gauche
-	.dw $ffff
-
-; manche 2 : music/deesse.txt (melodie, 8 mesures)
-balladeDanseChart2:
-	.dw $0109
-	.db 0, $84 ; a4 gauche
-	.dw $018d
-	.db 1, $16 ; b4 bas
-	.dw $01a3
-	.db 1, $16 ; c5 bas
+	.dw $00f1
+	.db 1 ; b4 bas
+	.dw $0141
+	.db 2 ; d5 haut
+	.dw $0169
+	.db 0 ; a4 gauche
 	.dw $01b9
-	.db 2, $58 ; d5 haut
-	.dw $0211
-	.db 2, $2c ; g5 haut
-	.dw $023d
-	.db 3, $58 ; a5 droite
-	.dw $0295
-	.db 2, $2c ; d5 haut
-	.dw $02c1
-	.db 1, $58 ; b4 bas
-	.dw $0319
-	.db 0, $84 ; a4 gauche
-	.dw $039d
-	.db 2, $2c ; d5 haut
-	.dw $03c9
-	.db 1, $58 ; b4 bas
-	.dw $0421
-	.db 0, $16 ; a4 gauche
-	.dw $0437
-	.db 0, $16 ; g4 gauche
-	.dw $044d
-	.db 0, $58 ; a4 gauche
-	.dw $04a5
-	.db 2, $2c ; d5 haut
-	.dw $04d1
-	.db 1, $58 ; b4 bas
-	.dw $ffff
-
-; manche 3 : music/tempetes.txt (melodie, 8 mesures)
-balladeDanseChart3:
-	.dw $0001
-	.db 0, $0c ; d5 gauche
-	.dw $000d
-	.db 0, $0c ; f5 gauche
-	.dw $0019
-	.db 2, $30 ; d6 haut
-	.dw $0049
-	.db 0, $0c ; d5 gauche
-	.dw $0055
-	.db 0, $0c ; f5 gauche
-	.dw $0061
-	.db 2, $30 ; d6 haut
-	.dw $0091
-	.db 3, $24 ; e6 droite
-	.dw $00b5
-	.db 3, $0c ; f6 droite
-	.dw $00c1
-	.db 3, $0c ; e6 droite
-	.dw $00cd
-	.db 3, $0c ; f6 droite
-	.dw $00d9
-	.db 3, $0c ; e6 droite
-	.dw $00e5
-	.db 2, $0c ; c6 haut
-	.dw $00f1
-	.db 1, $30 ; a5 bas
-	.dw $0121
-	.db 1, $18 ; a5 bas
-	.dw $0139
-	.db 0, $18 ; d5 gauche
-	.dw $0151
-	.db 0, $0c ; f5 gauche
-	.dw $015d
-	.db 1, $0c ; g5 bas
-	.dw $0169
-	.db 1, $48 ; a5 bas
-	.dw $01b1
-	.db 1, $18 ; a5 bas
-	.dw $01c9
-	.db 0, $18 ; d5 gauche
+	.db 0 ; g4 gauche
+	.dw $01cd
+	.db 0 ; a4 gauche
 	.dw $01e1
-	.db 0, $0c ; f5 gauche
-	.dw $01ed
-	.db 1, $0c ; g5 bas
-	.dw $01f9
-	.db 0, $48 ; e5 gauche
-	.dw $ffff
-
-; manche 4 : music/gerudo.txt (basse, 8 mesures)
-balladeDanseChart4:
-	.dw $00f6
-	.db 3, $2a ; a4 droite
-	.dw $0120
-	.db 3, $46 ; a4 droite
-	.dw $0166
-	.db 3, $2a ; a4 droite
-	.dw $0190
-	.db 3, $46 ; a4 droite
-	.dw $01d6
-	.db 2, $2a ; gs4 haut
-	.dw $0200
-	.db 2, $46 ; gs4 haut
-	.dw $0246
-	.db 0, $3f ; f4 gauche
-	.dw $0285
-	.db 1, $31 ; fs4 bas
-	.dw $02b6
-	.db 3, $2a ; a4 droite
-	.dw $02e0
-	.db 3, $46 ; a4 droite
-	.dw $0326
-	.db 3, $2a ; a4 droite
-	.dw $0350
-	.db 3, $46 ; a4 droite
-	.dw $0396
-	.db 2, $2a ; gs4 haut
-	.dw $03c0
-	.db 2, $31 ; gs4 haut
-	.dw $ffff
-
-; manche 5 : music/lorule.txt (melodie, 8 mesures)
-balladeDanseChart5:
-	.dw $00f1
-	.db 1, $3c ; e5 bas
-	.dw $012d
-	.db 1, $3c ; e5 bas
-	.dw $0169
-	.db 1, $1e ; e5 bas
-	.dw $0187
-	.db 3, $1e ; g5 droite
-	.dw $01a5
-	.db 2, $3c ; fs5 haut
-	.dw $01e1
-	.db 2, $3c ; f5 haut
-	.dw $021d
-	.db 1, $3c ; e5 bas
+	.db 1 ; b4 bas
+	.dw $0231
+	.db 2 ; d5 haut
 	.dw $0259
-	.db 0, $1e ; b4 gauche
-	.dw $0277
-	.db 1, $5a ; d5 bas
+	.db 0 ; a4 gauche
 	.dw $02d1
-	.db 1, $3c ; e5 bas
-	.dw $030d
-	.db 1, $3c ; e5 bas
+	.db 1 ; b4 bas
+	.dw $0321
+	.db 2 ; d5 haut
 	.dw $0349
-	.db 1, $1e ; e5 bas
-	.dw $0367
-	.db 3, $1e ; g5 droite
-	.dw $0385
-	.db 2, $3c ; fs5 haut
+	.db 3 ; a5 droite
+	.dw $0399
+	.db 2 ; g5 haut
 	.dw $03c1
-	.db 2, $3c ; f5 haut
-	.dw $03fd
-	.db 1, $3c ; e5 bas
+	.db 2 ; d5 haut
+	.dw $0411
+	.db 1 ; c5 bas
+	.dw $0425
+	.db 1 ; b4 bas
 	.dw $0439
-	.db 0, $3c ; b4 gauche
-	.dw $0475
-	.db 0, $1e ; a4 gauche
+	.db 0 ; a4 gauche
+
+; chanson 2 : deesse (melodie)
+balladeDanseChart2:
+	.dw $051d
+	.db 0 ; a4 gauche
+	.dw $0589
+	.db 1 ; b4 bas
+	.dw $059b
+	.db 1 ; c5 bas
+	.dw $05ad
+	.db 2 ; d5 haut
+	.dw $05f5
+	.db 2 ; g5 haut
+	.dw $0619
+	.db 3 ; a5 droite
+	.dw $0661
+	.db 2 ; d5 haut
+	.dw $0685
+	.db 1 ; b4 bas
+	.dw $06cd
+	.db 0 ; a4 gauche
+	.dw $0739
+	.db 2 ; d5 haut
+	.dw $075d
+	.db 1 ; b4 bas
+	.dw $07a5
+	.db 0 ; a4 gauche
+	.dw $07b7
+	.db 0 ; g4 gauche
+	.dw $07c9
+	.db 0 ; a4 gauche
+	.dw $0811
+	.db 2 ; d5 haut
+	.dw $0835
+	.db 1 ; b4 bas
+
+; chanson 3 : tempetes (melodie)
+balladeDanseChart3:
+	.dw $090d
+	.db 0 ; d5 gauche
+	.dw $0919
+	.db 0 ; f5 gauche
+	.dw $0925
+	.db 2 ; d6 haut
+	.dw $0955
+	.db 0 ; d5 gauche
+	.dw $0961
+	.db 0 ; f5 gauche
+	.dw $096d
+	.db 2 ; d6 haut
+	.dw $099d
+	.db 3 ; e6 droite
+	.dw $09c1
+	.db 3 ; f6 droite
+	.dw $09cd
+	.db 3 ; e6 droite
+	.dw $09d9
+	.db 3 ; f6 droite
+	.dw $09e5
+	.db 3 ; e6 droite
+	.dw $09f1
+	.db 2 ; c6 haut
+	.dw $09fd
+	.db 1 ; a5 bas
+	.dw $0a2d
+	.db 1 ; a5 bas
+	.dw $0a45
+	.db 0 ; d5 gauche
+	.dw $0a5d
+	.db 0 ; f5 gauche
+	.dw $0a69
+	.db 1 ; g5 bas
+	.dw $0a75
+	.db 1 ; a5 bas
+	.dw $0abd
+	.db 1 ; a5 bas
+	.dw $0ad5
+	.db 0 ; d5 gauche
+	.dw $0aed
+	.db 0 ; f5 gauche
+	.dw $0af9
+	.db 1 ; g5 bas
+	.dw $0b05
+	.db 0 ; e5 gauche
+	.dw $0b4d
+	.db 0 ; d5 gauche
+	.dw $0b59
+	.db 0 ; f5 gauche
+	.dw $0b65
+	.db 2 ; d6 haut
+	.dw $0b95
+	.db 0 ; d5 gauche
+	.dw $0ba1
+	.db 0 ; f5 gauche
+	.dw $0bad
+	.db 2 ; d6 haut
+	.dw $0bdd
+	.db 3 ; e6 droite
+	.dw $0c01
+	.db 3 ; f6 droite
+	.dw $0c0d
+	.db 3 ; e6 droite
+	.dw $0c19
+	.db 3 ; f6 droite
+	.dw $0c25
+	.db 3 ; e6 droite
+	.dw $0c31
+	.db 2 ; c6 haut
+	.dw $0c3d
+	.db 1 ; a5 bas
+	.dw $0c6d
+	.db 1 ; a5 bas
+	.dw $0c85
+	.db 0 ; d5 gauche
+	.dw $0c9d
+	.db 0 ; f5 gauche
+	.dw $0ca9
+	.db 1 ; g5 bas
+	.dw $0cb5
+	.db 1 ; a5 bas
+	.dw $0ce5
+	.db 1 ; a5 bas
+	.dw $0cfd
+	.db 0 ; d5 gauche
+
+; chanson 4 : gerudo (basse)
+balladeDanseChart4:
+	.dw $0e82
+	.db 3 ; a4 droite
+	.dw $0eac
+	.db 3 ; a4 droite
+	.dw $0ef2
+	.db 3 ; a4 droite
+	.dw $0f1c
+	.db 3 ; a4 droite
+	.dw $0f62
+	.db 2 ; gs4 haut
+	.dw $0f8c
+	.db 2 ; gs4 haut
+	.dw $0fd2
+	.db 0 ; f4 gauche
+	.dw $1011
+	.db 1 ; fs4 bas
+	.dw $1042
+	.db 3 ; a4 droite
+	.dw $106c
+	.db 3 ; a4 droite
+	.dw $10b2
+	.db 3 ; a4 droite
+	.dw $10dc
+	.db 3 ; a4 droite
+	.dw $1122
+	.db 2 ; gs4 haut
+	.dw $114c
+	.db 2 ; gs4 haut
+
+; chanson 5 : lorule (melodie)
+balladeDanseChart5:
+	.dw $12dd
+	.db 1 ; e5 bas
+	.dw $1319
+	.db 1 ; e5 bas
+	.dw $1355
+	.db 1 ; e5 bas
+	.dw $1373
+	.db 3 ; g5 droite
+	.dw $1391
+	.db 2 ; fs5 haut
+	.dw $13cd
+	.db 2 ; f5 haut
+	.dw $1409
+	.db 1 ; e5 bas
+	.dw $1445
+	.db 0 ; b4 gauche
+	.dw $1463
+	.db 1 ; d5 bas
+	.dw $14bd
+	.db 1 ; e5 bas
+	.dw $14f9
+	.db 1 ; e5 bas
+	.dw $1535
+	.db 1 ; e5 bas
+	.dw $1553
+	.db 3 ; g5 droite
+	.dw $1571
+	.db 2 ; fs5 haut
+	.dw $15ad
+	.db 2 ; f5 haut
+	.dw $15e9
+	.db 1 ; e5 bas
+	.dw $1625
+	.db 0 ; b4 gauche
+	.dw $1661
+	.db 0 ; a4 gauche
+
 	.dw $ffff

@@ -591,7 +591,15 @@ shadowHag_chooseSpawnPosition:
 
 ;;
 ; @param[out]	zflag	z if Link looked at the hag
+; BALLADE: ou si une flamme vient de la toucher : elle rentre sous terre, une seule flamme par charge
 shadowHag_checkLinkLookedAtHag:
+	ld e,Enemy.invincibilityCounter
+	ld a,(de)
+	or a
+	jr z,+
+	xor a
+	ret
++
 	call objectGetAngleTowardEnemyTarget
 	add $14
 	and $18

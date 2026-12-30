@@ -1104,7 +1104,6 @@ loadPaletteHeader:
 	pop hl
 	jr c,---
 
-	call balladeTunicPalette ; BALLADE: l'Anneau Caméléon (la WRAM 2 active)
 	pop bc
 	ld a,b
 	setrombank
@@ -1304,9 +1303,6 @@ loadGfxHeader:
 	ld a,:bank1Moveable.gfxHeaderTable
 	setrombank
 	call balladeLangGfxHeader ; BALLADE
-	ld a,e
-	ld hl,bank1Moveable.gfxHeaderTable
-	rst_addDoubleIndex
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
@@ -1349,23 +1345,33 @@ loadGfxHeader:
 	ret
 
 ;;
-; BALLADE: menus en français. Si wActiveLanguage = 1, remplace le header e par sa variante
-; française (data/ages/gfxHeaders.s, balladeLangGfxHeaders ; la banque est déjà chargée).
+; BALLADE: les menus dessinés, dans la langue du jeu : la liste du header e, ou celle de la langue si elle en a une
+; (data/ages/balladeLangGfxHeaders.s ; la banque est déjà chargée).
 ;
-; @param[in,out]	e	Index du gfx header
+; @param	e	Index du gfx header
+; @param[out]	hl	Où est écrite l'adresse de la liste
 balladeLangGfxHeader:
 	ld a,(wActiveLanguage)
-	dec a
-	ret nz
-	ld hl,bank1Moveable.balladeLangGfxHeaders
+	or a
+	jr z,@same
+	ld hl,bank1Moveable.balladeLangGfxHeaders-2
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
 -
 	ldi a,(hl)
 	or a
-	ret z
+	jr z,@same
 	cp e
-	ldi a,(hl)
-	jr nz,-
-	ld e,a
+	ret z
+	inc hl
+	inc hl
+	jr -
+@same:
+	ld a,e
+	ld hl,bank1Moveable.gfxHeaderTable
+	rst_addDoubleIndex
 	ret
 
 ;;
@@ -1373,18 +1379,24 @@ balladeLangGfxHeader:
 ;
 ; @param	b	Data size (divided by 16, minus 1)
 ; @param	c	ROM bank (bits 0-5) and compression mode (bits 6-7)
-; @param	de	Destination (lower 4 bits = destination bank, either vram or wram)
+; @param	de	Destination (lower 3 bits = destination bank, either vram or wram ; BALLADE: bit 3 = the ROM bank
+;		is $c0 + its 6 bits)
 ; @param	hl	Source
 decompressGraphics:
 	ld a,e
-	and $0f
+	and $07
 	ld ($ff00+R_VBK),a
 	ld ($ff00+R_SVBK),a
-	xor e
-	ld e,a
 	ld a,c
 	and $3f
+	bit 3,e
+	jr z,+
+	or $c0
++
 	setrombank
+	ld a,e
+	and $f0
+	ld e,a
 	inc b
 	ld a,c
 	and $c0
@@ -1871,7 +1883,8 @@ _mainLoop_nextThread:
 
 	; No threads remaining this frame
 
-	callfrombank0 bank3f.refreshDirtyPalettes
+	; BALLADE: et la couleur de la tunique
+	callfrombank0 balladeTunique.refresh
 	xor a
 	ld ($ff00+R_SVBK),a
 	ld hl,$c49e
@@ -2980,6 +2993,8 @@ drawAllSpritesUnconditionally:
 	ld hl,w1Link.yh
 	add (hl)
 	ld (hl),a
+
+	callfrombank0 balladeTunique.assign ; BALLADE: la couleur de la tunique
 .endif
 
 	pop af
@@ -10508,7 +10523,7 @@ getFreeItemSlot:
 introThreadStart:
 	ld hl,wIntro.frameCounter
 	inc (hl)
-	callfrombank0 bank3Cutscenes.runIntro
+	callfrombank0 balladeLangue.intro ; BALLADE: (bank3Cutscenes.runIntro, et le choix de la langue)
 	call resumeThreadNextFrame
 	jr introThreadStart
 
@@ -14103,31 +14118,6 @@ balladeRingReward:
 	inc l
 	ld (hl),c
 	xor a
-	ret
-
-;;
-; BALLADE: l'Anneau Caméléon porté : la tunique de Link (couleur 2 de la palette 0 des sprites) prend
-; la couleur réglée dans le menu (wBalladeTunicRGB). À appeler avec la banque 2 de la WRAM active
-; (fin de loadPaletteHeader ; en sortant du menu, code/bank2.s).
-balladeTunicPalette:
-	push af
-	push bc
-	push hl
-	ld a,(wActiveRing)
-	cp BALLADE_CAMELEON_RING
-	jr nz,+
-	call balladeTunicColor
-	ld hl,w2TilesetSprPalettes+4
-	ld (hl),c
-	inc l
-	ld (hl),b
-	ldh a,(<hDirtySprPalettes)
-	or $01
-	ldh (<hDirtySprPalettes),a
-+
-	pop hl
-	pop bc
-	pop af
 	ret
 
 ;;

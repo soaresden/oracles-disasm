@@ -28,7 +28,7 @@ expandedTilesetGfxTable:
 	m_TilesetGfxPointer gfx_tileset0d
 	m_TilesetGfxPointer gfx_tileset0e
 	m_TilesetGfxPointer gfx_tileset0f
-	m_TilesetGfxPointer gfx_tileset10
+	m_TilesetGfxPointer gfx_tileset65 ; BALLADE: $10, sur la planche commune de l'île 1 (tools/make_village.py)
 	m_TilesetGfxPointer gfx_tileset11
 	m_TilesetGfxPointer gfx_tileset12
 	m_TilesetGfxPointer gfx_tileset13
@@ -116,12 +116,12 @@ expandedTilesetGfxTable:
 	m_TilesetGfxPointer gfx_tileset65
 	m_TilesetGfxPointer gfx_tileset66
 	m_TilesetGfxPointer gfx_tileset67
-	m_TilesetGfxPointer gfx_tileset68
+	m_TilesetGfxPointer gfx_tileset65 ; BALLADE: $68, sur la planche commune de l'île 1 (tools/make_village.py)
 	m_TilesetGfxPointer gfx_tileset69
 	m_TilesetGfxPointer gfx_tileset6a
 	m_TilesetGfxPointer gfx_tileset6b
-	m_TilesetGfxPointer gfx_tileset6c
-	m_TilesetGfxPointer gfx_tileset6d
+	m_TilesetGfxPointer gfx_tileset65 ; BALLADE: $6c, sur la planche commune de l'île 1 (tools/make_village.py)
+	m_TilesetGfxPointer gfx_tileset66 ; BALLADE: $6d, sur la planche commune de l'île 1 (tools/make_village.py)
 	m_TilesetGfxPointer gfx_tileset6e
 	m_TilesetGfxPointer gfx_tileset6f
 	m_TilesetGfxPointer gfx_tileset70
@@ -137,7 +137,7 @@ expandedTilesetGfxTable:
 	m_TilesetGfxPointer gfx_tileset7a
 	m_TilesetGfxPointer gfx_tileset7b
 	m_TilesetGfxPointer gfx_tileset7c
-	m_TilesetGfxPointer gfx_tileset7d
+	m_TilesetGfxPointer gfx_tileset66 ; BALLADE: $7d, sur la planche commune de l'île 1 (tools/make_village.py)
 	m_TilesetGfxPointer gfx_tileset7e
 	m_TilesetGfxPointer gfx_tileset7f
 
@@ -1038,7 +1038,7 @@ tilesetMappings66:
 
 .section expanded_tileset_mappings_68 SUPERFREE
 tilesetMappings68:
-	.incbin "tileset_layouts_expanded/ages/tilesetMappings68.bin"
+	.incbin "tileset_layouts_expanded/ages/tilesetMappings68_ile.bin" ; BALLADE: tools/make_village.py
 	.incbin "tileset_layouts_expanded/ages/tilesetCollisions68.bin"
 .ends
 
@@ -1062,13 +1062,13 @@ tilesetMappings6b:
 
 .section expanded_tileset_mappings_6c SUPERFREE
 tilesetMappings6c:
-	.incbin "tileset_layouts_expanded/ages/tilesetMappings6c.bin"
+	.incbin "tileset_layouts_expanded/ages/tilesetMappings6c_ile.bin" ; BALLADE: tools/make_village.py
 	.incbin "tileset_layouts_expanded/ages/tilesetCollisions6c.bin"
 .ends
 
 .section expanded_tileset_mappings_6d SUPERFREE
 tilesetMappings6d:
-	.incbin "tileset_layouts_expanded/ages/tilesetMappings6d.bin"
+	.incbin "tileset_layouts_expanded/ages/tilesetMappings6d_ile.bin" ; BALLADE: tools/make_village.py
 	.incbin "tileset_layouts_expanded/ages/tilesetCollisions6d.bin"
 .ends
 

@@ -45,6 +45,7 @@ singleTileChangeGroup1Data:
 	;.db $ba $80 $56 $a4 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $a5 $80 $22 $ee
 	.db $a5 $80 $23 $ef
+	.db $b2 $80 $25 $dd ; BALLADE: la porte dégelée du Palais Givré (balladeCristal.s)
 	;.db $65 $08 $51 $3a ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $65 $02 $61 $3a ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00 $00

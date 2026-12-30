@@ -11,16 +11,21 @@
 ; DX. Un bouton (ou la fin de la reprise suivante) : un
 ; fondu au blanc et une téléportation sur place ramènent Link sur la plage (comme les photos,
 ; code/ages/cutscenes/photos.s).
-; La carte de l'écran (32 x 32 tuiles) tourne : la rangée L des crédits va dans la rangée L & 31 ;
-; quand une rangée sort par le haut, la suivante prend sa place (queueDmaTransfer, copiée au
-; prochain vblank).
+; Les lettres sont celles des dialogues, chacune avec sa largeur (tightLineWrite, code/ages/balladeTightText.s) : une
+; ligne de texte est dessinée en mémoire, puis copiée dans ses 40 tuiles. L'écran en montre dix à la fois ; il y a de la
+; place pour CREDITS_SLOTS lignes dans la mémoire vidéo : quand une ligne est sortie par le haut, sa place sert à la
+; suivante, encore sous l'écran, en trois images (drawLine, puis queueLineTiles, puis queueLineMap : une copie par
+; vblank). La carte (32 x 32 tuiles) tourne aussi : la ligne L y est sur les rangées 2L et 2L + 1, modulo 32.
 ; wTmpcbb3-b4 : les images depuis le début ; wTmpcbb5 : la fraction de pixel ; wTmpcbb6-b7 : le
-; défilement (pixels) ; wTmpcbb8-b9 : les rangées chargées ; wTmpcbbf : la case de Link (le retour).
+; défilement (pixels) ; wTmpcbb8 : la ligne à charger ; wTmpcbb9 : sa place ; wTmpcbba : où elle en est ;
+; wTmpcbbb-bc : son texte ; wTmpcbbf : la case de Link (le retour).
 ; La salle secrète (5:ef, balladeFoule.s : on a dit oui à Marine) : le second générique, la vraie fin
 ; : l'autre texte (story/generique2.txt), l'autre musique, l'autre image : la photo de
 ; famille (tools/make_image_merci.py, drawMerci), « Merci! » signé Soaresden, « FIN! (Je jure) » (isSecond).
 ; Pendant la dernière image : wTmpcbb3-b4 : les images depuis son début ; wTmpcbb8 : le chargement.
 ; ==================================================================================================
+
+.define CREDITS_SLOTS 12 ; les lignes dans la mémoire vidéo (lineTiles)
 
 run:
 	ld a,(wCutsceneState)
@@ -40,25 +45,29 @@ run:
 	inc (hl)
 	jp fadeoutToBlack
 
-	; L'écran noir, les tuiles des lettres, les 32 premières rangées ; la musique
+	; L'écran noir, les premières lignes ; la musique
 @load:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
 	call disableLcd
 	call clearOam
-	ld hl,creditsTiles
-	ld de,$8800
-	ld b,CREDITS_TILES-1
-	ld c,:creditsTiles
-	call queueDmaTransfer
 	ld hl,wTmpcbb3
-	ld b,7
+	ld b,8
 	call clearMemory
+	ld bc,@firstTexts
+	call isSecond
+	jr nz,+
+	ld bc,@secondTexts
++
+	call setText
 -
-	call loadRow
+	call drawLine
+	call queueLineTiles
+	call queueLineMap
+	call nextLine
 	ld a,(wTmpcbb8)
-	cp 32
+	cp CREDITS_SLOTS
 	jr c,-
 	call setPalettes
 	ld a,$15
@@ -79,8 +88,13 @@ run:
 	inc (hl)
 	jp fadeinFromBlack
 
-	; Une image : le texte monte (jusqu'à la dernière ligne au milieu) ; une rangée de plus quand il
-	; le faut ; puis le fondu au noir
+@firstTexts:
+	.dw creditsTextEn creditsTextFr creditsTextPt creditsTextDe creditsTextEs
+@secondTexts:
+	.dw creditsTextEn2 creditsTextFr2 creditsTextPt2 creditsTextDe2 creditsTextEs2
+
+	; Une image : le texte monte (jusqu'à la dernière ligne au milieu) ; une ligne de plus quand il y a
+	; de la place ; puis le fondu au noir
 @roll:
 	ld hl,wTmpcbb3
 	inc (hl)
@@ -88,52 +102,35 @@ run:
 	inc hl
 	inc (hl)
 +
-	; arrivé au bout ?
-	call getLanguageData
-	ld hl,wTmpcbb6
-	ldi a,(hl)
-	ld e,a
-	ld d,(hl)
-	ld a,e
-	sub c
-	ld a,d
-	sbc b
-	jr nc,@scrolled
-	; (la même vitesse en anglais : vérifié par make_credits)
-	ld b,CREDITS_STEP_FR2
+	; (toutes les langues ont autant de lignes : la même fin, la même vitesse ; make_credits.py le vérifie)
+	ld bc,CREDITS_SCROLL_END_FR2
+	ld d,CREDITS_STEP_FR2
 	call isSecond
 	jr z,+
-	ld b,CREDITS_STEP_FR
+	ld bc,CREDITS_SCROLL_END_FR
+	ld d,CREDITS_STEP_FR
 +
+	; arrivé au bout ?
+	ld hl,wTmpcbb6
+	ldi a,(hl)
+	sub c
+	ld a,(hl)
+	sbc b
+	jr nc,@scrolled
 	ld hl,wTmpcbb5
 	ld a,(hl)
-	add b
-	ld (hl),a
+	add d
+	ldi (hl),a
 	jr nc,@scrolled
-	inc de
-	ld hl,wTmpcbb6
-	ld (hl),e
-	inc hl
-	ld (hl),d
-	ld a,e
+	ld a,(hl)		; wTmpcbb6
+	add $01
+	ldi (hl),a
 	ld (wGfxRegs1.SCY),a
 	ld (wGfxRegs2.SCY),a
-	; la rangée suivante, quand la plus haute est sortie : défilement >= (L - 31) * 8
-	ld hl,wTmpcbb8
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-	ld bc,-31
-	add hl,bc
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	ld a,e
-	sub l
-	ld a,d
-	sbc h
-	call nc,loadRow
+	jr nc,@scrolled
+	inc (hl)
 @scrolled:
+	call loadNextLine
 	ld hl,wTmpcbb3
 	ldi a,(hl)
 	sub <CREDITS_PICTURE_FRAME
@@ -169,6 +166,7 @@ run:
 +
 	ld a,c
 	cp b
+	jr z,@pictureWords
 	jr nc,@pictureReady
 	add a
 	add a
@@ -193,6 +191,17 @@ run:
 	ld h,(hl)
 	ld l,a
 	jp queueDmaTransfer
+
+	; Après les morceaux : les mots de la photo de famille, dans la langue du jeu (imageFinLetters a ceux de toutes)
+@pictureWords:
+	call isSecond
+	jr nz,@pictureReady
+	ldLanguageWord @merciWords
+	ld de,$8001
+	ldbc IMAGE_MERCI_LETTER_BLOCKS-1, :imageMerciLettersEn
+	jp queueDmaTransfer
+@merciWords:
+	.dw imageMerciLettersEn imageMerciLettersFr imageMerciLettersPt imageMerciLettersDe imageMerciLettersEs
 
 @pictureReady:
 	ld hl,imageMerciPalettes
@@ -261,9 +270,6 @@ run:
 	.dw $8000
 	.db IMAGE_MERCI_SPRITE_BLOCKS-1
 	.dw imageMerciSprites
-	.dw $8001
-	.db IMAGE_MERCI_LETTER_BLOCKS-1
-	.dw imageMerciLetters
 	.dw $9800
 	.db 43
 	.dw imageMerciMap
@@ -375,118 +381,209 @@ isSecond:
 	ret
 
 ;;
-; Quel générique, dans quelle langue (l'anglais : wActiveLanguage = 0)
-; @param[out]	bc	Le défilement final (la dernière ligne au milieu)
-; @param[out]	de	La carte
-; @param[out]	hl	Les palettes des rangées
-; @param[out]	a	La banque de la carte
-getLanguageData:
-	ld hl,@second
-	call isSecond
-	jr z,+
-	ld hl,@first
-+
+; Le texte à écrire, dans la langue du jeu
+; @param	bc	Une table de textes, dans l'ordre de wActiveLanguage
+setText:
 	ld a,(wActiveLanguage)
-	or a
-	jr z,+
-	ld de,@firstFr-@first
-	add hl,de
-+
-	ldi a,(hl)
-	ld e,a
-	ldi a,(hl)
-	ld d,a
-	push de
-	ldi a,(hl)
-	ld e,a
-	ldi a,(hl)
-	ld d,a
-	ldi a,(hl)
-	ld c,a
-	ldi a,(hl)
-	ld b,a
-	ld a,(hl)
 	ld h,b
 	ld l,c
-	pop bc
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld (wTmpcbbb),a
+	ld a,(hl)
+	ld (wTmpcbbc),a
 	ret
 
-@first:
-	.dw CREDITS_SCROLL_END_EN, creditsMapEn, creditsPalettesEn
-	.db :creditsMapEn
-@firstFr:
-	.dw CREDITS_SCROLL_END_FR, creditsMapFr, creditsPalettesFr
-	.db :creditsMapFr
-@second:
-	.dw CREDITS_SCROLL_END_EN2, creditsMapEn2, creditsPalettesEn2
-	.db :creditsMapEn2
-	.dw CREDITS_SCROLL_END_FR2, creditsMapFr2, creditsPalettesFr2
-	.db :creditsMapFr2
+;;
+; La ligne L (wTmpcbb8) se charge, un pas par image, dès que celle dont elle prend la place (L - CREDITS_SLOTS) est sortie
+; de l'écran : défilement >= (L - CREDITS_SLOTS + 1) * 16
+loadNextLine:
+	ld a,(wTmpcbba)
+	rst_jumpTable
+	.dw @wait
+	.dw @tiles
+	.dw @map
+
+@wait:
+	ld a,(wTmpcbb8)
+	sub CREDITS_SLOTS-1
+	ld c,a
+	swap a
+	and $0f
+	ld b,a
+	ld a,c
+	swap a
+	and $f0
+	ld c,a			; bc = (L - CREDITS_SLOTS + 1) * 16
+	ld hl,wTmpcbb6
+	ldi a,(hl)
+	sub c
+	ld a,(hl)
+	sbc b
+	ret c
+	call drawLine
+	jr @step
+
+@tiles:
+	call queueLineTiles
+@step:
+	ld hl,wTmpcbba
+	inc (hl)
+	ret
+
+@map:
+	call queueLineMap
 
 ;;
-; Charge la rangée L (wTmpcbb8) des crédits dans la rangée L & 31 de l'écran (ses tuiles, puis ses
-; attributs : la palette), et passe à la suivante
-loadRow:
-	call getLanguageData
-	push af
-	; la palette de la rangée
-	ld a,(wTmpcbb8)
-	ld c,a
-	ld a,(wTmpcbb9)
-	ld b,a
-	add hl,bc
+; La ligne suivante, à la place suivante
+nextLine:
+	xor a
+	ld (wTmpcbba),a
+	ld hl,wTmpcbb8
+	inc (hl)
+	inc hl
+	inc (hl)		; wTmpcbb9
 	ld a,(hl)
-	ld (wTmpcbbe),a
-	; la source : la carte + L * 32
-	ld h,b
-	ld l,c
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	add hl,de
-	; la destination : $9800 + (L & 31) * 32
-	ld a,(wTmpcbb8)
-	and $1f
+	cp CREDITS_SLOTS
+	ret c
+	ld (hl),$00
+	ret
+
+;;
+; Dessine la ligne wTmpcbbb-bc du texte dans w7TightLine, et passe à la suivante. Une ligne (tools/make_credits.py) :
+; où elle commence, en pixels (bit 7 : en or), ses lettres, 0 ; ou CREDITS_BLANK : vide ; ou CREDITS_END : la fin (on y
+; reste : des lignes vides)
+drawLine:
+	call startLine
+; Finit la ligne
+finishLine:
+	callab tightLineFinish
+	xor a
+	ld ($ff00+R_SVBK),a
+	ret
+
+;;
+; Écrit la ligne wTmpcbbb-bc du texte dans w7TightLine, sans la finir (la banque 7 de la WRAM reste ouverte), et passe à
+; la suivante
+startLine:
+	ld a,:w7TightLine
+	ld ($ff00+R_SVBK),a
+	ld hl,wTmpcbbb
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	ld de,w7TightLineText
+	ldbc :creditsTextFr, CREDITS_LINE_SIZE
+	call copyBytesFromBank
+	callab tightLineClear
+	ld a,(w7TightLineText)
+	cp CREDITS_END
+	ret z
+	ld c,$01
+	cp CREDITS_BLANK
+	jr z,+
+	and $7f
+	ld b,a
+	callab tightLineWrite
++
+	; (c : la longueur de la ligne)
+	ld hl,wTmpcbbb
+	ld a,(hl)
+	add c
+	ldi (hl),a
+	ret nc
+	inc (hl)
+	ret
+
+;;
+; Les tuiles de la place wTmpcbb9 (bit 0 : la banque de la VRAM)
+; @param[out]	de	Leur adresse
+getLineTiles:
+	ld a,(wTmpcbb9)
+	ld hl,lineTiles
+	rst_addDoubleIndex
+	ldi a,(hl)
 	ld e,a
-	ld d,$00
-	sla e
-	rl d
-	sla e
-	rl d
-	sla e
-	rl d
-	sla e
-	rl d
-	sla e
-	rl d
+	ld d,(hl)
+	ret
+
+; 40 tuiles par ligne ; dans la banque 0, d'abord les plus hautes : le jeu ne recharge pas $8e00-$8f5f après un menu, et la
+; progression n'a que neuf lignes
+lineTiles:
+	.dw $8801 $8a81 $8d01 $8f81 $9201 $9481
+	.dw $9480 $9200 $8f80 $8d00 $8a80 $8800
+
+;;
+; Copie w7TightLine dans les tuiles de sa place
+queueLineTiles:
+	call getLineTiles
+	ld hl,w7TightLine
+	ldbc 40-1, :w7TightLine
+	jp queueDmaTransfer
+
+;;
+; La carte de la ligne wTmpcbb8 (deux rangées de 32 tuiles, les 20 premières se voient), et ses attributs : la palette
+; (1 : en or), la banque de ses tuiles
+queueLineMap:
+	call getLineTiles
+	ld a,:w7TightLine
+	ld ($ff00+R_SVBK),a
+	; la première tuile : son adresse / 16
+	ld a,e
+	and $f0
+	ld b,a
+	ld a,d
+	and $0f
+	or b
+	swap a
+	ld hl,w7TightLineMap
+	ld b,20
+-
+	ldi (hl),a
+	inc a
+	ld c,l
+	set 5,l
+	dec l
+	ldi (hl),a
+	inc a
+	ld l,c
+	dec b
+	jr nz,-
+	ld a,(w7TightLineText)
+	rlca
+	and $01
+	bit 0,e
+	jr z,+
+	or $08
++
+	ld hl,w7TightLineAttributes
+	ld b,64
+	call fillMemory
+	xor a
+	ld ($ff00+R_SVBK),a
+
+	; $9800 + (L & 15) * 64
+	ld a,(wTmpcbb8)
+	and $0f
+	ld d,a
+	xor a
+	srl d
+	rra
+	srl d
+	rra
+	ld e,a
 	ld a,d
 	add $98
 	ld d,a
-	pop af
-	ld c,a
-	ld b,$01
 	push de
+	ld hl,w7TightLineMap
+	ldbc 4-1, :w7TightLineMap
 	call queueDmaTransfer
 	pop de
-	; ses attributs (VRAM 1)
 	inc e
-	ld hl,creditsAttr0
-	ld a,(wTmpcbbe)
-	or a
-	jr z,+
-	ld hl,creditsAttr1
-+
-	ld b,$01
-	ld c,:creditsAttr0
-	call queueDmaTransfer
-	ld hl,wTmpcbb8
-	inc (hl)
-	ret nz
-	inc hl
-	inc (hl)
-	ret
+	ld hl,w7TightLineAttributes
+	ldbc 4-1, :w7TightLineAttributes
+	jp queueDmaTransfer
 
 ; Les moments de la dernière image (en images depuis son début ; Zelda chante : une note, de l'image
 ; 128 à 223, puis une autre 256 images plus tard, et ainsi de suite)
@@ -543,12 +640,7 @@ drawMerci:
 	cpl
 	inc a
 	ld (wTmpcbb5),a		; les sprites suivent
-	ld a,(wActiveLanguage)
-	or a
-	ld hl,@wordsEn
-	jr z,+
-	ld hl,@wordsFr
-+
+	ldLanguageWord @words
 	; (le moment, le dessin ; $ffff : la fin)
 @word:
 	ldi a,(hl)
@@ -703,13 +795,27 @@ drawMerci:
 	jp addSpritesToOam_withOffset
 
 
+@words:
+	.dw @wordsEn @wordsFr @wordsPt @wordsDe @wordsEs
+@wordsEn:
+	.dw PICTURE_FIN, imageMerci_finEn
+	.dw MERCI_THANKS, imageMerci_merciEn
+	.dw $ffff
 @wordsFr:
 	.dw PICTURE_FIN, imageMerci_finFr
 	.dw MERCI_THANKS, imageMerci_merciFr
 	.dw $ffff
-@wordsEn:
-	.dw PICTURE_FIN, imageMerci_finEn
-	.dw MERCI_THANKS, imageMerci_merciEn
+@wordsPt:
+	.dw PICTURE_FIN, imageMerci_finPt
+	.dw MERCI_THANKS, imageMerci_merciPt
+	.dw $ffff
+@wordsDe:
+	.dw PICTURE_FIN, imageMerci_finDe
+	.dw MERCI_THANKS, imageMerci_merciDe
+	.dw $ffff
+@wordsEs:
+	.dw PICTURE_FIN, imageMerci_finEs
+	.dw MERCI_THANKS, imageMerci_merciEs
 	.dw $ffff
 
 ;;
@@ -722,23 +828,13 @@ drawPicture:
 	ld hl,@poses
 	call @pick
 	call addSpritesToOam
-	ld hl,@signEn
-	ld a,(wActiveLanguage)
-	or a
-	jr z,+
-	ld hl,@signFr
-+
+	ldLanguageWord @signs
 	call @pick
 	call nc,addSpritesToOam
 	ld bc,PICTURE_FIN
 	call pictureSince
 	jr c,@hearts
-	ld hl,imageFin_fin
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld hl,imageFin_end
-+
+	ldLanguageWord @ends
 	call addSpritesToOam
 
 	; les cœurs du bisou : 1 pixel toutes les 3 images, en se balançant
@@ -805,6 +901,18 @@ drawPicture:
 	.dw PICTURE_KISS+90, imageFin_penche1
 	.dw PICTURE_KISS+100, imageFin_penche2
 	.dw $ffff
+; Dans chaque langue : le mot de la fin, la signature
+@ends:
+	.dw imageFin_finEn imageFin_finFr imageFin_finPt imageFin_finDe imageFin_finEs
+@signs:
+	.dw @signEn @signFr @signPt @signDe @signEs
+@signEn:
+	.dw PICTURE_SIGN, imageFin_signeEn1
+	.dw PICTURE_SIGN+12, imageFin_signeEn2
+	.dw PICTURE_SIGN+24, imageFin_signeEn3
+	.dw PICTURE_SIGN+36, imageFin_signeEn4
+	.dw PICTURE_SIGN+48, imageFin_signeEn5
+	.dw $ffff
 @signFr:
 	.dw PICTURE_SIGN, imageFin_signeFr1
 	.dw PICTURE_SIGN+12, imageFin_signeFr2
@@ -812,12 +920,26 @@ drawPicture:
 	.dw PICTURE_SIGN+36, imageFin_signeFr4
 	.dw PICTURE_SIGN+48, imageFin_signeFr5
 	.dw $ffff
-@signEn:
-	.dw PICTURE_SIGN, imageFin_signeEn1
-	.dw PICTURE_SIGN+12, imageFin_signeEn2
-	.dw PICTURE_SIGN+24, imageFin_signeEn3
-	.dw PICTURE_SIGN+36, imageFin_signeEn4
-	.dw PICTURE_SIGN+48, imageFin_signeEn5
+@signPt:
+	.dw PICTURE_SIGN, imageFin_signePt1
+	.dw PICTURE_SIGN+12, imageFin_signePt2
+	.dw PICTURE_SIGN+24, imageFin_signePt3
+	.dw PICTURE_SIGN+36, imageFin_signePt4
+	.dw PICTURE_SIGN+48, imageFin_signePt5
+	.dw $ffff
+@signDe:
+	.dw PICTURE_SIGN, imageFin_signeDe1
+	.dw PICTURE_SIGN+12, imageFin_signeDe2
+	.dw PICTURE_SIGN+24, imageFin_signeDe3
+	.dw PICTURE_SIGN+36, imageFin_signeDe4
+	.dw PICTURE_SIGN+48, imageFin_signeDe5
+	.dw $ffff
+@signEs:
+	.dw PICTURE_SIGN, imageFin_signeEs1
+	.dw PICTURE_SIGN+12, imageFin_signeEs2
+	.dw PICTURE_SIGN+24, imageFin_signeEs3
+	.dw PICTURE_SIGN+36, imageFin_signeEs4
+	.dw PICTURE_SIGN+48, imageFin_signeEs5
 	.dw $ffff
 
 ; @param	hl	Une table comme celles-là
@@ -959,124 +1081,56 @@ creditsColors:
 
 ;;
 ; BALLADE: la progression (MENU_BALLADE_PROGRESS, un menu du jeu).
-; Demandée dans l'inventaire (3e page, B) : balladeTracker.s
-; compte, garde les nombres dans son objet (var30-36 : couplets, cœurs, quarts, objets, anneaux,
-; coffres, pour cent ; son adresse : wcbaa+1) et ouvre ce menu. Un écran noir : le titre en or, une
-; ligne par sorte (le nombre, son maximum), le total ; A, B ou Start : retour au jeu, comme de
-; l'inventaire. (C'était une cinématique qui finissait par une téléportation sur place : pendant un
-; mini-boss, le combat repartait de zéro, portes déjà fermées, et Link restait figé pour toujours.)
-; Les libellés : tools/make_credits.py (progressMapFr / En, mêmes tuiles que le générique).
+; La 4e page du menu : après la 3e, Select (ou B). balladeTracker.count compte (wTmpcbb3 : couplets, cœurs,
+; quarts, objets, anneaux, coffres, chanson, pour cent). Un écran noir : le titre en or, une ligne par sorte
+; (le nombre, son maximum), le total ; Select : la page des options (MENU_BALLADE_REGLAGES, qui passe aussi par ici) ; A, B ou Start : retour au jeu.
+; Jamais une téléportation sur place pour refermer un écran : elle recharge la salle, et un mini-boss repartirait
+; de zéro, portes déjà fermées, Link figé pour toujours.
+; Les libellés : tools/make_credits.py (progressTextFr...), écrits comme les lignes du générique ; neuf lignes, tout l'écran.
+; wTmpcbbd : la ligne.
 progress:
+	ld a,(wOpenedMenuType)
+	cp MENU_BALLADE_REGLAGES
+	jr nz,+
+	jpab balladeReglages.main
++
 	ld a,(wMenuActiveState)
 	or a
 	jp nz,@wait
 
 	call disableLcd
 	call clearOam
-	ld hl,creditsTiles
-	ld de,$8800
-	ld b,CREDITS_TILES-1
-	ld c,:creditsTiles
-	call queueDmaTransfer
-	; l'écran éteint : on écrit directement la carte (20 tuiles par rangée), puis les attributs
-	ld hl,progressMapFr
-	ld a,(wActiveLanguage)
-	or a
-	jr nz,+
-	ld hl,progressMapEn
-+
-	ld de,$9800
-	ld c,18
---
-	ld b,20
--
-	ldi a,(hl)
-	ld (de),a
-	inc de
-	dec b
-	jr nz,-
-	ld a,e
-	add 12
-	ld e,a
-	jr nc,+
-	inc d
-+
-	dec c
-	jr nz,--
-	; (hl = les palettes des rangées, juste après la carte)
-	ld a,$01
-	ld ($ff00+R_VBK),a
-	ld de,$9800
-	ld c,18
---
-	ldi a,(hl)
-	ld b,20
--
-	ld (de),a
-	inc de
-	dec b
-	jr nz,-
-	ld a,e
-	add 12
-	ld e,a
-	jr nc,+
-	inc d
-+
-	dec c
-	jr nz,--
+	call stopTextThread
+	callab balladeTracker.count
+	ld bc,@texts
+	call setText
 	xor a
-	ld ($ff00+R_VBK),a
-	; les nombres : chaque sorte et son maximum, puis le total (l'objet de balladeTracker.s)
-	ld a,$01
-	ld ($ff00+R_SVBK),a
-	ld b,$00
--
+	ld (wTmpcbbd),a
+@line:
+	call startLine
+	call @numbers
+	call finishLine
+	; (wTmpcbb8 et wTmpcbb9 sont aussi des nombres comptés : ils prennent le numéro de la ligne, le temps de la copier)
+	ld hl,wTmpcbb8
+	ldi a,(hl)
+	ld b,a
+	ld c,(hl)
 	push bc
-	ld a,(wcbaa+1)
-	ld h,a
-	ld a,b
-	add Interaction.var30
-	ld l,a
-	ld a,(hl)
-	ld e,a
-	ld a,b
-	add a
-	add PROGRESS_FIRST_ROW
-	ld d,a
-	ld c,PROGRESS_SLASH_COL-1
-	ld a,e
-	call drawNumber
+	ld a,(wTmpcbbd)
+	ldd (hl),a
+	ld (hl),a
+	call queueLineTiles
+	call queueLineMap
 	pop bc
-	push bc
+	ld hl,wTmpcbb8
 	ld a,b
-	ld hl,@maximums
-	rst_addAToHl
-	ld e,(hl)
-	ld a,b
-	add a
-	add PROGRESS_FIRST_ROW
-	ld d,a
-	; (le maximum commence juste après le « / »)
-	ld c,PROGRESS_SLASH_COL+1
-	ld a,e
-	cp 10
-	jr c,+
-	inc c
-+
-	ld a,e
-	call drawNumber
-	pop bc
-	inc b
-	ld a,b
-	cp 6
-	jr c,-
-	ld a,(wcbaa+1)
-	ld h,a
-	ld l,Interaction.var36
+	ldi (hl),a
+	ld (hl),c
+	ld hl,wTmpcbbd
+	inc (hl)
 	ld a,(hl)
-	ld d,PROGRESS_TOTAL_ROW
-	ld c,PROGRESS_SLASH_COL
-	call drawNumber
+	cp 9
+	jr c,@line
 	call setPalettes
 	ld a,$15
 	call loadGfxRegisterStateIndex
@@ -1089,94 +1143,113 @@ progress:
 	inc (hl)
 	jp fastFadeinFromWhite
 
+@texts:
+	.dw progressTextEn progressTextFr progressTextPt progressTextDe progressTextEs
+
+; Les nombres de la ligne wTmpcbbd : rien sur le titre ; une sorte : son compte, « / », son maximum ; le total : « % »
+@numbers:
+	ld a,(wTmpcbbd)
+	or a
+	ret z
+	ld hl,wTmpcbb3-1
+	rst_addAToHl
+	ld a,(hl)
+	ld hl,w7TightLineText+$80
+	push hl
+	call numberText
+	pop hl
+	; aligné à droite sur PROGRESS_SLASH_X
+	ld c,l
+	callab tightLineWidth
+	ld a,PROGRESS_SLASH_X
+	sub b
+	ld b,a
+	ld c,<w7TightLineText+$80
+	callab tightLineWrite
+	ld hl,w7TightLineText+$80
+	ld a,(wTmpcbbd)
+	cp 8
+	jr z,@percent
+	ld (hl),'/'
+	inc l
+	push hl
+	ld hl,@maximums-1
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	call numberText
+	jr +
+@percent:
+	ld (hl),'%'
+	inc l
+	ld (hl),$00
++
+	ldbc PROGRESS_SLASH_X, <w7TightLineText+$80
+	callab tightLineWrite
+	ret
+
 ; Le maximum de chaque sorte (balladeTracker.s)
 @maximums:
-	.db 8, 12, BALLADE_TRACKER_HEARTS, 18, 5, BALLADE_TRACKER_CHESTS
+	.db 8, 12, BALLADE_TRACKER_HEARTS, 18, 5, BALLADE_TRACKER_CHESTS, 1
 
-	; A, B ou Start : on revient (comme closeMenu, bank2.s)
+	; Select : la page des options ; A, B ou Start : on revient au jeu (comme closeMenu, bank2.s)
 @wait:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
 	ld a,(wKeysJustPressed)
+	bit BTN_BIT_SELECT,a
+	jr nz,@options
 	and BTN_A | BTN_B | BTN_START
 	ret z
-	xor a
-	ld (wcbaa+1),a
 	ld hl,wMenuLoadState
 	inc (hl)
 	ld a,SND_CLOSEMENU
 	call playSound
 	jp fastFadeoutToWhite
 
-;;
-; Écrit le nombre a (0-199) en chiffres de la police, aligné à droite sur la colonne c, à la rangée
-; d (et d + 1 : le bas des lettres) ; l'écran est éteint
-drawNumber:
-	call @divide10
-	push bc
-	call @put		; les unités
-	pop bc
-	ld a,b
-	or a
-	ret z
-	dec c
-	call @divide10
-	push bc
-	call @put		; les dizaines
-	pop bc
-	ld a,b
-	or a
-	ret z
-	dec c
-	; la centaine
+@options:
+	ld a,MENU_BALLADE_REGLAGES
+	ld (wOpenedMenuType),a
+	xor a
+	ld (wMenuActiveState),a
+	ld a,SND_OPENMENU
+	jp playSound
 
-; Le chiffre a, en colonne c, rangée d (garde bc et de)
-@put:
-	push bc
-	push de
-	add a
-	ld hl,progressDigits
-	rst_addAToHl
-	ldi a,(hl)
-	ld b,(hl)
-	push af
-	; $9800 + d * 32 + c
-	ld l,d
-	ld h,$00
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	add hl,hl
-	ld a,l
-	add c
-	ld l,a
-	ld a,h
-	adc $98
-	ld h,a
-	pop af
-	ld (hl),a
-	ld a,l
-	add 32
-	ld l,a
-	jr nc,+
-	inc h
-+
-	ld (hl),b
-	pop de
-	pop bc
+;;
+; Écrit un nombre en lettres
+; @param	a	Le nombre
+; @param	hl	Où (suivi de 0)
+numberText:
+	ld c,$00		; (pas de zéro devant)
+	ld b,100
+	call @digit
+	ld b,10
+	call @digit
+	add '0'
+	ldi (hl),a
+	ld (hl),$00
 	ret
 
-; a -> a mod 10 ; b = a / 10
-@divide10:
-	ld b,$00
+; Le chiffre a / b ; rend le reste dans a
+@digit:
+	ld e,$ff
 -
-	cp 10
-	ret c
-	sub 10
-	inc b
-	jr -
+	inc e
+	sub b
+	jr nc,-
+	add b
+	ld d,a
+	ld a,e
+	or c
+	jr z,+
+	ld c,$10		; (un chiffre est écrit : les zéros suivants aussi)
+	ld a,e
+	add '0'
+	ldi (hl),a
++
+	ld a,d
+	ret
 
 .include "code/ages/balladeCreditsData.s"
 .include "code/ages/balladeImageFinData.s"
