@@ -3691,6 +3691,7 @@ w6Filler2:			dsb $550	; $d700
 .define w7FrPen		$d0f4	; Position of the next character in the line (pixels)
 .define w7FrInk		$d0f5	; Position after the last character that isn't a space
 .define w7FrChar	$d0f6
+.define w7FrInvTight	$d0f7	; 1 = on for the text scrolling in the inventory
 
 ; FR: where the texts of the language are (frLoadTextTables). 2 split indices, then 3 bases
 ; (bank, address).

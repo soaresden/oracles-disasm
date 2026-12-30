@@ -549,6 +549,11 @@ inventoryTextCode:
 	ld a,h
 	ld (de),a
 
+	; FR: tight letters: w7InvTextSpacesAfterName has another meaning
+	ld a,(w7FrInvTight)
+	or a
+	jr nz,++
+
 	ld e,<w7InvTextSpacesAfterName
 	ld a,(de)
 	or a
@@ -600,7 +605,7 @@ inventoryTextCode:
 	ret nz
 
 	call _shiftTextGfxBufferLeft
---
+@nextToken2:
 	call _readTextToken
 
 	cp $10
@@ -617,7 +622,7 @@ inventoryTextCode:
 	; text is reached.
 	ld a,(w7TextStatus)
 	or a
-	jr nz,--
+	jr nz,@nextToken2
 
 	; End of text has been reached.
 
@@ -640,6 +645,11 @@ inventoryTextCode:
 	ld (hl),b
 
 @drawSpaceWithoutSavingTextAddress:
+	; FR: tight letters: there may be letters in the last tile
+	ld a,(w7FrInvTight)
+	or a
+	jr nz,@dmaTextGfxBuffer
+
 	ld a,$20
 	ld bc,w7TextGfxBuffer+$1e0
 	call retrieveTextCharacter
@@ -673,13 +683,26 @@ inventoryTextCode:
 @insertSpace:
 	call _shiftTextGfxBufferLeft
 
+	; FR: tight letters: the last tile is already empty, what follows starts after it
+	ld a,(w7FrInvTight)
+	or a
+	jr z,@drawSpace
+	ld a,$80
+	ld (w7FrPen),a
+	jr @saveTextAddressAndDmaTextGfxBuffer
+
 @drawSpace:
 	; $20 = character for space
 	ld a,$20
 
 @drawCharacter:
-	ld bc,w7TextGfxBuffer+$1e0
-	call retrieveTextCharacter
+	; FR: tight letters: as many letters as the last tile can take
+	call _frDrawInvCharacter
+	jr nc,@saveTextAddressAndDmaTextGfxBuffer
+	ld a,(w7TextDisplayState)
+	cp $04
+	jr nz,@nextToken2
+	jr @nextToken4
 
 @saveTextAddressAndDmaTextGfxBuffer:
 	ld a,l
@@ -699,7 +722,7 @@ inventoryTextCode:
 	ret nz
 
 	call _shiftTextGfxBufferLeft
----
+@nextToken4:
 	call _readTextToken
 	cp $10
 	jr nc,@drawCharacter
@@ -717,7 +740,24 @@ inventoryTextCode:
 	ld (hl),b
 
 	ld l,<w7InvTextSpacesAfterName
+	ld b,(hl)
+	; FR: tight letters: b = where the name must end (pixels)
+	ld l,<w7FrInvTight
+	bit 0,(hl)
+	ld a,b
+	jr z,@@setCounter
+	ld l,<w7FrPen
 	ld a,(hl)
+	sub b
+	jr nc,+
+	xor a
++
+	add $0c
+	rrca
+	rrca
+	rrca
+	and $1f
+@@setCounter:
 	ld l,<w7InvTextSpaceCounter
 	ld (hl),a
 
@@ -726,7 +766,7 @@ inventoryTextCode:
 	inc (hl)
 
 	or a
-	jr nz,@drawSpaceWithoutSavingTextAddress
+	jp nz,@drawSpaceWithoutSavingTextAddress
 
 	; Go to state $06
 	inc (hl)
@@ -735,7 +775,7 @@ inventoryTextCode:
 	call _handleTextControlCodeWithSpecialCase
 	jr z,@saveTextAddressAndDmaTextGfxBuffer
 
-	jr ---
+	jr @nextToken4
 
 ;;
 ; The name of the item has been read, now it's scrolling to the middle.
@@ -794,13 +834,16 @@ inventoryTextCode:
 ;;
 ; Initializes text stuff, particularly position variables for the textbox.
 _initTextboxStuff:
-	; FR: tight letters, except for the text scrolling in the inventory
-	ld a,(wTextDisplayMode)
-	cp $02
-	ld a,$00
-	jr z,+
+	; FR: tight letters. The text scrolling in the inventory keeps the original line breaks
+	; (the first one comes after the name), and has its own code (w7FrInvTight).
 	ld a,(OPT_TIGHT_TEXT)
 	and $01
+	ld (w7FrInvTight),a
+	ld a,(wTextDisplayMode)
+	cp $02
+	ld a,(w7FrInvTight)
+	jr nz,+
+	xor a
 +
 	ld (w7FrTight),a
 .ifdef CART_MBC3
@@ -2189,7 +2232,9 @@ _doInventoryTextFirstPass:
 	ld h,(hl)
 	ld l,a
 	push hl
-	ld e,$00
+	xor a
+	ld e,a
+	ld (w7FrPen),a
 --
 	call _readTextToken
 	cp $00
@@ -2207,7 +2252,7 @@ _doInventoryTextFirstPass:
 @notControlCode:
 	; Check if 16 or more characters have been read
 	inc e
-	bit 4,e
+	call _frCountInvCharacter
 	jr z,--
 	jr @lineEnd
 
@@ -2237,6 +2282,14 @@ _doInventoryTextFirstPass:
 	; Calculate a value for w7InvTextSpacesAfterName such that it will be
 	; centered.
 	push bc
+
+	; FR: tight letters: the width is in w7FrPen
+	ld l,<w7FrInvTight
+	bit 0,(hl)
+	jr z,+
+	callab frTightCenterName
+	jr ++
++
 	sub $11
 	cpl
 	ld l,<w7InvTextSpacesAfterName
@@ -2247,7 +2300,7 @@ _doInventoryTextFirstPass:
 	swap a
 	add $00
 	ld c,a
-
+++
 	call _clearLineTextBuffer
 	ld b,>w7TextGfxBuffer
 	pop hl
@@ -2258,12 +2311,11 @@ _doInventoryTextFirstPass:
 	jr c,+
 
 	; Standard character
-	call _setLineTextBuffers
-	call retrieveTextCharacter
+	call _frDrawFirstInvCharacter
 
 	; Stop at 16 characters
-	bit 4,e
-	jr z,@nextCharacter
+	jr c,@nextCharacter
+	or $01
 	ret
 +
 	; Control code
@@ -2273,6 +2325,11 @@ _doInventoryTextFirstPass:
 	ld a,(w7TextStatus)
 	cp $02
 	jr nc,@nextCharacter
+
+	; FR: tight letters: what follows comes from the right side
+	ld a,$80
+	ld (w7FrPen),a
+	or a
 	ret
 
 ;;
@@ -2370,6 +2427,78 @@ _doInventoryTextFirstPass:
 	jp _checkInitialTextCommands
 
 ;;
+; FR: is there room for this character in the name of the item?
+; @param	a	Character
+; @param	e	Number of characters, this one included
+; @param[out]	zflag	Set if there is
+_frCountInvCharacter:
+	ld b,a
+	ld a,(w7FrInvTight)
+	or a
+	jr nz,+
+	bit 4,e
+	ret
++
+	ld a,b
+	push hl
+	push de
+	ld (w7FrChar),a
+	callab frTightCountCharacter
+	pop de
+	pop hl
+	ld a,(w7FrPen)
+	cp $81
+	sbc a
+	inc a
+	ret
+
+;;
+; FR: draws a character of the name of the item.
+; @param	a	Character
+; @param	bc	Address in w7TextGfxBuffer   (original letters)
+; @param	de	Address in w7LineTextBuffer (same)
+; @param[out]	cflag	Set if there is room for another one
+_frDrawFirstInvCharacter:
+	push hl
+	ld hl,w7FrInvTight
+	bit 0,(hl)
+	pop hl
+	jr nz,_frDrawTightInvCharacter
+	call _setLineTextBuffers
+	call retrieveTextCharacter
+	ld a,e
+	cp $10
+	ret
+
+;;
+; FR: draws a character on the right side of the scrolling text.
+; @param	a	Character
+; @param[out]	cflag	Set if there is room for another one (tight letters only)
+_frDrawInvCharacter:
+	push hl
+	ld hl,w7FrInvTight
+	bit 0,(hl)
+	pop hl
+	jr nz,_frDrawTightInvCharacter
+	ld bc,w7TextGfxBuffer+$1e0
+	call retrieveTextCharacter
+	or a ; no carry
+	ret
+
+_frDrawTightInvCharacter:
+	push hl
+	push de
+	push bc
+	ld (w7FrChar),a
+	callab frTightDrawInvCharacter
+	pop bc
+	pop de
+	pop hl
+	ld a,(w7FrPen)
+	cp $79
+	ret
+
+;;
 ; Shift w7TextGfxBuffer such that each tile is moved one position to the left.
 ; @param[out] hl Text address
 _shiftTextGfxBufferLeft:
@@ -2385,6 +2514,12 @@ _shiftTextGfxBufferLeft:
 	or b
 	jr nz,--
 
+	; FR: tight letters: the pen moves with the text
+	ld a,(w7FrInvTight)
+	or a
+	jr z,+
+	callab frTightShiftPen
++
 	ld hl,w7TextAddressL
 	ldi a,(hl)
 	ld h,(hl)

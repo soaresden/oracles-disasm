@@ -4,8 +4,9 @@
 ; - tools/build/tightText.py makes the font (letters moved to the left, 1 = ink),
 ;   the widths, and a second copy of the texts with other line breaks. The widths
 ;   it computes must match this code.
-; - code/textbox.s calls these functions when w7FrTight is set (textboxes only:
-;   the scrolling text of the inventory keeps the original letters and texts).
+; - code/textbox.s calls these functions when w7FrTight is set (textboxes). The scrolling
+;   text of the inventory keeps the original texts, but not the letters (w7FrInvTight, see
+;   frTightDrawInvCharacter).
 ;
 ; The textbox still shows its lines tile by tile: the buffers w7LineTextBuffer and
 ; the next ones have one entry per tile, whatever is drawn in it.
@@ -422,6 +423,78 @@ frTightClearBuffer:
 	.endr
 	dec b
 	jr nz,-
+	ret
+
+;;
+; Text scrolling in the inventory. The text moves by one tile (8 pixels) at a time, like the
+; original one: then as many letters as possible are drawn at the pen, on the right side.
+; @param[out]	a	Width of the character [w7FrChar]
+frTightGetWidth:
+	ld a,(w7FrChar)
+	ld hl,frTightWidths
+	rst_addAToHl
+	ld a,(hl)
+	ret
+
+;;
+; Width of the name: adds the character [w7FrChar] to w7FrPen.
+frTightCountCharacter:
+	call frTightGetWidth
+	jr frTightMovePen
+
+;;
+; Draws the character [w7FrChar] at [w7FrPen] and moves the pen (there must be 8 pixels left).
+frTightDrawInvCharacter:
+	call frTightGetWidth
+	ldh (<hFF8C),a
+	ld a,(w7FrChar)
+	cp $20
+	jr z,@end
+	cp FR_WIDE_SPACE
+	jr z,@end
+	cp FR_THIN_SPACE
+	call nz,frTightDrawLetter
+@end:
+	ldh a,(<hFF8C)
+
+frTightMovePen:
+	ld hl,w7FrPen
+	add (hl)
+	ld (hl),a
+	ret
+
+;;
+; The text has moved by one tile: empties the last one, and moves the pen too.
+frTightShiftPen:
+	ld hl,w7TextGfxBuffer+$1e0
+	ld a,$ff
+	ld b,$20
+-
+	ldi (hl),a
+	dec b
+	jr nz,-
+	ld a,$f8
+	jr frTightMovePen
+
+;;
+; The name of the item goes in the middle.
+; @param	w7FrPen	Width of the name (more than $80 = too long, it will scroll)
+; @param[out]	w7FrPen	Where it starts
+; @param[out]	w7InvTextSpacesAfterName	Where it ends
+frTightCenterName:
+	ld hl,w7FrPen
+	ld a,(hl)
+	cp $80
+	jr c,+
+	ld a,$80
++
+	ld b,a
+	ld a,$80
+	sub b
+	srl a
+	ld (hl),a
+	add b
+	ld (w7InvTextSpacesAfterName),a
 	ret
 
 ;;

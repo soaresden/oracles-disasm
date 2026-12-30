@@ -1166,6 +1166,11 @@ loadD6ChangingFloorPatternToBigBuffer:
 	.include "data/gfxDataBank1b.s"
 .ends
 
+; Moved here: bank $3f is full
+ m_section_free "Gfx_Extra_Mags" ALIGN $10
+	m_GfxDataSimple spr_extra_mags
+.ends
+
 
 .BANK $1c SLOT 1
 .ORG 0
@@ -1232,43 +1237,6 @@ data_5951:
 .ifdef ROM_AGES
 
 ; In Seasons these sprites are located elsewhere
-
-titlescreenMakuSeedSprite:
-	.db $13
-	.db $48 $90 $62 $06
-	.db $42 $8e $68 $06
-	.db $51 $7a $56 $04
-	.db $50 $82 $74 $04
-	.db $58 $7a $6a $07
-	.db $58 $82 $6c $07
-	.db $58 $8a $6e $07
-	.db $54 $8a $54 $03
-	.db $54 $82 $52 $03
-	.db $54 $7a $50 $03
-	.db $64 $7a $70 $03
-	.db $64 $82 $72 $03
-	.db $64 $8a $70 $23
-	.db $40 $86 $66 $06
-	.db $40 $7f $64 $06
-	.db $41 $70 $60 $06
-	.db $55 $76 $5a $06
-	.db $44 $68 $5e $26
-	.db $74 $00 $46 $02
-
-; FR: original titlescreen only (OPT_TITLE_COMBINED off); the combined one has its own
-; sprites (code/ages/titleComboSprites.s)
-titlescreenPressStartSprites:
-	.db $0a
-	.db $80 $2c $38 $00
-	.db $80 $34 $3a $00
-	.db $80 $3c $3c $00
-	.db $80 $44 $3e $00
-	.db $80 $4c $3e $00
-	.db $80 $5c $3e $00
-	.db $80 $64 $40 $00
-	.db $80 $6c $42 $00
-	.db $80 $74 $3a $00
-	.db $80 $7c $40 $00
 
 ; Sprites used on the closeup shot of Link on the horse in the intro
 linkOnHorseCloseupSprites_2:
@@ -1477,10 +1445,6 @@ sound7aChannel2:
 
 .ends
 
- m_section_superfree "Gfx_3f" ALIGN $10
-	m_GfxDataSimple spr_extra_mags
-.ends
-
 ; FR: combined Ages + Seasons titlescreen. Gfx headers can only address banks
 ; $00-$3f; bank $33 is empty in Ages.
 .BANK $33 SLOT 1
@@ -1558,6 +1522,44 @@ sound7aChannel2:
 	.include "code/crossworldExtras.s"
 	.include "code/crossworldGashaMenu.s"
 	.include "code/crossworldRings.s"
+
+; Moved here: bank $3f is full
+titlescreenMakuSeedSprite:
+	.db $13
+	.db $48 $90 $62 $06
+	.db $42 $8e $68 $06
+	.db $51 $7a $56 $04
+	.db $50 $82 $74 $04
+	.db $58 $7a $6a $07
+	.db $58 $82 $6c $07
+	.db $58 $8a $6e $07
+	.db $54 $8a $54 $03
+	.db $54 $82 $52 $03
+	.db $54 $7a $50 $03
+	.db $64 $7a $70 $03
+	.db $64 $82 $72 $03
+	.db $64 $8a $70 $23
+	.db $40 $86 $66 $06
+	.db $40 $7f $64 $06
+	.db $41 $70 $60 $06
+	.db $55 $76 $5a $06
+	.db $44 $68 $5e $26
+	.db $74 $00 $46 $02
+
+; FR: original titlescreen only (OPT_TITLE_COMBINED off); the combined one has its own
+; sprites (code/ages/titleComboSprites.s)
+titlescreenPressStartSprites:
+	.db $0a
+	.db $80 $2c $38 $00
+	.db $80 $34 $3a $00
+	.db $80 $3c $3c $00
+	.db $80 $44 $3e $00
+	.db $80 $4c $3e $00
+	.db $80 $5c $3e $00
+	.db $80 $64 $40 $00
+	.db $80 $6c $42 $00
+	.db $80 $74 $3a $00
+	.db $80 $7c $40 $00
 .ends
 
 .include "code/tightTextBank.s"

@@ -1362,15 +1362,15 @@ _intro_titlescreen:
 	jp addSpritesFromBankToOam
 
 @original:
-	ld hl,bank3f.titlescreenMakuSeedSprite
-	ld e,:bank3f.titlescreenMakuSeedSprite
+	ld hl,titlescreenMakuSeedSprite
+	ld e,:titlescreenMakuSeedSprite
 	call addSpritesFromBankToOam
 
 	ld a,(wTmpcbb3)
 	and $20
 	ret nz
-	ld hl,bank3f.titlescreenPressStartSprites
-	ld e,:bank3f.titlescreenPressStartSprites
+	ld hl,titlescreenPressStartSprites
+	ld e,:titlescreenPressStartSprites
 	jp addSpritesFromBankToOam
 
 .else; ROM_SEASONS
