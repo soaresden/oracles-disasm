@@ -7,9 +7,7 @@ interactionCode7e:
 	rst_jumpTable
 	.dw @subid00
 	.dw @subid01
-.ifdef ROM_SEASONS
 	.dw @subid02
-.endif
 
 
 ; Subid $00: miniboss portals
@@ -70,6 +68,27 @@ interactionCode7e:
 	ld e,Interaction.state
 	ld (de),a
 	jp objectSetVisible83
+
+
+.ifdef ROM_AGES
+; BALLADE: subid $02 : la cellule de la Tour Sans-Nuit (code/ages/balladePrison.s ; elle l'a déjà posé)
+@subid02:
+	ld e,Interaction.state
+	ld a,(de)
+	rst_jumpTable
+	.dw @commonState0
+	.dw @state1
+	.dw @state2
+	.dw @cellState3
+
+@cellState3:
+	ld hl,w1Link
+	call objectCopyPosition
+	call @spinLink
+	ret nz
+	callab balladePrison.leaveCell
+	jp interactionDelete
+.endif
 
 
 ; State 1: waiting for Link to touch the portal to initiate the warp.

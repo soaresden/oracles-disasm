@@ -394,6 +394,35 @@ darkEyesGfx:
 		.include "code/ages/balladeMusiquesEs.s"
 	.ends
 
+	 ; BALLADE: le sound test de la salle secrète (tools/make_sons.py)
+	 m_section_superfree Ballade_Sons namespace balladeSons
+		.include "code/ages/balladeSons.s"
+	.ends
+	 m_section_superfree Ballade_SonsGfx ALIGN $10
+		.include "code/ages/balladeSonsGfx.s"
+	.ends
+	 m_section_superfree Ballade_SonsDessins0 ALIGN $10
+		.include "code/ages/balladeSonsDessins0.s"
+	.ends
+	 m_section_superfree Ballade_SonsDessins1 ALIGN $10
+		.include "code/ages/balladeSonsDessins1.s"
+	.ends
+	 m_section_superfree Ballade_SonsFr
+		.include "code/ages/balladeSonsFr.s"
+	.ends
+	 m_section_superfree Ballade_SonsEn
+		.include "code/ages/balladeSonsEn.s"
+	.ends
+	 m_section_superfree Ballade_SonsPt
+		.include "code/ages/balladeSonsPt.s"
+	.ends
+	 m_section_superfree Ballade_SonsDe
+		.include "code/ages/balladeSonsDe.s"
+	.ends
+	 m_section_superfree Ballade_SonsEs
+		.include "code/ages/balladeSonsEs.s"
+	.ends
+
 	 ; BALLADE: la salle secrète de l'île de Marine, quand tout le monde y est
 	 m_section_superfree Ballade_Foule namespace balladeFoule
 		.include "code/ages/balladeFoule.s"
@@ -456,6 +485,7 @@ darkEyesGfx:
 	 ; BALLADE: le vinaigre, qui dérouille l'épée (INTERAC_BALLADE_CREUSE $23)
 	 m_section_superfree Ballade_Vinaigre namespace balladeVinaigre
 		.include "code/ages/balladeVinaigre.s"
+		.include "code/ages/balladeBoude.s"
 	.ends
 
 	 ; BALLADE: INTERAC_BALLADE_CREUSE : le code de chaque sous-type
@@ -1245,8 +1275,8 @@ m_section_superfree Terrain_Effects NAMESPACE terrainEffects
 		.db $08 $09 $06 $01
 		.db $08 $11 $08 $01
 		.db $08 $19 $0a $01
-	; une bouée portée : celle de Link, celle de Marine
-	interactionOamDataBalladeBoueeLink:
+	; une bouée portée : celle de Zelda, celle de Marine
+	interactionOamDataBalladeBoueeZelda:
 		.db $03
 		.db $08 $fc $0c $00
 		.db $08 $04 $0e $00

@@ -268,7 +268,12 @@ arrivalTalk:
 	; salle qu'il a finie sans elle
 	ld a,GLOBALFLAG_BALLADE_PRISON
 	call checkGlobalFlag
-	jr z,+
+	jr nz,++
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	call checkGlobalFlag
+	jp nz,interactionDelete
+	jr +
+++
 	call @talkFlag
 	call getThisRoomFlags
 	or b
@@ -516,6 +521,11 @@ raft:
 	ret z
 	xor a
 	ld (de),a
+	; (pas sans Marine, quand elle boude sur cette île)
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	call checkGlobalFlag
+	ld bc,TX_530c
+	jp nz,showText
 	call interactionIncState
 	ld a,$91
 	ld (wDisabledObjects),a
@@ -1597,6 +1607,10 @@ essenceSpawner:
 +
 	rlca
 	ret nc
+	; (les images du boss ont pris toutes les places : celles qui ne servent plus s'en vont)
+	push de
+	call refreshObjectGfx
+	pop de
 	ldbc INTERAC_ESSENCE, $00
 	call objectCreateInteraction
 	jp interactionDelete
@@ -2435,7 +2449,8 @@ echoShells:
 ; ==================================================================================================
 ; Brasia, la forgeronne goron de Mont-Braise (subid $14, le village 1:2a). Elle forge 412 épées
 ; identiques et cherche une idée ; le tableau de la mer de Pinceau (l'objet d'échange 2) lui en
-; donne une : elle donne le Bracelet de force. Ensuite, son vinaigre, contre la rouille de l'épée de Link.
+; donne une : elle donne le Bracelet de force. Ensuite, son vinaigre, contre la rouille de l'épée de Link ; s'il a déjà la
+; Master Sword, elle le donne quand même, et Marine râle (balladeVinaigre.tooLate).
 ; ==================================================================================================
 brasia:
 	ld e,Interaction.state
@@ -2446,6 +2461,7 @@ brasia:
 	.dw npcWaitText
 	.dw @gift
 	.dw @vinegar
+	.dw @tooLate
 
 @idle:
 	call interactionAnimateAsNpc
@@ -2469,22 +2485,68 @@ brasia:
 @sword:
 	ld a,(wSwordLevel)
 	cp $02
-	ld bc,TX_5a83
-	jr nc,@say
+	jr nc,@shines
 	ld a,TREASURE_10
 	call checkTreasureObtained
 	ld bc,TX_5cc9
 	jr c,@say
-	ld a,$04
 	ld bc,TX_5cc8
+@giveVinegar:
+	ld a,$04
 	jp npcSay
+
+; Dérouillée : elle retourne à ses vagues ; la Master Sword sans jamais avoir eu le vinaigre : elle le donne
+@shines:
+	jr z,@waves
+	ld a,GLOBALFLAG_BALLADE_BOUTEILLE
+	call checkGlobalFlag
+	jr nz,@waves
+	ld a,TREASURE_10
+	call checkTreasureObtained
+	ld bc,TX_5307
+	jr nc,@giveVinegar
+@waves:
+	ld bc,TX_5a83
+	jr @say
 
 @vinegar:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	ld a,GLOBALFLAG_BALLADE_BOUTEILLE
+	call setGlobalFlag
 	ldbc TREASURE_10, $00
-	jr @give
+	call @give
+	ld a,(wSwordLevel)
+	cp $03
+	ret c
+	ld e,Interaction.counter1
+	ld a,12
+	ld (de),a
+	ld e,Interaction.state
+	ld a,$05
+	ld (de),a
+	ret
+
+; La bouteille montrée, son texte lu : Marine, ou Link tout seul
+@tooLate:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	call interactionDecCounter1
+	ret nz
+	ld a,$91
+	ld (wDisabledObjects),a
+	callab balladeVinaigre.tooLate
+	ld a,b
+	or a
+	ld a,$02
+	jp nz,npcSay
+	; (Marine s'en occupe)
+	ld e,Interaction.state
+	dec a
+	ld (de),a
+	ret
 
 ; Elle prend le tableau ; le Bracelet de force apparaît au-dessus de la tête de Link
 @gift:
@@ -3558,7 +3620,7 @@ surfInstructor:
 	.dw @answer
 	.dw @done
 	.dw @lesson
-	.dw @answerTuto
+	.dw @answerShort
 	.dw @learned
 
 @init:
@@ -3676,10 +3738,10 @@ surfInstructor:
 	; La Fosse : une plongée ? (une fois la Master Sword trouvée, une offre plus courte ; tant que
 	; le quart de cœur de 3 m est là, Marine le signale : TX_5be5, on l'avait trouvé mal indiqué)
 @offer:
-	; le contre parfait appris : « On plonge ? », ou le tuto
+	; le contre parfait appris : l'offre courte (pour refaire les tutos, ses vitrines : balladeLecon.showcase)
 	ld a,GLOBALFLAG_BALLADE_CONTRE
 	call checkGlobalFlag
-	ld bc,TX_5cff
+	ld bc,TX_5ae6
 	ld a,$07
 	jp nz,npcSay
 	ld bc,TX_5ae1
@@ -3697,23 +3759,15 @@ surfInstructor:
 	ld a,$04
 	jp npcSay
 
-	; Oui, Tuto, Non
-@answerTuto:
+@answerShort:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
 	ld a,(wSelectedTextOption)
 	or a
-	jr z,@diveOrHeart
-	dec a
 	jr nz,@no
-	ld e,Interaction.state
-	ld a,$06
-	ld (de),a
-	ret
 
 	; On plonge ; le quart de cœur de 3 m encore là : Marine le signale d'abord
-@diveOrHeart:
 	ld a,(wSwordLevel)
 	cp $03
 	jr nc,@dive
@@ -4155,22 +4209,7 @@ sablier:
 	jr nc,+
 	xor a
 +
-	; (Dark Link ne saute pas son mode berserker)
-	ld c,a
-	ld l,Enemy.id
-	ld a,(hl)
-	ld l,Enemy.health
-	cp ENEMY_LINK_MIMIC
-	jr nz,+
-	ld a,(hl)
-	cp DARKLINK_BERSERK+1
-	jr c,+
-	ld a,c
-	cp DARKLINK_BERSERK
-	jr nc,+
-	ld c,DARKLINK_BERSERK
-+
-	ld (hl),c
+	ld (hl),a
 	; une explosion sur lui
 	ld l,Enemy.yh
 	ld b,(hl)
@@ -4471,8 +4510,10 @@ fosseAir:
 	call setGlobalFlag
 	ld a,GLOBALFLAG_BALLADE_RATE
 	call setGlobalFlag
-	ld e,Interaction.state
+	; (il ne lui reste qu'un demi-cœur : au club, on le voit reprendre son souffle)
 	ld a,$02
+	ld (wLinkHealth),a
+	ld e,Interaction.state
 	ld (de),a
 	ret
 
@@ -6542,111 +6583,18 @@ marineWink:
 	jpab balladeParole.wink
 
 ;;
-; Le sound test ($4a) et le music test ($4b) : var30 le numéro, state 1 rien, 2 le choix affiché
+; Les deux appareils du sound test : les bruitages ($4a), les musiques ($4b). Le menu (balladeSons.s) s'ouvre dans sa colonne
 easterJukebox:
 	ld e,Interaction.state
 	ld a,(de)
-	rst_jumpTable
-	.dw @init
-	.dw @idle
-	.dw @choice
-
-@init:
-	call easterSensitive
-	ld e,Interaction.subid
-	ld a,(de)
-	cp $4a
-	ld a,$4c		; (les bruitages : $4c-$d6)
-	jr z,+
-	ld a,$01		; (les musiques : $01-$4b)
-+
-	ld e,Interaction.var30
-	ld (de),a
-	ret
-
-@idle:
+	or a
+	jp z,easterSensitive
 	call easterPressed
 	ret nc
-@show:
-	; le numéro pour \num1 (en BCD : les centaines dans l'octet haut)
-	ld e,Interaction.var30
-	ld a,(de)
-	call hexToDec		; b les centaines, c les dizaines, a les unités
-	ld l,a
-	ld a,c
-	swap a
-	or l
-	ld (wTextNumberSubstitution),a
-	ld a,b
-	ld (wTextNumberSubstitution+1),a
-	ld e,Interaction.subid
-	ld a,(de)
-	cp $4a
-	ld bc,TX_5b75
-	jr z,+
-	ld bc,TX_5b74
-+
-	call showText
-	ld e,Interaction.state
-	ld a,$02
-	ld (de),a
-	ret
-
-@choice:
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld e,Interaction.state
-	ld a,$01
-	ld (de),a
-	ld e,Interaction.var30
-	ld a,(wSelectedTextOption)
-	or a
-	jr z,@plus
-	dec a
-	jr z,@minus
-	dec a
-	ret nz			; Fin
-	; Jouer
-	ld a,(de)
-	call playSound
-	jr @show
-@plus:
-	call @range
-	ld a,(de)
-	cp c
-	jr nc,+
-	inc a
-	ld (de),a
-	jr @show
-+
-	ld a,b
-	ld (de),a
-	jr @show
-@minus:
-	call @range
-	ld a,(de)
-	cp b
-	jr z,+
-	dec a
-	ld (de),a
-	jr @show
-+
-	ld a,c
-	ld (de),a
-	jr @show
-
-; b, c = le premier et le dernier numéro
-@range:
-	push de
-	ld e,Interaction.subid
-	ld a,(de)
-	pop de
-	cp $4a
-	ld bc,($4c<<8)|SND_BALLADE_GULL	; (plus loin, la table des sons est finie : le jeu plantait)
-	ret z
-	ld bc,$014b
-	ret
+	ld a,d
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_VOYAGE
+	jp openMenu
 
 ;;
 ; La foule de la salle secrète, et les monstres du bestiaire ($4c, invisible)

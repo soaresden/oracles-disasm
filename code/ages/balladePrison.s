@@ -27,7 +27,8 @@
 
 .define PRISON_CELL_ROOM	$a0
 .define PRISON_CELL_POS		$22	; (2,2) : dans la cellule
-.define PRISON_PASSAGE_POS	$11	; (1,1) : le passage, au fond de la cellule
+.define PRISON_PASSAGE_Y	$18	; (1,1) : le téléporteur, au fond de la cellule
+.define PRISON_PASSAGE_X	$18
 .define PRISON_BAR_POS		$97	; (9,7) : sous l'arche de l'entrée, la herse
 .define CAGE_POS		$27	; (2,7) : la cage de Marine, chez Dark Link
 
@@ -253,6 +254,9 @@ warpInTower:
 .define KIDNAP_CAGE_Y	$20	; la cage, au-dessus du trou
 .define KIDNAP_X	$78
 .define KIDNAP_STOP_Y	$48	; Link s'arrête : la dernière ligne du trou
+.define KIDNAP_ROW_Y	$58	; la rangée sans statue, sous le trou
+.define KIDNAP_LEFT_X	$68	; les trois colonnes du trou
+.define KIDNAP_RIGHT_X	$88
 
 kidnap:
 	ld e,Interaction.state
@@ -483,19 +487,60 @@ kidnap:
 	ld (hl),ANGLE_UP
 	ret
 
-; (un pixel de plus par image : il court)
+; (un pixel de plus par image : il court). S'il n'est pas en face du trou : d'abord la rangée sans statue, puis de
+; côté jusqu'au trou, puis tout droit
 @runs:
 	call liftMarine
-	ld hl,w1Link.yh
+	ld hl,w1Link.xh
+	ld a,(hl)
+	sub KIDNAP_LEFT_X
+	cp KIDNAP_RIGHT_X-KIDNAP_LEFT_X+1
+	jr c,@runUp
+	ld l,<w1Link.yh
+	ld a,(hl)
+	cp KIDNAP_ROW_Y+1
+	jr nc,@runUp
+	ld l,<w1Link.xh
+	ld a,(hl)
+	cp KIDNAP_X
+	ld bc,(DIR_RIGHT<<8)|ANGLE_RIGHT
+	ld a,$01
+	jr c,+
+	ld bc,(DIR_LEFT<<8)|ANGLE_LEFT
+	ld a,-1
++
+	jr @run
+
+@runUp:
+	ld bc,(DIR_UP<<8)|ANGLE_UP
+	ld l,<w1Link.yh
 	ld a,(hl)
 	cp KIDNAP_STOP_Y+2
-	jr c,+
+	jr c,@overPit
+	ld a,-1
+
+; @param	a	Le pixel de plus
+; @param	b,c	La direction, l'angle
+; @param	hl	w1Link.yh ou w1Link.xh
+@run:
+	ld e,a
 	ld a,(wFrameCounter)
 	and $01
-	ret nz
-	dec (hl)
-	ret
+	jr nz,+
+	ld a,(hl)
+	add e
+	ld (hl),a
 +
+	ld l,<w1Link.direction
+	ld (hl),b
+	inc l
+	ld (hl),c ; [angle]
+	; (sa course dure tant qu'il n'y est pas)
+	ld l,<w1Link.counter1
+	ld (hl),$10
+	ret
+
+@overPit:
 	ld (hl),KIDNAP_STOP_Y
 	; (LINK_STATE_FORCE_MOVEMENT ne regarde pas wLinkForceState)
 	ld l,<w1Link.state
@@ -1164,9 +1209,8 @@ fallThrough:
 
 ; ==================================================================================================
 ; Le cachot (INTERAC_BALLADE_OBJECT $63, 5:a0) : Link s'y réveille (au premier réveil, l'écran se
-; rallume : il était noir) ; dans sa cellule, un bloc se pousse (la sortie). Le passage du fond
-; (PRISON_PASSAGE_POS) le ramène à l'étage où il a été pris (PRISON_CHECKPOINT).
-; var30 : le passage est ouvert
+; rallume : il était noir) ; dans sa cellule, un bloc se pousse (la sortie). Le téléporteur du fond
+; (INTERAC_MINIBOSS_PORTAL $02) le ramène à l'étage où il a été pris (PRISON_CHECKPOINT).
 ; ==================================================================================================
 prisonCell:
 	ld e,Interaction.state
@@ -1176,7 +1220,6 @@ prisonCell:
 	.dw @lie
 	.dw @wake
 	.dw @up
-	.dw @watch
 
 @init:
 	call isPrisoner
@@ -1233,7 +1276,7 @@ prisonCell:
 @up:
 	call waitRoomReady
 	ret nz
-	call interactionIncState
+	call interactionDelete
 	xor a
 	ld (wDisabledObjects),a
 	ld (wMenuDisabled),a
@@ -1242,11 +1285,15 @@ prisonCell:
 	ld a,(PRISON_CHECKPOINT)
 	or a
 	jr z,+
-	ld e,Interaction.var30
-	ld (de),a
-	ld c,PRISON_PASSAGE_POS
-	ld a,$17
-	call setTile
+	call getFreeInteractionSlot
+	jr nz,+
+	ld (hl),INTERAC_MINIBOSS_PORTAL
+	inc l
+	ld (hl),$02
+	ld l,Interaction.yh
+	ld (hl),PRISON_PASSAGE_Y
+	ld l,Interaction.xh
+	ld (hl),PRISON_PASSAGE_X
 +
 	; Le premier réveil : Link comprend (une fois)
 	ld hl,wGroup5RoomFlags+PRISON_CELL_ROOM
@@ -1256,18 +1303,9 @@ prisonCell:
 	ld bc,TX_5c36
 	jp showText
 
-@watch:
-	ld e,Interaction.var30
-	ld a,(de)
-	or a
-	ret z
-	ld a,(wActiveTilePos)
-	cp PRISON_PASSAGE_POS
-	ret nz
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	; l'arrivée de l'étage
+;;
+; Le téléporteur de la cellule (minibossPortal.s) : l'arrivée de l'étage où Link a été pris
+leaveCell:
 	ld a,(PRISON_CHECKPOINT)
 	dec a
 	add a
@@ -1277,10 +1315,7 @@ prisonCell:
 	ld b,a
 	ld c,(hl)
 	ld a,$03
-	call warpInTower
-	ld a,SND_TELEPORT
-	call playSound
-	jp interactionDelete
+	jp warpInTower
 
 @arrivals:
 	.db $c0, $27	; 1F : l'entrée, en haut (là où arrive l'escalier du sous-sol)
@@ -1418,12 +1453,15 @@ prisonChest:
 
 ; ==================================================================================================
 ; Marine en cage (INTERAC_MARINE $0a, 5:c4, la salle de Dark Link au 5F) : en mouette, dans la cage
-; qui l'a emportée (cage) ; elle encourage Link (TX_5c3e), crie de temps en temps pendant le combat.
+; qui l'a emportée (cage) ; elle explique à Link comment le battre (TX_5c3e, TX_5c41, puis TX_5c42), crie de temps en temps
+; pendant le combat.
 ; Dark Link battu (drapeau $80 de la salle) : la cage remonte, Marine est libre (TX_5c3f), le point
 ; de retour redevient l'entrée de la tour ; elle vole jusqu'à lui et rentre dans sa tunique (un nuage, son
 ; cri) ; puis la 8e essence apparaît (INTERAC_ESSENCE ; essence.s ne
 ; fait pas sortir de la tour : essenceDone).
 ; ==================================================================================================
+.define CAGED_HINT	9	; cris (3 secondes chacun)
+
 cagedMarine:
 	ld e,Interaction.state
 	ld a,(de)
@@ -1471,11 +1509,21 @@ cagedMarine:
 	ld (hl),180
 	ld a,SND_BALLADE_GULL
 	call playSound
+	; Seul le contre parfait blesse Dark Link : elle le dit (autrement, si Bulle ne l'a pas encore appris à Link)
+	ld a,GLOBALFLAG_BALLADE_CONTRE
+	call checkGlobalFlag
 	ld bc,TX_5c3e
+	jp nz,showText
+	ld bc,TX_5c41
 	jp showText
 
 @fight:
 	call interactionAnimate
+	; (une boîte de texte change la palette de Dark Link)
+	ld a,(wTextIsActive)
+	or a
+	ld a,PALH_DARK_LINK
+	call nz,loadPaletteHeader
 	call getThisRoomFlags
 	and $80
 	jr nz,@won
@@ -1483,6 +1531,29 @@ cagedMarine:
 	call interactionDecCounter1
 	ret nz
 	ld (hl),180
+	; au bout de CAGED_HINT cris, si Dark Link n'a encore rien senti, elle le redit
+	ld l,Interaction.var30
+	inc (hl)
+	ld a,(hl)
+	cp CAGED_HINT
+	jr nz,+
+	ld hl,FIRST_ENEMY_INDEX<<8|Enemy.id
+-
+	ld a,(hl)
+	cp ENEMY_LINK_MIMIC
+	jr z,@@found
+	inc h
+	ld a,h
+	cp LAST_ENEMY_INDEX+1
+	jr c,-
+	jr +
+@@found:
+	ld l,Enemy.health
+	ld a,(hl)
+	cp DARKLINK_HEALTH
+	ld bc,TX_5c42
+	jp z,showText
++
 	ld a,SND_BALLADE_GULL
 	jp playSound
 @won:
@@ -1590,6 +1661,10 @@ spawnEssence:
 	call getThisRoomFlags
 	and ROOMFLAG_ITEM
 	ret nz
+	; (les images du combat ont pris toutes les places : celles qui ne servent plus s'en vont)
+	push de
+	call refreshObjectGfx
+	pop de
 	call getFreeInteractionSlot
 	ret nz
 	ld (hl),INTERAC_ESSENCE

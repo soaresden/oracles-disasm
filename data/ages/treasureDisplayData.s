@@ -164,7 +164,7 @@ treasureDisplayData_standard:
 	.db TREASURE_GORON_VASE,         $e6, $05, $e6, $25, $ff, <TX_094e ; TREASURE_GORON_VASE (0x5c)
 	.db TREASURE_GORONADE,           $e7, $01, $e7, $21, $ff, <TX_094f ; TREASURE_GORONADE (0x5d)
 	.db TREASURE_ROCK_BRISKET,       $e2, $05, $e3, $05, $ff, <TX_094d ; TREASURE_ROCK_BRISKET (0x5e)
-	.db $00,                         $00, $00, $00, $00, $ff, <TX_0900 ; TREASURE_5f (0x5f)
+	.db $00,                         $99, $04, $00, $00, $ff, <TX_0944 ; TREASURE_5f (0x5f) BALLADE: le Bracelet des Âmes
 
 	; Treasures $60-$67 don't have display data apparently? (they seem to represent
 	; upgrades)

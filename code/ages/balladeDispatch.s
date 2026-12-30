@@ -70,6 +70,13 @@ dispatch:
 	.dw @piscineBouee
 	.dw @hamac		; $3e Zelda dans son hamac (balladePiscine.s)
 	.dw @follower		; $3f Marine qui suit Link, à la nage (balladeNage.s)
+	.dw @soulDrain		; $40-$41 le Bracelet des Âmes : il tient les ennemis, un cœur qui vole (balladeTerrier.s)
+	.dw @soulHeart
+	.dw @showcase		; $42-$43 les deux vitrines de Bulle : le gantelet, l'épée (balladeLecon.s)
+	.dw @showcase
+	.dw @boude		; $44-$45 Marine humaine se fâche, puis boude (balladeBoude.s)
+	.dw @boude
+	.dw @piscineMarine	; $46 Zelda dans sa bouée (balladePiscine.s)
 
 @zeldaBoat:
 	jpab balladeFin.zeldaBoat
@@ -103,6 +110,14 @@ dispatch:
 	jpab balladeTerrier.controller
 @soul:
 	jpab balladeTerrier.soul
+@boude:
+	jpab balladeVinaigre.marine
+@showcase:
+	jpab balladeLecon.showcase
+@soulDrain:
+	jpab balladeTerrier.soulDrain
+@soulHeart:
+	jpab balladeTerrier.soulHeart
 @rex:
 	jpab balladeTerrier.rex
 @gauntlet:
@@ -188,7 +203,7 @@ dispatch:
 @piscine:
 	jpab balladePiscine.pool
 @piscineMarine:
-	jpab balladePiscine.marine
+	jpab balladePiscine.girl
 @piscineBouee:
 	jpab balladePiscine.ring
 @hamac:

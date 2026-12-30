@@ -929,9 +929,16 @@ interactionebSubidData:
 	; la piscine de Marine et le hamac de Zelda (code/ages/balladePiscine.s)
 	m_InteractionSubidData $f8 $00 $20 ; $3b les deux bouées, posées sur le sable (palettes 2 et 3)
 	m_InteractionSubidData $e2 $00 $30 ; $3c Marine dans sa bouée
-	m_InteractionSubidData $f8 $00 $20 ; $3d une bouée portée : celle de Link (palette 2), celle de Marine (3)
+	m_InteractionSubidData $f8 $00 $20 ; $3d une bouée portée : celle de Zelda (palette 2), celle de Marine (3)
 	m_InteractionSubidData $f9 $00 $60 ; $3e Zelda dans son hamac (palette 6, PALH_ZELDA_HAMAC ; la toile : 2)
 	m_InteractionSubidData $fa $00 $30 ; $3f Marine qui suit Link, à la nage (spr_marine_nage)
+	m_InteractionSubidData $00 $00 $00 ; $40 le Bracelet des Âmes tient des ennemis (invisible)
+	m_InteractionSubidData $78 $02 $51 ; $41 un cœur aspiré (celui que laissent les ennemis)
+	m_InteractionSubidData $00 $00 $00 ; $42 la vitrine au gantelet, chez Bulle (invisible : le décor)
+	m_InteractionSubidData $00 $00 $00 ; $43 la vitrine à l'épée (invisible)
+	m_InteractionSubidData $e2 $00 $30 ; $44 Marine se fâche
+	m_InteractionSubidData $e2 $00 $30 ; $45 Marine boude
+	m_InteractionSubidData $11 $00 $70 ; $46 Zelda dans sa bouée (palette 7, PALH_ZELDA)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =

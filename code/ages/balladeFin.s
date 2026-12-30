@@ -687,13 +687,7 @@ islandMarine:
 	jr z,@chat
 	dec a
 	jr z,@come
-	dec a
-	jr nz,@back
-	; « Piscine » : fondu, et chacun dans sa bouée (1:6c)
-	ld e,Interaction.state
-	ld a,$01
-	ld (de),a
-	jpab balladePiscine.go
+	jr @back
 @come:
 	; « Viens ! » : elle prend son épée et suit Link
 	ld e,Interaction.state
@@ -1602,7 +1596,7 @@ createFinPuffAt:
 ;
 ; Link et Marine restent au sol (y = VOLLEY_Y), chacun dans son camp ; le ballon a une hauteur et une
 ; ombre. Il rebondit sur la tête de celui qui est dessous, et part selon l'endroit où il le touche (vers
-; l'arrière de la tête : court, vers l'avant : loin) ; il ne sort jamais de l'écran. Le poteau monte
+; l'arrière de la tête : court, vers l'avant : loin) ; il rebondit sur les bords de l'écran. Le poteau monte
 ; jusqu'au milieu de l'écran ; le saut est haut et flotte un peu ; en haut du saut, on smashe : deux fois
 ; plus vite, à plat, juste au-dessus du filet. Avec la Cape, le bouton gardé enfoncé, on saute encore plus
 ; haut, et le smash est plus rapide encore.
@@ -1622,6 +1616,8 @@ createFinPuffAt:
 .define VOLLEY_CAPE_SMASH	44	; à cette hauteur de ballon, la cape ouverte : le smash de la Cape
 .define VOLLEY_REACH		14	; à combien de pixels du ballon on le touche encore
 .define VOLLEY_WIN		5
+.define VOLLEY_BALL_MIN		$08	; les bords de l'écran, pour le ballon
+.define VOLLEY_BALL_MAX		$98
 .define VOLLEY_LINK_MIN		$0a
 .define VOLLEY_LINK_MAX		$42
 .define VOLLEY_MARINE_MIN	$5e
@@ -2093,6 +2089,31 @@ volleyBall:
 	ld a,(hl)
 	adc c
 	ld (hl),a
+	; les bords de l'écran : il y rebondit, moitié moins vite
+	cp VOLLEY_BALL_MIN
+	jr c,@leftEdge
+	cp VOLLEY_BALL_MAX+1
+	jr c,@inScreen
+	cp $d0
+	ld a,VOLLEY_BALL_MAX
+	jr c,@edge
+@leftEdge:			; (passé sous 0 : $d0 et plus)
+	ld a,VOLLEY_BALL_MIN
+@edge:
+	ld (hl),a
+	push af
+	ld l,Interaction.var33
+	xor a
+	sub (hl)
+	ldi (hl),a
+	ld a,$00
+	sbc (hl)
+	ld (hl),a
+	sra (hl)
+	dec l
+	rr (hl)
+	pop af
+@inScreen:
 	; le filet : il s'y arrête, et retombe du côté d'où il vient
 	ld c,a
 	ld l,Interaction.var31
@@ -2395,8 +2416,12 @@ volleyBall:
 	ld h,d
 	ld l,Interaction.xh
 	sub (hl)
-	ld b,a			; b = le sens (bit 7 : vers la gauche)
-	call finAbs
+	ld b,$00		; b = le sens (bit 7 : vers la gauche) ; la distance peut dépasser 127
+	jr nc,+
+	cpl
+	inc a
+	ld b,$80
++
 	push de
 	ld e,a
 	ld d,$00

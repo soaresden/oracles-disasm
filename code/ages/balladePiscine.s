@@ -1,52 +1,33 @@
 ; ==================================================================================================
 ; BALLADE: l'île de Marine, côté détente :
-; - sa piscine (1:6c ; le bassin : tools/make_piscine.py, story/salles/ile_marine.txt). Link y nage comme il
-;   veut ; et avec Marine, chacun sur sa bouée : « Piscine » dans son menu (1:5c, balladeFin.islandMarine), ou A devant
-;   les deux bouées posées sur le sable, même quand elle suit Link ;
+; - sa piscine (1:6c ; le bassin : tools/make_piscine.py, story/salles/ile_marine.txt). Link y nage comme il veut. Quand il
+;   entre dans l'eau, Marine propose de venir : Oui, et si Zelda est venue sur l'île (GLOBALFLAG_BALLADE_ZELDA), « ON
+;   ARRIVE ! », un éclair, et les voilà toutes les deux dans leurs bouées ; sans Zelda, à deux, c'est triste : il faut
+;   l'appeler. A près d'elles : une anecdote ; B : il plonge, et se fait gronder ; il sort de l'eau : un éclair, « ON SORT ! »,
+;   chacune rentre, ou suit Link de nouveau ;
 ; - le hamac de Zelda, à côté du terrain de volley (1:5c).
-; $3b les bouées, puis la scène ; $3c Marine dans l'eau ; $3d une bouée portée ; $3e Zelda dans son hamac.
+; $3b les bouées sur le sable, et la scène ; $3c Marine dans l'eau, $46 Zelda ; $3d une bouée portée ; $3e Zelda dans son
+; hamac.
 ;
-; wBalladeVolleyState (0 : rien ; 1 à 8 : le volley) dit aussi où en est la baignade, pendant les fondus :
-.define PISCINE_IN	$20	; on se baigne ; + 1 : Marine suivait Link, elle le suivra encore après
-.define PISCINE_BACK	$22	; on revient au bord
-.define PISCINE_ROOM	$6c
-.define PISCINE_EDGE	$44	; la case où l'on revient, sur la margelle (Marine derrière Link, à gauche des bouées)
-; dans l'eau : Link à gauche, Marine à droite, sous l'échelle ; ils dérivent de trois pixels
-.define PISCINE_LINK_Y	$56
-.define PISCINE_LINK_X	$47
-.define PISCINE_MARINE_Y	$5c
+; wBalladeVolleyState pendant la baignade : PISCINE_IN (0 : les filles et leurs bouées disparaissent)
+.define PISCINE_IN	$20
+; où Link les attend ; Marine à droite, sous l'échelle ; Zelda au milieu, assez bas pour qu'une ligne de l'écran n'ait
+; jamais plus de dix sprites. Elles dérivent de trois pixels
+.define PISCINE_LINK_Y	$54
+.define PISCINE_LINK_X	$3c
+.define PISCINE_MARINE_Y	$54
 .define PISCINE_MARINE_X	$71
+.define PISCINE_ZELDA_Y	$65
+.define PISCINE_ZELDA_X	$58
+.define PISCINE_MARINE_TALES	12	; ses anecdotes : TX_5c17-5c1e, puis TX_5313-5316
+.define PISCINE_ZELDA_TALES	6	; TX_5317-531c
 ; Zelda, au milieu de ses deux palmiers (story/salles/objets.txt)
 .define HAMAC_X		$40
 ; ==================================================================================================
 
 ;;
-; On va à la piscine : fondu, puis les bouées (pool) font la suite
-go:
-	ld a,(wBalladeMarineFollow)
-	or a
-	ld a,PISCINE_IN
-	jr z,+
-	inc a
-+
-; @param	a	wBalladeVolleyState
-warp:
-	ld (wBalladeVolleyState),a
-	ld a,$81
-	ld (wWarpDestGroup),a
-	ld a,PISCINE_ROOM
-	ld (wWarpDestRoom),a
-	ld a,PISCINE_EDGE
-	ld (wWarpDestPos),a
-	xor a
-	ld (wWarpTransition),a
-	ld a,$03
-	ld (wWarpTransition2),a
-	ret
-
-;;
-; Les bouées ($3b). var30 le temps qui reste avant la prochaine phrase (deux images à la fois), var31 la phrase suivante
-; ($ff : la première, en entrant dans l'eau), var32 les images écoulées depuis le dernier texte
+; Les bouées ($3b), posées sur le sable. var30 : Marine suivait Link ; var32 : des images à attendre ; var33 : la question
+; est posée (jusqu'à ce qu'il sorte de l'eau)
 pool:
 	ld e,Interaction.state
 	ld a,(de)
@@ -54,48 +35,72 @@ pool:
 	.dw @init
 	.dw @idle
 	.dw @answer
-	.dw @enter
-	.dw @float
-	.dw @bye
-	.dw @leave
-	.dw placeLink
+	.dw @arrive
+	.dw @white
+	.dw @splash
+	.dw @ready
+	.dw @bath
+	.dw @flash
+	.dw @back
+	.dw @free
 
 @init:
 	ld a,GLOBALFLAG_BALLADE_FIN
 	call checkGlobalFlag
 	jp z,interactionDelete
-	ld a,(wBalladeVolleyState)
-	cp PISCINE_IN
-	jr c,@onSand		; (0, ou un reste du volley)
-	cp PISCINE_BACK
-	jr nz,@begin
-	; revenus au bord : Link est libre
-	xor a
-	ld (wBalladeVolleyState),a
-	ld (wDisabledObjects),a
-	ld (wMenuDisabled),a
-@onSand:
 	call interactionInitGraphics
+	call interactionSetAlwaysUpdateBit
 	call interactionIncState
-	ld h,d
 	ld l,Interaction.collisionRadiusY
 	ld (hl),$06
 	inc l
 	ld (hl),$18
-	ld e,Interaction.pressedAButton
-	call objectAddToAButtonSensitiveObjectList
 	call objectSetVisible82
 	xor a
 	jp showLayout
 
 @idle:
+	ld a,(wTextIsActive)
+	ld b,a
+	ld a,(wPaletteThread_mode)
+	or b
+	ret nz
 	call objectPreventLinkFromPassing
-	ld e,Interaction.pressedAButton
-	ld a,(de)
+	ld a,(wLinkSwimmingState)
+	ld b,a
+	or a
+	jr nz,+
+	; sur la terre : elle redemandera
+	ld e,Interaction.var33
+	ld (de),a
+	ret
++
+	; Link nage avec Marine et plonge : elle le rappelle à l'ordre, et il remonte
+	rlca
+	jr nc,+
+	ld a,(wBalladeMarineFollow)
 	or a
 	ret z
-	xor a
-	ld (de),a
+	ld bc,TX_5310
+	jp scold
++
+	; il est dans l'eau (pas dans le Songe) : elle propose de venir, une fois
+	ld a,b
+	and $0f
+	cp $03
+	ret nz
+	ld a,(wActiveGroup)
+	dec a
+	ret nz
+	ld a,(wDisabledObjects)
+	or a
+	ret nz
+	ld h,d
+	ld l,Interaction.var33
+	ld a,(hl)
+	or a
+	ret nz
+	inc (hl)
 	call interactionIncState
 	ld bc,TX_5c15
 	jp showText
@@ -110,38 +115,82 @@ pool:
 	ld a,(wSelectedTextOption)
 	or a
 	ret nz
-	jp go
-
-; Derrière le fondu : chacun dans sa bouée
-@begin:
+	; à deux, c'est triste : il faut appeler Zelda
+	ld a,GLOBALFLAG_BALLADE_ZELDA
+	call checkGlobalFlag
+	ld bc,TX_5312
+	jp z,showText
 	ld e,Interaction.state
 	ld a,$03
 	ld (de),a
-	call interactionSetAlwaysUpdateBit
-	ld l,Interaction.var30
-	ld (hl),40
-	inc l
-	ld (hl),$ff
-	; celle qui suit Link ($19) vient d'arriver avec lui : elle est déjà dans l'eau
-	xor a
-	ld (wBalladeMarineFollow),a
-	call removeFollower
-	ld a,DISABLE_ENEMIES|DISABLE_ITEMS|DISABLE_COMPANION
+	call @hold
+	ld bc,TX_5311
+	jp showText
+
+@hold:
+	ld a,$91
 	ld (wDisabledObjects),a
 	ld (wMenuDisabled),a
-	ld bc,$3c00
+	ret
+
+; « ON ARRIVE ! » : l'écran blanc
+@arrive:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	call interactionIncState
+	push de
+	ld a,PALH_ZELDA
+	call loadPaletteHeader
+	pop de
+	ld a,SND_JUMP
+	call playSound
+	jp fastFadeoutToWhite
+
+; Tout blanc : elles prennent leurs bouées
+@white:
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	ld h,d
+	ld l,Interaction.var32
+	ld a,(hl)
+	or a
+	jr nz,+
+	ld (hl),12
+	ld a,PISCINE_IN
+	ld (wBalladeVolleyState),a
+	; (celle qui suivait Link)
+	ld hl,wBalladeMarineFollow
+	ld a,(hl)
+	ld (hl),$00
+	ld e,Interaction.var30
+	ld (de),a
+	call removeFollower
+	call objectSetInvisible
+	ld bc,$3c01
 	call create
-	ld bc,$3d00
+	ld bc,$4602
 	call create
 	ld bc,$3d01
 	call create
-	ld a,DIR_DOWN
-	ld (w1Link.direction),a
-	jp placeLink
+	ld bc,$3d02
+	call create
+	ld hl,w1Link.yh
+	ld (hl),PISCINE_LINK_Y
+	ld l,<w1Link.xh
+	ld (hl),PISCINE_LINK_X
+	ld l,<w1Link.direction
+	ld (hl),DIR_RIGHT
+	ret
++
+	; (le temps de charger leurs images)
+	dec (hl)
+	ret nz
+	call interactionIncState
+	jp fastFadeinFromWhite
 
-; L'écran est là : un plouf, et sa vie se remplit
-@enter:
-	call placeLink
+@splash:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
@@ -150,139 +199,110 @@ pool:
 	call playSound
 	ld a,TREASURE_HEART_REFILL
 	ld c,$40
-	jp giveTreasure
+	call giveTreasure
+	ld bc,TX_5c16
+	jp showText
 
-; Ils flottent ; de temps en temps, Marine dit quelque chose ; A ou B : on sort
-@float:
-	call placeLink
-	ld h,d
-	ld l,Interaction.var32
+; Link nage (Start et Select : non)
+@ready:
 	ld a,(wTextIsActive)
 	or a
-	jr z,+
-	ld (hl),$00
-	ret
-+
-	inc (hl)
-	jr nz,+
-	dec (hl)
-+
-	ld a,(hl)
-	cp 10
-	jr c,+
-	ld a,(wKeysJustPressed)
-	and BTN_A|BTN_B
-	jr nz,@out
-+
-	ld a,(wFrameCounter)
-	rrca
-	ret c
-	ld l,Interaction.var30
-	dec (hl)
-	ld a,(hl)
-	; juste avant de parler, ils se tournent l'un vers l'autre ; un peu après, de nouveau de face
-	cp 4
-	ld b,DIR_RIGHT
-	jp z,turnLink
-	cp 210
-	ld b,DIR_DOWN
-	jp z,turnLink
+	ret nz
+	ld (wDisabledObjects),a
+	jp interactionIncState
+
+@bath:
+	ld a,(wTextIsActive)
 	or a
 	ret nz
-	ld (hl),240
-	inc l
-	ld a,(hl)
-	inc a
-	ld bc,TX_5c16
-	jr nz,+
-	; (après la première : une au hasard, puis les suivantes, dans l'ordre)
-	call getRandomNumber
-	and $07
-	ld (hl),a
-	jp showText
-+
-	and $07
-	ld (hl),a
-	add <TX_5c17
-	ld c,a
-	jp showText
-
-@out:
+	ld a,(wLinkSwimmingState)
+	rlca
+	ld bc,TX_530f
+	jp c,scold
+	or a
+	ret nz
+	ld a,(wLinkInAir)
+	or a
+	ret nz
+	; sorti de l'eau : un éclair
+	call @hold
 	call interactionIncState
-	ld l,Interaction.var30
-	ld (hl),6
-	ld b,DIR_RIGHT
-	jp turnLink
+	ld a,SND_LIGHTNING
+	call playSound
+	jp fastFadeoutToWhite
 
-@bye:
-	call placeLink
-	ld h,d
-	ld l,Interaction.var30
-	dec (hl)
+@flash:
+	ld a,(wPaletteThread_mode)
+	or a
 	ret nz
 	call interactionIncState
-	; elle suivait Link : ils repartent ensemble ; sinon, elle rentre au terrain
-	ld a,(wBalladeVolleyState)
-	rrca
+	xor a
+	ld (wBalladeVolleyState),a
+	call objectSetVisible82
+	; elle suivait Link : ils repartent ensemble
+	ld e,Interaction.var30
+	ld a,(de)
+	ld (wBalladeMarineFollow),a
+	or a
+	jr z,+
+	ld bc,$1900
+	call create
+	jr nz,+
+	ld l,Interaction.yh
+	ld a,(w1Link.yh)
+	ld (hl),a
+	ld l,Interaction.xh
+	ld a,(w1Link.xh)
+	ld (hl),a
++
+	jp fastFadeinFromWhite
+
+@back:
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	call interactionIncState
+	ld e,Interaction.var30
+	ld a,(de)
+	or a
 	ld bc,TX_5c1f
-	jr nc,+
+	jr z,+
 	ld c,<TX_5c20
 +
 	jp showText
 
-@leave:
-	call placeLink
+@free:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
-	call interactionIncState
-	ld a,(wBalladeVolleyState)
-	and $01
-	ld (wBalladeMarineFollow),a
-	ld a,PISCINE_BACK
-	jp warp
-
-;;
-; Link, dans sa bouée : il ne fait rien d'autre que flotter
-placeLink:
-	ld hl,w1Link.state
-	ld a,(hl)
-	cp LINK_STATE_08
-	jr z,+
-	xor a
-	ld (wcc50),a
-	ld a,LINK_STATE_08
-	ld (wLinkForceState),a
-+
-	ld c,$00
-	call floatPlace
-	ld hl,w1Link.yh
-	ld (hl),b
-	ld l,<w1Link.xh
-	ld (hl),c
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
+	ld e,Interaction.state
+	inc a
+	ld (de),a
 	ret
 
 ;;
-; @param	b	Sa direction
-turnLink:
-	ld hl,w1Link.direction
-	ld (hl),b
-	ld a,LINK_ANIM_MODE_WALK
-	ld (wcc50),a
-	ret
+; Link a plongé : on le gronde, et il remonte
+; @param	bc	Le texte
+scold:
+	ld a,$01
+	ld (w1Link.counter2),a
+	ld a,SND_ERROR
+	call playSound
+	jp showText
 
 ;;
-; Où l'on flotte : un pixel de haut en bas, trois de gauche à droite, chacun à son rythme
-; @param	c	0 Link, 1 Marine
+; Où elles flottent : un pixel de haut en bas, trois de gauche à droite, chacune à son rythme
+; @param	c	1 Marine, 2 Zelda
 ; @param[out]	bc	y, x
 floatPlace:
-	ld a,c
-	or a
 	ld a,(wFrameCounter)
-	ld bc,(PISCINE_LINK_Y<<8)|PISCINE_LINK_X
-	jr z,+
-	add $58
+	dec c
 	ld bc,(PISCINE_MARINE_Y<<8)|PISCINE_MARINE_X
+	jr z,+
+	add $4c
+	ld bc,(PISCINE_ZELDA_Y<<8)|PISCINE_ZELDA_X
 +
 	ld l,a
 	swap a
@@ -307,6 +327,8 @@ floatPlace:
 ; Un objet de la scène
 ; @param	b	Son sous-type
 ; @param	c	var03
+; @param[out]	hl	Son var03
+; @param[out]	zflag	nz : pas de place
 create:
 	call getFreeInteractionSlot
 	ret nz
@@ -315,6 +337,7 @@ create:
 	ld (hl),b
 	inc l
 	ld (hl),c
+	xor a
 	ret
 
 ;;
@@ -342,32 +365,112 @@ removeFollower:
 	ret
 
 ;;
-; Marine dans sa bouée ($3c) : de face ; de profil quand elle parle (Link la regarde)
-marine:
+; Marine ($3c, var03 = 1) et Zelda ($46, var03 = 2), dans leurs bouées : elles regardent Link ; A : une anecdote.
+; var35 : la prochaine
+girl:
 	ld e,Interaction.state
 	ld a,(de)
 	or a
-	jr nz,+
+	jr nz,@run
 	call interactionInitGraphics
 	call interactionIncState
 	call interactionSetAlwaysUpdateBit
+	ld l,Interaction.collisionRadiusY
+	ld (hl),$06
+	inc l
+	ld (hl),$0a
+	ld e,Interaction.pressedAButton
+	call objectAddToAButtonSensitiveObjectList
+	call getRandomNumber
+	and $03
+	ld e,Interaction.var35
+	ld (de),a
 	call objectSetVisible82
+@run:
+	; (on est sorti de l'eau)
+	ld a,(wBalladeVolleyState)
+	or a
+	jr nz,+
+	ld e,Interaction.pressedAButton
+	call objectRemoveFromAButtonSensitiveObjectList
+	jp interactionDelete
 +
-	ld c,$01
+	ld e,Interaction.var03
+	ld a,(de)
+	ld c,a
 	call floatPlace
 	call place
-	ld a,(w1Link.direction)
-	cp DIR_RIGHT
-	ld bc,$0002
-	jr z,+
-	ld c,b
+	call objectPreventLinkFromPassing
+	call @look
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld e,Interaction.pressedAButton
+	ld a,(de)
+	or a
+	ret z
+	xor a
+	ld (de),a
+	; l'anecdote, et la suivante pour la prochaine fois
+	ld h,d
+	ld l,Interaction.var35
+	ld c,(hl)
+	inc (hl)
+	ld e,Interaction.var03
+	ld a,(de)
+	dec a
+	ld a,(hl)
+	jr nz,@zelda
+	cp PISCINE_MARINE_TALES
+	jr c,+
+	ld (hl),$00
++
+	ld a,c
+	ld b,>TX_5c17
+	add <TX_5c17
+	cp <TX_5c17+8
+	jr c,+
+	ld b,>TX_5313
+	add <TX_5313-(<TX_5c17+8)
++
+	ld c,a
+	jp showText
+@zelda:
+	cp PISCINE_ZELDA_TALES
+	jr c,+
+	ld (hl),$00
++
+	ld a,c
+	ld b,>TX_5317
+	add <TX_5317
+	ld c,a
+	jp showText
+
+; De profil vers Link ; de face quand il est juste au-dessus ou en dessous
+@look:
+	ld h,d
+	ld l,Interaction.xh
+	ld a,(w1Link.xh)
+	sub (hl)
+	ld bc,$0102
+	jr nc,+
+	dec b
+	cpl
+	inc a
++
+	cp $0a
+	jr nc,+
+	ld bc,$0000
 +
 	callab balladeFin.humanShowC
 	ret
 
 ;;
-; Une bouée portée ($3d ; var03 : 0 celle de Link, 1 celle de Marine) : devant celui qui est dedans
+; Une bouée portée ($3d ; var03 : 1 celle de Marine, 2 celle de Zelda) : devant celle qui est dedans
 ring:
+	ld a,(wBalladeVolleyState)
+	or a
+	jp z,interactionDelete
 	ld e,Interaction.state
 	ld a,(de)
 	or a
@@ -378,7 +481,6 @@ ring:
 	call objectSetVisible80
 	ld e,Interaction.var03
 	ld a,(de)
-	inc a
 	call showLayout
 +
 	ld e,Interaction.var03
@@ -400,7 +502,7 @@ place:
 
 ;;
 ; Montre l'image a (elles sont dans ages.s : interactionOamDataBalladeBouees et la suite)
-; @param	a	0 les deux bouées, 1 celle de Link, 2 celle de Marine
+; @param	a	0 les deux bouées, 1 celle de Marine, 2 celle de Zelda
 showLayout:
 	ld hl,@layouts
 	rst_addDoubleIndex
@@ -415,8 +517,8 @@ showLayout:
 ; Interaction.oamDataAddress (bits 14-15 : la banque, 0 pour $13)
 @layouts:
 	.dw interactionOamDataBalladeBouees+$4000
-	.dw interactionOamDataBalladeBoueeLink+$4000
 	.dw interactionOamDataBalladeBoueeMarine+$4000
+	.dw interactionOamDataBalladeBoueeZelda+$4000
 
 ;;
 ; Zelda dans son hamac ($3e), entre les deux petits palmiers (GLOBALFLAG_BALLADE_ZELDA : elle est venue ; le jour

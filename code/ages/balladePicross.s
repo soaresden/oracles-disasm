@@ -20,9 +20,13 @@
 ; croix s'y met, l'écran tremble, le fond rougit, et Zelda surgit pour râler. Au troisième, elle dit ce
 ; qu'elle en pense (TX_5c98), et on recommence la grille (ou la leçon).
 ;
-; Sa berceuse, en doux (MUS_BALLADE_PICROSS) ; Select : la liste des musiques (balladeMusiques.s), pour en
-; choisir une autre, puis retour à la grille (var38 de Zelda : + $80 à l'aller, + $40 au retour) ; elle sert
-; aussi les fois suivantes. En partant, la musique de l'île revient.
+; Select, dans une grille : Zelda surgit et demande ce qu'on veut (TX_5300) : une de ses astuces, au hasard (TX_5301-5306), ou
+; un joker : elle noircit une case de la ligne la plus facile (@hintCell), trois fois par grille. Après un joker, ou quand on
+; ne pose plus rien pendant un moment, une flèche montre la rangée ou la colonne où il y a quelque chose à trouver (@arrow).
+;
+; Sa berceuse, en doux (MUS_BALLADE_PICROSS) ; Select, dans le carnet ou la leçon : la liste des musiques
+; (balladeMusiques.s), pour en choisir une autre, puis retour (var38 de Zelda : + $80 à l'aller, + $40 au retour) ; elle
+; sert aussi les fois suivantes. En partant, la musique de l'île revient.
 ;
 ; La grille : w5BalladePicross. Les grilles, les images : tools/make_picross.py.
 ;
@@ -47,8 +51,9 @@
 .define picrossMode wMenuUnionStart+12	; 0 on joue, 1 juste !, 2 le dessin se déroule, 3 il est là, 4 la suivante ;
 					; la leçon : 5 une étape, 6 Zelda parle, 7 à Link, 8 bien !, 9 raté, 10 fini ;
 					; 11 un coup, 12 perdu, 13 on recommence, 14 vers les musiques ;
-					; 15 le carnet, 16 vers la grille choisie, 17 de la grille au carnet
-.define picrossTimer wMenuUnionStart+13
+					; 15 le carnet, 16 vers la grille choisie, 17 de la grille au carnet,
+					; 18 du carnet aux musiques, 19 un joker, 20 Select : lequel ?, 21 une astuce
+.define picrossTimer wMenuUnionStart+13	; ... d'un coup, d'un indice... ; quand on joue : depuis quand on n'a rien posé
 .define picrossLesson wMenuUnionStart+14	; la leçon : son étape (1...) ; 0 : une vraie grille
 .define picrossFace wMenuUnionStart+15	; ... le visage de Zelda
 
@@ -58,9 +63,17 @@
 .define PICROSS_SAVED $f0		; dans w5BalladePicross : le numéro de la grille gardée ;
 					; $f1 : son contraire (à l'allumage d'une vraie console, la mémoire est au hasard)
 .define PICROSS_LIVES $f2		; (dans w5BalladeLecon aussi) les cœurs qui restent
-.define PICROSS_BACK $f3		; la case, l'étape de la leçon, pendant qu'on choisit une musique
+.define PICROSS_BACK $f3		; pendant qu'on choisit une musique : la case, l'étape de la leçon ; ou la carte, $ff
 .define PICROSS_SONG $f5		; la musique choisie, et son contraire
 .define PICROSS_ROSE $f7		; la couleur du fond, pendant un coup
+.define PICROSS_HINTS $f9		; les jokers déjà pris
+.define PICROSS_ARROW $fa		; où est la flèche (y ; x + son sens)
+.define PICROSS_TIP $fc		; la dernière astuce
+.define PICROSS_TIPS 6
+.define PICROSS_HINT_COUNT 3		; par grille
+.define PICROSS_HINT_TIME 60		; un joker : Zelda, puis la case
+.define PICROSS_HINT_CELL 36
+.define PICROSS_IDLE 150		; la flèche : après 20 secondes sans rien poser (en huit images)
 .define PICROSS_HIT_TIME 60		; un coup : l'écran tremble, puis Zelda râle ce temps-là
 .define PICROSS_HIT_ZELDA 36
 
@@ -168,24 +181,27 @@ main:
 	ldi (hl),a
 	cpl
 	ld (hl),a
-	ld a,(w5BalladePicross+PICROSS_SAVED)
-	dec a
+	ld hl,w5BalladePicross+PICROSS_BACK
+	ldi a,(hl)
 	ld (picrossLevel),a
-	ld a,(w5BalladePicross+PICROSS_BACK+1)
+	ld a,(hl)
 	ld (picrossLesson),a
+	inc a
+	jr nz,+
+	; (le carnet)
+	ld (picrossLesson),a
+	jp @openAlbum
++
 	ld a,$01
 	ld (picrossFrom),a
 	jp @begin
 
-; La case où l'on était ; dans la leçon, à Link de jouer (Zelda a déjà expliqué)
+; La leçon : la case où l'on était, et à Link de jouer (Zelda a déjà expliqué)
 @findPlace:
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	ld a,(w5BalladePicross+PICROSS_BACK)
 	ld (picrossCursor),a
-	ld a,(picrossLesson)
-	or a
-	ret z
 	ld a,$07
 	ld (picrossMode),a
 	ret
@@ -220,6 +236,10 @@ main:
 	.dw @album
 	.dw @albumPlay
 	.dw @toAlbum
+	.dw @albumToMusic
+	.dw @hint
+	.dw @asking
+	.dw @tip
 
 ;;
 ; On joue
@@ -228,7 +248,10 @@ main:
 	; (la leçon : avec Zelda)
 	ld a,(picrossLesson)
 	or a
-	call z,@drawHearts
+	jr nz,+
+	call @drawHearts
+	call @arrow
++
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
@@ -237,7 +260,7 @@ main:
 	bit BTN_BIT_START,c
 	jp nz,@askAlbum
 	bit BTN_BIT_SELECT,c
-	jp nz,@askMusic
+	jp nz,@select
 	ld b,$01
 	bit BTN_BIT_A,c
 	jp nz,@press
@@ -391,8 +414,10 @@ main:
 	ld a,(picrossLesson)
 	or a
 	jp nz,@lessonCheck
+	ld (picrossTimer),a
 
-	; tout est juste ?
+; Tout est juste ?
+@checkAll:
 	ld a,(picrossH)
 	ld d,a
 -
@@ -523,7 +548,8 @@ main:
 	ret
 
 ;;
-; Les trois cœurs, en haut à gauche ; pendant le coup, celui qu'on perd clignote
+; Les trois cœurs, en haut à gauche ; pendant le coup, celui qu'on perd clignote. Dessous, dans une vraie grille : les
+; indices qui restent
 @drawHearts:
 	call @lives
 	ld e,a
@@ -535,18 +561,45 @@ main:
 	jr z,+
 	inc e
 +
-	ld d,$00
-	ldbc 14, 1
--
-	ld a,d
-	cp e
+	ld a,(picrossLesson)
+	or a
+	ld b,14
 	ld hl,picrossHeartSprite
-	jr c,+
-	ld hl,picrossHeartLostSprite
-+
+	jr nz,@threeIcons
+	ld b,8
+	call @threeIcons
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld a,(w5BalladePicross+PICROSS_HINTS)
+	cpl
+	add PICROSS_HINT_COUNT+1
+	ld e,a
+	ld b,17
+	ld hl,picrossHintSprite
+
+;;
+; @param	b	À quelle hauteur
+; @param	e	Combien sont allumées, sur trois
+; @param	hl	Le sprite ; juste après : l'autre, éteint
+@threeIcons:
+	ld d,$00
+	ld c,$01
+-
 	push de
 	push bc
+	push hl
+	ld a,d
+	cp e
+	jr c,+
+	ld bc,picrossHeartLostSprite-picrossHeartSprite
+	add hl,bc
++
+	pop de
+	pop bc
+	push bc
+	push de
 	call addSpritesToOam_withOffset
+	pop hl
 	pop bc
 	pop de
 	ld a,c
@@ -664,13 +717,19 @@ main:
 ;;
 ; Zelda, par-dessus la grille : ce qu'il y a dessous est gardé plus à droite, hors de l'écran
 @zeldaIn:
+	ld a,LESSON_RALE
+
+;;
+; @param	a	Son visage
+@zeldaFace:
+	push af
 	ld b,$00
 	call @underZelda
 	ld de,lessonMap
 	ldbc $00, LESSON_X
 	ld hl,LESSON_H<<8|LESSON_W
 	call @copyBoth
-	ld a,LESSON_RALE
+	pop af
 	call @drawFace
 	jp @copyMap
 
@@ -753,35 +812,445 @@ main:
 	ld (w5BalladePicross+PICROSS_SAVED),a
 	jp @fresh
 
-; --- Select : la liste des musiques
+; --- Select : Zelda
+
+@select:
+	ld a,(picrossLesson)
+	or a
+	jp nz,@askMusic
+	ld a,$ff
+	ld (picrossPaint),a
+	ld a,$14
+	ld (picrossMode),a
+	ld a,SND_COMPASS
+	call playSound
+	ld a,LESSON_CLIN
+	call @zeldaFace
+	ld c,<TX_5300
+@sayTip:
+	ld b,>TX_5300
+	jp @say
+
+; Une astuce, un joker, ou rien
+@asking:
+	call @lessonSprites
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld a,(wSelectedTextOption)
+	or a
+	jr z,@@tip
+	dec a
+	jr nz,@backToGrid
+	ld hl,w5BalladePicross+PICROSS_HINTS
+	ld a,(hl)
+	cp PICROSS_HINT_COUNT
+	jr nc,@@none
+	inc (hl)
+	ld a,$13
+	ld (picrossMode),a
+	ld a,PICROSS_HINT_TIME
+	ld (picrossTimer),a
+	jp @copyMap
+@@none:
+	ld a,SND_ERROR
+	call playSound
+	jr @backToGrid
+
+	; au hasard, mais pas deux fois la même de suite
+@@tip:
+	ld hl,w5BalladePicross+PICROSS_TIP
+-
+	call getRandomNumber
+	and $07
+	cp PICROSS_TIPS-1
+	jr nc,-
+	inc a
+	add (hl)
+-
+	cp PICROSS_TIPS
+	jr c,+
+	sub PICROSS_TIPS
+	jr -
++
+	ld (hl),a
+	inc a
+	ld c,a
+	ld a,$15
+	ld (picrossMode),a
+	jr @sayTip
+
+; Elle le dit (la bouche bouge tant que les lettres s'écrivent) ; puis on reprend la grille
+@tip:
+	call @lessonSprites
+	ld a,(wTextIsActive)
+	or a
+	jr z,@backToGrid
+	; (sans toucher au compte de la flèche)
+	ld a,(picrossTimer)
+	push af
+	call @typing
+	pop af
+	ld (picrossTimer),a
+	ld a,c
+	or a
+	jr z,+
+	ld a,(wFrameCounter)
+	and $08
+	jr z,+
+	ld a,LESSON_PARLE
++
+	jp @lessonFace
+
+@backToGrid:
+	xor a
+	ld (picrossMode),a
+	jp @zeldaOut
+
+; Elle est là ; puis elle s'en va, et sa case est noircie, le curseur dessus
+@hint:
+	ld hl,picrossTimer
+	dec (hl)
+	ld a,(hl)
+	cp PICROSS_HINT_CELL
+	jr z,@@cell
+	jp nc,@lessonSprites
+	bit 2,a
+	call z,@drawCursor
+	call @drawHearts
+	ld a,(picrossTimer)
+	or a
+	ret nz
+	ld (picrossMode),a
+	call @checkAll
+	ld a,(picrossMode)
+	or a
+	ret nz
+	; et tout de suite, la flèche : où continuer
+	ld a,PICROSS_IDLE-1
+	ld (picrossTimer),a
+	ret
+
+@@cell:
+	ld b,$01
+	call @underZelda
+	call @hintCell
+	; (l'ancienne case : ses chiffres ne sont plus en jaune)
+	ld hl,picrossCursor
+	ld a,(hl)
+	ld (hl),e
+	push de
+	ld e,a
+	call @drawClues
+	pop de
+	ld b,$01
+	call @setCell
+	call @showCell
+	ld a,SND_GETSEED
+	call playSound
+	jp @drawHearts
+
+;;
+; La case qui aide le plus : une noire où Link a mis une croix ; sinon, dans la ligne la plus facile à finir (celle de la
+; flèche, picrossSteps), la noire dont la rangée et la colonne ont le moins de cases encore à noircir
+; @param[out]	e	La case
+@hintCell:
+	; combien il en manque par rangée ($00-$0e), par colonne ($10-$1e) : dans la grille de la leçon, qui ne sert pas
+	ld a,:w5BalladeLecon
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladeLecon
+	ld b,$20
+	call clearMemory
+	ld e,$ef
+-
+	call @missing
+	jr z,+
+	cp $02
+	ret z
+	call @@counts
+	inc (hl)
+	ld l,c
+	inc (hl)
++
+	ld a,e
+	dec e
+	or a
+	jr nz,-
+
+	; la première étape qui a encore une noire à trouver ; hFF8C : la case choisie ; hFF8D : ce qu'il manque dans ses
+	; deux lignes
+	ld a,(picrossLevel)
+	ld hl,picrossSteps
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	ld a,$ff
+	ldh (<hFF8D),a
+@@step:
+	push hl
+	call @stepCells
+@@cell:
+	srl b
+	rr c
+	jr nc,+
+	call @missing
+	jr z,+
+	push bc
+	call @@counts
+	ld a,(hl)
+	ld l,c
+	add (hl)
+	pop bc
+	ld l,a
+	ldh a,(<hFF8D)
+	cp l
+	jr c,+
+	jr z,+
+	ld a,l
+	ldh (<hFF8D),a
+	ld a,e
+	ldh (<hFF8C),a
++
+	ld a,b
+	or c
+	jr z,+
+	ld a,e
+	add d
+	ld e,a
+	jr @@cell
++
+	pop hl
+	ldh a,(<hFF8C)
+	ld e,a
+	ldh a,(<hFF8D)
+	inc a
+	ret nz
+	ld a,$05
+	rst_addAToHl
+	ld a,(hl)
+	inc a
+	jr nz,@@step
+	ret
+
+; @param	e	Une case (b, de gardés)
+; @param[out]	hl	Le compte de sa rangée ; c : celui de sa colonne (l)
+@@counts:
+	ld a,e
+	and $0f
+	or $10
+	ld c,a
+	ld a,e
+	swap a
+	and $0f
+	ld h,>w5BalladeLecon
+	ld l,a
+	ret
+
+;;
+; @param	e	Une case (bc, de gardés)
+; @param[out]	zflag	nz : elle doit être noire et ne l'est pas (a : ce qu'il y a dedans)
+@missing:
+	call @isBlack
+	ret z
+	call @getCell
+	cp $01
+	ret
+
+; --- On ne trouve plus : une flèche
+
+; (à chaque image, quand on joue)
+@arrow:
+	ld hl,picrossTimer
+	ld a,(hl)
+	cp PICROSS_IDLE
+	jr nc,@@draw
+	ld a,(wFrameCounter)
+	and $07
+	ret nz
+	inc (hl)
+	ld a,(hl)
+	cp PICROSS_IDLE
+	ret nz
+	call @nextStep
+	inc hl
+	inc hl
+	inc hl
+	ldi a,(hl)
+	ld b,a
+	ld c,(hl)
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_ARROW
+	ld (hl),b
+	inc l
+	ld (hl),c
+	ret
+
+@@draw:
+	ld a,(wFrameCounter)
+	and $1f
+	cp $16
+	ret nc
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_ARROW
+	ldi a,(hl)
+	ld b,a
+	ld a,(hl)
+	and $f8
+	ld c,a
+	ld a,(hl)
+	and $03
+	ld hl,@@sprites
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	jp addSpritesToOam_withOffset
+
+@@sprites:
+	.dw picrossArrowRightSprite
+	.dw picrossArrowLeftSprite
+	.dw picrossArrowDownSprite
+	.dw picrossArrowUpSprite
+
+;;
+; @param[out]	hl	La première étape pas encore faite (picrossSteps : la ligne, ses cases, la place de la flèche)
+@nextStep:
+	ld a,(picrossLevel)
+	ld hl,picrossSteps
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+--
+	push hl
+	call @stepCells
+-
+	srl b
+	rr c
+	call c,@unknown
+	jr c,++
+	ld a,b
+	or c
+	jr z,+
+	ld a,e
+	add d
+	ld e,a
+	jr -
++
+	; elle est faite : la suivante (la dernière : on y reste)
+	pop hl
+	push hl
+	ld a,$05
+	rst_addAToHl
+	ld a,(hl)
+	inc a
+	jr z,++
+	pop de
+	jr --
+++
+	pop hl
+	ret
+
+;;
+; @param	hl	Une étape de picrossSteps
+; @param[out]	e	Sa première case ; d : de l'une à l'autre ; bc : lesquelles sont à trouver (un bit par case)
+@stepCells:
+	ldi a,(hl)
+	bit 4,a
+	jr nz,+
+	swap a
+	ld d,$01
+	jr ++
++
+	and $0f
+	ld d,$10
+++
+	ld e,a
+	ldi a,(hl)
+	ld c,a
+	ld b,(hl)
+	ret
+
+;;
+; @param	e	Une case (bc, de gardés)
+; @param[out]	cflag	c : il reste à la trouver ; une blanche : sans croix, dans deux lignes pas encore justes
+@unknown:
+	call @isBlack
+	jr z,+
+	call @getCell
+	cp $01
+	ret z
+	scf
+	ret
++
+	call @getCell
+	or a
+	ret nz
+	push de
+	ld a,e
+	and $0f
+	ld d,a
+	ld a,e
+	swap a
+	and $0f
+	ld e,a
+	push bc
+	call @columnRight
+	jr z,+
+	ld d,e
+	call @rowRight
+	jr z,+
+	pop bc
+	pop de
+	scf
+	ret
++
+	pop bc
+	pop de
+	or a
+	ret
+
+; --- La liste des musiques : Select, dans le carnet ou la leçon
 
 @askMusic:
 	ld a,$0e
+	jr @leaveToMusic
+@albumMusic:
+	ld a,$12
+@leaveToMusic:
 	ld (picrossMode),a
 	ld a,SND_SELECTITEM
 	call playSound
 	jp fastFadeoutToWhite
 
 @toMusic:
-	ld a,(picrossLesson)
-	or a
-	jr z,+
 	call @lessonSprites
-	jr ++
-+
-	call @drawHearts
-++
 	call @drawCursor
+	ld a,(picrossCursor)
+	ld b,a
+	ld a,(picrossLesson)
+	jr +
+@albumToMusic:
+	call @albumSprites
+	ld a,(picrossLevel)
+	ld b,a
+	ld a,$ff
++
+	ld c,a
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	ld hl,w5BalladePicross+PICROSS_BACK
-	ld a,(picrossCursor)
-	ldi (hl),a
-	ld a,(picrossLesson)
-	ld (hl),a
+	ld (hl),b
+	inc l
+	ld (hl),c
 	; (balladeVoyage.main passera la main à balladeMusiques.main, qui repart de zéro)
 	ld a,$01
 	ld ($ff00+R_SVBK),a
@@ -961,7 +1430,7 @@ main:
 	ld de,LESSON_HINT_ADDRESS+1
 	call @loadName
 
-	; encore là (on revient de la liste des musiques), gardée, ou une neuve
+	; encore là, gardée, ou une neuve
 	pop bc
 	inc b
 	ld a,:w5BalladePicross
@@ -980,6 +1449,8 @@ main:
 	cpl
 	ldi (hl),a
 	ld (hl),$03
+	ld l,PICROSS_HINTS
+	ld (hl),$00
 	ld l,$00
 	ld b,PICROSS_SAVED
 	call clearMemory
@@ -1017,7 +1488,7 @@ main:
 
 ;;
 ; @param	a	Une grille (1-20)
-; @param[out]	hl	Où elle est gardée : son numéro, le contraire, ses cœurs, quatre cases par octet
+; @param[out]	hl	Où elle est gardée : son numéro, le contraire, ses cœurs (+ 4 par indice pris), quatre cases par octet
 ; @param[out]	b,c	Sa hauteur, sa largeur
 ; @param[out]	zflag	z : elle est commencée
 @keptPlace:
@@ -1066,9 +1537,13 @@ main:
 	ret nz
 	dec l
 	ld (hl),$00
-	; une case, ou un cœur en moins ?
-	ld l,PICROSS_LIVES
+	; une case, un indice, ou un cœur en moins ?
+	ld l,PICROSS_HINTS
 	ld a,(hl)
+	add a
+	add a
+	ld l,PICROSS_LIVES
+	or (hl)
 	ld d,a
 	xor $03
 	ld l,PICROSS_SAVED
@@ -1144,7 +1619,14 @@ main:
 	inc hl
 	inc hl
 	ldi a,(hl)
+	ld d,a
+	and $03
 	ld (w5BalladePicross+PICROSS_LIVES),a
+	ld a,d
+	rrca
+	rrca
+	and $03
+	ld (w5BalladePicross+PICROSS_HINTS),a
 	ld d,h
 	ld e,l
 	ld hl,w5BalladePicross
@@ -1487,6 +1969,8 @@ main:
 	ld b,a
 	and BTN_B | BTN_START
 	jp nz,@close
+	bit BTN_BIT_SELECT,b
+	jp nz,@albumMusic
 	bit BTN_BIT_A,b
 	jr nz,@@open
 	; Gauche, Droite : la carte d'avant, d'après ; Haut, Bas : la rangée ; le carnet fait le tour
@@ -2425,11 +2909,12 @@ main:
 ;;
 ; @param	c	Ce que dit Zelda (TX_5cxx) : sans couleurs, la boîte en bas
 @lessonText:
+	ld b,>TX_5c59
+@say:
 	ld a,TEXTBOXFLAG_NOCOLORS | TEXTBOXFLAG_DONTCHECKPOSITION
 	ld (wTextboxFlags),a
 	ld a,$03
 	ld (wTextboxPosition),a
-	ld b,>TX_5c59
 	jp showText
 
 ;;

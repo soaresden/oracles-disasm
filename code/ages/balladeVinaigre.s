@@ -2,7 +2,8 @@
 ; Le vinaigre (ITEM_10 / TREASURE_10), donné par Brasia, la forgeronne (balladeObjects.brasia) après le Bracelet
 ; de force. Sur un bouton, l'épée sur l'autre : il dérouille l'épée, qui passe au niveau 2 ; la bouteille est vide,
 ; elle quitte l'inventaire. Rien d'autre à sauver : le trésor (wObtainedTreasureFlags) et wSwordLevel suffisent.
-; Il ne fait jamais baisser l'épée : au niveau 2 ou 3 (la Master Sword, au fond de la Fosse), il finit en salade.
+; Il ne fait jamais baisser l'épée : avec la Master Sword (niveau 3, au fond de la Fosse), Marine le prend et râle ; sans
+; elle, il finit en salade. Brasia ne le donne qu'une fois (GLOBALFLAG_BALLADE_BOUTEILLE).
 ; Il ne compte pas dans les 100 % (balladeTracker) : la Master Sword, elle, y est.
 ; ==================================================================================================
 
@@ -29,9 +30,17 @@ use:
 	ld a,(wSwordLevel)
 	cp $02
 	jr c,+
+	ld a,GLOBALFLAG_BALLADE_BOUTEILLE
+	call setGlobalFlag
+	call withMarine
+	ld bc,TX_5ccd
+	jr z,++
+	ld bc,TX_5308
+++
+	push bc
 	ld a,TREASURE_10
 	call loseTreasure
-	ld bc,TX_5ccd
+	pop bc
 	jp showText
 +
 	ld hl,wInventoryB
@@ -48,6 +57,42 @@ use:
 	ld (hl),INTERAC_BALLADE_CREUSE
 	inc l
 	ld (hl),$23
+	ret
+
+;;
+; Le vinaigre reçu alors que Link a déjà la Master Sword : Marine le prend et se fâche (balladeBoude.s) ; sans elle, Link se
+; dit qu'il l'a échappé belle
+; @param[out]	bc	Son texte ; b = 0 : c'est Marine
+tooLate:
+	call withMarine
+	ld bc,TX_5309
+	ret z
+	ld a,TREASURE_10
+	call loseTreasure
+	call startAnger
+	ld b,$00
+	ret
+
+;;
+; @param[out]	zflag	nz si Marine est avec Link : dans sa tunique, ou derrière lui après la fin
+withMarine:
+	ld a,GLOBALFLAG_BALLADE_PRISON
+	call checkGlobalFlag
+	jr nz,@alone
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	call checkGlobalFlag
+	jr nz,@alone
+	ld a,GLOBALFLAG_BALLADE_FIN
+	call checkGlobalFlag
+	jr z,@here
+	ld a,(wBalladeMarineFollow)
+	or a
+	ret
+@here:
+	or $01
+	ret
+@alone:
+	xor a
 	ret
 
 ;;

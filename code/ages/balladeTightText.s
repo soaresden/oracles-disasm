@@ -4,8 +4,8 @@
 ;
 ; - tools/build/tightText.py fabrique la police (lettres poussées à gauche, 1 = encre), les
 ;   largeurs, et recoupe les textes des deux langues. Ses calculs doivent suivre ce code.
-; - code/textbox.s appelle ces fonctions quand w7TightText est mis (les boîtes de dialogue : le texte
-;   qui défile dans l'inventaire garde les lettres d'origine).
+; - code/textbox.s appelle ces fonctions quand w7TightText est mis (les boîtes de dialogue). Le texte
+;   qui défile dans l'inventaire a les siennes (voir tightDrawInvCharacter) et garde ses fins de ligne.
 ;
 ; La boîte affiche toujours ses lignes case par case : w7LineTextBuffer et les suivants ont une entrée
 ; par case, quoi qu'on y dessine.
@@ -106,6 +106,80 @@ tightDrawCharacter:
 	add (hl)
 	ldi (hl),a
 	ld (hl),a ; w7TightInk
+	ret
+
+;;
+; Le texte qui défile dans l'inventaire. Il avance toujours d'une case (8 pixels) à la fois ; puis on dessine à
+; w7TightPen autant de lettres que la droite peut en prendre.
+; @param[out]	a	Largeur du caractère [w7TightChar]
+tightGetWidth:
+	ld a,(w7TightChar)
+	ld hl,tightWidths
+	rst_addAToHl
+	ld a,(hl)
+	ret
+
+;;
+; La largeur du nom : ajoute le caractère [w7TightChar] à w7TightPen.
+tightCountCharacter:
+	call tightGetWidth
+	jr tightMovePen
+
+;;
+; Dessine le caractère [w7TightChar] à [w7TightPen], qui avance (il doit rester 8 pixels).
+tightDrawInvCharacter:
+	call tightGetWidth
+	ldh (<hFF8C),a
+	ld a,(w7TightChar)
+	cp $20
+	jr z,@end
+	cp TIGHT_WIDE_SPACE
+	jr z,@end
+	cp TIGHT_THIN_SPACE
+	call nz,tightDrawLetter
+@end:
+	ldh a,(<hFF8C)
+
+;;
+; @param	a	De combien w7TightPen avance
+tightMovePen:
+	ld hl,w7TightPen
+	add (hl)
+	ld (hl),a
+	ret
+
+;;
+; Le texte a reculé d'une case : vide la dernière, et w7TightPen recule aussi.
+tightShiftPen:
+	ld hl,w7TextGfxBuffer+$1e0
+	ld a,$ff
+	ld b,$20
+-
+	ldi (hl),a
+	dec b
+	jr nz,-
+	ld a,$f8
+	jr tightMovePen
+
+;;
+; Le nom de l'objet au milieu.
+; @param	w7TightPen	Largeur du nom (plus de $80 : trop long, il défilera)
+; @param[out]	w7TightPen	Où il commence
+; @param[out]	w7InvTextSpacesAfterName	Où il finit
+tightCenterName:
+	ld hl,w7TightPen
+	ld a,(hl)
+	cp $80
+	jr c,+
+	ld a,$80
++
+	ld b,a
+	ld a,$80
+	sub b
+	srl a
+	ld (hl),a
+	add b
+	ld (w7InvTextSpacesAfterName),a
 	ret
 
 ;;

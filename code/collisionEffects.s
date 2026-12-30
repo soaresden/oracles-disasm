@@ -294,7 +294,7 @@ enemyCheckCollisions:
 @checkCounter:
 	call checkCounterReady
 	ret nc
-	cp BALLADE_PARRY_FACE_WINDOW	; (a : les images depuis que l'épée est sortie)
+	cp BALLADE_PARRY_FACE_WINDOW	; (a : les images depuis que l'épée est sortie ; 0 pour Dark Link)
 	ret nc
 	call checkLinkVulnerable
 	ret nc
@@ -592,23 +592,48 @@ collisionEffect04:
 .ifdef ROM_AGES
 ;;
 ; BALLADE: l'épée est sortie il y a moins de BALLADE_PARRY_WINDOW images, Bulle a appris le contre à Link (la
-; Fosse), et c'est un ennemi (pas un projectile)
+; Fosse), et c'est un ennemi (pas un projectile). Dark Link : toujours, mais seulement sa fente, et si Link ne frappe
+; pas sans arrêt (balladeDarkLink.s, var3d) ; plus de temps aussi (DARKLINK_WINDOW)
 ; @param[out]	cflag	c si le contre est possible
 ; @param[out]	a	(alors) Le nombre d'images depuis que l'épée est sortie
+; (de gardé)
 checkCounterReady:
 	ld a,(wcde3+1)
 	or a
 	ret z
-	ld a,(wGlobalFlags+(GLOBALFLAG_BALLADE_CONTRE>>3))
-	and 1<<(GLOBALFLAG_BALLADE_CONTRE&7)
-	ret z
 	ldh a,(<hActiveObjectType)
 	xor Enemy.start
 	ret nz
+	ld h,d
+	ld l,Enemy.id
+	ld a,(hl)
+	cp ENEMY_LINK_MIMIC
+	jr z,@darkLink
+	ld a,(wGlobalFlags+(GLOBALFLAG_BALLADE_CONTRE>>3))
+	and 1<<(GLOBALFLAG_BALLADE_CONTRE&7)
+	ret z
+	call @elapsed
+	cp BALLADE_PARRY_WINDOW
+	ret
+@darkLink:
+	ld l,Enemy.var31
+	ld a,(hl)
+	cp $02
+	jr nz,@no
+	ld l,Enemy.var3d
+	bit 7,(hl)
+	ret nz			; (« bit » garde la retenue : nc)
+	call @elapsed
+	cp DARKLINK_WINDOW
+	ld a,$00
+	ret
+@no:
+	or a
+	ret
+@elapsed:
 	ld a,(wFrameCounter)
 	ld hl,wcde3
 	sub (hl)
-	cp BALLADE_PARRY_WINDOW
 	ret
 .endif
 
@@ -1324,6 +1349,22 @@ applyDamageToEnemyOrPart:
 	ldh a,(<hActiveObjectType)
 	add Object.health
 	ld e,a
+.ifdef ROM_AGES
+	; BALLADE: Dark Link pare tout (ni dégâts, ni étourdissement : un tintement) ; seul le contre parfait le blesse
+	cp Enemy.health
+	jr nz,+
+	ld a,(hl)
+	and $88
+	jr z,+
+	ld e,Enemy.id
+	ld a,(de)
+	ld e,Enemy.health
+	cp ENEMY_LINK_MIMIC
+	jr nz,+
+	call createClinkInteraction
+	ld hl,@darkLinkParries
++
+.endif
 	bit 7,(hl)
 	jr z,++
 
@@ -1331,19 +1372,6 @@ applyDamageToEnemyOrPart:
 	ld c,Item.damage
 	ld a,(bc)
 	ld c,a
-.ifdef ROM_AGES
-	; BALLADE: Dark Link compte les coups : un seul point à chaque fois, quelle que soit l'épée
-	ld a,e
-	cp Enemy.health
-	jr nz,+
-	ld e,Enemy.id
-	ld a,(de)
-	ld e,Enemy.health
-	cp ENEMY_LINK_MIMIC
-	jr nz,+
-	ld c,-1
-+
-.endif
 	ld a,(de)
 	add c
 	jr c,+
@@ -1447,6 +1475,10 @@ applyDamageToEnemyOrPart:
 	.db $70 $f7 $07 $00 ; ENEMYDMG_48
 	.db $70 $f5 $09 $00 ; ENEMYDMG_4c
 
+.ifdef ROM_AGES
+@darkLinkParries:
+	.db $63 $f4 $00 $00
+.endif
 
 @soundEffects:
 	.db SND_NONE

@@ -3937,6 +3937,7 @@ group1Map3aObjectData:
 	obj_End
 group1Map3bObjectData:
 	obj_Interaction $dc $07 $18 $88
+	obj_Interaction INTERAC_MARINE $10 $48 $38 ; Marine y boude, si le vinaigre arrive trop tard (code/ages/balladeBoude.s)
 	obj_End
 group1Map3cObjectData:
 	obj_End
@@ -4212,6 +4213,8 @@ group3Map24ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $0f $48 $38
 	obj_Interaction INTERAC_BALLADE_OBJECT $56 $08 $08 ; le bassin : Link y saute, la plongée
 	obj_Interaction INTERAC_MARINE $0c $08 $08 ; Marine : Ganon, la Master Sword (code/ages/balladeBubulle.s)
+	obj_Interaction INTERAC_BALLADE_CREUSE $42 $38 $18 ; la vitrine du gantelet : le tuto du Bracelet des Âmes
+	obj_Interaction INTERAC_BALLADE_CREUSE $43 $38 $28 ; la vitrine de l'épée : le tuto du contre parfait
 	obj_End
 group3Map25ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $19 $48 $38
@@ -4993,7 +4996,7 @@ group5MapefObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $30 $48 $78 ; Marine
 	obj_Interaction INTERAC_BALLADE_CREUSE $32 $48 $88 ; Tarkin
 	obj_Interaction INTERAC_BALLADE_CREUSE $33 $68 $78 ; le feu de camp
-	obj_Interaction INTERAC_BALLADE_OBJECT $49 $98 $d8 ; les remerciements, sur le panneau
-	obj_Interaction INTERAC_BALLADE_OBJECT $4b $98 $18 ; les musiques, dans un coquillage
-	obj_Interaction INTERAC_BALLADE_OBJECT $4a $98 $38 ; les bruitages, dans l'autre
+	obj_Interaction INTERAC_BALLADE_OBJECT $49 $88 $d8 ; les remerciements, sur le panneau
+	obj_Interaction INTERAC_BALLADE_OBJECT $4b $88 $68 ; les musiques, dans un coquillage, sous le feu
+	obj_Interaction INTERAC_BALLADE_OBJECT $4a $88 $88 ; les bruitages, dans l'autre
 	obj_End

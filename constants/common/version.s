@@ -133,10 +133,13 @@
 .define BALLADE_PARRY_WINDOW 6
 .define BALLADE_PARRY_BOSS_DAMAGE 8
 
-; BALLADE: Dark Link (code/ages/balladeDarkLink.s) : sa vie se compte en coups d'épée (28 dans
-; extraEnemyData) ; les DARKLINK_BERSERK derniers, il est en berserker ; un contre parfait en vaut 4.
-.define DARKLINK_BERSERK 8
-.define DARKLINK_PARRY 4
+; BALLADE: Dark Link (code/ages/balladeDarkLink.s) : seul le contre parfait le blesse ; sa vie se compte en contres
+; (la même dans extraEnemyData) ; les DARKLINK_BERSERK derniers, il est en berserker. Contre lui, l'épée peut sortir
+; jusqu'à DARKLINK_WINDOW images avant le choc, si Link n'a pas frappé dans les DARKLINK_CALM images d'avant.
+.define DARKLINK_HEALTH 7
+.define DARKLINK_BERSERK 3
+.define DARKLINK_WINDOW 10
+.define DARKLINK_CALM 24
 
 
 ; Define to help with building directory strings, maybe other stuff

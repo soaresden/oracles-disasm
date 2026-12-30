@@ -112,8 +112,6 @@ updateTextbox:
 	.dw inventoryTextCode@state03
 	.dw inventoryTextCode@state04
 	.dw inventoryTextCode@state05
-	.dw inventoryTextCode@state06
-	.dw inventoryTextCode@state07
 
 ;;
 ; Initializing
@@ -550,8 +548,9 @@ inventoryTextCode:
 
 	call doInventoryTextFirstPass
 
+	; (rien à écrire : a = 0)
 	ld d,>w7TextAddress
-	jr z,+
+	jr z,@@stopText
 
 	ld e,<w7TextAddress
 	ld a,l
@@ -560,20 +559,6 @@ inventoryTextCode:
 	ld a,h
 	ld (de),a
 
-	ld e,<w7InvTextSpacesAfterName
-	ld a,(de)
-	or a
-	jr z,++
-
-	inc a
-	srl a
-	ld (de),a
-+
-	ld e,<w7InvTextSpacesAfterName
-	ld a,(de)
-	inc a
-	jr z,@@stopText
-++
 	ld e,<w7TextStatus
 	ld a,(de)
 	or a
@@ -612,7 +597,7 @@ inventoryTextCode:
 
 	; This will return the current text address
 	call shiftTextGfxBufferLeft
---
+@nextToken2:
 	call readByteFromW7ActiveBankAndIncHl
 
 	cp $10
@@ -629,7 +614,7 @@ inventoryTextCode:
 	; text is reached.
 	ld a,(w7TextStatus)
 	or a
-	jr nz,--
+	jr nz,@nextToken2
 
 	; End of text has been reached.
 
@@ -651,10 +636,7 @@ inventoryTextCode:
 	ldi (hl),a
 	ld (hl),b
 
-@drawSpaceWithoutSavingTextAddress:
-	ld a,$20
-	ld bc,w7TextGfxBuffer+$1e0
-	call retrieveTextCharacter
+	; BALLADE: (pas d'espace à dessiner : la dernière case a peut-être des lettres)
 	jr @dmaTextGfxBuffer
 
 ;;
@@ -683,15 +665,24 @@ inventoryTextCode:
 	call checkInitialTextCommands
 
 @insertSpace:
+	; BALLADE: la dernière case est vide ; la suite commencera après elle
 	call shiftTextGfxBufferLeft
+	ld a,$80
+	ld (w7TightPen),a
+	jr @saveTextAddressAndDmaTextGfxBuffer
 
 @drawSpace:
 	; $20 = character for space
 	ld a,$20
 
 @drawCharacter:
-	ld bc,w7TextGfxBuffer+$1e0
-	call retrieveTextCharacter
+	; BALLADE: autant de lettres que la dernière case peut en prendre
+	call drawTightInvCharacter
+	jr nc,@saveTextAddressAndDmaTextGfxBuffer
+	ld a,(w7TextDisplayState)
+	cp $04
+	jr nz,@nextToken2
+	jr @nextToken4
 
 @saveTextAddressAndDmaTextGfxBuffer:
 	ld a,l
@@ -711,7 +702,7 @@ inventoryTextCode:
 	ret nz
 
 	call shiftTextGfxBufferLeft
----
+@nextToken4:
 	call readByteFromW7ActiveBankAndIncHl
 	cp $10
 	jr nc,@drawCharacter
@@ -728,26 +719,33 @@ inventoryTextCode:
 	ldi (hl),a
 	ld (hl),b
 
+	; BALLADE: le nom doit finir à w7InvTextSpacesAfterName (pixels) : le nombre de cases qui reste, plus une
 	ld l,<w7InvTextSpacesAfterName
+	ld b,(hl)
+	ld l,<w7TightPen
 	ld a,(hl)
+	ld (hl),$80		; (la suite commence après la dernière case)
+	sub b
+	jr nc,+
+	xor a
++
+	add $0c
+	rrca
+	rrca
+	rrca
+	and $1f
 	ld l,<w7InvTextSpaceCounter
 	ld (hl),a
 
 	; Go to state $05
 	ld l,<w7TextDisplayState
 	inc (hl)
-
-	or a
-	jr nz,@drawSpaceWithoutSavingTextAddress
-
-	; Go to state $06
-	inc (hl)
-	ret
+	jr @dmaTextGfxBuffer
 ++
 	call handleTextControlCodeWithSpecialCase
 	jr z,@saveTextAddressAndDmaTextGfxBuffer
 
-	jr ---
+	jr @nextToken4
 
 ;;
 ; The name of the item has been read, now it's scrolling to the middle.
@@ -770,43 +768,10 @@ inventoryTextCode:
 	ret
 
 ;;
-@state06:
-	call decInvTextScrollTimer
-	ret nz
-
-	; hl = w7InvTextScrollTimer
-	ld (hl),40
-
-	; hl = w7TextDisplayState (go to state $07)
-	ld l,e
-	inc (hl)
-	ret
-
-;;
-@state07:
-	call decInvTextScrollTimer
-	ret nz
-
-	; hl = w7InvTextScrollTimer
-	ld (hl),$08
-
-	; hl = w7TextDisplayState (go to state $02)
-	ld l,e
-	ld (hl),$02
-
-	ld l,<w7TextStatus
-	ld (hl),$ff
-
-	ld l,<w7TextAddress
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-	jp @drawSpace
-
-;;
 ; Initializes text stuff, particularly position variables for the textbox.
 initTextboxStuff:
-	; BALLADE: lettres resserrées, sauf le texte qui défile dans l'inventaire
+	; BALLADE: lettres resserrées ; le texte qui défile dans l'inventaire (0 ici) a ses propres fonctions
+	; (drawTightInvCharacter) et garde ses fins de ligne
 	ld a,(wTextDisplayMode)
 	sub $02
 	ld (w7TightText),a
@@ -2063,7 +2028,9 @@ doInventoryTextFirstPass:
 	ld h,(hl)
 	ld l,a
 	push hl
-	ld e,$00
+	xor a
+	ld e,a
+	ld (w7TightPen),a
 --
 	call readByteFromW7ActiveBankAndIncHl
 	cp $00
@@ -2079,9 +2046,9 @@ doInventoryTextFirstPass:
 	jr --
 
 @notControlCode:
-	; Check if 16 or more characters have been read
+	; BALLADE: jusqu'à ce que la ligne soit pleine
 	inc e
-	bit 4,e
+	call countInvCharacter
 	jr z,--
 	jr @lineEnd
 
@@ -2108,22 +2075,10 @@ doInventoryTextFirstPass:
 	or a
 	ret z
 
-	; Calculate a value for w7InvTextSpacesAfterName such that it will be
-	; centered.
+	; BALLADE: le nom au milieu (w7TightPen), et l'endroit où il finit (w7InvTextSpacesAfterName)
 	push bc
-	sub $11
-	cpl
-	ld l,<w7InvTextSpacesAfterName
-	ld (hl),a
-
-	; Calculate where in w7TextGfxBuffer to put the first character
-	and $0e
-	swap a
-	add $00
-	ld c,a
-
+	callab tightCenterName
 	call clearLineTextBuffer
-	ld b,>w7TextGfxBuffer
 	pop hl			; hl = start of text
 
 	; Begin reading the text again, this time actually drawing it now that we've already
@@ -2135,12 +2090,11 @@ doInventoryTextFirstPass:
 	jr c,+
 
 	; Standard character
-	call setLineTextBuffers
-	call retrieveTextCharacter
+	call drawTightInvCharacter
 
-	; Stop at 16 characters
-	bit 4,e
-	jr z,@nextCharacter
+	; BALLADE: jusqu'à ce que la ligne soit pleine
+	jr c,@nextCharacter
+	or $01
 	ret
 +
 	; Control code
@@ -2150,6 +2104,11 @@ doInventoryTextFirstPass:
 	ld a,(w7TextStatus)
 	cp $02
 	jr nc,@nextCharacter
+
+	; BALLADE: la suite arrivera par la droite
+	ld a,$80
+	ld (w7TightPen),a
+	or a
 	ret
 
 ;;
@@ -2247,6 +2206,40 @@ doInventoryTextFirstPass:
 	jp checkInitialTextCommands
 
 ;;
+; BALLADE: reste-t-il de la place pour ce caractère dans le nom de l'objet ?
+; @param	a	Caractère
+; @param[out]	zflag	Oui
+countInvCharacter:
+	push hl
+	push de
+	ld (w7TightChar),a
+	callab tightCountCharacter
+	pop de
+	pop hl
+	ld a,(w7TightPen)
+	cp $81
+	sbc a
+	inc a
+	ret
+
+;;
+; BALLADE: dessine un caractère du texte qui défile dans l'inventaire, à w7TightPen.
+; @param	a	Caractère
+; @param[out]	cflag	Il reste de la place pour un autre
+drawTightInvCharacter:
+	push hl
+	push de
+	push bc
+	ld (w7TightChar),a
+	callab tightDrawInvCharacter
+	pop bc
+	pop de
+	pop hl
+	ld a,(w7TightPen)
+	cp $79
+	ret
+
+;;
 ; Shift w7TextGfxBuffer such that each tile is moved one position to the left.
 ;
 ; @param[out] hl Text address
@@ -2263,6 +2256,8 @@ shiftTextGfxBufferLeft:
 	or b
 	jr nz,--
 
+	; BALLADE: w7TightPen recule avec le texte
+	callab tightShiftPen
 	ld hl,w7TextAddress
 	ldi a,(hl)
 	ld h,(hl)

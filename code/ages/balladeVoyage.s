@@ -62,6 +62,16 @@ main:
 @music:
 	jpab balladeMusiques.main
 +
+	cp INTERAC_BALLADE_OBJECT
+	jr nz,+
+	; (un appareil de la salle secrète, sous-types $4a et $4b : le sound test)
+	inc l
+	ld a,(hl)
+	and $fe
+	cp $4a
+	jr nz,+
+	jpab balladeSons.main
++
 	call clearOam
 	ld a,(wMenuActiveState)
 	or a

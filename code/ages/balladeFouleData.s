@@ -19,5 +19,5 @@ fouleCells:
 	.db $4a $0d ; roi
 	.db $81 $0e ; tic
 	.db $7b $0f ; meunier
-	.db $85 $10 ; fee
+	.db $45 $10 ; fee
 	.db $ff

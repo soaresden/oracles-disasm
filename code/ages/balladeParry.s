@@ -4,7 +4,7 @@
 ; dans wcde3, et wcde3+1 = 1), le coup ne le touche pas : un grand son, l'écran tremble, Link passe
 ; de l'autre coté de l'ennemi (si la case est libre), et l'ennemi meurt d'un coup ; un boss ou un
 ; mini-boss perd seulement BALLADE_PARRY_BOSS_DAMAGE points de vie (sans mourir de ce coup), et ceux qui
-; ont peu de vie (la Suie, Grisaille...) un coup normal : bossDamage.
+; ont peu de vie (la Suie, Grisaille...) un coup normal : bossDamage. Dark Link ne craint que ça.
 ;
 ; Appelé par collisionEffects.s à la place des dégâts (d = l'ennemi ; on garde d).
 ; ==================================================================================================
@@ -44,14 +44,22 @@ counter:
 	jr z,@boss
 	cp ENEMY_RAMROCK
 	jr z,@boss
-	cp ENEMY_LINK_MIMIC	; (Dark Link, la Tour : un contre vaut DARKLINK_PARRY coups)
+	cp ENEMY_LINK_MIMIC
 	jr z,@darkLink
 	ld (hl),$00
 	jr @link
+; Dark Link, la Tour : sa vie se compte en contres ; il clignote, et souffle un moment
 @darkLink:
-	ld a,(hl)
-	sub DARKLINK_PARRY
-	jr @hurt
+	dec (hl)
+	ld l,Enemy.invincibilityCounter
+	ld (hl),40
+	ld l,Enemy.var31
+	ld (hl),$03
+	ld l,Enemy.counter1
+	ld (hl),50
+	ld l,Enemy.var39
+	ld (hl),$00
+	jr @link
 @boss:
 	push hl
 	ld hl,bossDamage
@@ -61,7 +69,6 @@ counter:
 	pop hl
 	ld a,(hl)
 	sub c
-@hurt:
 	jr nc,+
 	xor a
 +

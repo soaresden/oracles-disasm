@@ -147,6 +147,9 @@
 	GLOBALFLAG_BALLADE_TEMPS		db ; $78: contre Ganon, elle a parlé du temps (le Sablier)
 	GLOBALFLAG_BALLADE_PLUS_TARD		db ; $79: Bulle a dit à Link de passer le voir (le tuto du contre parfait)
 	GLOBALFLAG_BALLADE_EGARE		db ; $7a: dans la Fosse, Link a pris le mauvais trou
+	GLOBALFLAG_BALLADE_VINAIGRE		db ; $7b: Marine a renvoyé Link chez Brasia, pour le vinaigre
+	GLOBALFLAG_BALLADE_BOUTEILLE		db ; $7c: Brasia a déjà donné son vinaigre
+	GLOBALFLAG_BALLADE_BOUDE		db ; $7d: Marine boude sur la plage noire (code/ages/balladeBoude.s)
 	; ($7e et $7f : le choix de la barre d'état, m_BalladeHudBas, constants/common/version.s)
 
 .else; ROM_SEASONS

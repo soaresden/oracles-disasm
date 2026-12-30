@@ -1404,6 +1404,8 @@
 ; @subid_02{Invisible : après le Phare, sur fond noir, Marine parle puis « À suivre... »}
 ; @subid_03{Invisible : à l'auberge, A devant le lit -> « Dormir un peu ? » (oui : Link s'endort)}
 ; @subid_06{Elle sort de la tunique et emporte au loin la bombe que Link tient (Select)}
+; @subid_0f{Elle se fâche : Brasia a donné le vinaigre trop tard}
+; @subid_10{Elle boude, sur la plage noire}
 .define INTERAC_MARINE $e7
 
 ;;

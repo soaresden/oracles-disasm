@@ -52,6 +52,10 @@ interactionCodee7:
 	jr nz,+
 	jpab balladePrison.ganonTalk
 +
+	; Sous-types $0f et $10 : elle se fâche, elle boude (code/ages/balladeBoude.s)
+	jr c,+
+	jpab balladeVinaigre.marine
++
 	call checkInteractionState
 	jr nz,@state1
 

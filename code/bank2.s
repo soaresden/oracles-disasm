@@ -5790,6 +5790,15 @@ inventorySubscreen0_drawStoredItems:
 ; Modifies the tilemap and displayed text for subscreen 1 based on obtained treasures.
 ;
 inventorySubscreen1_drawTreasures:
+.ifdef ROM_AGES
+	; BALLADE: le Bracelet des Âmes (la relique du Terrier) est un bit de wBalladeSoulState : son trésor le suit ici
+	ld a,(wBalladeSoulState)
+	bit 1,a
+	ld hl,wObtainedTreasureFlags+(TREASURE_5f/8)
+	jr z,+
+	set TREASURE_5f&7,(hl)
++
+.endif
 	ld hl,subscreen1TreasureData
 @drawTreasure:
 	ldi a,(hl) ; Read treasure index
@@ -6462,6 +6471,7 @@ subscreen1TreasureData:
 		.db TREASURE_ZORA_SCALE			$0a $03
 		.db TREASURE_TOKAY_EYEBALL		$0a $03
 		.db TREASURE_MAKU_SEED			$0a $03
+		.db TREASURE_5f				$0a $03 ; BALLADE: le Bracelet des Âmes
 		.db TREASURE_GASHA_SEED			$0d $04
 
 		; Row 2

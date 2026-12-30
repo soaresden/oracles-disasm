@@ -14,6 +14,11 @@ photosHint:
 	ld a,(wActiveGroup)
 	dec a
 	ret nz
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	call checkGlobalFlag
+	ret nz
+	call vinegarHint
+	ret nz
 	ld a,(wEssencesObtained)
 	and $10
 	ret z
@@ -43,6 +48,71 @@ photosHint:
 	jp showText
 
 ;;
+; Le Bracelet en poche, dehors, loin de la forge (1:2a), l'épée encore rouillée et pas de vinaigre : Marine renvoie Link
+; chez Brasia, une fois
+; @param[out]	zflag	nz si elle vient de parler
+vinegarHint:
+	ld a,(wActiveRoom)
+	cp $2a
+	ret z
+	ld a,(wSwordLevel)
+	cp $02
+	jr c,+
+	; (dérouillée : le vinaigre a donc déjà servi)
+	jr nz,@no
+	ld a,GLOBALFLAG_BALLADE_BOUTEILLE
+	call setGlobalFlag
+	jr @no
++
+	or a
+	jr z,@no
+	ld a,TREASURE_BRACELET
+	call checkTreasureObtained
+	jr nc,@no
+	ld a,TREASURE_10
+	call checkTreasureObtained
+	jr c,@no
+	ld a,GLOBALFLAG_BALLADE_VINAIGRE
+	call checkGlobalFlag
+	jr nz,@no
+	; (au calme ; ni prisonnier, ni après la fin)
+	ld a,(wTextIsActive)
+	ld b,a
+	ld a,(wDisabledObjects)
+	or b
+	ld b,a
+	ld a,(wBalladeEnding)
+	or b
+	ld b,a
+	ld a,(wBalladeEpilogue)
+	or b
+	jr nz,@no
+	ld a,(wScrollMode)
+	cp $01
+	jr nz,@no
+	ld a,GLOBALFLAG_BALLADE_FIN
+	call checkGlobalFlag
+	jr nz,@no
+	ld a,GLOBALFLAG_BALLADE_VINAIGRE
+	call setGlobalFlag
+	ld bc,TX_5c43
+	call showText
+	or $01
+	ret
+@no:
+	xor a
+	ret
+
+;;
+; @param[out]	zflag	nz : Marine n'est pas là : en cage dans la Tour, ou elle boude (balladeBoude.s)
+isAway:
+	ld a,GLOBALFLAG_BALLADE_PRISON
+	call checkGlobalFlag
+	ret nz
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	jp checkGlobalFlag
+
+;;
 marineTalk:
 	; Link prisonnier dans la Tour Sans-Nuit : Marine est en cage (code/ages/balladePrison.s)
 	ld a,GLOBALFLAG_BALLADE_PRISON
@@ -69,6 +139,11 @@ marineTalk:
 	ld (hl),$01
 	ret
 +
+	; Elle boude : il faut aller la chercher (balladeBoude.s)
+	ld a,GLOBALFLAG_BALLADE_BOUDE
+	call checkGlobalFlag
+	ld bc,TX_530c
+	jp nz,showText
 	; Devant Ganon (5:c7, son arène 5:f5) sans la Master Sword : Sauvegarder et Quitter, la Master Sword
 	; (balladeObjects.ganonEscape)
 	ld a,(wActiveGroup)
@@ -408,9 +483,8 @@ checkBombPower:
 	ret z
 	cp $09
 	ret z
-	; (prisonnier dans la Tour : elle est en cage)
-	ld a,GLOBALFLAG_BALLADE_PRISON
-	call checkGlobalFlag
+	; (prisonnier dans la Tour : elle est en cage ; ou elle boude)
+	call isAway
 	ret nz
 	ld a,GLOBALFLAG_BALLADE_MARINE_BOMB
 	call checkGlobalFlag
@@ -703,9 +777,8 @@ fellInHole:
 ;;
 ; Link vient de tomber : Marine va-t-elle le rattraper ?
 checkSifflet:
-	; (Link prisonnier dans la Tour : Marine est en cage, personne ne le rattrape)
-	ld a,GLOBALFLAG_BALLADE_PRISON
-	call checkGlobalFlag
+	; (Link prisonnier dans la Tour : Marine est en cage, personne ne le rattrape ; ni quand elle boude)
+	call isAway
 	ret nz
 	ld a,GLOBALFLAG_BALLADE_SIFFLET
 	call checkGlobalFlag
@@ -954,10 +1027,9 @@ kissCheck:
 	jr z,@reset
 	cp $09
 	jr z,@reset
-	; (ni quand elle est en cage, dans la Tour)
+	; (ni quand elle est en cage, dans la Tour, ni quand elle boude)
 	push hl
-	ld a,GLOBALFLAG_BALLADE_PRISON
-	call checkGlobalFlag
+	call isAway
 	pop hl
 	jr nz,@reset
 	; Ça bippe ? (4 x (vie - 1) < vie maximum)

@@ -3,8 +3,12 @@
 ;
 ; Plus un reflet des gestes de Link, un vrai duel :
 ; il tourne autour de Link à bonne distance et esquive ses coups d'épée d'un bond en arrière ;
-; aligné et assez près, il se met en garde, puis se fend sur Link ; après la fente, il rebondit en
-; arrière et souffle un instant : c'est là qu'on le touche.
+; aligné et assez près, il se met en garde (il brille, un son : c'est le signal), puis se fend sur Link ; après la
+; fente, il rebondit en arrière et souffle un instant.
+;
+; Rien ne le blesse (collisionEffects.s : tout tinte sur lui), sauf le contre parfait (balladeParry.s), pendant sa fente :
+; DARKLINK_HEALTH contres. Un coup donné moins de DARKLINK_CALM images après le précédent ne contre pas : frapper sans
+; arrêt ne sert à rien.
 ;
 ; Ici, il réfléchit (la banque des ennemis est pleine) ; linkMimic.s le fait bouger (bit 0 de var34)
 ; et l'anime (bit 1), et met var35 à 1 s'il a buté contre un mur.
@@ -16,24 +20,26 @@
 ;
 ; Tout près, l'épée,
 ; même de travers ; les flèches et les bombes, seulement de loin (DARKLINK_FAR). Il garde sa direction
-; 8 images (sinon, en diagonale, il hésite à chaque image) et, contre un mur, il part dans l'autre sens.
-; Battu, il ne revient plus.
+; 8 images (sinon, en diagonale, il hésite à chaque image) et, contre un mur, il part dans l'autre sens ; son bond évite
+; les murs (@hopAway), et sa fente aussi : quand elle bute, il bondit ailleurs. Battu, il ne revient plus.
 ;
-; Sa vie se compte en coups
-; (collisionEffects.s : un point par coup, quelle que soit l'épée) : 20, puis DARKLINK_BERSERK en
+; Les DARKLINK_BERSERK derniers contres, il est en
 ; berserker : il se fige (la terre tremble), clignote, n'esquive plus, fonce, enchaîne deux ou trois
 ; fentes, tire plus vite, puis souffle un instant sur place.
 ;
-; var30 : l'animation (la direction où il regarde) ; var31 : la phase ; var32 : le sens où il
+; var30 : l'animation (la direction où il regarde) ; var31 : la phase (2 : la fente) ; var32 : le sens où il
 ; tourne ; var33 : l'épée de Link déjà vue pendant ce coup-ci ; var36 : le bond qui suit une fente ;
 ; var3a : son épée (l'emplacement de l'objet, 0 sans) ; var3b : l'attente avant de tirer ; var3c :
 ; la bombe qu'il va lancer (l'emplacement de la part, 0 sans) ; var37 : images avant de choisir une
-; autre direction ; var38 : 1 = berserker ; var39 : les fentes qui restent à enchaîner.
+; autre direction ; var38 : 1 = berserker ; var39 : les fentes qui restent à enchaîner ; var3d : images depuis le dernier
+; coup d'épée de Link (bit 7 : ce coup-là est venu trop vite après l'autre).
 ; ==================================================================================================
 
 .define DARKLINK_NEAR	36	; (écart vertical + écart horizontal) : un coup d'épée, même de travers
 .define DARKLINK_LUNGE	48	; un coup d'épée s'il est aligné
 .define DARKLINK_FAR	52	; au-delà : les flèches et les bombes
+.define DARKLINK_WINDUP	20	; la garde avant la fente (images) ; en berserker :
+.define DARKLINK_WINDUP2	15
 
 ;;
 ; @param	d	Dark Link
@@ -46,6 +52,7 @@ think:
 	ld e,Enemy.var34
 	xor a
 	ld (de),a
+	call @swings
 	call @rage
 	call @throwBomb
 	call @swordFollows
@@ -60,7 +67,42 @@ think:
 	.dw @explode
 
 ;;
-; Le mode berserker : il commence quand il ne reste que DARKLINK_BERSERK coups ; ensuite, il clignote
+; Les coups d'épée de Link (swordParent.s note dans wcde3 l'image où l'épée sort)
+@swings:
+	ld h,d
+	ld l,Enemy.var3d
+	ld a,(wcde3+1)
+	or a
+	jr z,@noSwing
+	ld a,(wFrameCounter)
+	ld b,a
+	ld a,(wcde3)
+	cp b
+	jr nz,@noSwing
+	; Un coup, à cette image : trop tôt après le précédent ?
+	ld a,(hl)
+	and $7f
+	cp DARKLINK_CALM
+	ld (hl),$00
+	ret nc
+	set 7,(hl)
+	ret
+@noSwing:
+	ld a,(hl)
+	and $7f
+	cp $7f
+	jr z,+
+	inc (hl)
+	ret
++
+	; (deux secondes sans frapper : ce coup-là ne compte plus)
+	xor a
+	ld (wcde3+1),a
+	ret
+
+;;
+; Il brille pendant sa garde (la palette 3, l'or).
+; Le mode berserker : il commence quand il ne reste que DARKLINK_BERSERK contres ; ensuite, il clignote
 ; (la palette 7, son gris ; la 3, l'orange)
 @rage:
 	ld h,d
@@ -71,7 +113,8 @@ think:
 	ld l,Enemy.health
 	ld a,(hl)
 	cp DARKLINK_BERSERK+1
-	ret nc
+	ld b,$07
+	jr nc,@shine
 	ld l,Enemy.var38
 	ld (hl),$01
 	ld l,Enemy.var31
@@ -92,7 +135,13 @@ think:
 	ld b,$07
 	ld a,(wFrameCounter)
 	and $04
-	jr z,+
+	jr z,@shine
+	ld b,$03
+@shine:
+	ld l,Enemy.var31
+	ld a,(hl)
+	dec a
+	jr nz,+
 	ld b,$03
 +
 	ld l,Enemy.oamFlagsBackup
@@ -157,25 +206,37 @@ think:
 	call @aligned
 	jr nc,@move
 @attack:
-	; La garde (14 images, immobile) ; en berserker, 7, et deux ou trois fentes de suite
+	; La garde (immobile) ; en berserker, plus courte, et deux ou trois fentes de suite
 	call @faceLink
-	ld bc,$0e00
+	ld bc,DARKLINK_WINDUP<<8
 	call @isBerserk
 	jr z,+
 	call getRandomNumber
 	and $01
 	inc a
-	ld b,7
+	ld b,DARKLINK_WINDUP2
 	ld c,a
 +
+	ld h,d
+	ld l,Enemy.var39
+	ld (hl),c
+; @param	b	Les images de garde
+@startWindup:
 	ld h,d
 	ld l,Enemy.var31
 	ld (hl),$01
 	ld l,Enemy.counter1
 	ld (hl),b
-	ld l,Enemy.var39
-	ld (hl),c
-	ret
+	; Le signal : un éclat au-dessus de lui, un son (et il brille : @shine)
+	ld a,SND_SWORDSPIN
+	call playSound
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_SPARKLE
+	inc l
+	ld (hl),$00
+	ld bc,$f600
+	jp objectCopyPositionWithOffset
 
 @move:
 	; Il a buté : il tourne dans l'autre sens
@@ -307,7 +368,7 @@ think:
 	ld l,Enemy.var35
 	ld a,(hl)
 	or a
-	jr nz,@stop
+	jr nz,@bounce
 	ld l,Enemy.counter1
 	dec (hl)
 	jr z,@stop
@@ -322,19 +383,17 @@ think:
 	or a
 	jr z,@lastLunge
 	dec (hl)
-	ld l,Enemy.var31
-	ld (hl),$01
-	ld l,Enemy.counter1
-	ld (hl),9
-	ret
+	call @faceLink
+	ld b,DARKLINK_WINDUP2
+	jp @startWindup
 @lastLunge:
-	; Berserker : à bout de souffle, sur place (44 images) : c'est là qu'on le touche
+	; Berserker : à bout de souffle, sur place (30 images)
 	call @isBerserk
 	jr z,@bounce
 	ld l,Enemy.var31
 	ld (hl),$03
 	ld l,Enemy.counter1
-	ld (hl),44
+	ld (hl),30
 	ret
 @bounce:
 	; Il rebondit en arrière (sans rester collé à Link), puis il souffle (var36 : après le bond)
@@ -343,16 +402,20 @@ think:
 	ld (hl),$01
 	jp @hopAway
 
-; Il souffle : immobile, sans esquive ; puis il se remet en garde (45 images avant une autre fente)
+; Il souffle : immobile, sans esquive ; puis il se remet en garde (30 images et plus avant une autre fente)
 @recover:
 	ld h,d
 	ld l,Enemy.counter1
 	dec (hl)
 	ret nz
+	call getRandomNumber
+	and $1f
+	add 30
+	ld h,d
 	ld l,Enemy.var31
 	ld (hl),$00
 	ld l,Enemy.counter2
-	ld (hl),45
+	ld (hl),a
 	call @isBerserk
 	ret z
 	ld (hl),8
@@ -366,7 +429,7 @@ think:
 	ld c,$20
 	call objectUpdateSpeedZ_paramC
 	ret nz
-	; Posé : en garde, ou essoufflé après une fente (50 images)
+	; Posé : en garde, ou essoufflé après une fente (30 images)
 	ld h,d
 	ld l,Enemy.var36
 	ld a,(hl)
@@ -379,16 +442,20 @@ think:
 +
 	ld (hl),$03
 	ld l,Enemy.counter1
-	ld (hl),50
+	ld (hl),30
 	ret
 
 ;;
 ; Quand l'épée de Link apparaît à moins de 28 pixels (une fois par coup), trois fois sur quatre il
-; bondit en arrière. En berserker, jamais.
+; bondit en arrière. En berserker, jamais ; et si Link frappe sans arrêt, non plus : il attaque.
 ; @param[out]	cflag	c s'il bondit
 @checkDodge:
 	call @isBerserk
 	ret nz
+	ld h,d
+	ld l,Enemy.var3d
+	bit 7,(hl)
+	ret nz			; (nc)
 	ld a,(w1WeaponItem.enabled)
 	or a
 	jr z,@noSword
@@ -423,10 +490,24 @@ think:
 	ret
 
 ;;
-; Le bond : à l'opposé de Link
+; Le bond : à l'opposé de Link ; un mur derrière lui : d'un côté, ou de l'autre (sinon il reste coincé)
 @hopAway:
 	call objectGetAngleTowardLink
 	xor $10
+	ld c,a
+	call @freeBehind
+	jr z,+
+	ld a,c
+	add $08
+	and $1f
+	ld c,a
+	call @freeBehind
+	jr z,+
+	ld a,c
+	xor $10
+	ld c,a
++
+	ld a,c
 	ld h,d
 	ld l,Enemy.angle
 	ld (hl),a
@@ -443,6 +524,36 @@ think:
 	xor a
 	ld (de),a
 	ret
+
+;;
+; @param	c	Un angle (gardé)
+; @param[out]	zflag	z si la case, à 24 pixels par là, est libre
+@freeBehind:
+	push bc
+	ld a,c
+	add $04
+	and $18
+	rrca
+	rrca
+	ld hl,@behind
+	rst_addAToHl
+	ld e,Enemy.yh
+	ld a,(de)
+	add (hl)
+	ld b,a
+	inc hl
+	ld e,Enemy.xh
+	ld a,(de)
+	add (hl)
+	ld c,a
+	call getTileCollisionsAtPosition
+	pop bc
+	ret
+@behind:
+	.db -24, 0
+	.db 0, 24
+	.db 24, 0
+	.db 0, -24
 
 ;;
 ; @param[out]	cflag	c si Link est sur la même ligne ou la même colonne (à 10 pixels près)

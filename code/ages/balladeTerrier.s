@@ -7,14 +7,14 @@
 ;   le gantelet l'absorbe (wBalladeSouls). Une jarre ($0e), dans le coin de l'écran, se remplit.
 ; - Le contrôleur de chaque salle ($0a) : les âmes des ennemis qui meurent ; les ennemis qui
 ;   reviennent toujours (@config) ; les portes des âmes (le volet du haut, $07) qui s'ouvrent à 20, 30
-;   et 40 âmes ; dans l'arène (4:d7), à 64 âmes, le boss. Les serpents (ENEMY_ROPE), dix à la fois, sont gris (la
+;   et 40 âmes ; dans l'arène (4:d7), à 64 âmes, le boss. Les serpents (ENEMY_ROPE), neuf à la fois, sont gris (la
 ;   palette 7) et tiennent deux coups d'épée.
 ; - Le boss ($0c) : une machine de guerre, possédée par un fantôme.
 ;   Elle danse :
 ;   cinq morceaux de la série, des flèches ($27) qui montent vers quatre cibles ($28) ; voir plus
 ;   bas. Cinq manches gagnées : elle explose ; le gantelet absorbe l'âme du fantôme : une relique,
-;   le Bracelet des Âmes (bit 1 de wBalladeSoulState ; l'attaque tourbillon aspire les âmes). Puis
-;   Link revient à l'entrée du Terrier (pas tout le chemin à l'envers).
+;   le Bracelet des Âmes (bit 1 de wBalladeSoulState ; l'épée gardée chargée aspire les cœurs). La première fois, Bulle
+;   montre comment s'en servir (balladeLecon.s) ; puis Link revient à l'entrée du Terrier (pas tout le chemin à l'envers).
 ; ==================================================================================================
 
 .define TERRIER_DOOR1		20	; les âmes de chaque porte : les serpents, les fantômes, l'antichambre
@@ -25,9 +25,14 @@
 .define TERRIER_GHOST_HP	3
 .define TERRIER_RESPAWN		100	; un ennemi revient toutes les 100 images (s'il en manque)
 .define TERRIER_SNAKE_RESPAWN	30	; un serpent, plus vite
-.define TERRIER_SNAKE_MAX	10	; combien de serpents à la fois (il y a 16 emplacements d'ennemis)
+.define TERRIER_SNAKE_MAX	9	; combien de serpents à la fois (il y a 16 emplacements d'ennemis)
 .define TERRIER_SNAKE_MARINE	6	; ... quand Marine suit Link (la salle en a huit en arrivant)
 .define TERRIER_SNAKE_HP	4	; un serpent : deux coups d'épée (l'épée L-1 enlève 2)
+
+.define SOUL_RANGE		60	; le Bracelet des Âmes : jusqu'où il prend les ennemis
+.define SOUL_BEAT		120	; ... un cœur toutes les deux secondes
+.define SOUL_HEART		4	; ... un cœur : ce qu'un ennemi perd et ce que Link gagne, en quarts
+.define SOUL_RISE		16	; ... il monte un peu, puis il vole
 
 ;;
 ; Le contrôleur d'une salle du Terrier (d = le contrôleur). var31 l'ennemi qui revient, var32
@@ -496,6 +501,7 @@ createTerrierObject:
 	ld hl,$0808
 ;;
 ; Crée un objet du Terrier (b = son sous-type) à la position h (y), l (x)
+; @param[out]	zflag	nz : plus de place, pas d'objet
 createTerrierObjectAt:
 	ld a,b
 	ld (wBalladeTerrierTmp),a
@@ -515,6 +521,7 @@ createTerrierObjectAt:
 	ld l,Interaction.xh
 	ld a,(wBalladeTerrierTmp+2)
 	ld (hl),a
+	xor a
 	ret
 
 ;;
@@ -579,6 +586,22 @@ soul:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	call soulFly
+	ret nc
+	ld hl,wBalladeSouls
+	ld a,(hl)
+	cp 99
+	jr nc,+
+	inc (hl)
++
+	ld a,SND_GETSEED
+	call playSound
+	jp interactionDelete
+
+;;
+; L'objet (d) vole vers Link, deux pixels à la fois
+; @param[out]	cflag	c : il y est
+soulFly:
 	ld h,d
 	ld l,Interaction.yh
 	ld a,(w1Link.yh)
@@ -597,16 +620,7 @@ soul:
 	sub (hl)
 	call terrierAbs
 	cp $06
-	ret nc
-	ld hl,wBalladeSouls
-	ld a,(hl)
-	cp 99
-	jr nc,+
-	inc (hl)
-+
-	ld a,SND_GETSEED
-	call playSound
-	jp interactionDelete
+	ret
 
 ; (hl) va vers a : deux pixels (un seul s'il est à un pixel)
 @step:
@@ -739,7 +753,7 @@ jar:
 ; juste.
 ; La jauge de rythme, sur le sol, à droite (quatre briques, JAUGE_BRICK ; ses 16 tuiles, à la place des lettres
 ; des textes : aucun texte pendant la danse) : elle monte d'un cran à chaque coup juste, descend de
-; DANSE_MISS à chaque faute. Vide : Link perd un cœur (jamais le dernier quart) et la chanson reprend à son
+; 3 ou 4 à chaque faute (balladeDanseSongs). Vide : Link perd un cœur (jamais le dernier quart) et la chanson reprend à son
 ; début. Chaque chanson finie : la machine a mal, la suivante est déjà là, son titre s'affiche dans la barre
 ; d'état ; au bouquet final, elle explose.
 ; Le temps : wBalladeRhythmClock (compté par le moteur son), compté depuis le début du medley.
@@ -763,17 +777,18 @@ jar:
 .define REX_RIGHT	$b0
 
 .define DANSE_WINDOW	10	; un coup juste : à 10 images près
-.define DANSE_TRAVEL	56	; une flèche met 56 images à monter jusqu'à sa cible (2 pixels par image)
-.define DANSE_TARGET_Y	$18	; les cibles, à l'écran (sous la barre du haut)
+.define DANSE_TRAVEL	62	; une flèche met 62 images à monter jusqu'à sa cible (2 pixels par image)
+.define DANSE_TARGET_Y	$0a	; les cibles, à l'écran (tout en haut : la machine se voit derrière)
 .define DANSE_CENTER_X	$50	; le milieu des quatre cibles (à 16 pixels l'une de l'autre)
-.define DANSE_LINK_Y	$80	; Link danse ici, figé (l'écran ne bouge plus)
+.define DANSE_LINK_Y	$78	; Link danse ici, figé
 .define DANSE_LINK_X	$78
+.define DANSE_CAMERA_Y	$08	; l'écran montre la machine en entier, et Link devant elle
+.define DANSE_CAMERA_X	$28
 .define DANSE_GAUGE_MAX	20	; la jauge pleine
 .define DANSE_GAUGE_START	10	; au début d'une chanson où l'on revient, et de la danse
-.define DANSE_MISS	4	; une faute
 .define DANSE_TITLE	150	; le titre reste 2 secondes et demie
 .define JAUGE_BRICK	$e3	; ses quatre briques ($e3-$e6, tools/make_rex.py), de haut en bas
-.define JAUGE_POS	$6a	; à droite des flèches (ligne 6, colonne 10)
+.define JAUGE_POS	$4b	; à droite de la machine (ligne 4, colonne 11)
 .define JAUGE_VRAM	$9600	; ses tuiles (banque 0) : celles des lettres de la 2e ligne des textes
 .define TITRE_TILE	$40
 .define TITRE_VRAM	$9400	; celles de la 1re ligne : le titre de la chanson
@@ -794,6 +809,12 @@ rex:
 	ld h,d
 	ld l,Interaction.var30
 	ld (hl),REX_HP
+	; l'écran se cadre sur elle, jusqu'à la fin du combat
+	ld l,Interaction.yh
+	ld (hl),DANSE_CAMERA_Y+SCREEN_HEIGHT*16/2
+	ld l,Interaction.xh
+	ld (hl),DANSE_CAMERA_X+SCREEN_WIDTH*16/2
+	call setCameraFocusedObject
 	ld a,PALH_REX
 	call loadPaletteHeader
 	; Link pas dans la machine
@@ -866,9 +887,11 @@ rex:
 
 ; ----- La danse -----
 @danse:
+	; (pendant que Marine parle : le texte prend la palette de ses yeux, la 1 ; ce texte-là ne s'en sert pas)
 	ld a,(wTextIsActive)
 	or a
-	ret nz
+	ld a,PALH_REX
+	jp nz,loadPaletteHeader
 	; touchée : elle reste blanche un instant ; un coup juste : elle ferme les yeux
 	ld h,d
 	ld l,Interaction.var3b
@@ -889,6 +912,13 @@ rex:
 
 ; Marine explique (une fois) ; Link se met face à la machine, figé
 @explain:
+	; (une fois l'écran en place)
+	ldh a,(<hCameraY)
+	cp DANSE_CAMERA_Y
+	ret nz
+	ldh a,(<hCameraX)
+	cp DANSE_CAMERA_X
+	ret nz
 	ld a,SNDCTRL_STOPMUSIC
 	call playSound
 	ld a,(wDisabledObjects)
@@ -905,11 +935,12 @@ rex:
 	ld b,$28
 	call createTerrierObject
 	call @nextStep
-	; Un texte recharge la palette 1 du décor (PALH_0e) : la visière devenait verte et bleue. var3b à 1 : ses
-	; couleurs reviennent à la première image après le texte (les objets sont figés pendant qu'il est ouvert)
-	ld e,Interaction.var3b
-	ld a,$01
-	ld (de),a
+	; (elle garde la main pendant le texte : voir @danse ; la boîte en bas : on voit la machine)
+	call interactionSetAlwaysUpdateBit
+	ld a,$02
+	ld (wTextboxPosition),a
+	ld a,TEXTBOXFLAG_DONTCHECKPOSITION
+	ld (wTextboxFlags),a
 	ld bc,TX_5c40
 	jp showText
 
@@ -1029,18 +1060,13 @@ rex:
 	ld (de),a
 	jp @showTitle
 
-; Les cinq chansons : elle explose, sur le bouquet ; Link est libre
+; Les cinq chansons : elle explose, sur le bouquet (Link regarde)
 @won:
 	ld l,Interaction.state
 	ld (hl),$03
 	ld l,Interaction.counter1
 	ld (hl),80
-	ld a,(wDisabledObjects)
-	and ~DISABLE_LINK
-	ld (wDisabledObjects),a
-	xor a
-	ld (wMenuDisabled),a
-	dec a
+	ld a,$ff
 	ld ($ff00+R_NR51),a
 	call @hideTitle
 	ld e,$00
@@ -1295,6 +1321,8 @@ rex:
 ; @param[out]	cf	1 : plus de flèches
 @chartDelta:
 	call @loadHl
+; (ou à l'adresse hl)
+@deltaHl:
 	ldi a,(hl)
 	ld c,a
 	ldi a,(hl)
@@ -1348,6 +1376,7 @@ rex:
 	ld h,a
 	ld b,$27
 	call createTerrierObjectAt
+	ret nz			; (plus de place : à la prochaine image)
 	; la suivante
 	ld h,d
 	ld l,Interaction.var33
@@ -1371,39 +1400,62 @@ rex:
 	ret
 
 ;;
-; La flèche à juger : un appui sur la croix près d'elle, ou elle est passée
+; La flèche à juger : un appui sur la croix près d'elle, ou elle est passée. Des notes serrées sont à portée
+; toutes ensemble : l'appui vaut pour la première qui a sa direction, et celles d'avant sont ratées
 @judge:
 	ld e,Interaction.var35
 	call @chartDelta
 	ret c
-	; hl = son temps - maintenant : à DANSE_WINDOW images près ?
+	call @inWindow
+	jr c,@near
 	bit 7,h
-	jr nz,@late
-	ld a,h
-	or a
-	ret nz			; (trop tôt : rien)
-	ld a,l
-	cp DANSE_WINDOW+1
-	ret nc
-	jr @near
-@late:
-	ld a,h
-	inc a
-	jr nz,@missed		; (très en retard : ratée)
-	ld a,l
-	cp $100-DANSE_WINDOW
-	jr c,@missed		; trop tard : ratée
+	jr nz,@missed		; trop tard : ratée
+	ret			; (trop tôt : rien)
 @near:
 	ld a,(wGameKeysJustPressed)
 	and BTN_UP|BTN_DOWN|BTN_LEFT|BTN_RIGHT
 	ret z
-	ld e,a
+	ldh (<hFF8B),a		; hFF8B = l'appui
+	xor a
+	ldh (<hFF8C),a		; hFF8C = les flèches qu'il saute
+	ld e,Interaction.var35
+	call @loadHl
+@look:
+	push hl
+	call @deltaHl
+	jr c,@wrong
+	call @inWindow
+	jr nc,@wrong
 	ld a,b
 	ld hl,@laneButtons
 	rst_addAToHl
-	ld a,(hl)
-	and e
-	jr z,@missed		; la mauvaise direction : ratée
+	ldh a,(<hFF8B)
+	and (hl)
+	jr nz,@found
+	pop hl
+	inc hl
+	inc hl
+	inc hl
+	ldh a,(<hFF8C)
+	inc a
+	ldh (<hFF8C),a
+	jr @look
+@wrong:
+	pop hl
+	jr @missed		; la mauvaise direction : ratée
+@found:
+	pop hl
+	push bc
+-
+	ldh a,(<hFF8C)
+	or a
+	jr z,+
+	dec a
+	ldh (<hFF8C),a
+	call @missed
+	jr -
++
+	pop bc
 	; juste ! la jauge monte, le thème s'entend ; la flèche disparaît
 	ld h,d
 	ld l,Interaction.var39
@@ -1426,13 +1478,17 @@ rex:
 	call loadPaletteHeader
 	jr @judged
 @missed:
-	; une faute : la jauge tombe, le thème se tait, Link clignote
+	; une faute : la jauge tombe (de 4, ou de 3 dans les chansons aux notes serrées), le thème se tait, Link clignote
+	call @song
+	ld a,$07
+	rst_addAToHl
+	ld b,(hl)
 	ld h,d
 	ld l,Interaction.var38
 	ld (hl),$01
 	ld l,Interaction.var37
 	ld a,(hl)
-	sub DANSE_MISS
+	sub b
 	jr nc,+
 	xor a
 +
@@ -1454,6 +1510,20 @@ rex:
 
 @laneButtons:
 	.db BTN_LEFT, BTN_DOWN, BTN_UP, BTN_RIGHT
+
+;;
+; @param	hl	Un écart, en images
+; @param[out]	cf	1 : à DANSE_WINDOW images près
+@inWindow:
+	ld a,l
+	add DANSE_WINDOW
+	ld c,a
+	ld a,h
+	adc $00
+	ret nz
+	ld a,c
+	cp DANSE_WINDOW*2+1
+	ret
 
 ;;
 ; La flèche la plus haute de la cible a disparaît (dans un petit nuage, sans bruit : la musique)
@@ -1624,9 +1694,23 @@ rex:
 	ld e,$00
 	jp @drawRow
 @done:
+	; Link est libre, l'écran le suit de nouveau
+	ld a,(wDisabledObjects)
+	and ~DISABLE_LINK
+	ld (wDisabledObjects),a
+	xor a
+	ld (wMenuDisabled),a
+	call setCameraFocusedObjectToLink
 	; Le gantelet absorbe l'âme du fantôme : la relique, le Bracelet des Âmes
 	ld hl,wBalladeSoulState
+	bit 1,(hl)
 	set 1,(hl)
+	ld l,Interaction.var31
+	ld h,d
+	ld (hl),$00
+	jr nz,+
+	inc (hl)		; (la première fois : Bulle l'explique)
++
 	ld a,SND_SOLVEPUZZLE
 	call playSound
 	ld bc,TX_5a1d
@@ -1649,6 +1733,12 @@ rex:
 +
 	call interactionDecCounter1
 	ret nz
+	ld l,Interaction.var31
+	bit 0,(hl)
+	jr z,+
+	callab balladeLecon.soulFromTerrier
+	jp interactionDelete
++
 	ld a,$84
 	ld (wWarpDestGroup),a
 	ld a,$d0
@@ -1718,7 +1808,7 @@ danseArrow:
 +
 	ld l,Interaction.yh
 	ldh a,(<hCameraY)
-	add DANSE_TARGET_Y-$18
+	add DANSE_TARGET_Y-$0a
 	cp (hl)
 	ret c
 	jp interactionDelete
@@ -1956,71 +2046,214 @@ ghost:
 
 
 ;;
-; Le Bracelet des Âmes : l'attaque tourbillon aspire l'âme des ennemis autour de Link (à
-; moins de 40 pixels) : une âme vole de chacun jusqu'au gantelet ($0b) et il perd 6 points de vie
-; (les petits en meurent, les gros sont blessés ; pas les boss). C'est tout : plus de rayon, plus de
-; vie rendue à chaque coup (object_code/common/itemParents/swordParent.s appelle ceci quand le
-; tourbillon part).
-soulSpin:
+; Le Bracelet des Âmes. Rien à équiper : tant que Link garde son épée chargée (le bouton enfoncé, elle brille ;
+; object_code/common/itemParents/swordParent.s), les ennemis autour de lui perdent un cœur, tout de suite, puis un autre
+; toutes les SOUL_BEAT images ; chaque cœur vole jusqu'à Link, qui le gagne. Il lâche, ou s'éloigne : ça s'arrête.
+; Jamais les boss, ni ce qui n'est pas vivant.
+; Appelé pendant que l'épée est chargée : l'objet qui pompe ($40), s'il n'est pas déjà là
+soulPump:
 	ld a,(wBalladeSoulState)
 	bit 1,a
 	ret z
+	ld h,FIRST_DYNAMIC_INTERACTION_INDEX
+-
+	ld l,Interaction.enabled
+	ldi a,(hl)
+	or a
+	jr z,+
+	ldi a,(hl)
+	cp INTERAC_BALLADE_CREUSE
+	jr nz,+
+	ld a,(hl)
+	cp $40
+	ret z
++
+	inc h
+	ld a,h
+	cp LAST_INTERACTION_INDEX+1
+	jr c,-
+	push de
+	ld b,$40
+	call createTerrierObject
+	pop de
+	ret
+
+;;
+; L'objet qui pompe les cœurs ($40, invisible). var30-var3f, une par emplacement d'ennemi : dans combien d'images il peut
+; perdre le prochain. L'épée lâchée, il reste jusqu'à ce qu'elles soient toutes à zéro : la recharger ne va pas plus vite.
+soulDrain:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	; b = l'épée est-elle chargée ?
+	ld b,$00
+	ld hl,w1WeaponItem.enabled
+	ldi a,(hl)
+	or a
+	jr z,+
+	ld a,(hl)
+	cp ITEM_SWORD
+	jr nz,+
+	ld l,<w1WeaponItem.state
+	ld a,(hl)
+	cp $03
+	jr nz,+
+	inc b
++
 	ld h,FIRST_ENEMY_INDEX
+	ld e,Interaction.var30
+	ld c,b			; c = 0 : plus rien à faire
 @next:
+	ld a,(de)
+	or a
+	jr z,@ready
+	dec a
+	ld (de),a
+	inc c
+	jr @after
+@ready:
+	bit 0,b
+	call nz,@take
+@after:
+	inc e
+	inc h
+	ld a,h
+	cp LAST_ENEMY_INDEX+1
+	jr c,@next
+	ld a,c
+	or a
+	ret nz
+	jp interactionDelete
+
+;;
+; L'ennemi h : s'il est à prendre, il perd un cœur
+@take:
 	ld l,Enemy.enabled
 	ld a,(hl)
 	or a
-	jr z,@skip
-	; Jamais un boss ni un mini-boss (ENEMY_$01-$08 : Ramrock et ses bras, Veran... ; $70 et
-	; plus) : Givrolin n'a que 4 points de vie, ses phases se comptent ailleurs ; vidé, il ne
-	; renvoyait plus ses bras (on était bloqué)
-	ld l,Enemy.id
-	ld a,(hl)
-	cp ENEMY_RIVER_ZORA
-	jr c,@skip
-	cp $70
-	jr nc,@skip
+	ret z
+	ld l,Enemy.yh
+	ld a,(w1Link.yh)
+	call @near
+	ret nc
+	ld l,Enemy.xh
+	ld a,(w1Link.xh)
+	call @near
+	ret nc
+	; (caché sous terre, en l'air... : dès qu'on peut le toucher)
 	ld l,Enemy.collisionType
 	bit 7,(hl)
-	jr z,@skip
+	ret z
 	ld l,Enemy.health
 	ld a,(hl)
 	or a
-	jr z,@skip
+	ret z
 	cp 25
-	jr nc,@skip		; (les boss)
-	ld l,Enemy.yh
-	ld a,(w1Link.yh)
-	sub (hl)
-	call terrierAbs
-	cp 40
-	jr nc,@skip
-	ld l,Enemy.xh
-	ld a,(w1Link.xh)
-	sub (hl)
-	call terrierAbs
-	cp 40
-	jr nc,@skip
-	; son âme, aspirée
+	ret nc			; (les boss)
+	; Ni un boss, ni un mini-boss (ENEMY_$01-$08 : Ramrock et ses bras, Veran... ; $70 et plus) : Givrolin n'a que 4
+	; points de vie, ses phases se comptent ailleurs ; vidé, il ne renvoyait plus ses bras (on était bloqué)
+	ld l,Enemy.id
+	ld a,(hl)
+	cp ENEMY_RIVER_ZORA
+	ret c
+	cp $70
+	ret nc
+	push bc
+	push de
+	push hl
+	ld b,a
+	ld hl,@never
+-
+	ldi a,(hl)
+	or a
+	jr z,@heart
+	cp b
+	jr nz,-
+	jr @ret
+@heart:
+	ld a,SOUL_BEAT
+	ld (de),a
+	pop hl
+	push hl
 	ld l,Enemy.health
 	ld a,(hl)
-	sub 6
+	sub SOUL_HEART
 	jr nc,+
 	xor a
 +
 	ld (hl),a
-	push hl
+	ld l,Enemy.invincibilityCounter
+	ld (hl),$10		; (il clignote)
 	ld l,Enemy.yh
 	ld a,(hl)
 	ld l,Enemy.xh
 	ld l,(hl)
 	ld h,a
-	ld b,$0b
+	ld b,$41
 	call createTerrierObjectAt
+	ld a,SND_DAMAGE_ENEMY
+	call playSound
+@ret:
 	pop hl
-@skip:
-	inc h
-	ld a,h
-	cp LAST_ENEMY_INDEX+1
-	jr c,@next
+	pop de
+	pop bc
 	ret
+
+; cf : (hl) est à moins de SOUL_RANGE de a
+@near:
+	sub (hl)
+	call terrierAbs
+	cp SOUL_RANGE
+	ret
+
+; Dark Link (il ne craint que le contre parfait), et ce qui n'a pas de cœur : les pièges, le feu, les buissons, les graines...
+; ou ce qui n'a rien fait : les cocottes, les fées
+@never:
+	.db ENEMY_LINK_MIMIC
+	.db ENEMY_BLADE_TRAP, ENEMY_GIANT_BLADE_TRAP, ENEMY_THWIMP, ENEMY_THWOMP, ENEMY_SPARK, ENEMY_WHISP
+	.db ENEMY_PODOBOO, ENEMY_PODOBOO_TOWER, ENEMY_FIREBALL_SHOOTER, ENEMY_FLYING_TILE, ENEMY_BUSH_OR_ROCK
+	.db ENEMY_ITEM_DROP_PRODUCER, ENEMY_SEEDS_ON_TREE, ENEMY_BEAMOS, ENEMY_GREAT_FAIRY, ENEMY_BUTTERFLY
+	.db ENEMY_DRAGONFLY, ENEMY_CUCCO, ENEMY_BABY_CUCCO, ENEMY_GIANT_CUCCO
+	.db $00
+
+;;
+; Un cœur aspiré ($41) : il monte un instant au-dessus de l'ennemi, puis vole jusqu'à Link, qui le gagne
+soulHeart:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,@run
+	call terrierObjectInit
+	ld e,Interaction.counter1
+	ld a,SOUL_RISE
+	ld (de),a
+	jp objectSetVisible80
+@run:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld h,d
+	ld l,Interaction.counter1
+	ld a,(hl)
+	or a
+	jr z,@fly
+	dec (hl)
+	rrca
+	ret c
+	ld l,Interaction.yh
+	dec (hl)
+	ret
+@fly:
+	; (trois images sur quatre : un peu plus vite que Link)
+	ld a,(wFrameCounter)
+	and $03
+	ret z
+	call soulFly
+	ret nc
+	ld a,(wLinkDeathTrigger)
+	or a
+	jp nz,interactionDelete
+	ld a,TREASURE_HEART_REFILL
+	ld c,SOUL_HEART
+	call giveTreasure
+	jp interactionDelete

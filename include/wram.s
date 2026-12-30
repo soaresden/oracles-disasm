@@ -4019,7 +4019,7 @@ w7TextIndexL_backup: ; $d0ec
 	db
 
 w7InvTextSpacesAfterName: ; $d0ed
-; How many spaces to put after the name of the item (for the inventory menu).
+; BALLADE: where the name of the item ends, in pixels (for the inventory menu).
 ; This is calculated so that the item name appears in the middle.
 	db
 

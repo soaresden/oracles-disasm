@@ -416,4 +416,13 @@ rope_checkHazardsIfApplicable:
 	ld l,Enemy.var30
 	bit 7,(hl)
 	ret z
+.ifdef ROM_AGES
+	; BALLADE: le sol des salles du Terrier des Serpents n'a ni trou ni eau : pas la peine de le regarder à chaque
+	; image, pour chaque serpent (la moitié de son temps de calcul)
+	ld h,a
+	ld a,(wDungeonIndex)
+	cp $0b
+	ld a,h
+	ret z
+.endif
 	jp ecom_checkHazards

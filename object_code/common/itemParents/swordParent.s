@@ -188,7 +188,17 @@ parentItemCode_sword:
 @state3:
 	call @checkAndRetForSwordPoke
 	call parentItemCheckButtonPressed
+.ifdef ROM_AGES
+	jr z,@label_4c8b
+	; BALLADE: le Bracelet des Âmes : tant qu'elle reste chargée, elle aspire les cœurs des ennemis autour de Link
+	ld a,(wFrameCounter)
+	and $07
 	ret nz
+	callab balladeTerrier.soulPump
+	ret
+.else
+	ret nz
+.endif
 
 @label_4c8b:
 	ld h,d
@@ -233,10 +243,6 @@ parentItemCode_sword:
 
 	call itemDisableLinkMovement
 
-.ifdef ROM_AGES
-	; BALLADE: le Bracelet des Âmes : le tourbillon aspire l'âme des ennemis autour de Link
-	callab balladeTerrier.soulSpin
-.endif
 	ld a,SND_SWORDSPIN
 	jp playSound
 

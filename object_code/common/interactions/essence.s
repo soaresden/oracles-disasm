@@ -288,6 +288,13 @@ interaction7f_subid00:
 @state5:
 	call retIfTextIsActive
 
+.ifdef ROM_AGES
+	; BALLADE: le couplet apparaît souvent dans la salle du boss : les planches d'images encore chargées
+	; pour lui et pour ses tirs s'en vont, sinon celle des étincelles peut manquer de place
+	push de
+	call refreshObjectGfx
+	pop de
+.endif
 	call interactionIncState
 	ld hl,mainScripts.essenceScript_essenceGetCutscene
 	jp interactionSetScript

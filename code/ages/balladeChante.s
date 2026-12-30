@@ -2,7 +2,8 @@
 ; BALLADE: Marine s'emballe dans le Palais Givré. Au refrain (music/palais.txt), elle chante sur les notes de la mélodie, et
 ; des bulles écrivent des bouts de phrases au même moment (TX_5cd4, TX_5cd9, TX_5cda : @phrases) ; après le refrain, elle
 ; s'excuse (TX_5cd5). Les bulles se ferment toutes seules (\wait).
-; Une fois par visite (wBalladeChante, remis à 0 hors du donjon). Aux visites suivantes (GLOBALFLAG_BALLADE_CHANTE), elle
+; Une fois par visite (wBalladeChante, remis à 0 hors du donjon). Quand Link revient dans le palais fini
+; (GLOBALFLAG_BALLADE_CHANTE et la 7e essence ; avant, il ne fait que reprendre sa partie : elle se tait), elle
 ; demande d'abord à l'entrée (TX_5cd6) : « oui », la musique passe au refrain et elle chante la mélodie de la chanson
 ; entière, jusqu'au refrain suivant ; « non », elle se tait.
 ; Sa voix : en mouette, dans la tunique (MUS_BALLADE_PALAIS_MOUETTE) ; après la fin, humaine, si elle suit Link (voice) ;
@@ -188,8 +189,11 @@ update:
 	or h
 	ret
 
-; À l'entrée, une fois tout calme : la question
+; À l'entrée du palais fini, une fois tout calme : la question
 @ask:
+	ld a,(wEssencesObtained)
+	bit 6,a
+	ret z
 	ld a,(wActiveRoom)
 	cp CHANTE_ENTRANCE
 	ret nz
