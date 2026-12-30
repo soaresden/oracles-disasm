@@ -140,7 +140,7 @@ uncmpGfxHeader1d: ; $6866
 uncmpGfxHeader1e: ; $686c
 	m_GfxHeader spr_magnet_gloves $8521 $07
 uncmpGfxHeader1f: ; $6872
-	m_GfxHeader spr_item_icons_2 $8521 $01 $140
+	m_GfxHeader spr_item_icons_1 $8521 $01 $140 ; Fool's ore (was in spr_item_icons_2, now holding Roc's cape there)
 uncmpGfxHeader20: ; $6878
 	m_GfxHeaderRam $07 $d800 $9200 $0f
 uncmpGfxHeader21: ; $687e

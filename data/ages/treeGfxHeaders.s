@@ -2,7 +2,7 @@ treeGfxHeaderTable:
 	/* $00 */ m_ObjectGfxHeader gfx_capcom_nintendo $00
 	/* $01 */ m_ObjectGfxHeader gfx_capcom_nintendo $00
 	/* $02 */ m_ObjectGfxHeader gfx_capcom_nintendo $00
-	/* $03 */ m_ObjectGfxHeader gfx_inventory_hud_1 $00
+	/* $03 */ m_ObjectGfxHeader gfx_fr_shop_digits $00 ; FR: was gfx_inventory_hud_1 (see frRestoreHudExtras)
 	/* $04 */ m_ObjectGfxHeader spr_grass_tuft $00
 	/* $05 */ m_ObjectGfxHeader gfx_sand $00
 	/* $06 */ m_ObjectGfxHeader gfx_path $00

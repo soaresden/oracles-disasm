@@ -1493,12 +1493,15 @@ sound7aChannel2:
 	m_GfxDataSimple map_titlecombo
 	m_GfxDataSimple flg_titlecombo
 	m_GfxDataSimple spr_titlecombo
-	.include "code/ages/titleComboSprites.s"
+	; Graphics copied straight from the rom (queueDmaTransfer): their addresses must be
+	; multiples of $10, so nothing of another size can be put before them (build.sh checks)
 	m_GfxDataSimple gfx_fr_hud_icon
 	m_GfxDataSimple gfx_fr_hud_extra
+	m_GfxDataSimple gfx_fr_shop_digits
 	m_GfxDataSimple gfx_fr_door_icons
 	m_GfxDataSimple gfx_fr_map_heart
 	m_GfxDataSimple gfx_fr_order_icons
+	.include "code/ages/titleComboSprites.s"
 
 	.include "code/crossworldSecrets.s"
 	.include "code/crossworldMapMarkers.s"

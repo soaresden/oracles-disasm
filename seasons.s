@@ -827,6 +827,7 @@ sounda1Channel2:
 	m_GfxDataSimple gfx_fr_map_heart
 	m_GfxDataSimple gfx_fr_order_icons
 	m_GfxDataSimple gfx_fr_hud_extra
+	m_GfxDataSimple gfx_fr_shop_digits
 
 	.include "code/crossworldSecrets.s"
 	.include "code/crossworldMapMarkers.s"

@@ -57,6 +57,14 @@ frRing_openMenu:
 	ld (wMenuActiveState),a
 	ld (wTextIsActive),a ; stops the text of the inventory
 	ld (wFrRingNew),a
+
+	; The text box follows the camera, which isn't at 0 in the large rooms (dungeons). Same
+	; as in the map menu; the camera is put back when the menu closes.
+	ldh (<hCameraY),a
+	ldh (<hCameraX),a
+	ld (wScreenOffsetY),a
+	ld (wScreenOffsetX),a
+
 	ld a,$04
 	ld (wOpenedMenuType),a
 	ret

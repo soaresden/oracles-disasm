@@ -5047,6 +5047,14 @@ paletteData5e48:
 	m_RGB16 $14 $00 $0b
 	m_RGB16 $00 $00 $00
 
+; FR: same green (color 3) as the submenus of the inventory (color 0 of the 2nd palette
+; of paletteData4830), see _createBlankSpritesForItemSubmenu
+frPaletteDataSubmenuMask:
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $06 $0a $00
+	m_RGB16 $06 $0a $00
+	m_RGB16 $06 $0a $00
+
 paletteData5e50:
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $15 $15 $15

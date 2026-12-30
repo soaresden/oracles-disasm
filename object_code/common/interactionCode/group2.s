@@ -1048,7 +1048,8 @@ _shopItemGetTilesForRupeeDisplay:
 .else
 	ld e,$03 ; Attribute value to use
 .endif
-	ld d,$30 ; Tile index "base" (digit 0 is tile $30)
+	; FR: was $30, but $2c-$36 are used on the status bar (frRestoreHudExtras)
+	ld d,$21 ; Tile index "base" (digit 0 is tile $21)
 	ld a,$02 ; Number of tiles to write
 	ldi (hl),a
 	ld a,b

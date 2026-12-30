@@ -198,8 +198,8 @@ frRewardReceiverSquares:
 ; FR: the tree gfx slot ($9200-$93ff, see loadTreeGfx) also holds, put there by
 ; this project: the status bar game icon (tile $3f, OPT_HUD_GAME_ICON), the icons
 ; above Vasu's doors ($3a-$3d, OPT_DOOR_ICONS) and, in Ages, the status bar tiles
-; of the Seasons items ($2c-$31: seasons, magnet polarity). Shops load the
-; inventory graphics there, and the slot stayed marked as loaded after leaving,
+; of the Seasons items ($2c-$31: seasons, magnet polarity). Shops load their
+; prices there ($20-$2a), and the slot stayed marked as loaded after leaving,
 ; so that closing a menu reloaded the last shop's graphics anywhere.
 ; Called on every room load, before the room's own tree gfx (loaded after this,
 ; frRestoreHudIcon in bank $3f puts the game icon back after them): the slot is
@@ -213,7 +213,6 @@ frRestoreHudIconOnRoomLoad:
 	ld hl,wStatusBarNeedsRefresh
 	set 1,(hl)
 .endif
-	ld c,a
 	call frRestoreHudExtras
 
 	; Vasu's shop / Farore's library (OPT_DOORS_PLACE): icons of the doors
@@ -255,26 +254,19 @@ frRestoreHudIconOnRoomLoad:
 ; FR: status bar tiles of the other game's items, in the tree gfx slot.
 ; Ages: $2c-$31 (seasons, magnet polarity).
 ; Seasons: $32-$36 (magnet polarity "S", harp): $5b-$5f are overwritten by the text box.
-; @param	c	Tree gfx index that has just been loaded (0 if none)
+; Out of the tiles of the trees ($20-$2b) and of the shops' prices ($20-$2a,
+; gfx_fr_shop_digits).
 frRestoreHudExtras:
 .ifdef ROM_AGES
-	ld a,c
-	cp $03 ; shops: the inventory graphics (prices) use $2c-$31
-	ret z
-	ld hl,frHudExtraRaw
+	ld hl,gfx_fr_hud_extra
 	ld de,$92c0
-	ldbc $05, :frHudExtraRaw
+	ldbc $05, :gfx_fr_hud_extra
 .else
 	ld hl,gfx_fr_hud_extra
 	ld de,$9320
 	ldbc $04, :gfx_fr_hud_extra
 .endif
 	jp queueDmaTransfer
-
-.ifdef ROM_AGES
-frHudExtraRaw:
-	.incbin "gfx/ages/gfx_fr_hud_extra.bin"
-.endif
 
 ;;
 ; FR: blinking hearts on the overworld map where a heart piece is still

@@ -1851,7 +1851,13 @@ _loadFileDisplayVariables:
 	ld a,(wFileIsHeroGame)
 	add a
 	ld e,a
+	; FR: completed: $01, or $02 for a linked game (frMarkGanonBeaten): bit 0 for both,
+	; bit 1 would be a hero file
 	ld a,($c614)
+	or a
+	jr z,+
+	ld a,$01
++
 	or e
 	ldi (hl),a
 	ldh a,(<hActiveFileSlot)
@@ -2462,12 +2468,17 @@ _fileSelectDrawLink:
 	inc c
 	ldi a,(hl)
 	rrca
-	jr c,+
 
-	; Not linked; check whether the file is completed
-	inc c
+	; FR: the game played first, instead of "linked file or not": rod of seasons, or
+	; harp of ages (Ages is a linked game when Seasons comes first, see
+	; _fileSelectDrawGameOrder)
+	ld b,$00
+	jr c,++
+	ld b,$04
+++
+	; Check whether the file is completed
 	bit 0,(hl)
-	jr nz,+
+	jr z,+
 	inc c
 +
 	ld a,(wTmpcbb6)
@@ -2487,27 +2498,27 @@ _fileSelectDrawLink:
 @spriteTable:
 	; Seasons (frame 0)
 	.db @sprites0-CADDR ; $00 - link standing still (blank file)
-	.db @sprites3-CADDR ; $01 - linked file (rod of seasons)
+	.db @sprites3-CADDR ; $01 - Seasons first (rod of seasons)
 	.db @sprites7-CADDR ; $02 - completed file (with din)
-	.db @sprites1-CADDR ; $03 - unlinked file
+	.db @sprites0-CADDR ; $03 - unused (FR: was unlinked file)
 
 	; Ages (frame 0)
 	.db @sprites0-CADDR ; $04 - link standing still (blank file)
-	.db @sprites5-CADDR ; $05 - linked file (harp of ages)
+	.db @sprites5-CADDR ; $05 - Ages first (harp of ages)
 	.db @sprites9-CADDR ; $06 - completed file (with nayru)
-	.db @sprites1-CADDR ; $07 - unlinked file
+	.db @sprites0-CADDR ; $07 - unused (FR: was unlinked file)
 
 	; Seasons (frame 1)
 	.db @sprites0-CADDR
 	.db @sprites4-CADDR
 	.db @sprites8-CADDR
-	.db @sprites2-CADDR
+	.db @sprites0-CADDR
 
 	; Ages (frame 1)
 	.db @sprites0-CADDR
 	.db @sprites6-CADDR
 	.db @spritesa-CADDR
-	.db @sprites2-CADDR
+	.db @sprites0-CADDR
 
 	; $10 - Triforce symbol for hero's file
 	.db @spritesb-CADDR
@@ -2517,16 +2528,6 @@ _fileSelectDrawLink:
 	.db $02
 	.db $4e $58 $04 $00
 	.db $4e $60 $06 $00
-
-@sprites1:
-	.db $02
-	.db $4e $58 $00 $00
-	.db $4e $60 $02 $00
-
-@sprites2:
-	.db $02
-	.db $4e $58 $02 $20
-	.db $4e $60 $00 $20
 
 @sprites3:
 	.db $04
@@ -5980,6 +5981,17 @@ _inventoryMenuDrawHarpSprites:
 ; Doesn't exist in seasons since there are no items drawn with sprites on the inventory
 ; screen (only the harp of ages).
 ;
+; FR: needed in Seasons too, which has the harp in this hack. The sprites are behind the
+; background: invisible in Ages, where the submenu is made of color 1. In Seasons it is
+; made of color 0, under which they show: they have their own palette (6, see
+; paletteHeader0a), of the same green.
+;
+.ifdef ROM_AGES
+	.define FR_MASK_FLAGS $88
+.else
+	.define FR_MASK_FLAGS $8e
+.endif
+
 _createBlankSpritesForItemSubmenu:
 	ld hl,wInventory.cbc1
 	ldi a,(hl)
@@ -6023,28 +6035,28 @@ _createBlankSpritesForItemSubmenu:
 
 @sprites0:
 	.db $08
-	.db $08 $48 $04 $88
-	.db $18 $48 $04 $88
-	.db $08 $50 $04 $88
-	.db $18 $50 $04 $88
-	.db $08 $68 $04 $88
-	.db $18 $68 $04 $88
-	.db $08 $70 $04 $88
-	.db $18 $70 $04 $88
+	.db $08 $48 $04 FR_MASK_FLAGS
+	.db $18 $48 $04 FR_MASK_FLAGS
+	.db $08 $50 $04 FR_MASK_FLAGS
+	.db $18 $50 $04 FR_MASK_FLAGS
+	.db $08 $68 $04 FR_MASK_FLAGS
+	.db $18 $68 $04 FR_MASK_FLAGS
+	.db $08 $70 $04 FR_MASK_FLAGS
+	.db $18 $70 $04 FR_MASK_FLAGS
 
 @sprites1:
 	.db $02
-	.db $08 $30 $04 $88
-	.db $18 $30 $04 $88
+	.db $08 $30 $04 FR_MASK_FLAGS
+	.db $18 $30 $04 FR_MASK_FLAGS
 
 @sprites2:
 	.db $06
-	.db $08 $28 $04 $88
-	.db $18 $28 $04 $88
-	.db $08 $88 $04 $88
-	.db $18 $88 $04 $88
-	.db $08 $90 $04 $88
-	.db $18 $90 $04 $88
+	.db $08 $28 $04 FR_MASK_FLAGS
+	.db $18 $28 $04 FR_MASK_FLAGS
+	.db $08 $88 $04 FR_MASK_FLAGS
+	.db $18 $88 $04 FR_MASK_FLAGS
+	.db $08 $90 $04 FR_MASK_FLAGS
+	.db $18 $90 $04 FR_MASK_FLAGS
 
 ; This is a list of treasures that are displayed on subscreen 1 if the player has them.
 ;   b0: treasure index
