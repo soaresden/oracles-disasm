@@ -35,6 +35,11 @@ checkUpdateUnderwaterWaves:
 	ld de,w2WaveScrollValues
 	call addAToDe
 	ld hl,wBigBuffer+$10
+	call frGetWaveOffset ; FR: from line 0 with the status bar at the bottom
+	or a
+	jr z,+
+	ld l,<wBigBuffer
++
 	ld b,$80
 --
 	ld a,(de)

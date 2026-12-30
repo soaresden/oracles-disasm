@@ -1614,6 +1614,18 @@ loadBigBufferScrollValues_body:
 	ld c,a
 	ld de,w2WaveScrollValues
 	call addAToDe
+
+	; FR: skip the 16 lines of the status bar if it's at the bottom
+	call frGetWaveOffset
+	or a
+	jr z,+
+	ld a,b
+	swap a
+	and $f0
+	add e
+	and $7f
+	ld e,a
++
 	ld hl,wBigBuffer
 --
 	ld a,(de)

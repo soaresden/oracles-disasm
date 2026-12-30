@@ -61,8 +61,7 @@
 .define FRHUD_PHASE_LCDC_A7		2
 .define FRHUD_PHASE_RING_TEXT		3
 .define FRHUD_PHASE_RING_END		4
-.define FRHUD_PHASE_WAVE		5
-.define FRHUD_PHASE_STATUS		6
+.define FRHUD_PHASE_STATUS		5
 
 ; FR: Ages' GLOBALFLAG_RETURNED_DOG, also read from Seasons: Mamamu (exchange 6
 ; of the secrets that begin in Seasons) never sets her DONE flag

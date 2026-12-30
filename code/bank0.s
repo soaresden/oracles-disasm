@@ -2832,9 +2832,8 @@ updateDirtyPalettes:
 
 ;;
 lcdInterrupt:
-	ld a,(wFrHudBottom)
-	or a
-	jp nz,frHudBottomLcd
+	; FR: nothing may be added before SCX/SCY are written: they have to be there before
+	; the line is drawn.
 	ldh a,(<hLcdInterruptBehaviour)
 	cp $02
 	jr nc,@behaviour2OrHigher
@@ -2852,6 +2851,9 @@ lcdInterrupt:
 	ld ($ff00+R_SCY),a
 ++
 	ld a,l
+	cp $7f ; FR
+	jr z,@line7f
+@notHudBottom:
 	cp $90
 	jr nc,+
 	ld ($ff00+R_LYC),a
@@ -2860,7 +2862,22 @@ lcdInterrupt:
 	pop af
 	reti
 
+	; FR: wave effect with the status bar at the bottom, which starts after line $7f
+@line7f:
+	ld a,(wFrHudBottom)
+	or a
+	ld a,l
+	jr z,@notHudBottom
+	call frHudScheduleStatus
+	pop hl
+	pop af
+	reti
+
 @behaviour2OrHigher:
+	; FR: bit 7 is set when the status bar is at the bottom (see frHudBottomVblank)
+	add a
+	jp c,frHudBottomLcd
+
 	push bc
 	ld c,$03
 
@@ -2900,6 +2917,10 @@ lcdInterrupt:
 
 @notStatusBar:
 	ldh a,(<hLcdInterruptBehaviour)
+	; FR: this one doesn't wait for hblank (pirate ship leaving Subrosia): WX has to
+	; change before the window gets drawn on the line.
+	cp $04
+	jr z,lcdInterrupt_clearWXY
 	cp $07
 	jr nc,lcdInterrupt_clearLYC
 	rst_jumpTable
@@ -8541,8 +8562,11 @@ frRestoreSram:
 ;   FRHUD_PHASE_LCDC_A7    behaviour 3: lcdInterrupt_setLcdcToA7
 ;   FRHUD_PHASE_RING_TEXT  behaviour 5: lcdInterrupt_ringMenu, textbox start
 ;   FRHUD_PHASE_RING_END   behaviour 5: textbox end (list menu)
-;   FRHUD_PHASE_WAVE       behaviour 2: one SCX value per line from wBigBuffer
 ;   FRHUD_PHASE_STATUS     line $7f: status bar
+; hLcdInterruptBehaviour has bit 7 set meanwhile, except during the wave effect
+; (behaviour 2: one SCX value per line from wBigBuffer), which is done by lcdInterrupt
+; itself: there's no time for anything more before a line gets drawn. wBigBuffer is
+; filled 16 lines higher for that (frGetWaveOffset).
 ; Objects are drawn 16 pixels higher (frGetSpriteCameraY), and so are menu
 ; sprites (frMenuSpriteYOffset).
 ;
@@ -8573,6 +8597,9 @@ frHudBottomVblank:
 	inc a
 +
 	ld (hl),a
+	ldh a,(<hLcdInterruptBehaviour)
+	set 7,a
+	ldh (<hLcdInterruptBehaviour),a
 	ld b,$00
 
 	ld a,(wGfxRegsFinal.LYC)
@@ -8634,9 +8661,9 @@ frHudWriteShiftedRegs:
 ; @param	hl	Game registers' LYC (where lcdInterrupt's next event was)
 frHudAfterGameRegs:
 	ldh a,(<hLcdInterruptBehaviour)
-	cp $02
+	cp $82
 	jr z,@wave
-	cp $05
+	cp $85
 	ld c,FRHUD_PHASE_RING_TEXT
 	jr z,+
 	ld c,FRHUD_PHASE_LCDC_A7
@@ -8645,12 +8672,20 @@ frHudAfterGameRegs:
 	jr frHudSchedule
 
 @wave:
-	ld a,b
-	or a
-	jr nz,+
-	inc b
+	; SCX for line b-1 (or line 0), then lcdInterrupt does the next ones
+	xor a
+	ldh (<hLcdInterruptBehaviour),a
+	ld l,b
+	or b
+	jr z,+
+	dec l
 +
-	jp frHudWaveLine
+	ld h,>wBigBuffer
+	ldi a,(hl)
+	ld ($ff00+R_SCX),a
+	ld a,l
+	ld ($ff00+R_LYC),a
+	ret
 
 ;;
 ; FR: schedules event c, which happened on line a on the original screen, 16
@@ -8675,7 +8710,9 @@ frHudSchedule:
 
 ;;
 frHudScheduleStatus:
-	ld a,$7f
+	ld a,$80
+	ldh (<hLcdInterruptBehaviour),a
+	dec a
 	ld ($ff00+R_LYC),a
 	ld a,FRHUD_PHASE_STATUS
 	ld (wFrHudPhase),a
@@ -8688,18 +8725,13 @@ frHudBottomLcd:
 	ld a,($ff00+R_LY)
 	inc a
 	ld b,a
-	ld a,(wFrHudPhase)
-	cp FRHUD_PHASE_WAVE
-	jr z,+
 
 	; Wait for hblank, like lcdInterrupt
-	ld c,a
 -
 	ld a,($ff00+R_STAT)
 	and $03
 	jr nz,-
-	ld a,c
-+
+	ld a,(wFrHudPhase)
 	call frHudRunPhase
 	jp _lcdInterruptEnd
 
@@ -8713,7 +8745,6 @@ frHudRunPhase:
 	.dw @lcdcA7
 	.dw @ringText
 	.dw @ringEnd
-	.dw frHudWaveLine
 	.dw @statusBar
 
 @game:
@@ -8765,22 +8796,13 @@ frHudRunPhase:
 	ret
 
 ;;
-; FR: wave effect (lcdInterrupt behaviour 0 after 2): SCX for line b-1, which was
-; line b+$0f, then the next line
-; @param	b	Next line
-frHudWaveLine:
-	ld a,b
-	add $0f
-	ld l,a
-	ld h,>wBigBuffer
-	ld a,(hl)
-	ld ($ff00+R_SCX),a
-	ld a,b
-	cp $7f
-	jp nc,frHudScheduleStatus
-	ld ($ff00+R_LYC),a
-	ld a,FRHUD_PHASE_WAVE
-	ld (wFrHudPhase),a
+; FR: line of the original screen shown at the top of the wave effect's table (wBigBuffer)
+; @param[out]	a	$10 with the status bar at the bottom, else $00
+frGetWaveOffset:
+	ld a,(OPT_HUD_BOTTOM)
+	or a
+	ret z
+	ld a,$10
 	ret
 
 ;;
