@@ -344,6 +344,13 @@ giveTreasure_body:
 	ldi a,(hl)
 	jr nz,+
 
+	; FR: MAX_LINK_HEALTH ($40) = all of the hearts. Link can have more than 16 of them here:
+	; without this, the great fairy waited forever for the others.
+	bit 6,c
+	jr z,@@compareHealth
+	ld c,(hl)
+@@compareHealth:
+
 	; If so, compare current health to max health
 	cp (hl)
 	jr nz,+
