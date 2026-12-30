@@ -473,10 +473,8 @@ groups:
   - name: TX_0032
     index: 0x32
     text: |-
-      You got \col(1)Bombchu\col(0)!
-      Send them right
-      to your enemies!
-
+      Du bekommst zehn
+      \col(1)Glutkörner\col(0)!
   - name: TX_0033
     index: 0x33
     text: |-
@@ -6281,14 +6279,9 @@ groups:
     - 0x09
     - 0x0a
     text: |-
-      Sir, I can
-      expand your
-      \col(1)Ring Box\col(0) to
-      make it hold
-      more \col(1)rings\col(0).
-      It's 300 Rupees.
-        \opt()OK \opt()No thanks\cmd8(0x0f)
-
+      \col(1)10 Glutkörner\col(0)\stop
+       \num1 Rubine
+      \jump(TX_0e2b)
   - name: TX_0e0b
     index: 0x0b
     text: |-
@@ -14403,12 +14396,12 @@ groups:
     text: |-
       \pos(2)Hihihi! Ein
       kleiner Ritter,
-      ganz allein?
-      Ohne seine Möwe?\stop
+      und seine Möwe
+      hat jetzt Beine?\stop
       Die Träume von
       hier haben wir
       schon gefressen!
-      Komm spielen!
+      Kommt spielen!
   - name: TX_2f14
     index: 0x14
     text: |-
@@ -20503,7 +20496,11 @@ groups:
     text: |-
       Diese Fackel
       muss man
-      anzünden.
+      anzünden.\stop
+      Die \col(1)Laterne\col(0)
+      schafft das aus
+      der Nähe, ohne
+      Körner.
   - name: TX_5109
     index: 0x09
     text: |-
@@ -22005,6 +22002,36 @@ groups:
 # ===== Gulls of Life (story/langues/de/textes.txt) =====
 - group: 0x5a
   data:
+  - name: TX_5a17
+    index: 0x17
+    text: |-
+      Den Dungeon
+      fortsetzen oder
+      neu spielen?\stop
+        \opt()Fortsetzen
+        \opt()Von vorn
+
+  - name: TX_5a51
+    index: 0x51
+    text: |-
+      Monster,
+      Schlüssel,
+      Truhen: alles
+      ist wieder da!\stop
+      Aber deine 100 %
+      bleiben.
+
+  - name: TX_5a52
+    index: 0x52
+    text: |-
+      Fackeln ohne
+      Feuer? Nimm
+      deine \col(1)Laterne\col(0)!\stop
+      Stell dich
+      direkt davor:
+      Sie zündet sie
+      ohne Körner an!
+
   - name: TX_5a6f
     index: 0x6f
     text: |-
@@ -24279,6 +24306,49 @@ groups:
       singen. Ebba
       träumt wieder.
 
+  - name: TX_5aa8
+    index: 0xa8
+    text: |-
+      \col(1)Marin\col(0): Das war
+      nur Glück!
+
+  - name: TX_5aa9
+    index: 0xa9
+    text: |-
+      \col(1)Marin\col(0): Den Punkt
+      schenke ich dir.\stop
+      Weil ich so nett
+      bin.
+
+  - name: TX_5aaa
+    index: 0xaa
+    text: |-
+      \col(1)Marin\col(0): Ich hatte
+      die Sonne in den
+      Augen!
+
+  - name: TX_5aab
+    index: 0xab
+    text: |-
+      \col(1)Marin\col(0): Der Ball
+      schummelt! Ich
+      hab's gesehen!
+
+  - name: TX_5aac
+    index: 0xac
+    text: |-
+      \col(1)Marin\col(0): Zelda! Du
+      bist auf seiner
+      Seite, gib's zu!
+
+  - name: TX_5ade
+    index: 0xde
+    text: |-
+      \col(1)Marin\col(0): Noch so
+      einer, und du
+      schwimmst nach
+      Hause!
+
   - name: TX_5adf
     index: 0xdf
     text: |-
@@ -25232,6 +25302,127 @@ groups:
 
 - group: 0x5b
   data:
+  - name: TX_5b0a
+    index: 0x0a
+    text: |-
+      Ich hab Füße,
+      Link! Echte!\stop
+      ...Und sie tun
+      mir schon weh.
+
+  - name: TX_5b0b
+    index: 0x0b
+    text: |-
+      Weißt du noch,
+      das Gesetz?\stop
+      Du trägst meine
+      Muscheln! Alle
+      fünfzig.
+
+  - name: TX_5b0c
+    index: 0x0c
+    text: |-
+      Früher bin ich
+      geflogen. Jetzt
+      laufe ich und
+      meckere.\stop
+      Guter Tausch,
+      oder?
+
+  - name: TX_5b0d
+    index: 0x0d
+    text: |-
+      Ein Mädchen, das
+      ständig redet,
+      ein Junge, der
+      nie was sagt.\stop
+      Immer noch das
+      perfekte Duo!
+
+  - name: TX_5b0e
+    index: 0x0e
+    text: |-
+      Wenn du in ein
+      Loch fällst,
+      kann ich dich
+      nicht mehr
+      auffangen...\stop
+      Also pass auf,
+      wo du
+      hintrittst!
+
+  - name: TX_5b0f
+    index: 0x0f
+    text: |-
+      Hast du meinen
+      Schwerthieb
+      gesehen? Ich
+      übe, wenn du
+      schläfst.\stop
+      An deinen
+      Krügen. Tut mir
+      leid.
+
+  - name: TX_5b17
+    index: 0x17
+    text: |-
+      Jetzt mal im
+      Ernst...\stop
+      Was auf der
+      Karte blinkt,
+      das fehlt dir
+      noch.\stop
+      Nichts blinkt?
+      Dann ab in den
+      Pool!
+
+  - name: TX_5b18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0): Link!
+      Deine Herzen!
+      Zerschlag ein
+      paar Krüge,
+      schnell!\wait(80)
+
+  - name: TX_5b4b
+    index: 0x4b
+    text: |-
+      \col(1)Marin\col(0): Schön ist
+      es hier, oder?\wait(80)
+
+  - name: TX_5b4c
+    index: 0x4c
+    text: |-
+      \col(1)Marin\col(0): Link?
+      ...Ach, nichts.
+      Ich wollte nur
+      wissen, ob du da
+      bist.\wait(80)
+
+  - name: TX_5b4d
+    index: 0x4d
+    text: |-
+      \col(1)Marin\col(0): Von oben
+      war alles so
+      klein. Hier
+      unten ist es
+      schöner!\wait(80)
+
+  - name: TX_5b7e
+    index: 0x7e
+    text: |-
+      \col(1)Marin\col(0): Warte!
+      Ich laufe erst
+      seit gestern!\wait(80)
+
+  - name: TX_5b7f
+    index: 0x7f
+    text: |-
+      \col(1)Marin\col(0): Oh, eine
+      Möwe! ...Die
+      kenn ich.\wait(80)
+
   - name: TX_5b73
     index: 0x73
     text: |-
@@ -25457,7 +25648,7 @@ groups:
       \col(1)Marin\col(0): Was
       machen wir?\stop
         \opt()Volley \opt()Reden
-        \opt()Komm! \opt()Nichts
+      \opt()Komm! \opt()Pool \opt()Nichts
 
   - name: TX_5b11
     index: 0x11
@@ -27236,6 +27427,131 @@ groups:
 
 - group: 0x5c
   data:
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      \col(1)Marin\col(0): Ich hab
+      Hunger. Kannst
+      du wenigstens
+      kochen?\wait(80)
+
+  - name: TX_5cc0
+    index: 0xc0
+    text: |-
+      \col(1)Marin\col(0): Du sagst
+      nichts. Also
+      bist du
+      einverstanden.
+      Perfekt!\wait(80)
+
+  - name: TX_5cc1
+    index: 0xc1
+    text: |-
+      \col(1)Marin\col(0): Gehen wir
+      nachher
+      schwimmen? Sag
+      ja!\wait(80)
+
+  - name: TX_5cc2
+    index: 0xc2
+    text: |-
+      \col(1)Marin\col(0): Aus
+      deiner Tunika
+      war es hier
+      weniger
+      gruselig...\wait(80)
+
+  - name: TX_5cc3
+    index: 0xc3
+    text: |-
+      \col(1)Marin\col(0): Bleib
+      hinter mir!
+      ...Na gut, vor
+      mir.\wait(80)
+
+  - name: TX_5cc4
+    index: 0xc4
+    text: |-
+      \col(1)Marin\col(0): Putzt
+      denn keiner
+      diese Dungeons?\wait(80)
+
+  - name: TX_5cc5
+    index: 0xc5
+    text: |-
+      \col(1)Marin\col(0): Hast du
+      das gehört?
+      ...Das war mein
+      Bauch.\wait(80)
+
+  - name: TX_5cc6
+    index: 0xc6
+    text: |-
+      Ihr Bett, mit
+      einem Herz
+      drauf. Es riecht
+      nach Meer.
+
+  - name: TX_5cc7
+    index: 0xc7
+    text: |-
+      Eine Plüschmöwe.
+      Sie wurde viel
+      geknuddelt.
+
+  - name: TX_5cb9
+    index: 0xb9
+    text: |-
+      \col(1)Marin\col(0): Link! Ich
+      seh dich vom
+      Volleyballfeld
+      aus!\stop
+      Finger weg von
+      meinen Sachen!
+
+  - name: TX_5cba
+    index: 0xba
+    text: |-
+      \col(1)Marin\col(0): Link, ich
+      kenn dich: Ich
+      hab alle Krüge
+      aus meinem Haus
+      geräumt!
+
+  - name: TX_5cbb
+    index: 0xbb
+    text: |-
+      \col(1)Marin\col(0): Und den
+      von Tarin machst
+      du auch nicht
+      kaputt!
+
+  - name: TX_5cbc
+    index: 0xbc
+    text: |-
+      \col(1)Marin\col(0): Leg das
+      zurück!\stop
+      ...Richtig
+      herum!
+
+  - name: TX_5cbd
+    index: 0xbd
+    text: |-
+      \col(1)Marin\col(0): Soll ich
+      rüberkommen,
+      Link?\stop
+      Ich bring mein
+      Schwert mit!
+
+  - name: TX_5cbe
+    index: 0xbe
+    text: |-
+      \col(1)Marin\col(0): Hey! Ich
+      steh genau hier,
+      Link!\stop
+      Finger weg von
+      meinen Sachen!
+
   - name: TX_5c00
     index: 0x00
     text: |-
@@ -27419,6 +27735,163 @@ groups:
       Waschbär?\stop
       Ich weiß nicht,
       wovon du redest.
+
+  - name: TX_5c14
+    index: 0x14
+    text: |-
+      \col(1)Zelda\col(0): Ich liege
+      in der
+      Hängematte,
+      Link...\stop
+      Neben dem
+      Volleyballfeld.
+      Pst, ich sonne
+      mich!
+
+  - name: TX_5c15
+    index: 0x15
+    text: |-
+      Zwei
+      Schwimmringe!\stop
+      Ein Bad mit
+      \col(1)Marin\col(0)?
+          \opt()Ja \opt()Nein
+
+  - name: TX_5c16
+    index: 0x16
+    text: |-
+      \col(1)Marin\col(0): Aaah...
+      So lässt es sich
+      leben!\stop
+      \abtn oder \bbtn: Wir
+      gehen raus, wann
+      du willst.
+
+  - name: TX_5c17
+    index: 0x17
+    text: |-
+      \col(1)Marin\col(0): Behältst
+      du deine Mütze
+      sogar im Wasser
+      auf?
+
+  - name: TX_5c18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0): Nicht zu
+      weit, ja? Der
+      Held bist du.
+      Nicht dein
+      Schwimmring.
+
+  - name: TX_5c19
+    index: 0x19
+    text: |-
+      \col(1)Marin\col(0): Siehst du
+      meinen Ring?\stop
+      Das bin ich als
+      Möwe. Nur
+      aufgeblasener!
+
+  - name: TX_5c1a
+    index: 0x1a
+    text: |-
+      \col(1)Marin\col(0): Eine Welt
+      zu retten?
+      Morgen.\stop
+      Jetzt treiben
+      wir.
+
+  - name: TX_5c1b
+    index: 0x1b
+    text: |-
+      \col(1)Marin\col(0): Siehst du
+      den Himmel?\stop
+      Kein einziges
+      Riesenei. Wie
+      erholsam.
+
+  - name: TX_5c1c
+    index: 0x1c
+    text: |-
+      \col(1)Marin\col(0): Hör auf
+      zu strampeln!\stop
+      Du schiebst mich
+      in die Leiter!
+
+  - name: TX_5c1d
+    index: 0x1d
+    text: |-
+      \col(1)Marin\col(0): Ein
+      Schatten! Da,
+      unter dir!\stop
+      ...Ach so. Das
+      ist deiner.
+
+  - name: TX_5c1e
+    index: 0x1e
+    text: |-
+      \col(1)Marin\col(0): Link?\stop
+      ...Nein, nichts.
+      Mir geht es gut,
+      das ist alles.
+
+  - name: TX_5c1f
+    index: 0x1f
+    text: |-
+      \col(1)Marin\col(0): Schon?
+      Deine Finger
+      sind ja ganz
+      schrumpelig!\stop
+      Ich gehe zurück
+      zum Volleyball.
+      Trockne dich gut
+      ab!
+
+  - name: TX_5c20
+    index: 0x20
+    text: |-
+      \col(1)Marin\col(0): Schon?
+      Gut, weiter
+      geht's!\stop
+      Nicht so
+      schnell, ich
+      tropfe noch.
+
+  - name: TX_5c21
+    index: 0x21
+    text: |-
+      \col(1)Zelda\col(0): Pst...
+      Ich bin in einer
+      Besprechung.\stop
+      Mit der Sonne.
+
+  - name: TX_5c22
+    index: 0x22
+    text: |-
+      \col(1)Zelda\col(0): Eine
+      Prinzessin
+      schnarcht nicht.\stop
+      Sie meditiert.
+      Sehr laut.
+
+  - name: TX_5c23
+    index: 0x23
+    text: |-
+      \col(1)Zelda\col(0): Du stehst
+      mir in der
+      Sonne, Link.\stop
+      ...Nein, bleib.
+
+  - name: TX_5c24
+    index: 0x24
+    text: |-
+      \col(1)Zelda\col(0): Meine
+      Sonnenbrille?
+      Damit mich
+      keiner erkennt.\stop
+      Hat nicht
+      geklappt?
 
   - name: TX_5cc8
     index: 0xc8
@@ -28359,6 +28832,52 @@ groups:
       \col(1)Marin\col(0): Und das
       soll der Held
       sein?
+
+  - name: TX_5c25
+    index: 0x25
+    text: |-
+      \col(1)Marin\col(0): Ich war
+      eine Möwe!\stop
+      Arme bin ich
+      nicht gewohnt!
+
+  - name: TX_5c26
+    index: 0x26
+    text: |-
+      \col(1)Marin\col(0): Ein Krebs
+      hat mich in den
+      Fuß gezwickt!
+      Doch, doch!
+
+  - name: TX_5c27
+    index: 0x27
+    text: |-
+      \col(1)Marin\col(0): Ich hab
+      mich nur
+      aufgewärmt! Das
+      zählt nicht!
+
+  - name: TX_5cbf
+    index: 0xbf
+    text: |-
+      \col(1)Marin\col(0): Das Netz
+      hat sich bewegt!
+      Ganz allein!
+
+  - name: TX_5cf7
+    index: 0xf7
+    text: |-
+      \col(1)Marin\col(0): Ich
+      musste niesen!
+      Das wiederholen
+      wir!
+
+  - name: TX_5cf8
+    index: 0xf8
+    text: |-
+      \col(1)Marin\col(0): Hör auf
+      zu lächeln! Das
+      lenkt mich ab!
 
   - name: TX_5c59
     index: 0x59

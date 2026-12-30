@@ -562,7 +562,7 @@ interaction47SubidData:
 	m_InteractionSubidData $79 $0a $10
 	m_InteractionSubidData $79 $00 $23
 	m_InteractionSubidData $79 $0a $10
-	m_InteractionSubidData $7e $00 $50
+	m_InteractionSubidData $78 $12 $20 ; BALLADE: $0b, des graines de feu
 	m_InteractionSubidData $79 $10 $13
 	m_InteractionSubidData $7c $16 $03
 	m_InteractionSubidData $79 $0a $10
@@ -924,8 +924,14 @@ interactionebSubidData:
 	m_InteractionSubidData $f3 $00 $60 ; $36 Roulo en boule (spr_ballade_briques)
 	m_InteractionSubidData $f3 $10 $78 ; $37 la poutre (32 de large)
 	m_InteractionSubidData $f3 $18 $21 ; $38 le rubis d'une pierre dorée (un sprite, palette 2)
-	m_InteractionSubidData $f7 $00 $32 ; $39 le bateau de Zelda (32 x 32, palette 3)
+	m_InteractionSubidData $f7 $00 $72 ; $39 le bateau de Zelda (40 x 43 : zeldaBoat ; la voile à la palette 7, PALH_ZELDA, la coque à la 5)
 	m_InteractionSubidData $f6 $10 $20 ; $3a le tuto du contre parfait : la salle, et son bouton A (spr_ballade_vinaigre, images 4-5, palette 2)
+	; la piscine de Marine et le hamac de Zelda (code/ages/balladePiscine.s)
+	m_InteractionSubidData $f8 $00 $20 ; $3b les deux bouées, posées sur le sable (palettes 2 et 3)
+	m_InteractionSubidData $e2 $00 $30 ; $3c Marine dans sa bouée
+	m_InteractionSubidData $f8 $00 $20 ; $3d une bouée portée : celle de Link (palette 2), celle de Marine (3)
+	m_InteractionSubidData $f9 $00 $60 ; $3e Zelda dans son hamac (palette 6, PALH_ZELDA_HAMAC ; la toile : 2)
+	m_InteractionSubidData $fa $00 $30 ; $3f Marine qui suit Link, à la nage (spr_marine_nage)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =

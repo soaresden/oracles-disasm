@@ -485,7 +485,11 @@ shopkeeperScript_purchaseItem:
 	.dw @buyUpgradeableItem
 	.dw @buyFairyBottle ; BALLADE: $09
 	.dw @buyUpgradeableItem
+.ifdef ROM_AGES
+	.dw @buyEmberSeeds ; BALLADE: $0b
+.else
 	.dw @buyUpgradeableItem
+.endif
 	.dw @buyUpgradeableItem
 	.dw @buyStrangeFlute
 	.dw @buyAdvanceShopGashaSeed
@@ -535,6 +539,13 @@ shopkeeperScript_purchaseItem:
 	showtextnonexitablelowindex <TX_0e03
 	callscript shopkeeperConfirmPurchase
 	scriptend
+
+.ifdef ROM_AGES
+@buyEmberSeeds:
+	showtextnonexitablelowindex <TX_0e09
+	callscript shopkeeperConfirmPurchase
+	scriptend
+.endif
 
 @buy10Bombs:
 	showtextnonexitablelowindex <TX_0e04

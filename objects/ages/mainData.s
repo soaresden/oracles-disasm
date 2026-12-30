@@ -3982,11 +3982,12 @@ group1Map58ObjectData:
 	obj_End
 group1Map5bObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $15 $58 $38 ; le téléphone qui appelle Zelda
-	obj_Interaction INTERAC_BALLADE_CREUSE $24 $58 $78 ; Zelda, invitée au téléphone (GLOBALFLAG_BALLADE_ZELDA)
+	obj_Interaction INTERAC_BALLADE_CREUSE $39 $70 $10 ; le bateau de Zelda, quand elle est venue (GLOBALFLAG_BALLADE_ZELDA)
 	obj_End
 group1Map5cObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $14 $28 $78 ; Marine
 	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
+	obj_Interaction INTERAC_BALLADE_CREUSE $3e $26 $40 ; Zelda dans son hamac, entre les deux petits palmiers (code/ages/balladePiscine.s)
 	obj_End
 group1Map60ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $44 $38 $78
@@ -4024,10 +4025,8 @@ group1Map6bObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58 ; le Bateau-Rondin
 	obj_End
 group1Map6cObjectData:
-	obj_SpecificEnemyA $00 ENEMY_OCTOROK $00 $28 $28
-	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $38 $58
-	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $18 $48
-	obj_Interaction INTERAC_BALLADE_OBJECT $3a $38 $38 ; l'Arbre-Passage (île 9)
+	obj_Interaction INTERAC_BALLADE_CREUSE $3b $38 $6c ; les deux bouées
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $18 $38 ; l'Arbre-Passage (île 9)
 	obj_End
 group1Map70ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
@@ -4190,8 +4189,9 @@ group2Map9eObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $39 $08 $08 ; puis le quiz de Marine sur Cocolint
 	obj_End
 group3Map20ObjectData:
-	obj_Interaction $47 $15 $28 $50 ; un quart de cœur (300, une fois)
-	obj_Interaction $47 $04 $28 $68 ; 10 bombes (20)
+	obj_Interaction $47 $0b $28 $20 ; 10 graines de feu (10), avec la sacoche
+	obj_Interaction $47 $15 $28 $40 ; un quart de cœur (300, une fois)
+	obj_Interaction $47 $04 $28 $60 ; 10 bombes (20)
 	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
 	obj_Interaction $46 $00 $58 $88
 	obj_End
@@ -4235,6 +4235,9 @@ group3Map2aObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $5b $18 $88
 	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $53 $20 $18 ; son lit
+	obj_Interaction INTERAC_BALLADE_OBJECT $2e $38 $58 ; les peluches
+	obj_Interaction INTERAC_BALLADE_OBJECT $2e $68 $88
 	obj_End
 group3Map2bObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $68
@@ -4254,8 +4257,9 @@ group3Map2eObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $0f $18 $50 ; Bulle regarde
 	obj_End
 group3Map5eObjectData:
-	obj_Interaction $47 $03 $28 $50 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
-	obj_Interaction $47 $09 $28 $68 ; la fée en bouteille (60)
+	obj_Interaction $47 $0b $28 $20 ; 10 graines de feu (10), avec la sacoche
+	obj_Interaction $47 $03 $28 $40 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
+	obj_Interaction $47 $09 $28 $60 ; la fée en bouteille (60)
 	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
 	obj_Interaction $46 $00 $58 $88
 	obj_End
@@ -4331,8 +4335,8 @@ group4Map1fObjectData:
 	obj_Interaction $20 $00 $88 $c8
 	obj_End
 group4Map24ObjectData:
-	; « Niveau 1 - Phare Éteint » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_0201)
-	obj_Interaction $12 $00 $88 $78
+	; « Niveau 1 - Phare Éteint » en entrant (texte TX_0201) ; après la fin : continuer, ou refaire de zéro
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
 	obj_End
 group4Map2bObjectData:
 	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
@@ -4628,8 +4632,8 @@ group4MapbfObjectData:
 	obj_BeforeEvent group4MapbfBeforeEventObjectData
 	obj_End
 group4Mapd0ObjectData:
-	; « Le Terrier des Serpents » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_020b)
-	obj_Interaction $12 $00 $88 $78
+	; « Le Terrier des Serpents » en entrant (texte TX_020b) ; après la fin : continuer, ou refaire de zéro
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8

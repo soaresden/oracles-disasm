@@ -582,6 +582,12 @@ shopkeeperCheckLinkHasItemAlready:
 	cp $13
 	ret z
 
+.ifdef ROM_AGES
+	; BALLADE: le quart de cœur : toujours (sinon, refusé quand Link a toute sa vie, comme les cœurs)
+	cp $15
+	ret z
+.endif
+
 	cp $03
 	jr z,@shield
 	cp $11
@@ -595,6 +601,12 @@ shopkeeperCheckLinkHasItemAlready:
 	; BALLADE: la fée en bouteille : une seule à la fois
 	cp $09
 	jr z,@fairy
+
+.ifdef ROM_AGES
+	; BALLADE: des graines de feu, tant que la sacoche n'est pas pleine
+	cp $0b
+	jr z,@emberSeeds
+.endif
 
 	ld l,<wNumBombs
 	cp $04
@@ -612,6 +624,20 @@ shopkeeperCheckLinkHasItemAlready:
 	ret
 
 .ifdef ROM_AGES
+@emberSeeds:
+	ld a,(wSeedSatchelLevel)
+	ld bc,@satchelCapacity-1
+	call addAToBc
+	ld a,(bc)
+	ld c,a
+	ld a,(wNumEmberSeeds)
+	cp c
+	ret c
+	jr @cantSell
+
+@satchelCapacity:
+	.db $20 $50 $99
+
 	; BALLADE: un bouclier se vend si Link en a un de niveau plus bas (le marchand refusait tout
 	; bouclier dès que Link en avait un : on ne pouvait pas acheter le miroir, niveau 3)
 @shield:

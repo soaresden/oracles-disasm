@@ -100,7 +100,12 @@ shopItemState0:
 	ld (wBoughtShopItems2),a
 
 	; Update bits in wBoughtShopItems2 based on if Link has bombchus?
+.ifdef ROM_AGES
+	; BALLADE: pas de Bombchus : l'objet $0b, des graines de feu, dès que Link a la sacoche
+	ld a,TREASURE_SEED_SATCHEL
+.else
 	ld a,TREASURE_BOMBCHUS
+.endif
 	call checkTreasureObtained
 	ld c,$10
 	jr c,+
@@ -468,7 +473,11 @@ shopItemPrices:
 	/* $08 */ .db RUPEEVAL_300
 	/* $09 */ .db RUPEEVAL_060 ; BALLADE: la fée en bouteille
 	/* $0a */ .db RUPEEVAL_300
+.ifdef ROM_AGES
+	/* $0b */ .db RUPEEVAL_010 ; BALLADE: 10 graines de feu
+.else
 	/* $0b */ .db RUPEEVAL_100
+.endif
 	/* $0c */ .db RUPEEVAL_010
 	/* $0d */ .db RUPEEVAL_150
 	/* $0e */ .db RUPEEVAL_100
@@ -543,7 +552,11 @@ shopItemTreasureToGive:
 	/* $08 */ .db  TREASURE_GASHA_SEED    $01
 	/* $09 */ .db  TREASURE_POTION        $01
 	/* $0a */ .db  TREASURE_GASHA_SEED    $01
+.ifdef ROM_AGES
+	/* $0b */ .db  TREASURE_EMBER_SEEDS   $10 ; BALLADE
+.else
 	/* $0b */ .db  TREASURE_BOMBCHUS      $05
+.endif
 	/* $0c */ .db  $00                    $00
 .ifdef ROM_AGES
 	/* $0d */ .db  TREASURE_FLUTE         SPECIALOBJECT_DIMITRI

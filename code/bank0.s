@@ -3035,6 +3035,14 @@ drawAllSpritesUnconditionally:
 	rlca
 	rlca
 	add BASE_OAM_DATA_BANK
+.ifdef ROM_AGES
+	; BALLADE: le jeu n'a pas d'images d'objets dans la quatrième banque ($16) : ce numéro donne la nôtre
+	; (Zelda dans son hamac, code/ages/balladePiscine.s)
+	cp BASE_OAM_DATA_BANK+3
+	jr nz,+
+	ld a,:balladePiscine.hamacLayouts
++
+.endif
 	setrombank
 	set 6,h
 	res 7,h
@@ -10893,6 +10901,8 @@ updateEnemies:
 	or a
 	jr z,@next
 
+	call enemyWaitsItsTurn
+	jr c,@next
 	call updateEnemy
 
 	; Reset bit 7 of var2a to indicate that, if any collision has occurred, it's no
@@ -10942,6 +10952,30 @@ updateEnemies:
 	ld a,d
 	cp LAST_ENEMY_INDEX+1
 	jr c,--
+	ret
+
+;;
+; BALLADE: les deux salles à dix serpents du Terrier (4:d2, 4:d7) : chacun bouge (et touche, ou est touché) une image
+; sur deux, chacun son tour ; sinon, tout le jeu tourne à demi-vitesse.
+; @param	d	L'ennemi
+; @param[out]	cflag	c : pas son tour
+enemyWaitsItsTurn:
+	ld e,Enemy.id
+	ld a,(de)
+	cp ENEMY_ROPE
+	jr nz,+
+	ld a,(wActiveRoom)
+	cp $d2
+	jr z,++
+	cp $d7
+	jr nz,+
+++
+	ld a,(wFrameCounter)
+	xor d
+	rrca
+	ret
++
+	or a
 	ret
 
 ;;

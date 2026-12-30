@@ -255,3 +255,6 @@ objectGfxHeaderTable:
 	/* $f5 */ m_ObjectGfxHeader spr_ballade_cage ; la cage de Marine (art/cage.txt)
 	/* $f6 */ m_ObjectGfxHeader spr_ballade_vinaigre ; le vinaigre et l'épée rouillée (art/vinaigre.txt), le bouton A (art/bouton.txt)
 	/* $f7 */ m_ObjectGfxHeader spr_ballade_voilier ; le bateau de Zelda (art/voilier.txt)
+	/* $f8 */ m_ObjectGfxHeader spr_ballade_bouees ; les bouées de la piscine (art/bouees.txt)
+	/* $f9 */ m_ObjectGfxHeader spr_ballade_hamac ; Zelda dans son hamac (art/hamac.txt)
+	/* $fa */ m_ObjectGfxHeader spr_marine_nage ; Marine humaine qui nage (tools/make_marine_dx.py)

@@ -7,7 +7,7 @@
 ; - PALH_SPR:     Loads sprite palettes only
 ; - PALH:         If none of the above, could load both sprite & bg palettes (or not yet categorized)
 
-.define NUM_PALETTE_HEADERS $f1 ; BALLADE: + film, Songe, titre
+.define NUM_PALETTE_HEADERS $f2 ; BALLADE: + film, Songe, titre
 
 paletteHeaderTable:
 	.repeat NUM_PALETTE_HEADERS index COUNT
@@ -957,15 +957,22 @@ m_PaletteHeaderStart $ee, PALH_BALLADE_CHAMBRE ; la maison de l'île de Marine (
 	m_PaletteHeaderBg  5, 2, paletteDataChambre
 	m_PaletteHeaderBg  0, 1, paletteData48e0
 	m_PaletteHeaderEnd
-; l'île de Marine (tools/make_terrain_plage.py) : la plage et son terrain ; puis son Songe
+; l'île de Marine (tools/make_terrain_plage.py, make_piscine.py) : la plage, son terrain, la piscine ; puis son Songe
 m_PaletteHeaderStart $ef, PALH_BALLADE_ILE
 	m_PaletteHeaderBg  2, 6, paletteData4c40
 	m_PaletteHeaderBg  5, 1, paletteDataIle
+	m_PaletteHeaderBg  3, 1, paletteDataParasol
+	m_PaletteHeaderBg  7, 1, paletteDataPiscine
 	m_PaletteHeaderBg  0, 1, paletteData48e0
 	m_PaletteHeaderEnd
 m_PaletteHeaderStart $f0, PALH_SONGE_ILE
 	m_PaletteHeaderBg  2, 6, paletteDataSongePlage
 	m_PaletteHeaderBg  5, 1, paletteDataSongeIle
+	m_PaletteHeaderBg  3, 1, paletteDataSongeParasol
+	m_PaletteHeaderBg  7, 1, paletteDataSongePiscine
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $f1, PALH_ZELDA_HAMAC ; Zelda dans son hamac (1:5c) : la palette 6 (la 7 est à l'Arbre-Passage, l'écran d'à côté)
+	m_PaletteHeaderSpr 6, 1, paletteDataZelda
 	m_PaletteHeaderEnd
 m_PaletteHeaderStart $e5, PALH_TARKIN
 	m_PaletteHeaderSpr 6, 1, paletteDataTarkin

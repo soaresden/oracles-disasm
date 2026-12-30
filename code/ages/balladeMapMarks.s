@@ -34,8 +34,22 @@ draw:
 	and (hl)
 	inc hl
 	pop de
-	jr nz,+
+	jr nz,@taken
+	bit 1,b
+	jr z,@left
+	; un coffre : ouvert avant de refaire son donjon ? (son numéro, wBalladeChestsSeen)
+	ld a,(hl)
+	push hl
+	ld hl,wBalladeChestsSeen
+	call checkFlag
+	pop hl
+	jr z,@taken
+@left:
 	ld d,$01
+@taken:
+	bit 1,b
+	jr z,+
+	inc hl
 +
 	dec e
 	jr nz,@item

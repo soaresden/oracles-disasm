@@ -90,6 +90,12 @@ marineTalk:
 	ld b,a
 	ld a,(wActiveRoom)
 	ld c,a
+	; (après la fin, elle ne redit pas ce qu'elle disait en arrivant)
+	ld a,GLOBALFLAG_BALLADE_FIN
+	push bc
+	call checkGlobalFlag
+	pop bc
+	jr nz,@anywhere
 	ld hl,@roomTexts
 @next:
 	ldi a,(hl)
@@ -473,7 +479,7 @@ checkBombPower:
 	call showText
 	jr @taken
 +
-	; celle qui suit Link dans cette salle (INTERAC_BALLADE_CREUSE $19)
+	; celle qui suit Link dans cette salle (INTERAC_BALLADE_CREUSE $19 ; $3f : elle nage)
 	ld h,FIRST_INTERACTION_INDEX
 -
 	ld l,Interaction.enabled
@@ -485,6 +491,8 @@ checkBombPower:
 	jr nz,+
 	ld a,(hl)
 	cp $19
+	jr z,++
+	cp $3f
 	jr z,++
 +
 	inc h

@@ -486,6 +486,7 @@ darkEyesGfx:
 	.ends
 	 m_section_superfree Ballade_Epee namespace balladeEpee
 		.include "code/ages/balladeEpee.s"
+		.include "code/ages/balladeNage.s"
 	.ends
 	 m_section_superfree Ballade_Chante namespace balladeChante
 		.include "code/ages/balladeChante.s"
@@ -495,6 +496,15 @@ darkEyesGfx:
 	.ends
 	 m_section_superfree Ballade_Ombre namespace balladeOmbre
 		.include "code/ages/balladeOmbre.s"
+	.ends
+	 m_section_superfree Ballade_Parole namespace balladeParole
+		.include "code/ages/balladeParole.s"
+	.ends
+	 m_section_superfree Ballade_Refaire namespace balladeRefaire
+		.include "code/ages/balladeRefaire.s"
+	.ends
+	 m_section_superfree Ballade_Piscine namespace balladePiscine
+		.include "code/ages/balladePiscine.s"
 	.ends
 
 	 ; BALLADE: la barre d'état en bas de l'écran (option, comme dans Link's Awakening)
@@ -1222,6 +1232,121 @@ m_section_superfree Terrain_Effects NAMESPACE terrainEffects
 		.db $08 $07 $02 $00
 		.db $08 $00 $00 $00
 		.db $08 $08 $00 $20
+	.ends
+
+	; BALLADE: les bouées de la piscine (code/ages/balladePiscine.s ; même raison)
+	 m_section_free Ballade_Piscine_Oam
+	; les deux bouées posées (spr_ballade_bouees, 24 pixels chacune ; la palette 2, et la 3 : ^ 1)
+	interactionOamDataBalladeBouees:
+		.db $06
+		.db $08 $ef $00 $00
+		.db $08 $f7 $02 $00
+		.db $08 $ff $04 $00
+		.db $08 $09 $06 $01
+		.db $08 $11 $08 $01
+		.db $08 $19 $0a $01
+	; une bouée portée : celle de Link, celle de Marine
+	interactionOamDataBalladeBoueeLink:
+		.db $03
+		.db $08 $fc $0c $00
+		.db $08 $04 $0e $00
+		.db $08 $0c $10 $00
+	interactionOamDataBalladeBoueeMarine:
+		.db $03
+		.db $08 $fc $12 $01
+		.db $08 $04 $14 $01
+		.db $08 $0c $16 $01
+	.ends
+
+	; BALLADE: le bateau de Zelda (spr_ballade_voilier, code/ages/balladeFin.s, zeldaBoat ; même raison) : la tête, la
+	; coque (palette 5 : ^ 2), puis le mât et la voile ; six images : la gueule fermée, un clin d'œil, la gueule ouverte ;
+	; chacune, la voile haute ou un pixel plus bas
+	 m_section_free Ballade_Bateau_Oam
+	interactionOamDataBalladeBateau:
+		.db $0d
+		.db $ff $18 $0e $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $18 $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f4 $f8 $00 $00
+		.db $f4 $00 $02 $00
+		.db $f4 $08 $04 $00
+		.db $0d
+		.db $ff $18 $0e $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $18 $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f5 $f8 $00 $00
+		.db $f5 $00 $02 $00
+		.db $f5 $08 $04 $00
+		.db $0d
+		.db $ff $18 $1a $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $18 $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f4 $f8 $00 $00
+		.db $f4 $00 $02 $00
+		.db $f4 $08 $04 $00
+		.db $0d
+		.db $ff $18 $1a $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $18 $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f5 $f8 $00 $00
+		.db $f5 $00 $02 $00
+		.db $f5 $08 $04 $00
+		.db $0d
+		.db $ff $18 $1c $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $1e $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f4 $f8 $00 $00
+		.db $f4 $00 $02 $00
+		.db $f4 $08 $04 $00
+		.db $0d
+		.db $ff $18 $1c $02
+		.db $ff $10 $0c $02
+		.db $ff $08 $0a $02
+		.db $00 $f8 $08 $02
+		.db $0f $18 $1e $02
+		.db $0f $10 $16 $02
+		.db $0f $08 $14 $02
+		.db $0f $00 $12 $02
+		.db $0f $f8 $10 $02
+		.db $04 $fc $06 $00
+		.db $f5 $f8 $00 $00
+		.db $f5 $00 $02 $00
+		.db $f5 $08 $04 $00
 	.ends
 
 

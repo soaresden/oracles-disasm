@@ -2,19 +2,22 @@
 ; BALLADE: le menu de voyage du Bateau-Rondin et des Arbres-Passages (MENU_BALLADE_VOYAGE, un menu du
 ; jeu, comme Select).
 ; Une ligne par île : son dessin, son numéro, son nom ; celles pas encore
-; repérées : « ? ». Après la fin, il y en a une 9e : la liste monte d'une ligne pour elle. Le ciel, la
-; mer, le cadre, la flèche rouge (« tu es ici ») : comme la carte.
+; repérées : « ? ». Après la fin, il y en a une 9e. Puis les donjons cachés, une fois découverts (la Fosse de Bulle, le
+; Terrier des Serpents). Au-delà de huit lignes, la liste monte. Le ciel, la mer, le cadre, la flèche rouge (« tu es
+; ici ») : comme la carte.
 ; Haut / Bas : l'île ; A : on y va ; B, Start ou Select : on reste.
 ;
 ; Ouvert par balladeObjects.raft : l'adresse haute de l'objet dans wcbaa+1 ; il donne le nombre d'îles
-; repérées (var38) et l'île où l'on est (var39) ; le menu met l'île choisie (0 = la Brume) dans var38,
-; ou $ff.
+; repérées (var38) et l'île où l'on est (var39) ; le menu met l'île choisie (0 = la Brume ; 9 et 10 : la Fosse et le
+; Terrier) dans var38, ou $ff.
 ; Les images : tools/make_voyage.py (balladeVoyageGfx.s, balladeVoyageData.s), art/voyage.txt.
 ; ==================================================================================================
-.define voyageCursor wMenuUnionStart	; la ligne choisie : l'île (1 = la Brume)
+.define voyageCursor wMenuUnionStart	; la ligne choisie (1 = la Brume)
 .define voyageKnown wMenuUnionStart+1	; le nombre d'îles repérées (2-9)
 .define voyageHere wMenuUnionStart+2	; l'île où l'on est (1-9)
-.define voyageScroll wMenuUnionStart+3	; 1 : la liste commence à la 2e île
+.define voyageScroll wMenuUnionStart+3	; le nombre de lignes cachées en haut (0-3)
+.define voyageCount wMenuUnionStart+4	; le nombre de lignes (8-11)
+.define voyageList wMenuUnionStart+5	; chaque ligne (11 octets) : l'île (1-9 ; 10 la Fosse, 11 le Terrier) ; bit 7 : « ? »
 
 main:
 	; Ouvert par l'ocarina (balladeObjects.playOcarina ; pas d'objet) : la liste des musiques. Par Zelda
@@ -75,6 +78,9 @@ main:
 	inc a
 	ld (voyageHere),a
 	ld (voyageCursor),a
+	xor a
+	ld (voyageScroll),a
+	call @makeList
 	call @scroll
 
 	call disableLcd
@@ -120,15 +126,20 @@ main:
 	bit BTN_BIT_A,c
 	jr nz,@go
 	ld hl,voyageCursor
-	ld a,(voyageKnown)
+	ld a,(voyageCount)
 	ld b,a
 	bit BTN_BIT_DOWN,c
 	jr nz,@down
 	bit BTN_BIT_UP,c
 	ret z
+	; (par-dessus les îles pas encore repérées)
+@up:
 	dec (hl)
-	jr nz,@moved
+	jr nz,+
 	ld (hl),b
++
+	call @getChosen
+	jr c,@up
 	jr @moved
 @down:
 	ld a,(hl)
@@ -137,6 +148,8 @@ main:
 	ld (hl),$00
 +
 	inc (hl)
+	call @getChosen
+	jr c,@down
 @moved:
 	ld a,SND_MENU_MOVE
 	call playSound
@@ -145,7 +158,7 @@ main:
 	jp @drawAttributes
 
 @go:
-	ld a,(voyageCursor)
+	call @getChosen
 	dec a
 	ld c,SND_SELECTITEM
 	jr @close
@@ -173,34 +186,118 @@ main:
 	jp fastFadeoutToWhite
 
 ;;
-; La liste monte pour la 9e île, et redescend pour la 1re
+; Les lignes : les huit îles, la neuvième après la fin, les donjons cachés déjà découverts
+@makeList:
+	ld hl,voyageList
+	ld a,(voyageKnown)
+	ld b,a
+	ld c,$01
+-
+	ld a,b
+	cp c
+	ld a,c
+	jr nc,+
+	or $80
++
+	ldi (hl),a
+	inc c
+	ld a,c
+	cp $09
+	jr c,-
+	ld a,b
+	cp c
+	jr c,+
+	ld (hl),c
+	inc l
++
+	; la Fosse : on y a plongé
+	ld a,(wGroup5RoomFlags+$d0)
+	and ROOMFLAG_VISITED
+	jr z,+
+	ld (hl),$0a
+	inc l
++
+	; le Terrier : la tombe est poussée (balladeObjects.terrierTomb)
+	ld a,(wPastRoomFlags+$60)
+	and $40
+	jr z,+
+	ld (hl),$0b
+	inc l
++
+	ld a,l
+	sub <voyageList
+	ld (voyageCount),a
+	ret
+
+;;
+; La ligne choisie
+; @param[out]	a	L'île (1-11)
+; @param[out]	cflag	Pas encore repérée
+@getChosen:
+	push hl
+	ld a,(voyageCursor)
+	ld hl,voyageList-1
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	cp $80
+	ccf
+	ret
+
+;;
+; Huit lignes à l'écran : la liste suit la ligne choisie
 ; @param[out]	zflag	Elle n'a pas bougé
 @scroll:
 	ld hl,voyageScroll
 	ld a,(voyageCursor)
-	cp $09
-	ld c,$01
-	jr z,+
-	dec a
-	ld a,$00
-	ret nz
 	ld c,a
+	sub $08
+	jr c,+
+	cp (hl)
+	jr z,++
+	jr nc,@@set
 +
-	ld a,(hl)
-	ld (hl),c
-	xor c
+	; (plus haut que la première ?)
+	ld a,c
+	dec a
+	cp (hl)
+	jr c,@@set
+++
+	xor a
+	ret
+@@set:
+	ld (hl),a
+	or $ff
 	ret
 
 ;;
 ; L'île d'une ligne de l'écran
 ; @param	b	La ligne (0-8)
-; @param[out]	a	L'île (1-9), 0 : le titre
+; @param[out]	a	L'île (1-11 ; bit 7 : pas encore repérée), 0 : le titre
 @getIsland:
 	ld a,b
 	or a
 	ret z
+	push hl
 	ld a,(voyageScroll)
 	add b
+	ld hl,voyageList-1
+	rst_addAToHl
+	ld a,(hl)
+	pop hl
+	or a
+	ret
+
+;;
+; @param	b	La ligne de l'écran (1-8)
+; @param[out]	zflag	C'est la ligne choisie
+@isChosen:
+	push hl
+	ld hl,voyageCursor
+	ld a,(voyageScroll)
+	add b
+	cp (hl)
+	pop hl
 	ret
 
 ;;
@@ -222,15 +319,9 @@ main:
 	or a
 	jr z,+
 	; l'île n : 2n - 1 (son nom) ou 2n (« ? »)
-	ld c,a
 	add a
+	jr c,+
 	dec a
-	ld b,a
-	ld a,(voyageKnown)
-	cp c
-	ld a,b
-	jr nc,+
-	inc a
 +
 	; fois 40 (deux rangées de 20 tuiles)
 	ld l,a
@@ -291,13 +382,11 @@ main:
 	ld e,$08	; (le bit 3 : les tuiles de la banque 1)
 	jr z,@@fill
 	ld e,$0a
-	ld a,(voyageCursor)
-	cp c
+	call @isChosen
 	jr z,@@fill
-	ld a,(voyageKnown)
-	cp c
 	ld e,$09
-	jr nc,@@fill
+	bit 7,c
+	jr z,@@fill
 	ld e,$0b
 @@fill:
 	ld c,64
@@ -315,7 +404,7 @@ main:
 
 ;;
 ; Les dessins des îles repérées ; celui de l'île choisie saute, dans son cadre (devant tout : le premier) ;
-; la flèche rouge, où l'on est ; une flèche, s'il y a une île de plus en bas ou en haut
+; la flèche rouge, où l'on est ; une flèche, s'il y a des lignes de plus en bas, et une autre en haut
 @drawSprites:
 	ld a,(voyageScroll)
 	ld b,a
@@ -325,21 +414,21 @@ main:
 	ld b,a
 	ld hl,voyage_cadre
 	call @@put
-	ld a,(voyageKnown)
-	cp $09
-	jr c,+
 	ld a,(wFrameCounter)
 	and $20
 	jr z,+
 	ld a,(voyageScroll)
 	or a
-	ldbc $80,$00
-	ld hl,voyage_suite
-	jr z,++
-	ld b,$10
+	ld b,$00
 	ld hl,voyage_retour
-++
-	call addSpritesToOam_withOffset
+	call nz,@@put
+	ld a,(voyageScroll)
+	ld hl,voyageCount
+	add $08
+	cp (hl)
+	ld b,$80
+	ld hl,voyage_suite
+	call c,@@put
 +
 	ld b,$00
 @@line:
@@ -348,9 +437,13 @@ main:
 	ld c,a
 	or a
 	jr z,@@next
-	ld a,(voyageKnown)
-	cp c
-	jr c,@@next
+	bit 7,a
+	jr nz,@@next
+	call @isChosen
+	ld e,$00
+	jr nz,+
+	inc e
++
 	ld a,b
 	swap a
 	ld b,a		; y = la ligne * 16
@@ -360,10 +453,11 @@ main:
 	ld a,(wFrameCounter)
 	and $20
 	ld hl,voyage_ici
+	push de
 	call z,@@put
+	pop de
 +
-	ld a,(voyageCursor)
-	cp c
+	dec e
 	jr nz,@@icon
 	ld a,(wFrameCounter)
 	rrca

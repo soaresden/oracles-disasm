@@ -524,7 +524,8 @@ isSinging:
 	ret
 
 ;;
-; @param[out]	h	Celui qui chante : Marine qui suit Link (INTERAC_BALLADE_CREUSE $19), ou Link, dans la tunique
+; @param[out]	h	Celui qui chante : Marine qui suit Link (INTERAC_BALLADE_CREUSE $19 ; $3f : elle nage), ou Link, dans la
+;			tunique
 ; @param[out]	zflag	nz : personne
 singer:
 	call isHuman
@@ -545,6 +546,8 @@ singer:
 	ld a,(hl)
 	cp $19
 	ret z
+	cp $3f
+	ret z
 +
 	inc h
 	ld a,h
@@ -559,7 +562,9 @@ singer:
 duringText:
 	ld a,(wBalladeChanteWait)
 	inc a
-	ret nz
+	jr z,+
+	jpab balladeParole.duringText
++
 	inc a
 	ld ($ff00+R_SVBK),a
 	call voice
@@ -730,8 +735,8 @@ stances:
 	.db $02 $00, $01 $00, $02 $01, $05 $05	; (de profil à gauche, de dos, de profil à droite, de face)
 
 ;;
-; Select, Marine reprend son sérieux (balladeObjects.marineChat) : l'indice du chapitre (TX_5bf5 et la suite ; le 8 après la
-; fin). Tant qu'on n'a pas entendu sa chanson (elle compte dans les 100 %), le palais fini : une fois sur deux, elle en
+; Select, Marine reprend son sérieux (balladeObjects.marineChat) : l'indice du chapitre (TX_5bf5 et la suite ; après la
+; fin, TX_5bfd puis TX_5b17). Tant qu'on n'a pas entendu sa chanson (elle compte dans les 100 %), le palais fini : une fois sur deux, elle en
 ; parle (TX_5cd8) ; après la fin, à chaque fois.
 hint:
 	ld a,GLOBALFLAG_BALLADE_CHANTE
@@ -750,8 +755,15 @@ hint:
 	jp showText
 @chapter:
 	call isHuman
-	ld a,$08
-	jr nz,+
+	jr z,@gull
+	; Après la fin : « Viens sur mon île ! », puis, une fois l'île vue, ce qui clignote sur la carte
+	ld a,(wGroup1RoomFlags+$5c)
+	and ROOMFLAG_VISITED
+	ld bc,TX_5bfd
+	jp z,showText
+	ld bc,TX_5b17
+	jp showText
+@gull:
 	ld a,(wEssencesObtained)
 	call getNumSetBits
 	cp $08

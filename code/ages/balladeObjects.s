@@ -45,7 +45,7 @@
 ; @subid_2b{Le père, endormi (3:28)}
 ; @subid_2c{Le roi dans le Songe (0:d2) : il dit où frapper le cristal}
 ; @subid_2d{Invisible : la porte gelée du Palais Givré (1:b2)}
-; @subid_2e{Libre}
+; @subid_2e{Invisible, chez Marine (3:2a) : une peluche ; $53 son lit (comme $59-$5c)}
 ; @subid_2f{Un garde endormi debout (le Palais Givré) : la Clochette d'Aube le réveille, il s'en va}
 ; @subid_30{Invisible : la porte de la Tour Sans-Nuit (1:c9) : Marine chante les sept couplets}
 ; @subid_31{Invisible : la Lune qui tombe (5:c1) : quatre torches allumées peu de temps ; l'escalier}
@@ -74,7 +74,7 @@
 ; @subid_50{Invisible, la Spirale Céleste : une bombe qui explose contre un cristal le frappe}
 ; @subid_51{Invisible : devant Ganon sans la Master Sword (Select), Marine casse le 4e mur}
 ; @subid_52{Invisible : la même, au premier coup sur Ganon (TX_5ae5 : Sauvegarder et Quitter)}
-; @subid_53{(libre)}
+; @subid_53{Invisible, chez Marine : son lit}
 ; @subid_55{Un trésor flottant de la Fosse de Bulle (rubis à 2 m et 4 m, quart de cœur à 3 m)}
 ; @subid_56{Invisible : le bassin de Bulle (3:24) ; Link y saute : la plongée dans la Fosse}
 ; @subid_57{L'Insomnis à terre, agonisant (5:cc) : Marine le frappe, il meurt}
@@ -141,7 +141,7 @@ main:
 	.dw sleeper
 	.dw villager
 	.dw frozenGate
-	.dw interactionDelete ; $2e libre
+	.dw marineWink ; $2e une peluche
 	.dw standingSleeper
 	.dw towerDoor
 	.dw moonTorches
@@ -178,7 +178,7 @@ main:
 	.dw bombCrystal
 	.dw ganonEscape
 	.dw ganonEscape
-	.dw interactionDelete
+	.dw marineWink ; $53 son lit
 	.dw inviteDream
 	.dw fosseTreasure
 	.dw fossePool
@@ -274,6 +274,14 @@ arrivalTalk:
 	or b
 	ld (hl),a
 	jp interactionDelete
++
+	; Un donjon refait après la fin (code/ages/balladeRefaire.s) : elle ne répète pas ses découvertes
+	ld a,(wDungeonIndex)
+	cp $10
+	jr nc,+
+	ld a,GLOBALFLAG_BALLADE_FIN
+	call checkGlobalFlag
+	jp nz,interactionDelete
 +
 	ld e,Interaction.state
 	ld a,(de)
@@ -476,7 +484,7 @@ setChapter2Flags:
 ; ==================================================================================================
 ; Le Bateau-Rondin (subid $00). Il n'est là qu'une fois réparé (GLOBALFLAG_BALLADE_RAFT, à la fin
 ; du chapitre 1). A devant lui : le menu de voyage (balladeVoyage.s) avec les îles déjà repérées (elles
-; se découvrent dans l'ordre : GLOBALFLAG_BALLADE_ISLAND2, 3...), puis on part : fondu, et Link
+; se découvrent dans l'ordre : GLOBALFLAG_BALLADE_ISLAND2, 3...) et les donjons cachés déjà découverts, puis on part : fondu, et Link
 ; arrive sur le ponton de l'île choisie.
 ; ==================================================================================================
 raft:
@@ -580,6 +588,10 @@ raft:
 	jr nz,+
 	ld hl,trees
 	ld c,SND_TELEPORT
+	; (l'arbre de l'île dira son nom ; pas devant un donjon caché)
+	ld a,b
+	cp $09
+	jr nc,+
 	ld a,(wBalladeTreeArrival)
 	or $01
 	ld (wBalladeTreeArrival),a
@@ -673,6 +685,8 @@ jetties:
 	.db $01, $d1, $44 ; 7. l'île du Grand Sommeil (le ponton)
 	.db $01, $d9, $44 ; 8. l'Œil de l'Insomnis (le ponton)
 	.db $01, $6b, $44 ; 9. le Nid de la Mouette, l'île de Marine (après la fin ; le ponton)
+	.db $01, $17, $36 ; 10. la Fosse de Bulle (devant le club de plongée)
+	.db $01, $60, $47 ; 11. le Terrier des Serpents (sous son escalier)
 
 ; L'Arbre-Passage de chaque île (au cœur de l'île) : groupe, salle (unique), case juste sous l'arbre
 trees:
@@ -684,7 +698,9 @@ trees:
 	.db $01, $67, $31 ; 6. Nid des Vents
 	.db $01, $b1, $37 ; 7. Île du Grand Sommeil
 	.db $01, $d9, $32 ; 8. Œil de l'Insomnis
-	.db $01, $6c, $43 ; 9. Nid de la Mouette
+	.db $01, $6c, $23 ; 9. Nid de la Mouette
+	.db $01, $17, $36 ; 10. la Fosse de Bulle
+	.db $01, $60, $47 ; 11. le Terrier des Serpents
 
 
 ; ==================================================================================================
@@ -1589,22 +1605,11 @@ essenceSpawner:
 ; ==================================================================================================
 ; L'entrée d'un donjon (subid $09) : quand Link arrive par l'arche du bas (y >= $80), comme
 ; INTERAC_DUNGEON_STUFF $00 : les blocs, cristaux et tourniquets du donjon reviennent à zéro, le
-; point de retour (en cas de chute ou de mort) est l'entrée, et le nom du donjon s'affiche.
+; point de retour (en cas de chute ou de mort) est l'entrée, et le nom du donjon s'affiche. Après la fin, il
+; demande d'abord si on le continue ou si on le refait (code/ages/balladeRefaire.s).
 ; ==================================================================================================
 dungeonEntrance:
-	call waitRoomReady
-	ret nz
-	ld a,(w1Link.yh)
-	cp $80
-	jp c,interactionDelete
-	call initializeDungeonStuff
-	call setDeathRespawnPoint
-	ld a,(wDungeonIndex)
-	add <TX_0200
-	ld c,a
-	ld b,>TX_0200
-	call showText
-	jp interactionDelete
+	jpab balladeRefaire.entrance
 
 
 ; ==================================================================================================
@@ -6365,7 +6370,7 @@ easterThanks:
 ;;
 ; Marine parle (Select, ailleurs que dans une salle qui a sa réplique ; balladeMarine.marineTalk) :
 ;
-; Une vanne au hasard (TX_5beb-5bf4), puis
+; Une vanne au hasard (code/ages/balladeParole.s), puis
 ; « Bon, sérieux... » et l'indice du chapitre (TX_5bf5 + le nombre de couplets ; après la fin, 5bfd).
 marineChat:
 	ld e,Interaction.state
@@ -6377,32 +6382,7 @@ marineChat:
 
 @joke:
 	call interactionIncState
-	; Une fois sur deux, tant que l'épée est rouillée et que Brasia a encore son vinaigre
-	; (le bit 7 du hasard : le bit 0 ne change pas à chaque tirage)
-	call getRandomNumber
-	rlca
-	jr c,+
-	ld a,(wSwordLevel)
-	dec a
-	jr nz,+
-	ld a,TREASURE_BRACELET
-	call checkTreasureObtained
-	jr nc,+
-	ld a,TREASURE_10
-	call checkTreasureObtained
-	ld bc,TX_5ccf
-	jp nc,showText
-+
-	call getRandomNumber
-	and $0f
-	cp 10
-	jr c,+
-	sub 6
-+
-	add <TX_5beb
-	ld c,a
-	ld b,>TX_5beb
-	jp showText
+	jpab balladeParole.joke
 
 @hint:
 	ld a,(wTextIsActive)
@@ -6557,24 +6537,9 @@ windmill:
 	jp interactionSetAnimation
 
 ;;
-; Les clins d'œil de la maison de Marine ($59-$5c, 3:2a) :
-; A devant la commode (sa robe de Cocolint), la jarre (le
-; champignon qui a changé Tarkin en raton laveur), la caisse (les coquillages secrets), la table
-; (l'œuf, la Ballade du Poisson-Rêve) : TX_5be7 + (subid - $59)
+; Les clins d'œil des maisons de l'île de Marine ($2e, $53, $59-$5c) : code/ages/balladeParole.s
 marineWink:
-	ld e,Interaction.state
-	ld a,(de)
-	or a
-	jp z,easterSensitive
-	call easterPressed
-	ret nc
-	ld e,Interaction.subid
-	ld a,(de)
-	sub $59
-	add <TX_5be7
-	ld c,a
-	ld b,>TX_5be7
-	jp showText
+	jpab balladeParole.wink
 
 ;;
 ; Le sound test ($4a) et le music test ($4b) : var30 le numéro, state 1 rien, 2 le choix affiché

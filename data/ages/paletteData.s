@@ -131,10 +131,10 @@ paletteData4098:
 	m_RGB16 $0e $10 $17
 	m_RGB16 $0a $0c $10
 
-	m_RGB16 $14 $18 $1f
-	m_RGB16 $12 $15 $1c
-	m_RGB16 $10 $13 $1a
-	m_RGB16 $0f $11 $17
+	m_RGB16 $14 $17 $1f
+	m_RGB16 $12 $14 $1c
+	m_RGB16 $10 $13 $19
+	m_RGB16 $0e $11 $17
 
 	m_RGB16 $16 $19 $1f
 	m_RGB16 $13 $17 $1f
@@ -169,13 +169,13 @@ paletteData40d8:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $13 $11 $17
-	m_RGB16 $15 $0e $0f
-	m_RGB16 $0f $09 $11
+	m_RGB16 $13 $0d $10
+	m_RGB16 $0f $09 $12
 	m_RGB16 $0c $05 $05
 
-	m_RGB16 $14 $16 $1c
-	m_RGB16 $16 $0f $16
-	m_RGB16 $18 $0e $0e
+	m_RGB16 $14 $15 $1b
+	m_RGB16 $16 $0f $15
+	m_RGB16 $19 $0e $0b
 	m_RGB16 $16 $0c $0a
 
 	m_RGB16 $15 $19 $1d
@@ -4894,6 +4894,30 @@ paletteDataIle: ; le terrain de la plage de Marine (1:5c) : les deux sables de p
 paletteDataSongeIle: ; le même dans le Songe : les couleurs de paletteDataSongePlage
 	m_RGB16 $12 $11 $14
 	m_RGB16 $0f $0d $10
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $01 $02 $06
+
+paletteDataPiscine: ; la piscine de l'île de Marine (1:6c, tools/make_piscine.py) : le blanc, l'eau claire, l'eau, le bleu nuit
+	m_RGB16 $1f $1f $18
+	m_RGB16 $0d $1b $1d
+	m_RGB16 $04 $13 $1a
+	m_RGB16 $02 $07 $10
+
+paletteDataParasol: ; son parasol : le sable, le rouge, le blanc, le noir
+	m_RGB16 $1d $10 $0b
+	m_RGB16 $1d $03 $04
+	m_RGB16 $1f $1f $18
+	m_RGB16 $00 $00 $00
+
+paletteDataSongePiscine: ; les mêmes, dans le Songe
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $0c $16 $1c
+	m_RGB16 $07 $0f $19
+	m_RGB16 $01 $04 $0c
+
+paletteDataSongeParasol:
+	m_RGB16 $12 $11 $14
+	m_RGB16 $11 $08 $11
 	m_RGB16 $17 $1c $1d
 	m_RGB16 $01 $02 $06
 

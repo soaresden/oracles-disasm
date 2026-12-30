@@ -138,7 +138,18 @@ partCode01:
 	ld e,Part.subid
 	ld a,(de)
 	or a ; ITEM_DROP_FAIRY
+.ifdef ROM_AGES
+	jr z,+
+	; BALLADE: au Terrier des Serpents, posé par terre, il ne bouge plus et rien ne bouge sous lui : du temps pour les
+	; serpents (Marine en bat beaucoup : quatre objets à la fois, et le jeu ralentissait)
+	ld a,(wDungeonIndex)
+	cp $0b
+	ret z
+	jr @label_11_010
++
+.else
 	jr nz,@label_11_010
+.endif
 	jp itemDrop_updateFairyMovement
 
 @reachedPoint:

@@ -44,6 +44,11 @@ tileTypesTable:
 @dungeons:
 	.db $0e TILETYPE_RAISABLE_FLOOR
 	.db $0f TILETYPE_RAISABLE_FLOOR
+	; BALLADE: le verglas et la neige du Palais Givré, dans les donjons seulement (tools/make_neige.py)
+	.db $dd TILETYPE_ICE
+	.db $de TILETYPE_ICE
+	.db $df TILETYPE_ICE
+	.db $fb TILETYPE_ICE
 @indoors:
 @five:
 	.db $f3 TILETYPE_HOLE

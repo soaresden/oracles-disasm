@@ -4,7 +4,7 @@
 ;
 ; Un ennemi près d'elle, et pas trop loin de Link : elle court vers lui, se place en face et frappe jusqu'à ce qu'il tombe.
 ; Après EPEE_TRIES coups pour rien, ou coincée, elle le laisse un moment. Quand Link donne un coup d'épée, elle en
-; donne un aussi. Sinon, elle marche dans le dos de Link.
+; donne un aussi. Sinon, elle marche dans le dos de Link. Elle saute et nage avec lui : balladeNage.s.
 ;
 ; Variables de $19 : var30 le temps jusqu'au prochain coup (au-dessus de EPEE_PAUSE : le coup est en cours), var31 sa
 ; direction (0 bas, 1 haut, 2 gauche, 3 droite), var3c depuis combien de temps elle est coincée loin de Link ;
@@ -20,9 +20,15 @@
 .define EPEE_REACH	24	; la portée : devant elle
 .define EPEE_SIDE	10	; ... et de côté
 .define EPEE_TRIES	8
+.define EPEE_NEAR	30	; coincée à moins de ça de Link (chaque axe) : elle est avec lui, elle attend
 
 follow:
+	call jumpAndSwim
+	ret c
+	call isSwimming
+	jr z,+
 	callab balladeChante.hop
++
 	ld h,d
 	ld l,Interaction.var30
 	ld a,(hl)
@@ -33,6 +39,14 @@ follow:
 	cp EPEE_PAUSE
 	ret nc
 +
+	; Link est figé (un boss apparaît, une scène) : elle attend aussi. Un boss battu avant le début du combat ne
+	; rendrait jamais la main à Link
+	ld a,(wDisabledObjects)
+	and DISABLE_LINK
+	jp nz,walk
+	; (dans l'eau, pas de coup d'épée)
+	call isSwimming
+	jr z,walk
 	call hunt
 	ret c
 	; Link donne un coup d'épée (il ne la tient pas en charge) : elle aussi
@@ -52,34 +66,70 @@ follow:
 
 ;;
 ; Elle marche derrière Link, comme dans DX : elle vise la case dans le dos de Link, un pixel par image sur chaque axe,
-; sans marcher sur l'eau, un trou ou un mur ; coincée loin de lui 1,5 s : un nuage, elle réapparaît derrière lui.
+; sans marcher sur un trou ou un mur, ni dans l'eau si Link ne nage pas ; coincée loin de lui 1,5 s (dans l'eau quand il
+; est à terre : où qu'il soit) : un nuage, elle réapparaît derrière lui.
 walk:
-	ld a,(w1Link.direction)
-	and $03
-	add a
-	ld hl,@behind
-	rst_addAToHl
+	; une porte vient de se fermer sur elle : elle en sort, vers Link
+	call isWalking
+	jr nz,+
+	call feet
+	call getTileCollisionsAtPosition
+	cp $0f
+	jr nz,+
 	ld a,(w1Link.yh)
-	add (hl)
 	ld b,a
-	inc hl
 	ld a,(w1Link.xh)
-	add (hl)
 	ld c,a
 	call deltaTo
-	; b, c = l'écart jusqu'à sa place
+	ld h,d
+	ld l,Interaction.yh
 	ld a,b
-	call abs
-	ld e,a
+	call @toward
+	ld l,Interaction.xh
 	ld a,c
-	call abs
-	add e
-	cp 4
+	call @toward
+	jp drawWalk
++
+	call goal
+	call deltaTo
+	; b, c = l'écart jusqu'à sa place
+	call isClose
 	jr nc,+
-	; arrivée
+	; (elle sort de l'eau : jusqu'au bout)
+	call isSwimming
+	jr nz,@arrived
+	call linkSwims
+	jr c,@arrived
+	ld a,b
+	or c
+	jr nz,+
+@arrived:
+	call isSwimming
+	jr nz,@rest
+	; (elle chante en nageant)
+	ld e,Interaction.var36
+	ld a,(de)
+	ld hl,wBalladeChanteVoice
+	or (hl)
+	jp z,swimPose
+@rest:
 	jpab balladeFin.followRest
 +
 	call step
+	; loin derrière Link qui nage : deux fois plus vite
+	push de
+	call isSwimming
+	pop de
+	jr nz,+
+	call isFar
+	jr c,+
+	push de
+	call step
+	ld a,e
+	pop de
+	or e
+	ld e,a
++
 	ld h,d
 	ld l,Interaction.var3c
 	ld a,e
@@ -88,28 +138,53 @@ walk:
 	ld (hl),$00
 	jr drawWalk
 +
+	call isSwimming
+	jr nz,+
+	call linkSwims
+	jr nc,@stuck
++
 	push bc
-	ld c,40
-	push hl
+	ld c,EPEE_NEAR
 	call objectCheckLinkWithinDistance
-	pop hl
 	pop bc
-	jr c,drawWalk
+	; (près de lui, mais un mur ou l'eau l'arrête : elle attend)
+	jr c,@arrived
+@stuck:
+	ld h,d
+	ld l,Interaction.var3c
 	inc (hl)
 	ld a,(hl)
 	cp 90
 	jr c,drawWalk
+	; (pas sur Link qui tombe dans un trou)
+	dec (hl)
+	push hl
+	call linkIsBack
+	pop hl
+	jr nc,drawWalk
 	ld (hl),$00
 	jpab balladeFin.followTeleport
 
-@behind:
-	.db $10 $00, $00 $f0, $f0 $00, $00 $10	; Link regarde en haut, à droite, en bas, à gauche
+; Un pixel, sans regarder où
+; @param	a	L'écart
+; @param	hl	Sa position sur cet axe
+@toward:
+	or a
+	ret z
+	inc (hl)
+	bit 7,a
+	ret z
+	dec (hl)
+	dec (hl)
+	ret
 
 ;;
 ; Elle marche dans la direction de l'écart ; un pas toutes les 8 images, comme dans DX : de face et de dos, l'image
 ; retournée ; de profil, l'image du pas (vers la droite : retournée)
 ; @param	bc	L'écart (y, x)
 drawWalk:
+	call isSwimming
+	jp z,swimToward
 	call turnTo
 	ld c,a
 	ld a,(wFrameCounter)
@@ -161,17 +236,29 @@ turnTo:
 
 ;;
 ; @param	bc	Un point (y, x)
-; @param[out]	bc	L'écart jusqu'à lui
+; @param[out]	bc	L'écart jusqu'à lui (127 au plus, dans chaque sens : les grandes salles font 240 pixels)
 deltaTo:
 	ld h,d
 	ld l,Interaction.yh
 	ld a,b
-	sub (hl)
+	call @delta
 	ld b,a
 	ld l,Interaction.xh
 	ld a,c
-	sub (hl)
+	call @delta
 	ld c,a
+	ret
+@delta:
+	sub (hl)
+	jr c,+
+	bit 7,a
+	ret z
+	ld a,$7f
+	ret
++
+	bit 7,a
+	ret nz
+	ld a,$81
 	ret
 
 abs:
@@ -244,37 +331,6 @@ step:
 	pop bc
 	ret
 
-; @param	bc	La position à essayer (ses pieds)
-; @param[out]	cflag	c si elle ne peut pas y aller (un mur, un trou, de l'eau)
-walkable:
-	push bc
-	push de
-	call checkTileCollisionAt_disallowHoles
-	pop de
-	pop bc
-	ret c
-	push bc
-	push de
-	call checkTileAtPositionIsWater
-	pop de
-	pop bc
-	ret
-
-;;
-; Peut-elle apparaître là ? (balladeFin.followPlace)
-; @param	bc	Une place (y, x)
-; @param[out]	b	$ff si c'est dans l'eau, un trou ou un mur
-checkPlace:
-	push bc
-	ld a,b
-	add $04			; (ses pieds)
-	ld b,a
-	call walkable
-	pop bc
-	ret nc
-	ld b,$ff
-	ret
-
 ;;
 ; Elle s'occupe d'un ennemi
 ; @param[out]	cflag	c : oui (elle ne suit pas Link)
@@ -292,7 +348,7 @@ hunt:
 	rrca
 	ccf
 	ret nc
-	call nearestEnemy
+	call target
 	jr c,+
 	xor a
 	ld e,Interaction.angle
@@ -398,6 +454,33 @@ hunt:
 	ret
 
 ;;
+; Son ennemi : elle regarde autour d'elle une image sur quatre ; entre-temps, le même (Interaction.speed)
+; @param[out]	h	Lui
+; @param[out]	cflag	c s'il y en a un
+target:
+	ld a,(wFrameCounter)
+	and $03
+	jr z,nearestEnemy
+	ld e,Interaction.speed
+	ld a,(de)
+	or a
+	ret z
+	ld h,a
+	ld l,Enemy.enabled
+	ld a,(hl)
+	or a
+	ret z
+	ld l,Enemy.collisionType
+	bit 7,(hl)
+	ret z
+	ld l,Enemy.health
+	ld a,(hl)
+	or a
+	ret z
+	scf
+	ret
+
+;;
 ; L'ennemi le plus près d'elle. Les pièges qu'une épée ne tue pas et les cocottes ne l'intéressent pas.
 ; @param[out]	h	Lui
 ; @param[out]	cflag	c s'il y en a un
@@ -496,6 +579,8 @@ nearestEnemy:
 @ignored:
 	.db ENEMY_BLADE_TRAP, ENEMY_SPARK, ENEMY_PODOBOO, ENEMY_PODOBOO_TOWER, ENEMY_THWIMP, ENEMY_THWOMP
 	.db ENEMY_CUCCO, ENEMY_BUTTERFLY, ENEMY_GIANT_CUCCO, ENEMY_HARDHAT_BEETLE
+	; (un garde touché court plus vite et voit Link : on passe dans son dos)
+	.db ENEMY_AMBI_GUARD
 	.db $ff
 
 ;;
@@ -677,6 +762,10 @@ sword:
 	call @marinePose
 	pop af
 	dec a
+	ret nz
+	; (Link vient d'être figé : le coup déjà parti ne touche rien)
+	ld a,(wDisabledObjects)
+	and DISABLE_LINK
 	ret nz
 	ld e,Interaction.relatedObj1+1
 	ld a,(de)

@@ -461,10 +461,9 @@ groups:
   - name: TX_0032
     index: 0x32
     text: |-
-      You got \col(1)Bombchu\col(0)!
-      Send them right
-      to your enemies!
-
+      ¡Tienes diez
+      \col(1)semillas de
+      fuego\col(0)!
   - name: TX_0033
     index: 0x33
     text: |-
@@ -6274,14 +6273,10 @@ groups:
     - 0x09
     - 0x0a
     text: |-
-      Sir, I can
-      expand your
-      \col(1)Ring Box\col(0) to
-      make it hold
-      more \col(1)rings\col(0).
-      It's 300 Rupees.
-        \opt()OK \opt()No thanks\cmd8(0x0f)
-
+      \col(1)10 semillas de
+      fuego\col(0)\stop
+       \num1 rupias
+      \jump(TX_0e2b)
   - name: TX_0e0b
     index: 0x0b
     text: |-
@@ -14390,13 +14385,13 @@ groups:
     index: 0x13
     text: |-
       \pos(2)¡Ji, ji, ji! ¿Un
-      caballerito,
-      solo? ¿Sin su
-      gaviota?\stop
+      caballerito, y
+      su gaviota tiene
+      piernas?\stop
       ¡Los sueños de
       por aquí ya nos
       los comimos!
-      ¡Ven a jugar!
+      ¡Venid a jugar!
   - name: TX_2f14
     index: 0x14
     text: |-
@@ -20483,7 +20478,10 @@ groups:
     index: 0x08
     text: |-
       Hay que encender
-      esta antorcha.
+      esta antorcha.\stop
+      La \col(1)Linterna\col(0) lo
+      hace de cerca,
+      sin semillas.
   - name: TX_5109
     index: 0x09
     text: |-
@@ -21982,6 +21980,35 @@ groups:
 # ===== Gulls of Life (story/langues/es/textes.txt) =====
 - group: 0x5a
   data:
+  - name: TX_5a17
+    index: 0x17
+    text: |-
+      ¿Seguir esta
+      mazmorra, o
+      repetirla?\stop
+        \opt()Seguir
+        \opt()Desde cero
+
+  - name: TX_5a51
+    index: 0x51
+    text: |-
+      Monstruos,
+      llaves, cofres:
+      ¡todo vuelve!\stop
+      Pero tu 100 % no
+      cambia.
+
+  - name: TX_5a52
+    index: 0x52
+    text: |-
+      ¿Antorchas
+      apagadas? ¡Saca
+      tu \col(1)Linterna\col(0)!\stop
+      Ponte justo
+      delante: ¡las
+      enciende sin
+      semillas!
+
   - name: TX_5a6f
     index: 0x6f
     text: |-
@@ -24199,6 +24226,49 @@ groups:
       abuela. Marea
       vuelve a soñar.
 
+  - name: TX_5aa8
+    index: 0xa8
+    text: |-
+      \col(1)Marin\col(0): ¡Ha sido
+      suerte!
+
+  - name: TX_5aa9
+    index: 0xa9
+    text: |-
+      \col(1)Marin\col(0): Te regalo
+      un punto.\stop
+      Porque soy maja.
+
+  - name: TX_5aaa
+    index: 0xaa
+    text: |-
+      \col(1)Marin\col(0): ¡Me daba
+      el sol en los
+      ojos!
+
+  - name: TX_5aab
+    index: 0xab
+    text: |-
+      \col(1)Marin\col(0): ¡Ese
+      balón hace
+      trampa! ¡Lo he
+      visto!
+
+  - name: TX_5aac
+    index: 0xac
+    text: |-
+      \col(1)Marin\col(0): ¡Zelda!
+      ¡Estás de su
+      parte,
+      confiésalo!
+
+  - name: TX_5ade
+    index: 0xde
+    text: |-
+      \col(1)Marin\col(0): ¡Otro así
+      y vuelves a casa
+      nadando!
+
   - name: TX_5adf
     index: 0xdf
     text: |-
@@ -25105,6 +25175,123 @@ groups:
 
 - group: 0x5b
   data:
+  - name: TX_5b0a
+    index: 0x0a
+    text: |-
+      ¡Tengo pies,
+      Link! ¡De
+      verdad!\stop
+      ...Y ya me
+      duelen.
+
+  - name: TX_5b0b
+    index: 0x0b
+    text: |-
+      ¿Te acuerdas de
+      la ley?\stop
+      ¡Tú llevas mis
+      caracolas! Son
+      cincuenta.
+
+  - name: TX_5b0c
+    index: 0x0c
+    text: |-
+      Antes volaba.
+      Ahora camino y
+      protesto.\stop
+      Has salido
+      ganando, ¿no?
+
+  - name: TX_5b0d
+    index: 0x0d
+    text: |-
+      Una chica que
+      habla sin parar,
+      un chico que no
+      dice nada.\stop
+      ¡Seguimos siendo
+      el dúo perfecto!
+
+  - name: TX_5b0e
+    index: 0x0e
+    text: |-
+      Si te caes en un
+      agujero, ya no
+      puedo
+      recogerte...\stop
+      ¡Así que mira
+      por dónde pisas!
+
+  - name: TX_5b0f
+    index: 0x0f
+    text: |-
+      ¿Has visto mi
+      espadazo?
+      Entreno mientras
+      duermes.\stop
+      Con tus
+      jarrones.
+      Perdón.
+
+  - name: TX_5b17
+    index: 0x17
+    text: |-
+      Ahora en
+      serio...\stop
+      Lo que parpadea
+      en el mapa es lo
+      que te falta.\stop
+      ¿No parpadea
+      nada? Entonces,
+      ¡a la piscina!
+
+  - name: TX_5b18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0): ¡Link!
+      ¡Tus corazones!
+      ¡Rompe jarrones,
+      rápido!\wait(80)
+
+  - name: TX_5b4b
+    index: 0x4b
+    text: |-
+      \col(1)Marin\col(0): Se está
+      bien aquí, ¿no?\wait(80)
+
+  - name: TX_5b4c
+    index: 0x4c
+    text: |-
+      \col(1)Marin\col(0): ¿Link?
+      ...No, nada.
+      Solo miraba si
+      estabas ahí.\wait(80)
+
+  - name: TX_5b4d
+    index: 0x4d
+    text: |-
+      \col(1)Marin\col(0): Desde
+      arriba todo era
+      pequeño. ¡Me
+      gusta más desde
+      aquí!\wait(80)
+
+  - name: TX_5b7e
+    index: 0x7e
+    text: |-
+      \col(1)Marin\col(0):
+      ¡Espérame! ¡Yo
+      camino desde
+      ayer!\wait(80)
+
+  - name: TX_5b7f
+    index: 0x7f
+    text: |-
+      \col(1)Marin\col(0): ¡Anda,
+      una gaviota!
+      ...A esa la
+      conozco.\wait(80)
+
   - name: TX_5b73
     index: 0x73
     text: |-
@@ -25324,7 +25511,7 @@ groups:
       \col(1)Marin\col(0): ¿Qué
       hacemos?\stop
         \opt()Vóley \opt()Hablar
-        \opt()¡Ven! \opt()Nada
+      \opt()¡Ven! \opt()Piscina \opt()Nada
 
   - name: TX_5b11
     index: 0x11
@@ -27060,6 +27247,124 @@ groups:
 
 - group: 0x5c
   data:
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      \col(1)Marin\col(0): Tengo
+      hambre. ¿Sabes
+      cocinar, al
+      menos?\wait(80)
+
+  - name: TX_5cc0
+    index: 0xc0
+    text: |-
+      \col(1)Marin\col(0): No dices
+      nada. Así que
+      estás de
+      acuerdo.
+      ¡Perfecto!\wait(80)
+
+  - name: TX_5cc1
+    index: 0xc1
+    text: |-
+      \col(1)Marin\col(0): ¿Luego
+      nos bañamos? ¡Di
+      que sí!\wait(80)
+
+  - name: TX_5cc2
+    index: 0xc2
+    text: |-
+      \col(1)Marin\col(0): Desde tu
+      túnica daba
+      menos miedo...\wait(80)
+
+  - name: TX_5cc3
+    index: 0xc3
+    text: |-
+      \col(1)Marin\col(0): ¡Quédate
+      detrás de mí!
+      ...Bueno,
+      delante.\wait(80)
+
+  - name: TX_5cc4
+    index: 0xc4
+    text: |-
+      \col(1)Marin\col(0): ¿Nadie
+      limpia estas
+      mazmorras?\wait(80)
+
+  - name: TX_5cc5
+    index: 0xc5
+    text: |-
+      \col(1)Marin\col(0): ¿Has oído
+      eso? ...Era mi
+      barriga.\wait(80)
+
+  - name: TX_5cc6
+    index: 0xc6
+    text: |-
+      Su cama, con un
+      corazón. Huele a
+      mar.
+
+  - name: TX_5cc7
+    index: 0xc7
+    text: |-
+      Una gaviota de
+      peluche. Le han
+      dado muchos
+      abrazos.
+
+  - name: TX_5cb9
+    index: 0xb9
+    text: |-
+      \col(1)Marin\col(0): ¡Link!
+      ¡Te veo desde la
+      pista de vóley!\stop
+      ¡No toques mis
+      cosas!
+
+  - name: TX_5cba
+    index: 0xba
+    text: |-
+      \col(1)Marin\col(0): Link, te
+      conozco: ¡he
+      quitado todos
+      los jarrones de
+      mi casa!
+
+  - name: TX_5cbb
+    index: 0xbb
+    text: |-
+      \col(1)Marin\col(0): ¡Y no
+      vayas a romper
+      el de Tarin
+      tampoco!
+
+  - name: TX_5cbc
+    index: 0xbc
+    text: |-
+      \col(1)Marin\col(0): ¡Deja eso
+      en su sitio!\stop
+      ...¡Del derecho!
+
+  - name: TX_5cbd
+    index: 0xbd
+    text: |-
+      \col(1)Marin\col(0): ¿Quieres
+      que vaya, Link?\stop
+      ¡Mira que voy
+      con la espada!
+
+  - name: TX_5cbe
+    index: 0xbe
+    text: |-
+      \col(1)Marin\col(0): ¡Eh!
+      ¡Estoy justo
+      aquí, Link!\stop
+      ¡No toques mis
+      cosas!
+
   - name: TX_5c00
     index: 0x00
     text: |-
@@ -27235,6 +27540,151 @@ groups:
       mapache?\stop
       No sé de qué me
       hablas.
+
+  - name: TX_5c14
+    index: 0x14
+    text: |-
+      \col(1)Zelda\col(0): Estoy en
+      la hamaca,
+      Link...\stop
+      Al lado del
+      vóley. Chis,
+      ¡estoy tomando
+      el sol!
+
+  - name: TX_5c15
+    index: 0x15
+    text: |-
+      ¡Dos flotadores!\stop
+      ¿Un baño con
+      \col(1)Marin\col(0)?
+          \opt()Sí \opt()No
+
+  - name: TX_5c16
+    index: 0x16
+    text: |-
+      \col(1)Marin\col(0): Aaah...
+      ¡Esto es vida!\stop
+      \abtn o \bbtn: salimos
+      cuando quieras.
+
+  - name: TX_5c17
+    index: 0x17
+    text: |-
+      \col(1)Marin\col(0): ¿No te
+      quitas el gorro
+      ni en el agua?
+
+  - name: TX_5c18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0): No te
+      alejes, ¿eh? El
+      Héroe eres tú.
+      Tu flotador, no.
+
+  - name: TX_5c19
+    index: 0x19
+    text: |-
+      \col(1)Marin\col(0): ¿Has
+      visto mi
+      flotador?\stop
+      Soy yo de
+      gaviota. ¡Pero
+      más hinchada!
+
+  - name: TX_5c1a
+    index: 0x1a
+    text: |-
+      \col(1)Marin\col(0): ¿Un mundo
+      que salvar?
+      Mañana.\stop
+      Ahora, a flotar.
+
+  - name: TX_5c1b
+    index: 0x1b
+    text: |-
+      \col(1)Marin\col(0): ¿Ves ese
+      cielo?\stop
+      Ni un solo huevo
+      gigante. Qué
+      descanso.
+
+  - name: TX_5c1c
+    index: 0x1c
+    text: |-
+      \col(1)Marin\col(0): ¡Deja de
+      patalear!\stop
+      ¡Me empujas
+      contra la
+      escalera!
+
+  - name: TX_5c1d
+    index: 0x1d
+    text: |-
+      \col(1)Marin\col(0): ¡Una
+      sombra! ¡Ahí,
+      debajo de ti!\stop
+      ...Ah, no. Es la
+      tuya.
+
+  - name: TX_5c1e
+    index: 0x1e
+    text: |-
+      \col(1)Marin\col(0): ¿Link?\stop
+      ...No, nada.
+      Estoy a gusto,
+      eso es todo.
+
+  - name: TX_5c1f
+    index: 0x1f
+    text: |-
+      \col(1)Marin\col(0): ¿Ya?
+      ¡Tienes los
+      dedos arrugados!\stop
+      Vuelvo al vóley.
+      ¡Sécate bien!
+
+  - name: TX_5c20
+    index: 0x20
+    text: |-
+      \col(1)Marin\col(0): ¿Ya?
+      Bueno, ¡en
+      marcha!\stop
+      No corras, que
+      voy goteando.
+
+  - name: TX_5c21
+    index: 0x21
+    text: |-
+      \col(1)Zelda\col(0): Chis...
+      Estoy reunida.\stop
+      Con el sol.
+
+  - name: TX_5c22
+    index: 0x22
+    text: |-
+      \col(1)Zelda\col(0): Una
+      princesa no
+      ronca.\stop
+      Medita. Muy
+      fuerte.
+
+  - name: TX_5c23
+    index: 0x23
+    text: |-
+      \col(1)Zelda\col(0): Me tapas
+      el sol, Link.\stop
+      ...No, quédate.
+
+  - name: TX_5c24
+    index: 0x24
+    text: |-
+      \col(1)Zelda\col(0): ¿Mis
+      gafas? Para que
+      nadie me
+      reconozca.\stop
+      ¿No funciona?
 
   - name: TX_5cc8
     index: 0xc8
@@ -28144,6 +28594,51 @@ groups:
     text: |-
       \col(1)Marin\col(0): ¿Y este
       es el héroe?
+
+  - name: TX_5c25
+    index: 0x25
+    text: |-
+      \col(1)Marin\col(0): ¡Yo era
+      una gaviota!\stop
+      ¡No estoy
+      acostumbrada a
+      los brazos!
+
+  - name: TX_5c26
+    index: 0x26
+    text: |-
+      \col(1)Marin\col(0): ¡Un
+      cangrejo me ha
+      pellizcado el
+      pie! ¡Que sí!
+
+  - name: TX_5c27
+    index: 0x27
+    text: |-
+      \col(1)Marin\col(0): ¡Estaba
+      calentando! ¡No
+      cuenta!
+
+  - name: TX_5cbf
+    index: 0xbf
+    text: |-
+      \col(1)Marin\col(0): ¡La red
+      se ha movido!
+      ¡Ella sola!
+
+  - name: TX_5cf7
+    index: 0xf7
+    text: |-
+      \col(1)Marin\col(0): ¡He
+      estornudado! ¡Se
+      repite!
+
+  - name: TX_5cf8
+    index: 0xf8
+    text: |-
+      \col(1)Marin\col(0): ¡Deja de
+      sonreír! ¡Me
+      desconcentras!
 
   - name: TX_5c59
     index: 0x59

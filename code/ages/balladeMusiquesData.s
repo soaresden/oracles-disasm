@@ -8,8 +8,8 @@
 musicBgPalettes:
 	.dw $7b11 $7fff $3084 $3084
 	.dw $6df3 $7656 $2043 $1c4e
-	.dw $0000 $0000 $477f $167f
-	.dw $40a8 $40a8 $4fbf $6edf
+	.dw $3867 $3867 $477f $167f
+	.dw $550c $550c $4fbf $6edf
 musicSpritePalettes:
 	.dw $0000 $1022 $7fff $1cdd
 	.dw $0000 $1022 $16de $43bf

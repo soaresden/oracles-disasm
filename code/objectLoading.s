@@ -50,8 +50,7 @@ parseObjectData:
 	ld (wBalladeNoctambule+1),a
 +
 	; BALLADE: dans un donjon, la carte et la boussole d'office ; leurs coffres donnent des
-	; rubis (balladeFin.postGameChest). Nos donjons n'affichent pas leur nom par
-	; INTERAC_DUNGEON_STUFF $00 : balladeFin.resetDungeon n'y passe pas
+	; rubis (balladeFin.postGameChest)
 	ld a,(wDungeonIndex)
 	cp $10
 	jr nc,+

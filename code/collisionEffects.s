@@ -37,6 +37,9 @@ checkEnemyAndPartCollisions:
 	bit 7,(hl)
 	jr z,+
 
+	call enemyWaitsItsTurn
+	jr c,+
+	ld l,Enemy.collisionType
 	ld a,(hl)
 	ld l,Enemy.var2a
 	bit 7,(hl)

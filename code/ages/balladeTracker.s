@@ -6,7 +6,8 @@
 ;   (progressTrackerHearts) ;
 ; - les objets (@items, 15, et 3 améliorations : la Cape, la Master Sword, le Bracelet des Âmes) ;
 ; - les anneaux (les 5 de la Ballade) ;
-; - les coffres (balladeTrackerChests.s, tools/make_tracker.py : le drapeau $20 de leur salle).
+; - les coffres (balladeTrackerChests.s, tools/make_tracker.py : le drapeau $20 de leur salle, ou
+;   wBalladeChestsSeen : ouvert avant de refaire son donjon).
 ; - la chanson que Marine chante au Palais Givré (GLOBALFLAG_BALLADE_CHANTE, code/ages/balladeChante.s).
 ; Le pour cent : 20 points par sorte, au prorata (la chanson compte avec les couplets, sur 9 ; les cœurs : les quarts gagnés depuis les 3 du
 ; départ, sur 36 : 6 réceptacles et 12 quarts). Une salle de boss doit
@@ -168,7 +169,16 @@ count:
 	pop hl
 	pop bc
 	and $20
-	jr z,+
+	jr nz,++
+	; déjà ouvert une fois, dans un donjon refait depuis
+	push hl
+	ld a,BALLADE_TRACKER_CHESTS
+	sub b
+	ld hl,wBalladeChestsSeen
+	call checkFlag
+	pop hl
+	jr nz,+
+++
 	inc c
 +
 	dec b
@@ -279,4 +289,31 @@ count:
 @rings:
 	.db POWER_RING_L1, ARMOR_RING_L1, CHARGE_RING, BALLADE_CAMELEON_RING, BALLADE_EASTER_RING
 
-
+;;
+; Avant de refaire un donjon de zéro (balladeRefaire.s), noter les coffres ouverts : ils comptent toujours
+; (wBalladeChestsSeen, un bit chacun ; 0 : ouvert)
+remember:
+	ld hl,progressTrackerChests
+	ld c,$00
+@next:
+	push bc
+	ldi a,(hl)
+	ld b,(hl)
+	inc hl
+	push hl
+	call getRoomFlags
+	pop hl
+	pop bc
+	and $20
+	jr z,+
+	push hl
+	ld a,c
+	ld hl,wBalladeChestsSeen
+	call unsetFlag
+	pop hl
++
+	inc c
+	ld a,c
+	cp BALLADE_TRACKER_CHESTS
+	jr c,@next
+	ret

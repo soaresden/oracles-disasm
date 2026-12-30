@@ -228,7 +228,13 @@ vire_mainForm_state8:
 	ld l,e
 	inc (hl) ; [substate]
 	ld bc,TX_2f12
+.ifdef ROM_AGES
+	; BALLADE: après la fin, Marine est avec Link : un autre texte
+	ld a,(wBalladeMarineFollow)
+	or a
+.else
 	call checkIsLinkedGame
+.endif
 	jr z,+
 	inc c ; TX_2f13
 +

@@ -579,7 +579,8 @@ marine:
 
 
 ;;
-; Marine sur son île ($14) : A devant elle, « On fait quoi ? » : le volley, parler, rien
+; Marine sur son île ($14) : A devant elle, « On fait quoi ? » : le volley, parler, viens, la piscine
+; (balladePiscine.s), rien
 islandMarine:
 	ld e,Interaction.state
 	ld a,(de)
@@ -685,7 +686,15 @@ islandMarine:
 	dec a
 	jr z,@chat
 	dec a
+	jr z,@come
+	dec a
 	jr nz,@back
+	; « Piscine » : fondu, et chacun dans sa bouée (1:6c)
+	ld e,Interaction.state
+	ld a,$01
+	ld (de),a
+	jpab balladePiscine.go
+@come:
 	; « Viens ! » : elle prend son épée et suit Link
 	ld e,Interaction.state
 	ld a,$04
@@ -748,7 +757,7 @@ islandMarine:
 ; art/braise.txt image 7. « Appeler Zelda ? » ; ça sonne ; une de
 ; ses six répliques au hasard (TX_5c01-06) ; puis, tant qu'elle n'est pas venue, « je peux venir
 ; vous voir ? » : Oui -> GLOBALFLAG_BALLADE_ZELDA, elle arrive en bateau (zeldaBoat, zeldaLanding) ;
-; venue : « Retourne-toi ! »
+; venue : « Je suis dans le hamac ! » ; le jour même (var30), elle est encore là : « Retourne-toi ! »
 shell:
 	ld e,Interaction.state
 	ld a,(de)
@@ -822,10 +831,15 @@ shell:
 	ld a,MUS_BALLADE_BERCEUSE
 	ld (wActiveMusic),a
 	call playSound
-	; venue sur l'île : « Retourne-toi ! »
+	; venue sur l'île : à côté du volley, ou juste derrière Link
+	ld e,Interaction.var30
+	ld a,(de)
+	or a
+	ld bc,TX_5c0a
+	jp nz,showText
 	ld a,GLOBALFLAG_BALLADE_ZELDA
 	call checkGlobalFlag
-	ld bc,TX_5c0a
+	ld bc,TX_5c14
 	jp nz,showText
 	call getRandomNumber
 	and $07
@@ -872,6 +886,9 @@ shell:
 	or a
 	ret nz
 	call interactionIncState
+	ld e,Interaction.var30
+	ld a,$01
+	ld (de),a
 	ld a,DISABLE_ENEMIES|DISABLE_ITEMS|DISABLE_COMPANION
 	ld (wDisabledObjects),a
 	ld (wMenuDisabled),a
@@ -885,7 +902,7 @@ shell:
 	ld l,Interaction.var03
 	inc (hl)
 	ld b,$24
-	ld hl,(ZELDA_BOAT_Y<<8)|((ZELDA_BOAT_X+ZELDA_BOAT_DECK-ZELDA_BOAT_SAIL)&$ff)
+	ld hl,(ZELDA_BOAT_DECK_Y<<8)|((ZELDA_BOAT_X+ZELDA_BOAT_DECK-ZELDA_BOAT_SAIL)&$ff)
 	call createFinObjectAt
 	ld l,Interaction.var03
 	inc (hl)
@@ -904,37 +921,126 @@ shell:
 
 .define ZELDA_BOAT_Y	$70
 .define ZELDA_BOAT_X	$10	; amarré
-.define ZELDA_BOAT_SAIL	$20	; d'où il vient : autant de pixels plus à gauche
-.define ZELDA_BOAT_DECK	$08	; Zelda, à droite du mât
+.define ZELDA_BOAT_SAIL	$30	; d'où il vient : autant de pixels plus à gauche (hors de l'écran)
+.define ZELDA_BOAT_DECK	$01	; Zelda, entre le mât et la crinière, debout dans la coque
+.define ZELDA_BOAT_DECK_Y	$6c
 
 ;;
-; Le bateau de Zelda ($39) : il arrive par la gauche (var03 = 1), puis reste amarré tant qu'elle est là
+; Le bateau de Zelda ($39, 1:5b ; une barque rouge à tête de lion, art/voilier.txt) : il arrive par la gauche (var03 = 1),
+; puis reste amarré (GLOBALFLAG_BALLADE_ZELDA). Il cligne de l'œil ; il ouvre la gueule en touchant la plage, et chaque
+; fois que Link s'approche.
+; Variables : var38 combien d'images il garde la gueule ouverte, var39 Link est tout près
 zeldaBoat:
 	ld e,Interaction.state
 	ld a,(de)
 	or a
 	jr nz,@run
+	ld a,GLOBALFLAG_BALLADE_ZELDA
+	call checkGlobalFlag
+	jp z,interactionDelete
 	call finObjectInit
-	call objectSetVisiblec1
+	call objectSetVisible81
 	ld h,d
 	ld l,Interaction.collisionRadiusY
 	ld (hl),$08
 	inc l
-	ld (hl),$0e
+	ld (hl),$11
+	jr @palette
 @run:
+	; (le jeu recharge parfois les palettes des sprites)
+	ld a,(wFrameCounter)
+	and $3f
+	jr nz,+
+	ld a,(wPaletteThread_mode)
+	or a
+	jr nz,+
+@palette:
+	push de
+	ld a,PALH_ZELDA
+	call loadPaletteHeader
+	pop de
++
 	call boatBob
+	call @look
 	ld e,Interaction.var03
 	ld a,(de)
 	or a
-	jp z,objectPreventLinkFromPassing
+	jr z,@moored
 	call boatSail
 	cp ZELDA_BOAT_X
 	ret nz
 	xor a
 	ld e,Interaction.var03
 	ld (de),a
+	call @roar
 	ld a,SND_SPLASH
 	jp playSound
+
+@moored:
+	; Link s'approche : une fois à chaque fois
+	ld c,$24
+	call objectCheckLinkWithinDistance
+	ld a,$00
+	rla
+	ld h,d
+	ld l,Interaction.var39
+	cp (hl)
+	ld (hl),a
+	jr z,+
+	or a
+	call nz,@roar
++
+	jp objectPreventLinkFromPassing
+
+@roar:
+	ld e,Interaction.var38
+	ld a,40
+	ld (de),a
+	ret
+
+; Son image : la gueule ouverte, sinon l'œil (fermé huit images sur 128) ; la voile suit la houle avec un temps de retard
+@look:
+	ld h,d
+	ld l,Interaction.var38
+	ld a,(hl)
+	or a
+	ld b,$04
+	jr z,+
+	dec (hl)
+	jr ++
++
+	ld a,(wFrameCounter)
+	and $7f
+	cp $08
+	ld b,$02
+	jr c,++
+	ld b,$00
+++
+	ld a,(wFrameCounter)
+	add $10
+	and $20
+	jr z,+
+	inc b
++
+	ld a,b
+	ld hl,@layouts
+	rst_addDoubleIndex
+	ld e,Interaction.oamDataAddress
+	ldi a,(hl)
+	ld (de),a
+	inc e
+	ld a,(hl)
+	ld (de),a
+	ret
+
+; (une image : 53 octets ; bits 14-15 : la banque, 0 pour $13)
+@layouts:
+	.dw interactionOamDataBalladeBateau+$4000
+	.dw interactionOamDataBalladeBateau+$4000+53
+	.dw interactionOamDataBalladeBateau+$4000+53*2
+	.dw interactionOamDataBalladeBateau+$4000+53*3
+	.dw interactionOamDataBalladeBateau+$4000+53*4
+	.dw interactionOamDataBalladeBateau+$4000+53*5
 
 ; Un demi-pixel par image vers la droite ; rend a = son x
 boatSail:
@@ -1004,15 +1110,17 @@ zeldaLanding:
 	ret
 
 @aboard:
+	; (sans ombre : elle est dans la coque)
+	call objectSetVisible82
 	call boatBob
 	call boatSail
 	cp ZELDA_BOAT_X+ZELDA_BOAT_DECK
 	ld a,$02
 	jr nz,@faceRight
-	ld bc,-$180
+	ld bc,-$1c0
 	call objectSetSpeedZ
 	ld l,Interaction.speed
-	ld (hl),SPEED_c0
+	ld (hl),SPEED_100
 	ld l,Interaction.angle
 	ld (hl),$0a
 	call objectSetVisiblec0
@@ -1083,38 +1191,33 @@ zeldaLanding:
 	jp objectMarkSolidPosition
 
 ;;
-; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
-; téléphone) : immobile, solide ; A : « On fait quoi ? ».
-; Musique : la liste (balladeMusiques.s) ; Picross : le carnet de ses grilles (balladePicross.s), en plein
-; écran, et la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut ;
-; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d).
-; Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
-; Ses 20 picross finis : elle offre son ocarina (TX_5c99),
-; tout de suite, ou la prochaine fois qu'on lui parle.
-; var38 : l'écran choisi (0 à 2, dans l'ordre des choix) ; var39 : les picross finis en y entrant
+; Zelda arrive sur l'île de Marine ($24, 1:5b ; créée par le téléphone) : elle débarque, puis reste là, immobile,
+; solide, jusqu'à ce qu'on change d'écran ; ensuite, elle est dans son hamac, à côté du volley (1:5c, balladePiscine.s)
 zeldaVisit:
 	ld e,Interaction.state
 	ld a,(de)
 	or a
-	jr nz,@run
-	ld a,GLOBALFLAG_BALLADE_ZELDA
-	call checkGlobalFlag
-	jp z,interactionDelete
+	jr nz,+
 	ld a,PALH_ZELDA
 	call loadPaletteHeader
-	ld e,Interaction.var03
-	ld a,(de)
-	or a
-	ld b,$39
-	ld hl,(ZELDA_BOAT_Y<<8)|ZELDA_BOAT_X
-	call z,createFinObjectAt
 	jp npcLikeInit
-@run:
++
 	ld e,Interaction.var03
 	ld a,(de)
 	or a
 	jp nz,zeldaLanding
 	call objectPreventLinkFromPassing
+
+;;
+; Ce que Zelda propose (devant la maison le jour où elle arrive, puis dans son hamac) ; A : « On fait quoi ? ».
+; Musique : la liste (balladeMusiques.s) ; Picross : le carnet de ses grilles (balladePicross.s), en plein
+; écran, et la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut ;
+; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d).
+; Non : une de ses répliques (TX_5c0b-0e ; dans son hamac, aussi TX_5c21-24), ou la salle cachée.
+; Ses 20 picross finis : elle offre son ocarina (TX_5c99),
+; tout de suite, ou la prochaine fois qu'on lui parle.
+; var38 : l'écran choisi (0 à 2, dans l'ordre des choix) ; var39 : les picross finis en y entrant
+zeldaMenu:
 	ld e,Interaction.state
 	ld a,(de)
 	dec a
@@ -1284,7 +1387,19 @@ zeldaVisit:
 	ld bc,TX_5c4e
 	jp z,showText
 	and $03
-	add <TX_5c0b
+	ld c,a
+	ld b,<TX_5c0b
+	ld e,Interaction.subid
+	ld a,(de)
+	cp $3e
+	jr nz,+
+	call getRandomNumber
+	rrca
+	jr c,+
+	ld b,<TX_5c21
++
+	ld a,b
+	add c
 	ld c,a
 	ld b,>TX_5c0b
 	jp showText
@@ -1517,7 +1632,8 @@ createFinPuffAt:
 .define VOLLEY_UMPIRE_X		$60
 
 ;;
-; Le déroulement ($16). var30 le temps qui reste (après un point, pendant le bisou), var31 Link est en l'air
+; Le déroulement ($16). var30 le temps qui reste (après un point, pendant le bisou), var31 Link est en l'air, var32 la
+; dernière réplique de Marine, mauvaise joueuse
 volley:
 	ld a,(wActiveGroup)
 	cp $03
@@ -1755,13 +1871,13 @@ volley:
 	ld l,Interaction.var30
 	dec (hl)
 	jr z,@next
-	; Marine a marqué : elle se moque
+	; Marine a marqué : elle se moque ; Link a marqué : elle râle
 	ld a,(hl)
 	cp 30
 	ret nz
 	ld a,(wBalladeVolleyServe)
 	or a
-	ret nz
+	jr nz,@complain
 	ld a,(wBalladeVolleyScore+1)
 	cp VOLLEY_WIN
 	ret nc
@@ -1775,6 +1891,41 @@ volley:
 	ld c,a
 	ld b,>TX_5c51
 	jp showText
+
+; Mauvaise joueuse : une réplique pour le premier point de Link, une pour le deuxième, puis une des autres au
+; hasard, jamais deux fois de suite la même ; la balle de match : rien, TX_5b12 arrive
+@complain:
+	ld a,(wBalladeVolleyScore)
+	cp VOLLEY_WIN
+	ret nc
+	ld e,Interaction.var32
+	dec a
+	cp $02
+	jr c,++
+-
+	call getRandomNumber
+	and $0f
+	cp (@complaintsEnd-@complaints)/2-2
+	jr nc,-
+	add $02
+	ld c,a
+	ld a,(de)
+	cp c
+	jr z,-
+	ld a,c
+++
+	ld (de),a
+	ld hl,@complaints
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld b,(hl)
+	ld c,a
+	jp showText
+
+@complaints:
+	.dw TX_5aa8 TX_5aa9 TX_5aaa TX_5aab TX_5aac TX_5ade TX_5c25 TX_5c26 TX_5c27 TX_5cbf TX_5cf7 TX_5cf8
+@complaintsEnd:
+
 @next:
 	ld bc,TX_5b12
 	ld a,(wBalladeVolleyScore)
@@ -1783,7 +1934,7 @@ volley:
 	ld bc,TX_5b13
 	ld a,(wBalladeVolleyScore+1)
 	cp VOLLEY_WIN
-	jr c,@serve
+	jp c,@serve
 +
 	ld a,$06
 	ld (wBalladeVolleyState),a
@@ -2820,6 +2971,9 @@ follower:
 	ld a,(wScrollMode)
 	and $01
 	ret z
+	; (dans l'eau, si Link nage : ses images de nage, code/ages/balladeNage.s)
+	call followPlace
+	callab balladeEpee.startSheet
 	call interactionInitGraphics
 	call interactionIncState
 	ld h,d
@@ -2827,7 +2981,6 @@ follower:
 	ld (hl),$06
 	inc l
 	ld (hl),$06
-	call followPlace
 	call objectSetVisiblec2
 	; chez elle (sa maison, 3:2a) : elle reste là, Link reviendra la chercher sur la plage
 	ld a,(wActiveGroup)
@@ -2860,10 +3013,62 @@ follower:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	call @ringOnBeach
+	ret c
 	call @bombThrow
 	ret c
 	call @idle
+	callab balladeParole.alone
 	jpab balladeEpee.follow
+
+; Sur sa plage (1:5c), les quatre anneaux des jeux gagnés : elle donne sa bague (islandMarine le fait quand on lui
+; parle ; ici, elle suit Link). stunCounter : depuis combien de temps elle est là ;
+; $ff : c'est fait
+; @param[out]	cflag	c : elle la donne
+@ringOnBeach:
+	ld a,(wActiveRoom)
+	cp $5c
+	jr nz,@@no
+	ld a,(wActiveGroup)
+	dec a
+	jr nz,@@no
+	ld a,(wBalladeVolleyState)
+	ld b,a
+	ld a,(wDisabledObjects)
+	or b
+	ld b,a
+	ld a,(wPaletteThread_mode)
+	or b
+	ld b,a
+	ld a,(wLinkInAir)
+	or b
+	jr nz,@@no
+	; (une seconde après l'arrivée : le nom de l'île d'abord)
+	ld h,d
+	ld l,Interaction.stunCounter
+	ld a,(hl)
+	cp 60
+	jr nc,+
+	inc (hl)
+	jr @@no
++
+	inc a
+	jr z,@@no
+	call islandMarine@allRings
+	jr nz,@@no
+	ld e,Interaction.stunCounter
+	ld a,$ff
+	ld (de),a
+	ld bc,TX_5b72
+	call showText
+	ld a,BALLADE_EASTER_RING
+	ld bc,TREASURE_OBJECT_RING_2d
+	call balladeRingReward
+	scf
+	ret
+@@no:
+	or a
+	ret
 
 ; La bombe que Link tenait (Select, balladeMarine.checkBombPower) : elle la prend, la lève au-dessus de sa
 ; tête et la lance, aussi loin que la mouette l'emportait, devant Link (dans son axe à lui : les énigmes
@@ -3337,7 +3542,7 @@ followPlace:
 	dec a
 	cp c
 	jr c,+
-	; dans l'eau, un trou ou un mur : sur lui aussi
+	; dans l'eau (s'il ne nage pas), un trou ou un mur : sur lui aussi
 	callab balladeEpee.checkPlace
 	ld a,b
 	inc a
@@ -3353,81 +3558,10 @@ followPlace:
 	ld (hl),b
 	ld l,Interaction.xh
 	ld (hl),c
-	ret
+	jpab balladeEpee.placed
 
 @behind:
 	.db $10 $00, $00 $f0, $f0 $00, $00 $10	; Link regarde en haut, à droite, en bas, à gauche
-
-;;
-; Après la fin, en revenant dans un donjon (son nom s'affiche : INTERAC_DUNGEON_STUFF $00) : il est
-; comme neuf. Ses portes à clé, ses énigmes, ses boss et ses coffres reviennent (les drapeaux de
-; ses salles, sauf « visitée » ; dans la salle du boss, on garde le réceptacle déjà pris), ses
-; petites clés et sa clé du boss repartent à zéro. (La Fosse de Bulle, $09, n'en fait pas partie.)
-resetDungeon:
-	; La boussole et la carte : d'office, dans chaque donjon (leurs coffres donnent des
-	; rubis : postGameChest)
-	ld a,(wDungeonIndex)
-	cp $10
-	jr nc,+
-	push af
-	ld hl,wDungeonCompasses
-	call setFlag
-	pop af
-	ld hl,wDungeonMaps
-	call setFlag
-+
-	ld a,GLOBALFLAG_BALLADE_FIN
-	call checkGlobalFlag
-	ret z
-	ld a,(wDungeonIndex)
-	cp $09
-	ret z
-	cp $0f
-	ret nc
-	push de
-	; les petites clés, la clé du boss
-	ld hl,wDungeonSmallKeys
-	rst_addAToHl
-	ld (hl),$00
-	ld a,(wDungeonIndex)
-	ld hl,wDungeonBossKeys
-	call unsetFlag
-	; les salles du donjon (w2DungeonLayout, banque 2 de la WRAM)
-	ld c,$00
-@nextRoom:
-	ld a,($ff00+R_SVBK)
-	push af
-	ld a,:w2DungeonLayout
-	ld ($ff00+R_SVBK),a
-	ld b,>w2DungeonLayout
-	ld a,(bc)
-	ld b,a
-	pop af
-	ld ($ff00+R_SVBK),a
-	ld a,b
-	or a
-	jr z,@skip
-	; la salle du boss garde son réceptacle (le drapeau $20)
-	push bc
-	call getRoomDungeonProperties
-	ld a,b
-	pop bc
-	and DUNGEONROOMPROPERTY_BOSS
-	ld e,$10		; on garde : visitée
-	jr z,+
-	ld e,$30		; (la salle du boss : visitée, le réceptacle pris)
-+
-	ld a,(wDungeonFlagsAddressH)
-	ld h,a
-	ld l,b
-	ld a,(hl)
-	and e
-	ld (hl),a
-@skip:
-	inc c
-	jr nz,@nextRoom
-	pop de
-	ret
 
 ;;
 ; Un coffre de boussole ou de carte (on les a d'office) donne 10 rubis (moins d'argent) ; après la fin, un coffre
@@ -3445,7 +3579,7 @@ postGameChest:
 	ret z
 	cp TREASURE_BOSS_KEY
 	ret z
-	; la boussole et la carte : on les a déjà (resetDungeon), toujours des rubis à la place
+	; la boussole et la carte : on les a déjà (objectLoading.s), toujours des rubis à la place
 	cp TREASURE_COMPASS
 	jr z,@rupees
 	cp TREASURE_MAP

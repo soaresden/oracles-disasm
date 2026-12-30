@@ -26,6 +26,7 @@
 .define TERRIER_RESPAWN		100	; un ennemi revient toutes les 100 images (s'il en manque)
 .define TERRIER_SNAKE_RESPAWN	30	; un serpent, plus vite
 .define TERRIER_SNAKE_MAX	10	; combien de serpents à la fois (il y a 16 emplacements d'ennemis)
+.define TERRIER_SNAKE_MARINE	6	; ... quand Marine suit Link (la salle en a huit en arrivant)
 .define TERRIER_SNAKE_HP	4	; un serpent : deux coups d'épée (l'épée L-1 enlève 2)
 
 ;;
@@ -66,6 +67,19 @@ controller:
 	ld (de),a
 	inc e
 	ldi a,(hl)
+	cp TERRIER_SNAKE_MAX
+	jr nz,+
+	; (Marine se bat aussi : moins de serpents, le jeu garde sa vitesse)
+	ld a,(wBalladeMarineFollow)
+	or a
+	ld a,TERRIER_SNAKE_MAX
+	jr z,+
+	push hl
+	call @twoLess
+	pop hl
+	ld e,Interaction.var32
+	ld a,TERRIER_SNAKE_MARINE
++
 	ld (de),a
 	inc e
 	ldi a,(hl)
@@ -76,6 +90,14 @@ controller:
 	ld e,Interaction.counter1
 	ld (de),a
 @configDone:
+	; (la salle de la statue : deux serpents de moins aussi, quand Marine est là)
+	ld a,(wActiveRoom)
+	cp $d3
+	jr nz,+
+	ld a,(wBalladeMarineFollow)
+	or a
+	call nz,@twoLess
++
 	; La jarre des âmes, si Link a le gantelet
 	ld a,(wBalladeSoulState)
 	rrca
@@ -96,6 +118,35 @@ controller:
 +
 	ret
 
+;;
+; Deux serpents de moins (ils viennent d'être posés, pas encore réglés)
+@twoLess:
+	ld h,FIRST_ENEMY_INDEX
+	ld c,$02
+-
+	ld l,Enemy.enabled
+	ldi a,(hl)
+	or a
+	jr z,+
+	ld a,(hl)
+	cp ENEMY_ROPE
+	jr nz,+
+	push hl
+	ld l,Enemy.enabled
+	ld b,$40
+	call clearMemory
+	ld hl,wNumEnemies
+	dec (hl)
+	pop hl
+	dec c
+	ret z
++
+	inc h
+	ld a,h
+	cp LAST_ENEMY_INDEX+1
+	jr c,-
+	ret
+
 @texts:
 	; (les serpents gris dès qu'ils sont là, même pendant que l'écran défile)
 	call @snakes
@@ -106,6 +157,10 @@ controller:
 	ld a,(wScrollMode)
 	cpl
 	and $01
+	ret nz
+	; (le nom du donjon d'abord : balladeRefaire.entrance)
+	ld a,(wTextIsActive)
+	or a
 	ret nz
 	ld e,Interaction.state
 	ld a,$02
@@ -139,8 +194,13 @@ controller:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
-	call @snakes
-	call @absorb
+	; (une image sur deux chacun)
+	ld a,(wFrameCounter)
+	rrca
+	push af
+	call c,@snakes
+	pop af
+	call nc,@absorb
 	call @respawn
 	call @gate
 	ld a,(wActiveRoom)
@@ -192,11 +252,11 @@ controller:
 	ld a,(wBalladeSoulState)
 	rrca
 	ret nc
-	ld b,$00		; b = l'emplacement (0-15)
+	; h = l'emplacement ; (de), c : son octet dans var34-var35, son bit
+	ld h,FIRST_PART_INDEX
+	ld e,Interaction.var34
+	ld c,$01
 @nextSlot:
-	ld a,b
-	add FIRST_PART_INDEX
-	ld h,a
 	ld l,Part.enabled
 	ld a,(hl)
 	or a
@@ -206,60 +266,44 @@ controller:
 	cp PART_ENEMY_DESTROYED
 	jr nz,@clear
 	; déjà compté ?
-	call @markAddress
-	and (hl)
+	ld a,(de)
+	ld b,a
+	and c
 	jr nz,@next
-	ld a,c
-	or (hl)
-	ld (hl),a
-	; une âme, là où il est tombé
 	ld a,b
-	add FIRST_PART_INDEX
-	ld h,a
+	or c
+	ld (de),a
+	; une âme, là où il est tombé
+	push hl
+	push bc
+	push de
 	ld l,Part.yh
 	ld a,(hl)
 	ld l,Part.xh
 	ld l,(hl)
 	ld h,a
-	push bc
 	ld b,$0b
 	call createTerrierObjectAt
+	pop de
 	pop bc
+	pop hl
 	jr @next
 @clear:
-	call @markAddress
-	cpl
-	and (hl)
-	ld (hl),a
-@next:
-	inc b
-	ld a,b
-	cp $10
-	jr c,@nextSlot
-	ret
-
-;;
-; @param	b	L'emplacement
-; @param[out]	hl	Son octet dans var34-var35
-; @param[out]	a,c	Son bit
-@markAddress:
-	ld a,b
-	srl a
-	srl a
-	srl a
-	add Interaction.var34
-	ld l,a
-	ld h,d
-	ld a,b
-	and $07
-	ld c,$01
-	jr z,++
--
-	sla c
-	dec a
-	jr nz,-
-++
 	ld a,c
+	cpl
+	ld b,a
+	ld a,(de)
+	and b
+	ld (de),a
+@next:
+	rlc c
+	jr nc,+
+	inc e
++
+	inc h
+	ld a,h
+	cp FIRST_PART_INDEX+$10
+	jr c,@nextSlot
 	ret
 
 ;;

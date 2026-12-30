@@ -65,6 +65,11 @@ dispatch:
 	.dw @briquesGem
 	.dw @zeldaBoat		; $39 le bateau de Zelda (balladeFin.s)
 	.dw @issen		; $3a le tuto du contre parfait : la salle, son bouton A (balladeLecon.s)
+	.dw @piscine		; $3b-$3d la piscine de Marine : les bouées et la scène, Marine, une bouée portée (balladePiscine.s)
+	.dw @piscineMarine
+	.dw @piscineBouee
+	.dw @hamac		; $3e Zelda dans son hamac (balladePiscine.s)
+	.dw @follower		; $3f Marine qui suit Link, à la nage (balladeNage.s)
 
 @zeldaBoat:
 	jpab balladeFin.zeldaBoat
@@ -180,3 +185,11 @@ dispatch:
 	jpab balladePuzzles.pattern
 @refill:
 	jpab balladePuzzles.refill
+@piscine:
+	jpab balladePiscine.pool
+@piscineMarine:
+	jpab balladePiscine.marine
+@piscineBouee:
+	jpab balladePiscine.ring
+@hamac:
+	jpab balladePiscine.hammock

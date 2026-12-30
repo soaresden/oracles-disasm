@@ -465,7 +465,7 @@ wBalladeTerrierTmp: ; $c5a8
 ; BALLADE: la fin du jeu (code/ages/balladeFin.s) : l'épilogue (1 à venir, sur la plage du
 ; réveil ; 2 Zelda s'endort ; pendant le duo de la tour : 5 la mouette chante, 6 Zelda aussi, 7 la
 ; mouette redevient Marine, 4 Marine humaine chante) ; le volley contre Marine (l'état, le score
-; de Link et de Marine, qui sert : 1 Link)
+; de Link et de Marine, qui sert : 1 Link) ; $20 à $22 : la piscine (code/ages/balladePiscine.s)
 wBalladeEpilogue: ; $c5ab
 	db
 wBalladeVolleyState: ; $c5ac
@@ -530,9 +530,18 @@ wUnappraisedRings: ; $c5c0
 ; List of unappraised rings. each byte always seems to have bit 6 set, indicating that the
 ; ring is unappraised. It probably gets unset the moment you appraise it, but only for
 ; a moment because then it disappears from this list.
-; BALLADE: plus utilisée (les anneaux sont identifiés d'office) ; ses 3 derniers octets gardent la
-; couleur de la tunique
-	dsb $3d
+; BALLADE: plus utilisée (les anneaux sont identifiés d'office), toujours $ff ; ses derniers octets gardent les
+; coffres déjà ouverts et la couleur de la tunique
+	dsb $30
+
+; BALLADE: les coffres de l'écran de progression ouverts au moins une fois, notés quand on refait un donjon de zéro
+; (balladeTracker.remember) : un bit par coffre, dans l'ordre de balladeTrackerChests.s ; 0 : ouvert
+wBalladeChestsSeen: ; $c5f0
+	dsb 8
+
+; BALLADE: (libres, toujours $ff)
+wBalladeFreeC5f8: ; $c5f8
+	dsb 5
 
 wUnappraisedRingsEnd: ; $c5fd
 	.db
@@ -2861,6 +2870,18 @@ wAnimationPointer4: ; $cd3b
 
 ; $cd3d-$cd3f unused?
 ; BALLADE: $cd3d : le choix de la langue, pendant l'introduction (LANGUE_ASK, code/ages/balladeLangue.s)
+wBalladeLangueAsk: ; $cd3d
+	.db
+wBalladeTalkPage: ; $cd3d
+	db
+
+; BALLADE: Marine parle toute seule quand elle suit Link (code/ages/balladeParole.s) : dans combien de temps (une unité : 64
+; images ; 0 : pas encore réglé) ; sa dernière phrase, bit 7 elle a parlé de ses cœurs, bit 6 sa bulle est là (ses pages
+; tournent toutes seules : wBalladeTalkPage, depuis combien d'images la page attend)
+wBalladeTalkTimer: ; $cd3e
+	db
+wBalladeTalkLast: ; $cd3f
+	db
 
 .ENDS
 

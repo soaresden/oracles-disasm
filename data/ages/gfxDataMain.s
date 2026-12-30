@@ -538,9 +538,12 @@
 	m_GfxData spr_ballade_volley
 	m_GfxData spr_ballade_briques
 	m_GfxData spr_ballade_pnj_5
+	m_GfxData spr_marine_nage
 	m_GfxData spr_ballade_vinaigre
 	m_GfxData spr_ballade_cage
 	m_GfxData spr_ballade_voilier
+	m_GfxData spr_ballade_bouees
+	m_GfxData spr_ballade_hamac
 	m_GfxData spr_film
 	m_GfxData gfx_film_bg
 	m_GfxData map_film_bg
