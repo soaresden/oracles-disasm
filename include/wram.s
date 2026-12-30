@@ -357,7 +357,7 @@ wObjectsToDrawEnd: ; $c540
 
 wFrHudBottom: ; $c580
 ; FR: 1 while the status bar is drawn at the bottom of the screen this frame
-; (OPT_HUD_BOTTOM, see frHudBottomVblank): 1 in gameplay, 2 in a menu
+; (wFrHudAtBottom, see frHudBottomVblank): 1 in gameplay, 2 in a menu
 	db
 
 wFrHudPhase: ; $c581
@@ -411,7 +411,16 @@ wFrRingGiftTold: ; $c5aa
 ; Nonzero once the message about the ring for 100 appraised rings has been shown
 	db
 
-; $c5ab-$c5af unused?
+; FR: settings chosen in the game (code/crossworldSettings.s), shared by both games.
+; Read from the save data when the game starts.
+wFrLanguage: ; $c5ab
+; 0 = English, 1 = French, 2 = German, 3 = Italian, 4 = Spanish
+	db
+wFrHudAtBottom: ; $c5ac
+; Nonzero = status bar at the bottom of the screen
+	db
+
+; $c5ad-$c5af unused?
 
 .ENDS
 
@@ -3682,6 +3691,11 @@ w6Filler2:			dsb $550	; $d700
 .define w7FrPen		$d0f4	; Position of the next character in the line (pixels)
 .define w7FrInk		$d0f5	; Position after the last character that isn't a space
 .define w7FrChar	$d0f6
+
+; FR: where the texts of the language are (frLoadTextTables). 2 split indices, then 3 bases
+; (bank, address).
+.define w7FrTextSplits	$d1e0
+.define w7FrTextBases	$d1e2
 
 ; How big is this?
 .define w7TextboxAttributes	$d100

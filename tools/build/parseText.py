@@ -34,6 +34,7 @@ argIndex+=1
 useVwf = False
 tight = False
 cart = None
+binary = False
 
 while len(sys.argv) > argIndex:
     s = sys.argv[argIndex]
@@ -43,6 +44,10 @@ while len(sys.argv) > argIndex:
     # FR: 2nd copy of the texts (see tightText.py): other labels, same names
     if s == '--tight':
         tight = True
+    # FR: text of another language: only bytes (outfile.bin) and, in outfile, its split
+    # indices and its three bases, from the start (see langData.py). No labels.
+    if s == '--binary':
+        binary = True
     if s == '--cart':
         cart, otherText, otherTight = sys.argv[argIndex:argIndex+3]
         argIndex += 3
@@ -744,6 +749,38 @@ for g in sorted(groupDict):
 while i < numGroups:
     skippedGroups.append(i)
     i+=1
+
+if binary:
+    out = {}        # name -> linear address
+    address = startAddress + numGroups * 2
+    tables = {}
+    for group in groupDict.values():
+        tables[group.index] = address
+        address += (group.lastTextIndex + 1) * 2
+    body = bytearray()
+    for group in groupDict.values():
+        for textStruct in group.textStructs:
+            for name in textStruct.names:
+                out[name] = address + len(body)
+            body += textStruct.getFinalData()
+    bases = [out[groupDict[g].textStructs[0].names[0]] if g != 0xff else None
+             for g in (0, textOffsetSplitIndex, textOffsetSplitIndex2)]
+    bases = [b if b is not None else bases[1] for b in bases]
+    head = bytearray()
+    for g in range(numGroups):
+        head += (tables.get(g, tables[0]) - startAddress).to_bytes(2, 'little')
+    for group in groupDict.values():
+        base = bases[(group.index >= textOffsetSplitIndex) + (group.index >= textOffsetSplitIndex2)]
+        for i in range(group.lastTextIndex + 1):
+            name = group.getTextName(i)
+            offset = out[name] - base if name is not None else 0
+            assert 0 <= offset < 0x10000, name
+            head += offset.to_bytes(2, 'little')
+    with open(outFilename[:-4] + '.bin', 'wb') as f:
+        f.write(head + body)
+    with open(outFilename, 'w') as f:
+        print(textOffsetSplitIndex, textOffsetSplitIndex2, *(b - startAddress for b in bases), file=f)
+    sys.exit(0)
 
 # Begin generating output
 outFile = open(outFilename, 'w')

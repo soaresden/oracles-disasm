@@ -96,6 +96,20 @@
 	.FCLOSE m_GfxHeaderFile
 .endm
 
+; FR: picture that changes with the language (tools/build/langData.py; loadGfxHeader).
+; Bank 0 = the "source" is a table in the bank of the headers: one picture per language.
+; Bit 3 of the destination tells decompressGraphics that the picture is in banks $c0-$ff.
+.macro m_GfxHeaderLang
+.ifdef CART_MBC3
+	m_GfxHeader \1 \2 \3
+.else
+	.db $00
+	dwbe frLangGfx_\1
+	dwbe \2|$0008
+	.db \3
+.endif
+.endm
+
 ; Define graphics header with the source being from RAM
 ; Arg 1: RAM bank
 ; Arg 2: Source

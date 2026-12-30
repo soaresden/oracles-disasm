@@ -72,6 +72,7 @@ init:
 	ei
 	callab bank2.checkDisplayDmgModeScreen
 
+	callab frSettings.frSettings_load
 	jp startGame
 
 ;;
@@ -1228,6 +1229,9 @@ _intro_runStage:
 	.dw intro_cinematic
 	.dw _intro_titlescreen
 	.dw _intro_restart
+.ifdef ROM_AGES
+	.dw _frIntro_settings
+.endif
 
 ;;
 ; Advance the intro to the next stage (eg. cinematic -> titlescreen)
@@ -1324,7 +1328,16 @@ _intro_capcomScreen:
 	inc l
 	ld (hl),a ; [wIntroVar] = 0
 	ld (wIntro.cinematicState),a
+.ifdef ROM_AGES
+	call enableIntroInputs
+	; FR: choice of the language (code/crossworldSettings.s)
+	jpab frSettings.frSettings_afterLogos
+
+_frIntro_settings:
+	jpab frSettings.frSettings_intro
+.else
 	jp enableIntroInputs
+.endif
 
 ;;
 _intro_titlescreen:

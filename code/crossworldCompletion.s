@@ -17,6 +17,7 @@
 
 ; FR_COMP_NO_SECRETS: separate games (no secret exchanges between the games, see
 ; ZeldaOracleCombinedFR/oracles-hud): no secrets row, no secrets tracker.
+.ifndef FR_COMP_ROWS ; (included once per language)
 .ifdef FR_COMP_NO_SECRETS
 .define FR_COMP_NUM_CATEGORIES	5
 .else
@@ -25,6 +26,7 @@
 .endif
 .define FR_COMP_CAT_TRADE	4
 .define FR_COMP_ROWS		11
+.endif
 
 ;;
 ; @param[out]	zflag	z if the secret list was opened as the completion menu

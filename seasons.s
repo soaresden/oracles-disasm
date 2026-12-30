@@ -832,9 +832,11 @@ sounda1Channel2:
 	.include "code/crossworldSecrets.s"
 	.include "code/crossworldMapMarkers.s"
 	.include "code/crossworldGasha.s"
+.ifdef CART_MBC3 ; (else, see code/crossworldLangMenus.s)
 	.include "code/crossworldSecretList.s"
 	.include "code/crossworldSecretNames.s"
 	.include "code/crossworldCompletion.s"
+.endif
 	.include "code/crossworldCompletionData.s"
 	.include "code/crossworldFullCompletion.s"
 .ends
@@ -848,6 +850,9 @@ sounda1Channel2:
 	.include "build/data/uncmpGfxHeaders.s"
 	.include "build/data/gfxHeaders.s"
 	.include "build/data/tilesetHeaders.s"
+.ifndef CART_MBC3
+	.include "build/langGfx.s"
+.endif
 
 .ends
 
@@ -881,3 +886,4 @@ sounda1Channel2:
 .ends
 
 .include "code/tightTextBank.s"
+.include "code/crossworldLangMenus.s"

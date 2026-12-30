@@ -804,19 +804,16 @@ _initTextboxStuff:
 +
 	ld (w7FrTight),a
 .ifdef CART_MBC3
-	xor a ; one table for both layouts
-.endif
-	ld b,a
-	add a
-	add b
 	ld hl,textTableTable
-	rst_addAToHl
 	ldi a,(hl)
 	ld (w7TextTableAddr),a
 	ldi a,(hl)
 	ld (w7TextTableAddr+1),a
 	ld a,(hl)
 	ld (w7TextTableBank),a
+.else
+	callab frLoadTextTables
+.endif
 	call _checkInitialTextCommands
 
 	ld hl,w7TextSound
@@ -1048,36 +1045,35 @@ _getTextAddress:
 +
 .endif
 
-; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1
-	; FR: the texts for the tight letters have their own split indices
-.ifndef CART_MBC3
-	ld a,(w7FrTight)
-	or a
-.endif
+; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1.
+; Else, text is relative to TEXT_OFFSET_2.
+	; FR: the French text needs a 3rd offset (like the European version).
+	; If wTextIndexH >= TEXT_OFFSET_SPLIT_INDEX_2, text is relative to TEXT_OFFSET_3
+.ifdef CART_MBC3
 	ld de,(TEXT_OFFSET_SPLIT_INDEX<<8)|TEXT_OFFSET_SPLIT_INDEX_2
-.ifndef CART_MBC3
-	jr z,+
-	ld de,(TIGHT_TEXT_OFFSET_SPLIT_INDEX<<8)|TIGHT_TEXT_OFFSET_SPLIT_INDEX_2
-+
-.endif
 	ld a,(wTextIndexH)
 	ld hl,textOffset1Table
 	cp d
 	jr c,+
-
-; Else, text is relative to TEXT_OFFSET_2
 	ld hl,textOffset2Table
-	; FR: the French text needs a 3rd offset (like the European version).
-	; If wTextIndexH >= TEXT_OFFSET_SPLIT_INDEX_2, text is relative to TEXT_OFFSET_3
 	cp e
 	jr c,+
 	ld hl,textOffset3Table
 +
-.ifndef CART_MBC3
-	; FR: 2nd entry of each table = texts for the tight letters
-	ld a,(w7FrTight)
-	add a
-	rst_addDoubleIndex
+.else
+	; Each language has its own indices and offsets, and two of each (tight letters)
+	ld hl,w7FrTextSplits
+	ld a,(wTextIndexH)
+	ld e,<w7FrTextBases
+	cp (hl)
+	jr c,+
+	inc l
+	ld e,<w7FrTextBases+3
+	cp (hl)
+	jr c,+
+	ld e,<w7FrTextBases+6
++
+	ld l,e
 .endif
 	ldi a,(hl)
 	ld e,a
@@ -1103,40 +1099,21 @@ _getTextAddress:
 	ret
 
 
+.ifdef CART_MBC3
 textOffset1Table:
 	.db :TEXT_OFFSET_1
 	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-.ifndef CART_MBC3
-	.db :TEXT_OFFSET_T1
-	.dw TEXT_OFFSET_T1&$3fff
-	.db 0
-.endif
 
 textOffset2Table:
 	.db :TEXT_OFFSET_2
 	.dw TEXT_OFFSET_2&$3fff
-	.db 0
-.ifndef CART_MBC3
-	.db :TEXT_OFFSET_T2
-	.dw TEXT_OFFSET_T2&$3fff
-	.db 0
-.endif
 
 textOffset3Table:
 	.db :TEXT_OFFSET_3
 	.dw TEXT_OFFSET_3&$3fff
-	.db 0
-.ifndef CART_MBC3
-	.db :TEXT_OFFSET_T3
-	.dw TEXT_OFFSET_T3&$3fff
-	.db 0
-.endif
 
 textTableTable:
 	Pointer3Byte textTableENG
-.ifndef CART_MBC3
-	Pointer3Byte textTableTGT
 .endif
 
 ;;

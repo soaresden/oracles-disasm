@@ -21,7 +21,7 @@
 .define OPT_HUD_GAME_ICON		$3ff3
 .define OPT_LINKED_WARNING		$3ff4
 .define OPT_AUTO_SECRETS		$3ff5
-.define OPT_HUD_BOTTOM			$3ff6
+.define OPT_HUD_BOTTOM			$3ff6	; until it is chosen in the game (wFrHudAtBottom)
 .define OPT_REWARD_MARKERS		$3ff7
 .define OPT_SECRETS_TRACKER		$3ff8
 .define OPT_GBA_SHOP			$3ff9
@@ -49,6 +49,9 @@
 .define OPT_REMOTE_GASHA		$3fdb	; gasha seeds planted and harvested from the map
 .define OPT_REMOTE_APPRAISAL		$3fd9	; new rings appraised without going to Vasu's
 .define OPT_MAP_COORDS			$3fda	; letters and numbers around the map
+.define OPT_LANGUAGE			$3fd8	; 8 MiB rom, until it is chosen in the game (wFrLanguage): 0 = the
+					; game asks at the first start; 1-5 = English, French, German,
+					; Italian, Spanish, without asking
 
 ; FR: wSubmenuState value marking Farore's secret list (menu $0a) as the
 ; secrets tracker opened from the inventory (openMenu clears it otherwise)
@@ -148,3 +151,10 @@
 	pop hl
 	ret
 .endm
+
+; 8 MiB rom: first bank of code/crossworldLangMenus.s (one per language)
+.define FR_MENUS_BANK	$71
+
+; Settings of the game (code/crossworldSettings.s)
+.define MENU_FR_SETTINGS	$0b	; wOpenedMenuType
+.define FR_INTRO_STAGE_SETTINGS	$05	; wIntroStage

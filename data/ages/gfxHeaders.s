@@ -206,7 +206,7 @@ gfxHeader02:
 	m_GfxHeader map_titlecombo $9800 $23|$80
 	m_GfxHeader flg_titlecombo $9801 $23
 gfxHeader03:
-	m_GfxHeader gfx_done $8801 $1f
+	m_GfxHeaderLang gfx_done $8801 $1f
 gfxHeader04:
 ; These seem to use an incorrect mode (mode 0)?
 	m_GfxHeaderForceMode gfx_capcom_nintendo $9801 $7f|$80 $00
@@ -215,19 +215,19 @@ gfxHeader04:
 	m_GfxHeaderForceMode gfx_capcom_nintendo $9000 $7f|$80 $00
 gfxHeader05:
 	m_GfxHeader spr_minimap_icons $8000 $1f|$80
-	m_GfxHeader gfx_0e264f $8700 $2f|$80
+	m_GfxHeaderLang gfx_0e264f $8700 $2f|$80
 	m_GfxHeader unk_0e28a8 $9c00 $3f|$80
 	m_GfxHeader unk_0e2a57 $9c01 $3f
 gfxHeader06:
-	m_GfxHeader gfx_herossecret $8801 $1f
+	m_GfxHeaderLang gfx_herossecret $8801 $1f
 gfxHeader07:
-	m_GfxHeader gfx_error $8801 $1f
+	m_GfxHeaderLang gfx_error $8801 $1f
 gfxHeader08:
 	m_GfxHeader gfx_inventory_hud_1 $8000 $2f|$80
 	m_GfxHeader spr_present_past_symbols $8300 $0f|$80
 	m_GfxHeader spr_quest_items_5 $8400 $1f|$80
 	m_GfxHeader spr_map_compass_keys_bookofseals $8600 $1f|$80
-	m_GfxHeader gfx_save $8600 $07|$80
+	m_GfxHeaderLang gfx_save $8600 $07|$80
 	m_GfxHeader gfx_blank $8800 $1f|$80
 	m_GfxHeader gfx_rings $8a00 $3f|$80
 	m_GfxHeader gfx_inventory_hud_2 $8e00 $1f|$80
@@ -281,37 +281,37 @@ gfxHeader0f:
 	m_GfxHeaderDestRam  map_dungeon_minimap               w4TileMap       $23|$80
 	m_GfxHeaderDestRam  flg_dungeon_minimap               w4AttributeMap  $23
 gfxHeader10:
-	m_GfxHeader gfx_blurb_makupath $8c00 $27
+	m_GfxHeaderLang gfx_blurb_makupath $8c00 $27
 gfxHeader11:
-	m_GfxHeader gfx_blurb_d1 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d1 $8c00 $27
 gfxHeader12:
-	m_GfxHeader gfx_blurb_d2 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d2 $8c00 $27
 gfxHeader13:
-	m_GfxHeader gfx_blurb_d3 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d3 $8c00 $27
 gfxHeader14:
-	m_GfxHeader gfx_blurb_d4 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d4 $8c00 $27
 gfxHeader15:
-	m_GfxHeader gfx_blurb_d5 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d5 $8c00 $27
 gfxHeader16:
-	m_GfxHeader gfx_blurb_d6 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d6 $8c00 $27
 gfxHeader17:
-	m_GfxHeader gfx_blurb_d7 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d7 $8c00 $27
 gfxHeader18:
-	m_GfxHeader gfx_blurb_d8 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d8 $8c00 $27
 gfxHeader19:
-	m_GfxHeader gfx_blurb_blacktowerturret $8c00 $27
+	m_GfxHeaderLang gfx_blurb_blacktowerturret $8c00 $27
 gfxHeader1a:
-	m_GfxHeader gfx_blurb_roomofrites $8c00 $27
+	m_GfxHeaderLang gfx_blurb_roomofrites $8c00 $27
 gfxHeader1b:
-	m_GfxHeader gfx_blurb_heroscave $8c00 $27
+	m_GfxHeaderLang gfx_blurb_heroscave $8c00 $27
 gfxHeader1c:
-	m_GfxHeader gfx_blurb_d6 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d6 $8c00 $27
 gfxHeader1d:
-	m_GfxHeader gfx_blurb_makupath $8c00 $27
+	m_GfxHeaderLang gfx_blurb_makupath $8c00 $27
 gfxHeader1e:
-	m_GfxHeader gfx_blurb_makupath $8c00 $27
+	m_GfxHeaderLang gfx_blurb_makupath $8c00 $27
 gfxHeader1f:
-	m_GfxHeader gfx_blurb_makupath $8c00 $27
+	m_GfxHeaderLang gfx_blurb_makupath $8c00 $27
 gfxHeader20:
 	; FR: 32 tiles like the original game: the crossworld hack loaded 48 ($2f), whose
 	; last 16 overwrote the seed trees and the shops' prices (tree gfx slot
@@ -740,7 +740,7 @@ gfxHeader95:
 	m_GfxHeader map_credits_bg $9800 $3f|$80
 	m_GfxHeader flg_credits_bg $9801 $3f
 gfxHeader96:
-	m_GfxHeader gfx_tobecontinued $8800 $7d|$80
+	m_GfxHeaderLang gfx_tobecontinued $8800 $7d|$80
 	m_GfxHeader map_tobecontinued $9800 $23|$80
 	m_GfxHeader flg_tobecontinued $9801 $23
 gfxHeader97:
@@ -748,8 +748,8 @@ gfxHeader97:
 	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
 	m_GfxHeader gfx_hud $9000 $07|$80
 	m_GfxHeader gfx_hud $9001 $1f|$80
-	m_GfxHeader gfx_fileselect $9201 $5f|$80
-	m_GfxHeader gfx_secrettoholodrum $8801 $1f|$80
+	m_GfxHeaderLang gfx_fileselect $9201 $5f|$80
+	m_GfxHeaderLang gfx_secrettoholodrum $8801 $1f|$80
 	m_GfxHeader unk_0e1e91 $d803 $09|$80
 	m_GfxHeader unk_0e1efe $dc03 $09|$80
 	m_GfxHeader unk_0e25a4 $d8a3 $13|$80
@@ -838,17 +838,17 @@ gfxHeadera0:
 	m_GfxHeader gfx_hud $9001 $1f|$80
 	m_GfxHeader spr_fileselect_decorations $8200 $13|$80
 	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
-	m_GfxHeader gfx_fileselect $9201 $5f
+	m_GfxHeaderLang gfx_fileselect $9201 $5f
 gfxHeaderba:
 	m_GfxHeader unk_0e200c $d244 $07|$80
 	m_GfxHeader unk_0e205d $d644 $07|$80
 gfxHeadera1:
 	m_GfxHeader spr_din_1 $8001 $05|$80
 	m_GfxHeader spr_nayru_1 $8061 $03|$80
-	m_GfxHeader gfx_messagespeed $9200 $1f|$80
-	m_GfxHeader gfx_pickafile_2 $8801 $1f|$80
-	m_GfxHeader gfx_copy $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09|$80
+	m_GfxHeaderLang gfx_messagespeed $9200 $1f|$80
+	m_GfxHeaderLang gfx_pickafile_2 $8801 $1f|$80
+	m_GfxHeaderLang gfx_copy $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09|$80
 gfxHeadera2:
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
@@ -857,9 +857,9 @@ gfxHeadera2:
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05
 gfxHeadera3:
-	m_GfxHeader gfx_copywhatwhere $8801 $1f|$80
-	m_GfxHeader gfx_quit_2 $8a01 $09|$80
-	m_GfxHeader gfx_copy $8aa1 $09|$80
+	m_GfxHeaderLang gfx_copywhatwhere $8801 $1f|$80
+	m_GfxHeaderLang gfx_quit_2 $8a01 $09|$80
+	m_GfxHeaderLang gfx_copy $8aa1 $09|$80
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
 	m_GfxHeader unk_0e2076 $d0a4 $13|$80
@@ -867,11 +867,11 @@ gfxHeadera3:
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05
 gfxHeadera4:
-	m_GfxHeader gfx_pickafile $8801 $1f|$80
-	m_GfxHeader gfx_quit_2 $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09
+	m_GfxHeaderLang gfx_pickafile $8801 $1f|$80
+	m_GfxHeaderLang gfx_quit_2 $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09
 gfxHeadera5:
-	m_GfxHeader gfx_name $8801 $09|$80
+	m_GfxHeaderLang gfx_name $8801 $09|$80
 	m_GfxHeader unk_0e2409 $d004 $09|$80
 	m_GfxHeader unk_0e246d $d404 $09|$80
 	m_GfxHeader unk_0e24c9 $d0a4 $13|$80
@@ -886,13 +886,13 @@ gfxHeadera6:
 	m_GfxHeader unk_0e21c8 $d1e4 $07|$80
 	m_GfxHeader unk_0e21ea $d5e4 $07
 gfxHeadera7:
-	m_GfxHeader gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
+	m_GfxHeaderLang gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
 gfxHeadera8:
-	m_GfxHeader gfx_savescreen $8801 $67
+	m_GfxHeaderLang gfx_savescreen $8801 $67
 gfxHeadera9:
-	m_GfxHeader gfx_gameover $8801 $1f
+	m_GfxHeaderLang gfx_gameover $8801 $1f
 gfxHeaderaa:
-	m_GfxHeader gfx_secret_thatswrong $8801 $1f
+	m_GfxHeaderLang gfx_secret_thatswrong $8801 $1f
 gfxHeaderab:
 	m_GfxHeader unk_0e2409 $d004 $09|$80
 	m_GfxHeader unk_0e246d $d404 $09|$80
@@ -911,19 +911,19 @@ gfxHeaderad:
 	m_GfxHeader unk_0e23cf $d144 $03|$80
 	m_GfxHeader unk_0e23fb $d544 $03
 gfxHeaderae:
-	m_GfxHeader gfx_messagespeed $9200 $1f|$80
-	m_GfxHeader gfx_pickafile_2 $8801 $1f|$80
-	m_GfxHeader gfx_copy $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09|$80
+	m_GfxHeaderLang gfx_messagespeed $9200 $1f|$80
+	m_GfxHeaderLang gfx_pickafile_2 $8801 $1f|$80
+	m_GfxHeaderLang gfx_copy $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09|$80
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
 	m_GfxHeader unk_0e1f19 $d0a4 $13|$80
 	m_GfxHeader unk_0e1f98 $d4a4 $13|$80
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05|$80
-	m_GfxHeader gfx_linking $8801 $1f|$80
+	m_GfxHeaderLang gfx_linking $8801 $1f|$80
 gfxHeaderaf:
-	m_GfxHeader gfx_quit $8a01 $13
+	m_GfxHeaderLang gfx_quit $8a01 $13
 gfxHeaderb0:
 	m_GfxHeader spr_ganon_1 $8000 $1f|$80
 	m_GfxHeader spr_twinrova_sacrifice_1 $8200 $1f|$80

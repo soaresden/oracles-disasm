@@ -7,7 +7,7 @@
 
 .SECTION "FR_Options2" FORCE
 
-	.dsb 1 $00
+	.db $00	; OPT_LANGUAGE
 	.db $01	; OPT_REMOTE_APPRAISAL
 	.db $01	; OPT_MAP_COORDS
 	.db $00	; OPT_REMOTE_GASHA

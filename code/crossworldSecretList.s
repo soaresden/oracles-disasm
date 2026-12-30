@@ -14,7 +14,9 @@
 ;
 ; Placed in a free bank (ages.s / seasons.s), called from bank 2 with jpab.
 
+.ifndef FR_TRACKER_TXT_FINISH ; (included once per language)
 .define FR_TRACKER_TXT_FINISH	$06
+.endif
 
 frRunSecretListMenu:
 	call clearOam

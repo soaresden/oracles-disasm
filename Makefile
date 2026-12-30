@@ -99,7 +99,7 @@ endif
 
 
 # Removal of temporary files is annoying, disable it.
-.PRECIOUS:
+.PRECIOUS: build/lang/%_wrapped.yaml
 
 .PHONY: all ages seasons clean run force test-gfx
 
@@ -292,7 +292,24 @@ OTHER_TIGHT = build_$(OTHERGAME)_$(if $(filter true,$(BUILD_VANILLA)),v,e)_mbc3/
 CART_TEXT = --cart build/textTight.yaml text/$(OTHERGAME)/text.yaml $(OTHER_TIGHT)
 build/textData.s: build/textTight.yaml tools/build/cartText.py text/$(OTHERGAME)/text.yaml $(OTHER_TIGHT)
 else
-build/$(GAME).o: build/textDataTight.s
+build/$(GAME).o: build/textDataTight.s build/langData.s
+
+# The other languages (fr/make_langs.py): texts and pictures, in the free banks
+LANGS = fr de it es
+build/$(GAME).o: $(wildcard lang/*/*.s)
+
+build/lang/%_wrapped.yaml: lang/%/text/$(GAME).yaml build/frTightFont.bin tools/build/tightText.py | build/lang
+	@$(PYTHON) tools/build/tightText.py wrap build/gfx/gfx_font.bin $< $@
+build/lang/%_tight.txt: build/lang/%_wrapped.yaml text/$(GAME)/dict.yaml tools/build/parseText.py
+	@echo "Compressing text ($*, tight letters)..."
+	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ 0 --tight --binary
+build/lang/%.txt: lang/%/text/$(GAME).yaml text/$(GAME)/dict.yaml tools/build/parseText.py | build/lang
+	@echo "Compressing text ($*)..."
+	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ 0 --binary
+
+build/langData.s: $(foreach l,$(LANGS),build/lang/$(l).txt build/lang/$(l)_tight.txt) tools/build/langData.py
+build/langData.s: $(shell find lang/ precompressed/gfx_compressible/ -name '*.cmp') data/$(GAME)/gfxHeaders.s
+	@$(PYTHON) tools/build/langData.py $(GAME) precompressed/gfx_compressible
 endif
 
 build/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py Makefile | build
@@ -316,6 +333,8 @@ build/textDataTight.s: build/textData.s build/textTight.yaml
 
 build/data: | build
 	mkdir build/data
+build/lang: | build
+	mkdir build/lang
 build/gfx: | build
 	mkdir build/gfx
 build/rooms: | build

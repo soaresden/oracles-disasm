@@ -420,3 +420,37 @@ frTightClearBuffer:
 	dec b
 	jr nz,-
 	ret
+
+.ifndef CART_MBC3
+;;
+; Prepares the texts of the current language, for _getTextAddress.
+; @param	w7FrTight	1 = texts for the tight letters
+frLoadTextTables:
+	ld a,(wFrLanguage)
+	add a
+	ld b,a
+	ld a,(w7FrTight)
+	add b
+	swap a
+	ld hl,frLangTexts
+	rst_addAToHl
+	ld de,w7TextTableAddr
+	ld b,$03
+-
+	ldi a,(hl)
+	ld (de),a
+	inc e
+	dec b
+	jr nz,-
+	ld de,w7FrTextSplits
+	ld b,$0b
+-
+	ldi a,(hl)
+	ld (de),a
+	inc e
+	dec b
+	jr nz,-
+	ret
+
+	.include "build/langText.s"
+.endif

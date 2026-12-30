@@ -71,7 +71,7 @@ def units(game, build, files):
     number = lambda text: eval(text.replace('$', '0x'))
     for table in ('objectGfxHeaders', 'treeGfxHeaders', 'gfxHeaders', 'uncmpGfxHeaders'):
         for line in open('data/%s/%s.s' % (game, table)):
-            m = re.match(r'\s*(?:/\*.*?\*/)?\s*m_(Object)?GfxHeader(ForceMode)?\s+(.*?)\s*(;|$)', line)
+            m = re.match(r'\s*(?:/\*.*?\*/)?\s*m_(Object)?GfxHeader(?:Lang)?(ForceMode)?\s+(.*?)\s*(;|$)', line)
             args = m[3].split() if m else ['']
             if args[0] not in index:
                 continue

@@ -1280,6 +1280,12 @@ loadGfxHeader:
 	ld a,h
 	ldh (<hFF91),a
 	pop hl
+.ifndef CART_MBC3
+	; FR: picture that changes with the language (m_GfxHeaderLang)
+	ld a,c
+	or a
+	call z,frGetLangGfx
+.endif
 	call decompressGraphics
 	ld a,:gfxHeaderTable
 	setrombank
@@ -1298,6 +1304,26 @@ loadGfxHeader:
 	ld ($ff00+R_SVBK),a
 	ret
 
+.ifndef CART_MBC3
+;;
+; FR: finds the picture of the current language.
+; @param	hl	Table (m_GfxHeaderLang)
+; @param[out]	c	Bank - $c0, compression mode
+; @param[out]	hl	Source
+frGetLangGfx:
+	ld a,(wFrLanguage)
+	ld c,a
+	add a
+	add c
+	rst_addAToHl
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld l,(hl)
+	ld h,a
+	ret
+.endif
+
 ;;
 ; Deals with graphics compression
 ;
@@ -1306,15 +1332,21 @@ loadGfxHeader:
 ; @param	de	Destination (lower 4 bits = destination bank, either vram or wram)
 ; @param	hl	Source
 decompressGraphics:
+	ld a,c
+	and $3f
+.ifndef CART_MBC3
+	bit 3,e ; FR: banks $c0-$ff (m_GfxHeaderLang)
+	jr z,+
+	or $c0
++
+.endif
+	setrombank
 	ld a,e
 	and $0f
 	ld ($ff00+R_VBK),a
 	ld ($ff00+R_SVBK),a
 	xor e
 	ld e,a
-	ld a,c
-	and $3f
-	setrombank
 	inc b
 	ld a,c
 	and $c0
@@ -8549,7 +8581,7 @@ frRestoreSram:
 	ret
 
 ;;
-; FR: status bar at the bottom of the screen (OPT_HUD_BOTTOM), like Link's
+; FR: status bar at the bottom of the screen (wFrHudAtBottom), like Link's
 ; Awakening. Called by vblankInterrupt once it wrote the registers of the top of
 ; the screen (wGfxRegsFinal).
 ;
@@ -8576,7 +8608,7 @@ frHudBottomVblank:
 	push bc
 	ld hl,wFrHudBottom
 	ld (hl),$00
-	ld a,(OPT_HUD_BOTTOM)
+	ld a,(wFrHudAtBottom)
 	or a
 	jr z,@end
 	ld a,(wGfxRegsFinal.LYC)
@@ -8796,10 +8828,24 @@ frHudRunPhase:
 	ret
 
 ;;
+; FR: page of the settings, after the last page of the inventory (code/crossworldSettings.s,
+; at the same place in both games)
+frOpenSettingsMenu:
+	xor a
+	ld (wMenuActiveState),a
+	ld (wSubmenuState),a
+	ld a,MENU_FR_SETTINGS
+	ld (wOpenedMenuType),a
+	ret
+
+frRunSettingsMenu:
+	jpab frSettings.frSettings_menu
+
+;;
 ; FR: line of the original screen shown at the top of the wave effect's table (wBigBuffer)
 ; @param[out]	a	$10 with the status bar at the bottom, else $00
 frGetWaveOffset:
-	ld a,(OPT_HUD_BOTTOM)
+	ld a,(wFrHudAtBottom)
 	or a
 	ret z
 	ld a,$10

@@ -206,7 +206,7 @@ gfxHeader02: ; $6ac0
 	m_GfxHeader map_titlescreen $9800 $23|$80
 	m_GfxHeader flg_titlescreen $9801 $23
 gfxHeader03: ; $6af6
-	m_GfxHeader gfx_done $8801 $1f
+	m_GfxHeaderLang gfx_done $8801 $1f
 gfxHeader04: ; $6afc
 	m_GfxHeader flg_jp_intro_screen_1 $9801 $23|$80
 	m_GfxHeader map_jp_intro_screen_1 $9800 $23|$80
@@ -214,18 +214,18 @@ gfxHeader04: ; $6afc
 	m_GfxHeader gfx_jp_intro_screen_2 $9000 $7f
 gfxHeader05: ; $6b14
 	m_GfxHeader spr_minimap_icons $8000 $1f|$80
-	m_GfxHeader gfx_0e264f $8700 $2f|$80
+	m_GfxHeaderLang gfx_0e264f $8700 $2f|$80
 	m_GfxHeader unk_0e28a8 $9c00 $3f|$80
 	m_GfxHeader unk_0e2a57 $9c01 $3f
 gfxHeader06: ; $6b2c
 gfxHeader07: ; $6b2c
-	m_GfxHeader gfx_error $8801 $1f
+	m_GfxHeaderLang gfx_error $8801 $1f
 gfxHeader08: ; $6b32
 	m_GfxHeader gfx_inventory_hud_1 $8000 $1f|$80
 	m_GfxHeader spr_season_symbols $8200 $1f|$80
 	m_GfxHeader spr_quest_items_5 $8400 $1f|$80
 	m_GfxHeader spr_map_compass_keys $8600 $1f|$80
-	m_GfxHeader gfx_save $8600 $07|$80
+	m_GfxHeaderLang gfx_save $8600 $07|$80
 	m_GfxHeader gfx_blank $8800 $1f|$80
 	m_GfxHeader gfx_rings $8a00 $3f|$80
 	m_GfxHeader gfx_inventory_hud_2 $8e00 $1f|$80
@@ -276,29 +276,29 @@ gfxHeader0f: ; $6c28
 	m_GfxHeader map_dungeon_minimap $d004 $23|$80
 	m_GfxHeader flg_dungeon_minimap $d404 $23
 gfxHeader10: ; $6c40
-	m_GfxHeader gfx_blurb_heroscave $8c00 $27
+	m_GfxHeaderLang gfx_blurb_heroscave $8c00 $27
 gfxHeader11: ; $6c46
-	m_GfxHeader gfx_blurb_d1 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d1 $8c00 $27
 gfxHeader12: ; $6c4c
-	m_GfxHeader gfx_blurb_d2 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d2 $8c00 $27
 gfxHeader13: ; $6c52
-	m_GfxHeader gfx_blurb_d3 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d3 $8c00 $27
 gfxHeader14: ; $6c58
-	m_GfxHeader gfx_blurb_d4 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d4 $8c00 $27
 gfxHeader15: ; $6c5e
-	m_GfxHeader gfx_blurb_d5 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d5 $8c00 $27
 gfxHeader16: ; $6c64
-	m_GfxHeader gfx_blurb_d6 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d6 $8c00 $27
 gfxHeader17: ; $6c6a
-	m_GfxHeader gfx_blurb_d7 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d7 $8c00 $27
 gfxHeader18: ; $6c70
-	m_GfxHeader gfx_blurb_d8 $8c00 $27
+	m_GfxHeaderLang gfx_blurb_d8 $8c00 $27
 gfxHeader19: ; $6c76
-	m_GfxHeader gfx_blurb_onoxcastle $8c00 $27
+	m_GfxHeaderLang gfx_blurb_onoxcastle $8c00 $27
 gfxHeader1a: ; $6c7c
-	m_GfxHeader gfx_blurb_roomofrites $8c00 $27
+	m_GfxHeaderLang gfx_blurb_roomofrites $8c00 $27
 gfxHeader1b: ; $6c82
-	m_GfxHeader gfx_blurb_heroscave $8c00 $27
+	m_GfxHeaderLang gfx_blurb_heroscave $8c00 $27
 gfxHeader1c: ; $6c88
 gfxHeader1d: ; $6c88
 gfxHeader1e: ; $6c88
@@ -652,13 +652,13 @@ gfxHeader7f: ; $7234
 gfxHeader80: ; $724c
 gfxHeader81: ; $724c
 gfxHeader82: ; $724c
-	m_GfxHeader gfx_tobecontinued $8800 $7d|$80
+	m_GfxHeaderLang gfx_tobecontinued $8800 $7d|$80
 	m_GfxHeader map_tobecontinued $9800 $23|$80
 	m_GfxHeader flg_tobecontinued $9801 $23
 gfxHeader83: ; $725e
 	m_GfxHeader spr_common_sprites $8001 $4d
 gfxHeader84: ; $7264
-	m_GfxHeader gfx_herossecret $8801 $1f
+	m_GfxHeaderLang gfx_herossecret $8801 $1f
 gfxHeader85: ; $726a
 	m_GfxHeader gfx_tileset_0b555d $8801 $7f|$80
 	m_GfxHeader gfx_tileset_0b5cd1 $9001 $1f|$80
@@ -816,8 +816,8 @@ gfxHeader97: ; $758e
 	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
 	m_GfxHeader gfx_hud $9000 $07|$80
 	m_GfxHeader gfx_hud $9001 $1f|$80
-	m_GfxHeader gfx_fileselect $9201 $5f|$80
-	m_GfxHeader gfx_secrettolabrynna $8801 $1f|$80
+	m_GfxHeaderLang gfx_fileselect $9201 $5f|$80
+	m_GfxHeaderLang gfx_secrettolabrynna $8801 $1f|$80
 	m_GfxHeader unk_0e1e91 $d803 $09|$80
 	m_GfxHeader unk_0e1efe $dc03 $09|$80
 	m_GfxHeader unk_0e25a4 $d8a3 $13|$80
@@ -899,17 +899,17 @@ gfxHeadera0: ; $7738
 	m_GfxHeader gfx_hud $9001 $1f|$80
 	m_GfxHeader spr_fileselect_decorations $8200 $13|$80
 	m_GfxHeader gfx_fr_order_icons $8340 $09|$80 ; FR: see _fileSelectDrawGameOrder
-	m_GfxHeader gfx_fileselect $9201 $5f
+	m_GfxHeaderLang gfx_fileselect $9201 $5f
 gfxHeaderba: ; $775c
 	m_GfxHeader unk_0e200c $d244 $07|$80
 	m_GfxHeader unk_0e205d $d644 $07|$80
 gfxHeadera1: ; $7768
 	m_GfxHeader spr_din_1 $8001 $05|$80
 	m_GfxHeader spr_nayru $8061 $03|$80
-	m_GfxHeader gfx_messagespeed $9200 $1f|$80
-	m_GfxHeader gfx_pickafile_2 $8801 $1f|$80
-	m_GfxHeader gfx_copy $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09|$80
+	m_GfxHeaderLang gfx_messagespeed $9200 $1f|$80
+	m_GfxHeaderLang gfx_pickafile_2 $8801 $1f|$80
+	m_GfxHeaderLang gfx_copy $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09|$80
 gfxHeadera2: ; $778c
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
@@ -918,9 +918,9 @@ gfxHeadera2: ; $778c
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05
 gfxHeadera3: ; $77b0
-	m_GfxHeader gfx_copywhatwhere $8801 $1f|$80
-	m_GfxHeader gfx_quit_2 $8a01 $09|$80
-	m_GfxHeader gfx_copy $8aa1 $09|$80
+	m_GfxHeaderLang gfx_copywhatwhere $8801 $1f|$80
+	m_GfxHeaderLang gfx_quit_2 $8a01 $09|$80
+	m_GfxHeaderLang gfx_copy $8aa1 $09|$80
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
 	m_GfxHeader unk_0e2076 $d0a4 $13|$80
@@ -928,11 +928,11 @@ gfxHeadera3: ; $77b0
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05
 gfxHeadera4: ; $77e6
-	m_GfxHeader gfx_pickafile $8801 $1f|$80
-	m_GfxHeader gfx_quit_2 $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09
+	m_GfxHeaderLang gfx_pickafile $8801 $1f|$80
+	m_GfxHeaderLang gfx_quit_2 $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09
 gfxHeadera5: ; $77f8
-	m_GfxHeader gfx_name $8801 $09|$80
+	m_GfxHeaderLang gfx_name $8801 $09|$80
 	m_GfxHeader unk_0e2409 $d004 $09|$80
 	m_GfxHeader unk_0e246d $d404 $09|$80
 	m_GfxHeader unk_0e24c9 $d0a4 $13|$80
@@ -947,13 +947,13 @@ gfxHeadera6: ; $7822
 	m_GfxHeader unk_0e21c8 $d1e4 $07|$80
 	m_GfxHeader unk_0e21ea $d5e4 $07
 gfxHeadera7: ; $7846
-	m_GfxHeader gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
+	m_GfxHeaderLang gfx_newfilescreen $8801 $7f ; FR: with the hero button (was $67)
 gfxHeadera8: ; $784c
-	m_GfxHeader gfx_savescreen $8801 $67
+	m_GfxHeaderLang gfx_savescreen $8801 $67
 gfxHeadera9: ; $7852
-	m_GfxHeader gfx_gameover $8801 $1f
+	m_GfxHeaderLang gfx_gameover $8801 $1f
 gfxHeaderaa: ; $7858
-	m_GfxHeader gfx_secret_thatswrong $8801 $1f
+	m_GfxHeaderLang gfx_secret_thatswrong $8801 $1f
 gfxHeaderab: ; $785e
 	m_GfxHeader unk_0e2409 $d004 $09|$80
 	m_GfxHeader unk_0e246d $d404 $09|$80
@@ -972,19 +972,19 @@ gfxHeaderad: ; $78a6
 	m_GfxHeader unk_0e23cf $d144 $03|$80
 	m_GfxHeader unk_0e23fb $d544 $03
 gfxHeaderae: ; $78b2
-	m_GfxHeader gfx_messagespeed $9200 $1f|$80
-	m_GfxHeader gfx_pickafile_2 $8801 $1f|$80
-	m_GfxHeader gfx_copy $8a01 $09|$80
-	m_GfxHeader gfx_erase $8aa1 $09|$80
+	m_GfxHeaderLang gfx_messagespeed $9200 $1f|$80
+	m_GfxHeaderLang gfx_pickafile_2 $8801 $1f|$80
+	m_GfxHeaderLang gfx_copy $8a01 $09|$80
+	m_GfxHeaderLang gfx_erase $8aa1 $09|$80
 	m_GfxHeader unk_0e1e91 $d004 $09|$80
 	m_GfxHeader unk_0e1efe $d404 $09|$80
 	m_GfxHeader unk_0e1f19 $d0a4 $13|$80
 	m_GfxHeader unk_0e1f98 $d4a4 $13|$80
 	m_GfxHeader unk_0e1fca $d1e4 $05|$80
 	m_GfxHeader unk_0e1fff $d5e4 $05|$80
-	m_GfxHeader gfx_linking $8801 $1f|$80
+	m_GfxHeaderLang gfx_linking $8801 $1f|$80
 gfxHeaderaf: ; $78f4
-	m_GfxHeader gfx_quit $8a01 $13
+	m_GfxHeaderLang gfx_quit $8a01 $13
 gfxHeaderb0: ; $78fa
 	m_GfxHeader spr_ganon_1 $8000 $1f|$80
 	m_GfxHeader spr_twinrova_sacrifice_1 $8200 $1f|$80

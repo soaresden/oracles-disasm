@@ -2807,6 +2807,7 @@ _menuSpecificCode:
 .dw _runGameLinkMenu
 .dw _runFakeReset
 .dw _runSecretListMenu
+.dw frRunSettingsMenu ; MENU_FR_SETTINGS (bank 0)
 
 ;;
 ; Game is fading out just after initial start/select press
@@ -4680,9 +4681,7 @@ _inventoryMenuState3:
 	ld a,(hl)
 	inc a
 	cp $03
-	jr c,+
-	xor a
-+
+	jp nc,frOpenSettingsMenu ; FR: one more page (bank 0)
 	ld (hl),a
 	ld a,(wInventory.cbba)
 	xor $01
@@ -10884,7 +10883,16 @@ _saveQuitMenu_drawSprites:
 ; FR: moved to code/crossworldSecretList.s (localized names, secrets tracker).
 ;
 _runSecretListMenu:
+.ifdef CART_MBC3
 	jpab frRunSecretListMenu
+.else
+	; One bank per language (code/crossworldLangMenus.s)
+	ld a,(wFrLanguage)
+	add FR_MENUS_BANK
+	ld e,a
+	ld hl,$4000
+	jp interBankCall
+.endif
 
 ;;
 ; Runs the fake reset that happens when getting the sign ring in Seasons.
