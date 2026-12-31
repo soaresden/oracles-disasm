@@ -9328,13 +9328,16 @@ func_131f_body:
 
 
 
+;;
+; For the time warp (Ages): with [$cc20] set, the graphics only go to wram bank 5, where the
+; cutscene dissolves them.
+; FR: this must then return from loadObjectGfx2 itself, like the original game: it went on and
+; copied other graphics over the tilemap (garbled background during the time warp).
 loadObjectGfx2_body:
 .ifdef ROM_AGES
 	ld a,($cc20)
 	or a
-	jr nz,@label_00_192
-	ret
-@label_00_192:
+	ret z
 	ld a,d
 	or $d0
 	ld d,a
@@ -9347,8 +9350,9 @@ loadObjectGfx2_body:
 	ld ($ff00+R_SVBK),a
 	ld a,$3f
 	setrombank
+	pop af ; (return address in loadObjectGfx2)
 .else
-	.rept $1f
+	.rept $1e
 	nop
 	.endr
 .endif
