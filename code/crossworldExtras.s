@@ -284,6 +284,8 @@ frCheckBossCave:
 ;;
 ; Link took the portal: go to the first boss.
 frStartBossRush:
+	ld a,(wActiveRoom)
+	ld (wFrBossRushFrom),a
 	ld a,$01
 	ld (wFrBossRush),a
 
@@ -294,6 +296,17 @@ frStartBossRush:
 _frWarpToBoss:
 	ld a,(wFrBossRush)
 	dec a
+.ifdef ROM_SEASONS
+	; Back to the portal: which one?
+	cp $08
+	jr nz,+
+	ld a,(wFrBossRushFrom)
+	cp <ROOM_SEASONS_530
+	ld a,$08
+	jr nz,+
+	inc a
++
+.endif
 	ld c,a
 	add a
 	add c
@@ -463,4 +476,5 @@ _frBossRushRooms:
 	.db $85, <ROOM_SEASONS_550, $87 ; Gleeok
 	.db $85, <ROOM_SEASONS_564, $93 ; Medusa Head
 	.db $84, <ROOM_SEASONS_404, $53
+	.db $85, <ROOM_SEASONS_530, $84 ; (linked game's Hero's Cave)
 .endif

@@ -8834,6 +8834,8 @@ frOpenExtraPage:
 	ld a,(OPT_COMPLETION)
 	or a
 	jr z,frOpenSettingsMenu
+	xor a ; no scrolling: the maku seed would be drawn as on the 2nd page
+	ld (wMenuActiveState),a
 	ld a,FR_COMPLETION_MARK
 	ld (wSubmenuState),a
 	ld a,MENU_FR_SECRET_LIST

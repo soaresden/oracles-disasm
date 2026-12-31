@@ -4037,6 +4037,8 @@ group5Map30ObjectData:
 	obj_Interaction $3800 $58 $78
 	obj_Interaction $e201
 	obj_Interaction $dc0a
+	obj_Interaction $7e03 $88 $38 ; FR: portal to the cave of the bosses (the door leads here
+				; once the first cave is finished, see _frCheckLinkedHerosCave)
 	obj_End
 
 group5Map31ObjectData:

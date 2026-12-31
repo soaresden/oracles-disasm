@@ -420,7 +420,11 @@ wFrHudAtBottom: ; $c5ac
 ; Nonzero = status bar at the bottom of the screen
 	db
 
-; $c5ad-$c5af unused?
+wFrBossRushFrom: ; $c5ad
+; Room of the portal that Link took to the cave of the bosses (Seasons has two)
+	db
+
+; $c5ae-$c5af unused?
 
 .ENDS
 
