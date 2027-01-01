@@ -1217,7 +1217,7 @@ group0Map0cObjectData:
 
 group0Map1fObjectData:
 	obj_Interaction $b600 $28 $18
-	obj_Interaction $8c01 $68 $28
+	obj_Interaction $8c01 $66 $2a ; FR: as in the European version
 	obj_End
 
 group0Map28ObjectData:

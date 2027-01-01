@@ -1906,11 +1906,11 @@ group5Map28EnemyObjectData:
 	obj_EndPointer
 
 group5Map36BeforeEventObjectData:
-	obj_RandomEnemy $20 $7d00
+	obj_RandomEnemy $24 $7d00 ; FR: $24 as in the European version (any tile will do), or the boss may not appear
 	obj_EndPointer
 
 group5Map2dBeforeEventObjectData:
-	obj_RandomEnemy $20 $7d01
+	obj_RandomEnemy $24 $7d01 ; FR: same
 	obj_EndPointer
 
 group5Map12BeforeEventObjectData:

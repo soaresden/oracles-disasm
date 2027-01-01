@@ -109,4 +109,4 @@ roomsInAltWorldGroup7:
 	dbrev %00011110 %01111110
 	dbrev %01111110 %00000011 
 	dbrev %11001110 %11111000
-	dbrev %00000011 %11110000 
+	dbrev %00000011 %01110000 ; FR: $f8 (pirate ship) is in the present, as in the European version

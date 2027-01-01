@@ -66,6 +66,7 @@ singleTileChangeGroup4Data:
 	.db $4b $80 $54 $a0
 	.db $4b $80 $55 $1d
 	.db $c5 $20 $57 $52
+	.db $c4 $10 $34 $1a ; FR: as in the European version
 	.db $00 $00
 
 singleTileChangeGroup5Data:
