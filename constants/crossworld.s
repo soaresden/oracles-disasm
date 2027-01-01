@@ -23,7 +23,7 @@
 .define OPT_AUTO_SECRETS		$3ff5
 .define OPT_HUD_BOTTOM			$3ff6	; until it is chosen in the game (wFrHudAtBottom)
 .define OPT_REWARD_MARKERS		$3ff7
-; $3ff8: free (was the list of the secrets, now in the progress screen: OPT_COMPLETION)
+.define OPT_US_ROOMS			$3ff8	; 0 = rooms of the European version, 1 = of the American one
 .define OPT_GBA_SHOP			$3ff9
 .define OPT_MAP_HEARTS			$3ffa
 .define OPT_COMPLETION			$3ffb	; progress screen after the pages of the inventory

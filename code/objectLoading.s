@@ -67,7 +67,10 @@ parseGivenObjectData:
 	.dw _objectDataOp9
 .ifdef ROM_AGES
 	.dw _objectDataOpA
+.else
+	.dw parseGivenObjectData
 .endif
+	.dw _objectDataOpB
 
 ; Appears to be unused
 _func_55f8:
@@ -97,7 +100,7 @@ _objectDataOpcodeSizes:
 .else
 	.db $00 $00
 .endif
-	.db $00 $00
+	.db $03 $00 ; FR: pointer, American version only ($0b)
 	.db $00 $00
 	.db $00 $00
 	.db $01 $00
@@ -272,6 +275,14 @@ _objectDataOp5:
 	bit 7,a
 	jr z,_skipPointer
 	jr _parsePointer
+
+;;
+; FR: pointer used only with the rooms of the American version (OPT_US_ROOMS)
+_objectDataOpB:
+	ld a,(OPT_US_ROOMS)
+	or a
+	jr z,_skipPointer
+	jr _objectDataOp3
 
 ;;
 ; Random enemy

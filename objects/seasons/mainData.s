@@ -2619,6 +2619,7 @@ group4Map41ObjectData:
 group4Map42ObjectData:
 	obj_Interaction $7909 $58 $48
 	obj_Pointer group4Map42EnemyObjectData
+	obj_UsPointer group4Map42UsEnemyObjectData
 	obj_End
 
 group4Map43ObjectData:

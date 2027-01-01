@@ -3479,7 +3479,7 @@ group4MapacObjectData:
 group4MapadObjectData:
 	obj_Part $0980 $74
 	obj_Interaction $9019
-	obj_Pointer group4MapadEnemyObjectData
+	obj_UsPointer group4MapadEnemyObjectData ; FR: no enemy in the European version
 	obj_End
 
 group4MapaeObjectData:

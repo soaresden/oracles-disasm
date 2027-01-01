@@ -42,7 +42,7 @@
 	.db $01	; OPT_AUTO_SECRETS
 	.db $00	; OPT_HUD_BOTTOM
 	.db $00	; OPT_REWARD_MARKERS
-	.db $00	; (free)
+	.db $00	; OPT_US_ROOMS (European rooms)
 	.db $01	; OPT_GBA_SHOP
 	.db $00	; OPT_MAP_HEARTS
 	.db $01	; OPT_COMPLETION

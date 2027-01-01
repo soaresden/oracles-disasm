@@ -1323,6 +1323,14 @@ group4Map41EnemyObjectData:
 group4Map42EnemyObjectData:
 	obj_SpecificEnemyA $00 $5909 $78 $b8
 	obj_SpecificEnemyA     $5901 $88 $b8
+	obj_SpecificEnemyA     $4f00 $58 $98
+	obj_EndPointer
+
+; FR: one more moldorm in the American version (its list went on into the next one)
+group4Map42UsEnemyObjectData:
+	obj_SpecificEnemyA $00 $4f00 $68 $78
+	obj_EndPointer
+
 group4Map54EnemyObjectData:
 group4Map56EnemyObjectData:
 	obj_SpecificEnemyA $00 $4f00 $68 $78

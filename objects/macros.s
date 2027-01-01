@@ -57,6 +57,13 @@
 
 ; Args:
 ;   obj_BeforeEvent Pointer[word]
+; FR: read only with the rooms of the American version (OPT_US_ROOMS)
+.MACRO obj_UsPointer
+	.db $fb
+	.dw \1
+	.REDEFINE M_LASTOPCODE 11
+.ENDM
+
 .MACRO obj_BeforeEvent
 	.db $f4
 	.dw \1

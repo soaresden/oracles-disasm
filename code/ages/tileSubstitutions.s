@@ -600,6 +600,9 @@ applySingleTileChanges:
 	cp $f2
 	jr z,@finishedGameOnly
 
+	cp $f3
+	jr z,@usRoomsOnly
+
 	ld a,(hl)
 	and c
 	jr z,@notMatch
@@ -656,6 +659,13 @@ applySingleTileChanges:
 	call checkGlobalFlag
 	pop hl
 	ret
+
+; FR: rooms of the American version
+@usRoomsOnly:
+	ld a,(OPT_US_ROOMS)
+	or a
+	jr z,@notMatch
+	jr @match
 
 @finishedGameOnly:
 	ld a,GLOBALFLAG_FINISHEDGAME

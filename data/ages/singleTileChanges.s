@@ -15,6 +15,7 @@ singleTileChangeGroupTable:
 ;       * $f0: the change applies to unlinked games.
 ;       * $f1: the change applies to linked games.
 ;       * $f2: the change applies after finishing an unlinked game.
+;       * $f3: FR: the change applies with the rooms of the American version (OPT_US_ROOMS).
 ; b2: Position of tile to change
 ; b3: New tile to put at that position
 
@@ -29,6 +30,7 @@ singleTileChangeGroup0Data:
 	.db $88 $02 $66 $3a
 	.db $6a $02 $48 $3a
 	.db $6b $02 $42 $3a ; FR: burnt bush of the graveyard
+	.db $54 $f3 $67 $ce ; FR: bush next to the lever of the bridge
 	.db $48 $02 $68 $3a
 	.db $64 $02 $67 $3a
 	.db $00 $00
@@ -51,6 +53,12 @@ singleTileChangeGroup1Data:
 
 singleTileChangeGroup2Data:
 	.db $d7 $f0 $42 $e9
+	.db $2f $f3 $06 $13 ; FR: furniture
+	.db $2f $f3 $07 $13
+	.db $2f $f3 $08 $13
+	.db $2f $f3 $16 $12
+	.db $2f $f3 $17 $12
+	.db $2f $f3 $18 $12
 	.db $00 $00
 
 singleTileChangeGroup3Data:
