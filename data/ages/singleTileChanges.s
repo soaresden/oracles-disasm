@@ -28,6 +28,7 @@ singleTileChangeGroup0Data:
 	.db $47 $f2 $36 $f2
 	.db $88 $02 $66 $3a
 	.db $6a $02 $48 $3a
+	.db $6b $02 $42 $3a ; FR: burnt bush of the graveyard
 	.db $48 $02 $68 $3a
 	.db $64 $02 $67 $3a
 	.db $00 $00

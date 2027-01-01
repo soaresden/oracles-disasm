@@ -1121,6 +1121,7 @@ group0Map6aObjectData:
 
 group0Map6bObjectData:
 	obj_Interaction $7101 $38 $08
+	obj_Interaction $dc08 $42 $02 ; FR: the burnt bush does not grow back
 	obj_Interaction $6701
 	obj_End
 
